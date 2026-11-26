@@ -32,6 +32,34 @@ def sha(path):
     return digest.hexdigest()
 
 
+def checked_package_inputs(root, generated):
+    """Bind both the migration baseline and the active release configuration."""
+    configs = ("lakefile.toml", "lake-manifest.json")
+    active = (root / "palomar/ACTIVE_RELEASE.json").is_file()
+    checks = {}
+    if active:
+        sys.path.insert(0, str(root.parent.parent))
+        try:
+            from rfg_enum.formal_build_provenance import verified_build_configuration
+            from rfg_enum.formal_evidence import FORMAL
+            if FORMAL.resolve() != root:
+                raise ValueError("The active release rules must resolve to this proof package")
+            provenance = verified_build_configuration(root, generated)
+        finally:
+            sys.path.pop(0)
+        checks.update((root / name, provenance["current_configs_sha256"][name])
+                      for name in configs)
+        checks[root / "palomar/ACTIVE_RELEASE.json"] = sha(root / "palomar/ACTIVE_RELEASE.json")
+    for name, expected in generated.items():
+        path = (root / "evidence/port_config" / (name + ".txt")
+                if active and name in configs else root / name)
+        checks[path] = expected
+    for path, expected in checks.items():
+        if sha(path) != expected:
+            raise ValueError("Changed generated package source: " + str(path.relative_to(root)))
+    return checks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
@@ -55,9 +83,7 @@ def main():
     if len(names) != len(set(names)) or len(names) != 93883 or hashlib.sha256("\n".join(names).encode()).hexdigest() != AUDIT_NAMES_SHA:
         raise ValueError("The original complete public-declaration audit was changed")
     manifest_sha = sha(root / "PORT_MANIFEST.json")
-    for name, expected in manifest["generated_sha256"].items():
-        if sha(root / name) != expected:
-            raise ValueError("Changed generated package source: " + name)
+    package_inputs = checked_package_inputs(root, manifest["generated_sha256"])
     sources = {p.stem: p for p in root.glob("*.lean") if not p.stem.startswith("Challenge")}
     deps = {}
     for name, path in sources.items():
@@ -105,8 +131,10 @@ def main():
                 heapq.heappush(ready, child)
     if len(order) != len(selected):
         raise ValueError("Import cycle")
+    profile = "active-release" if root / "palomar/ACTIVE_RELEASE.json" in package_inputs else "migration"
     if args.plan:
-        print(json.dumps({"modules": len(order), "first": order[:15], "kernel_verified": False}))
+        print(json.dumps({"modules": len(order), "first": order[:15],
+                          "configuration_profile": profile, "kernel_verified": False}))
         return 0
     cap = None
     if args.require_cgroup:
@@ -135,7 +163,9 @@ def main():
              "modules": len(order), "completed": [], "cgroup": cap,
              "memory_mib": args.memory_mib, "threads": args.threads,
              "parallel_compilers": 1, "started": time.time(), "full_corpus": not bool(args.target),
-             "official_Palomar_verified": False}
+             "official_Palomar_verified": False, "configuration_profile": profile,
+             "lake_configuration_sha256": {
+                 name: package_inputs[root / name] for name in ("lakefile.toml", "lake-manifest.json")}}
     if args.resume and state_file.exists():
         previous = json.loads(state_file.read_text())
         previous_names, current_names = set(previous["source_hashes"]), set(source_hashes)
@@ -208,7 +238,9 @@ def main():
                 "semantic_proof_names_missing": 0, "inventory_sha256": sha(audit_file),
                 "legacy_selector_list_preserved": True,
                 "literal_identity_of_compiler_regenerated_auxiliaries_claimed": False}
-        if sha(root / "PORT_MANIFEST.json") != manifest_sha or any(sha(sources[name]) != source_hashes[name] for name in order):
+        if (sha(root / "PORT_MANIFEST.json") != manifest_sha
+                or any(sha(path) != expected for path, expected in package_inputs.items())
+                or any(sha(sources[name]) != source_hashes[name] for name in order)):
             raise ValueError("Package inputs changed during verification")
         state["success"] = True
         state["finished"] = time.time()

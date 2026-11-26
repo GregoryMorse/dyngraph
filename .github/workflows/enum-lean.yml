@@ -40,8 +40,19 @@ jobs:
           python3 -B rfg_enum/formal/scripts/check_constrained_interfaces.py rfg_enum/formal
           python3 -B -m rfg_enum.probes.verify_formal_relocation
           python3 -B -m rfg_enum.probes.verify_supplement_archives
-      - name: Clean all-source rebuild and transitive axiom audit
-        run: python3 -B rfg_enum/formal/scripts/check_package.py --root rfg_enum/formal --memory-mib 4096 --threads 2
+      - name: Plan the complete native proof replay
+        run: python3 -B rfg_enum/formal/scripts/check_package.py --root rfg_enum/formal --plan
+      - name: Clean native proof rebuild and transitive axiom audit
+        shell: bash
+        run: |
+          sudo systemd-run --wait --pipe --collect --service-type=exec \
+            --unit="enum-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" --working-directory="$GITHUB_WORKSPACE" \
+            --setenv="HOME=$HOME" --setenv="PATH=$PATH" --setenv="LC_ALL=C.UTF-8" \
+            --property=MemoryMax=8589934592 --property=MemorySwapMax=0 \
+            --property=TasksMax=64 --property=RuntimeMaxSec=20400 \
+            /usr/bin/python3 -B rfg_enum/formal/scripts/check_package.py --root rfg_enum/formal \
+              --require-cgroup --memory-mib 4096 --threads 2
       - name: Mathematical program and OEIS adapter regression controls
         run: |
           python3 -B -m rfg_enum.probes.verify_unlabeled_program_proofs
