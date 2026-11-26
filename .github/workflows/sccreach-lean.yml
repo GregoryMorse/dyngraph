@@ -1,0 +1,50 @@
+name: SCC and reachability clean Lean proof audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['sccreach/**', '.github/workflows/sccreach-lean.yml']
+  pull_request:
+    paths: ['sccreach/**', '.github/workflows/sccreach-lean.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  proof-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: sccreach
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          lake-package-directory: sccreach/formal
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Check the frozen implementation and Lean source policy
+        run: |
+          python3 -I sccreach/tools/source_manifest.py --verify-public
+          python3 -I sccreach/formal/tools/check.py
+      - name: Build and audit all SCC declarations
+        working-directory: sccreach/formal
+        shell: bash
+        run: |
+          lake build SccReach Challenge Solution
+          lake env lean -j1 Audit.lean | tee "$RUNNER_TEMP/sccreach-axioms.log"
+          python3 -I tools/check.py --axioms "$RUNNER_TEMP/sccreach-axioms.log"
+          test "$(grep -c '^#print axioms ' Audit.lean)" -eq "$(grep -Ec 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/sccreach-axioms.log")"
+          lake env lean --run tools/DefMatch.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sccreach-axioms-${{ github.sha }}
+          path: ${{ runner.temp }}/sccreach-axioms.log
+          if-no-files-found: warn
+          retention-days: 30

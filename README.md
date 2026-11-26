@@ -41,6 +41,12 @@ The central application domain is static and dynamic program analysis of binarie
 | `bfs.py` | Breadth-first search and Lex-BFS: dynamic incremental/decremental BFS tree, rank-dynamic and semi-dynamic variants, verification harness |
 | `sccreach.py` | Strongly connected components and reachability: Tarjan's SCC, Nuutila's SCC with transitive closure, **fully dynamic online SCC and reachability** |
 | `dominators.py` | Dominator trees, DJ-graphs, iterated dominance frontiers (IDF), and Tarjan offline LCA |
+| `dom/` | Dominator SGL formalization, standalone dominator-paper research, benchmarks and public raw CSVs; see `dom/README.md` |
+| `dom_paper/` | Private, Git-ignored dominator manuscripts, bibliography, paper tables and dissertation patch |
+| `lnf/` | LNF implementations, shared experiment helpers and the LNF formal project; standalone dominator research has moved to `dom/` |
+| `lnf/audit/` | LNF audit harness, frozen samples and experiment logs (formerly top-level `lnf_audit/`) |
+| `lnf/formal/verify/` | Formal verification scripts, source bindings, reports, reviews and evidence; Lean modules stay under `lnf/formal/LNF/` |
+| `dom/verify/` | Dominator verification experiments, benchmark/probe drivers, result JSONs and historical relocation evidence |
 | `lnf.py` | Loop Nesting Forest: incremental reducible LNF (Tarjan-based), incremental/decremental reducible and irreducible LNF |
 | `cfg.py` | `Digraph` class integrating all above: DFS tree, BFS trees, dominator trees, DJ-graphs, LNF, and SCC/reach; Graphviz DOT output; CFG test cases |
 | `sat.py` | SATLIB benchmark downloader and parser (DIMACS CNF), unit propagation; used to generate random 3-SAT CFG instances |

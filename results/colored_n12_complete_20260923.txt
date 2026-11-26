@@ -1,0 +1,53 @@
+Exact two-extra core contraction and V_some(12) (2026-09-23)
+
+The order-10 optional-mark polynomial has degree at most 8.  At nodes
+z = 0,-1,1,-2,2,-3,3,-4,4, the 80 top strata were computed separately
+modulo M using the colored two-label tower and validated checkpoint files.
+
+M = 23945229891600049350366554656203473173899833443167613
+  = 536870909 * 536870879 * 536870869 * 536870849 * 536870839 * 536870837
+
+node  P_10(node) modulo M
+   0  469601147413753181567694873
+  -1  23945229891600049350366554306824802399223964436439823
+   1  6109698177389664197296997922
+  -2  23945229891600049350366554499159054609150466258305286
+   2  25083402753928314247742530377
+  -3  23945229891600049350366554532707310886136550255994495
+   3  73439750160336165092664032178
+  -4  23945229891600049350366554451464402617199826214364950
+   4  178514646005800986017539404825
+
+The exact interpolation functional in core.count_labeled_core_fiber_optional_
+signed_eval(10,2,mod=M,evaluations=nodes) gives
+
+  signed residue = 23945229891600049350366548669848205889641779993416313.
+
+The graph-theoretic absolute bound is 2^164, while M > 2^165.  The unique
+signed lift within that bound is
+
+  S(10,2) = -5986355267284258053449751300.
+
+An independent direct node-aggregation run of the production colored tower
+modulo 536870909 returned node residues 164761035, 242877496, 412341446,
+32172372, 324398614, 447709474, 142753369, 212714976, 246881090
+in the same order.  Its signed residue was 425276067, equal to S(10,2)
+modulo 536870909.  This modular check uses the same underlying colored
+transfer, not an independent combinatorial derivation.
+
+The other core orders 2..9,11,12 have weighted subtotal
+  -24861429251859123628767824154360
+as recorded in colored_n12_partial_20260922.txt.  The reducible-strong
+recurrence gives R_1(12)=3424261526610033195216736412566.  Therefore
+
+  V_some(12) = 12*R_1(12) - 24861429251859123628767824154360
+               + 66*S(10,2)
+             = 15834609619820513682305329210632.
+
+The resulting dependent values are labeled_reducible_digraphs_some(12)
+  = 26923100508889963095874076264544
+and labeled_strong_no_valid_header(12)
+  = 5381067950991645512639097999206030118904.
+These are research certificates only until a clean generated standalone
+OEIS program recomputes them end to end without a stored frontier value.
+No checkpoint JSONL, W/tree cache, log, or temporary program is committed.

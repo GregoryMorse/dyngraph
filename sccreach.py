@@ -90,9 +90,9 @@ def nuutila_reach_scc(succ, subg=None):
           while len(sc) != stackheight[v]:
             x = sc.pop()
             l.add(x)
-            for x in sorted(l, reverse=True, key=lambda y: indexes[y]):
-              if not x in reach[v]:
-                reach[v] |= reach[x]; reach[v] |= sccs[x]
+          for x in sorted(l, reverse=True, key=lambda y: indexes[y]):
+            if not x in reach[v]:
+              reach[v] |= reach[x]; reach[v] |= sccs[x]
     return index
   for v in succ:
     if (subg is None or v in subg) and not v in indexes:
@@ -216,36 +216,19 @@ def do_dec_reach_scc(x, y, pred, succ, djs_scc, sccs, reach):
     #visited.add(v)
     #allpreds |= {djs_scc.find(z) for w in sccs[v] for z in pred[w] if z not in sccs[v] and not z in visited}
 def do_inc_batch_reach_scc(edges, pred, succ, djs_scc, sccs, reach, fullrebuild=True):
-  edgescomp, edgesprop = set(), set()
+  edgesprop = set()
   for x, y in edges:
     if x == y:
       if x in sccs: reach[x].add(y)
       continue
     xcomp, ycomp = djs_scc.find(x), djs_scc.find(y)
     if xcomp == ycomp: continue
-    if xcomp in reach[ycomp]:
-      edgescomp.add((xcomp, ycomp))
-    else:
-      edgesprop.add((xcomp, ycomp))
-  if len(edgescomp) + len(edgesprop) == 1:
-    x, y = next(iter(edgescomp)) if len(edgescomp) == 1 else next(iter(edgesprop))
+    edgesprop.add((xcomp, ycomp))
+  if len(edgesprop) == 1:
+    x, y = next(iter(edgesprop))
     do_inc_reach_scc(x, y, pred, djs_scc, sccs, reach)
     return
   reachset = set()
-  #print(edgescomp, edgesprop)
-  for x, y in edgescomp:
-    xcomp = djs_scc.find(x) if not x in sccs else x
-    ycomp = djs_scc.find(y) if not y in sccs else y
-    if xcomp == ycomp: continue
-    reachset.add(xcomp)
-    reach[ycomp].add(ycomp); reach[xcomp] |= reach[ycomp]
-    for comp in reach[ycomp]:
-      if not comp in sccs or comp == xcomp or not xcomp in reach[comp]: continue
-      if comp in reachset: reachset.remove(comp)
-      djs_scc.union(xcomp, comp, True)
-      sccs[xcomp] |= sccs[comp]
-      if comp != ycomp: reach[xcomp] |= reach[comp]
-      del sccs[comp]; del reach[comp]
   #if len(edgesprop) == 1:
   #  x, y = next(iter(edgesprop))
   #  xcomp = djs_scc.find(x); ycomp = djs_scc.find(y)
@@ -265,7 +248,7 @@ def do_inc_batch_reach_scc(edges, pred, succ, djs_scc, sccs, reach, fullrebuild=
     for v in reversed(subscc):
       reachset.add(v)
       for z in subreach[v]:
-        if z in sccs: reach[v] |= sccs[z]; reach[v] |= reach[z]
+        if z in sccs: reach[v] |= sccs[z]
       reach[v] |= subreach[v]
       if len(subscc[v]) == 1: continue
       for w in subscc[v]:

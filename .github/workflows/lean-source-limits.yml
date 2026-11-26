@@ -1,0 +1,20 @@
+name: Repository Lean source line limits
+on:
+  workflow_dispatch:
+  push:
+    paths: ['**/*.lean', 'tools/check_lean_file_limits.py', '.github/workflows/lean-source-limits.yml']
+  pull_request:
+    paths: ['**/*.lean', 'tools/check_lean_file_limits.py', '.github/workflows/lean-source-limits.yml']
+permissions:
+  contents: read
+jobs:
+  lean-source-lines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Inspect all committed Lean blobs, not only the sparse working tree
+        run: python3 -B tools/check_lean_file_limits.py

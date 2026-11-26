@@ -97,7 +97,8 @@ class PartitionRefinement:
     if s.dataval.isEmpty(): self.seq.remove_node(s)
   def split(self, item, after=False):
     l, s = self.ldict[item], self.sdict[item]
-    if l.nextval == l: return s
+    #if l.nextval == l: return s
+    if s.dataval.headval is s.dataval.headval.nextval: return s  # set has one item
     toset = DLinkedList.Node(DLinkedList())
     s.dataval.remove_node(l); toset.dataval.add_node(l)
     self.sdict[item] = toset
@@ -392,7 +393,7 @@ def do_graphviz_dot(src, output_dir, filename='graph'):
   if os.path.isfile(outfile + ".dot"): os.remove(outfile + ".dot")
   os.rename(outfile, outfile + ".dot")
   with open(outfile + ".tex", "w") as tex:
-    tex.write(src.replace("\n", "\\noexpand\\n").replace("digraph {", "\digraph{" + filename + "}{\n"))
+    tex.write(src.replace("\n", "\\noexpand\\n").replace("digraph {", "\\digraph{" + filename + "}{\n"))
 
 def succ_to_pred(succ):
   pred = {x: set() for x in succ}
@@ -1083,8 +1084,8 @@ def get_real_cfgs(cfg_dir):
       with open(filePath) as fp:
         line = fp.readline()
         while line:
-          match = re.search("^edge: { sourcename: \"(\w+)\" targetname: \"(\w+)\" label: \"\w+\" color: \w+ }\n$", line)
-          if match is None: match = match = re.search("^edge: { sourcename: \"(\w+)\" targetname: \"(\w+)\" }\n$", line)
+          match = re.search("^edge: { sourcename: \"(\\w+)\" targetname: \"(\\w+)\" label: \"\\w+\" color: \\w+ }\n$", line)
+          if match is None: match = match = re.search("^edge: { sourcename: \"(\\w+)\" targetname: \"(\\w+)\" }\n$", line)
           if not match is None:
             edges.append((int(match[1]), int(match[2])))
           line = fp.readline()
@@ -1203,7 +1204,7 @@ def verification_algo_test(iterations, edge_gen, init_funcs, add_node_funcs,
     while len(edges) != 0:
       a, b = edges.pop()
       if not batches is None: batch.add((a, b))
-      if not edge_condition is None and not b in succ[a]: continue
+      if not edge_condition is None and (not a in succ or not b in succ[a]): continue
       succ[a].remove(b); pred[b].remove(a)
       if not batches is None: batchsucc[a].remove(b); batchpred[b].remove(a)
       for i, x in enumerate(remove_edge_funcs): x(a, b, root, succ, pred, graph_data[i], graph_data)
@@ -1289,7 +1290,7 @@ def timing_test(iterations, edge_gen, repeat, init_funcs, add_node_funcs,
       for i, x in enumerate(ot): offlinetotals[i] += x
       for a, b in reversed(edges):
         if not batches is None: batch.add((a, b))
-        if not edge_condition is None and not b in succ[a]: continue
+        if not edge_condition is None and (not a in succ or not b in succ[a]): continue
         succ[a].remove(b); pred[b].remove(a)
         if not batches is None: batchsucc[a].remove(b); batchpred[b].remove(a)
         for i, x in enumerate(remove_edge_funcs):

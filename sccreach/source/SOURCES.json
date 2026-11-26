@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "policy": "Immutable. Never edit, re-download or re-extract these files in a round. A changed hash is a blocking error; record it and stop.",
+  "files": [
+    {
+      "path": "implementation/graph.py",
+      "sha256": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+      "bytes": 58406,
+      "role": "Post-release helper module (NOT the baseline: differs from the ICAI2026 tag in PartitionRefinement, enumeration checks and CFG code; DisjointSet is identical). The baseline is implementation/graph_ICAI2026.py",
+      "origin": "git show f5efb494f0408fa0b8b49412c40ff79c334228f3:graph.py (blob 38d4920d7cdd2cc2c0002335203f7fc6e876a053)",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "implementation/graph_ICAI2026.py",
+      "sha256": "7e4eb55dc50b34f8161233f9b92b659db58d5510982a7dba73585939bf6e20ba",
+      "bytes": 48190,
+      "role": "BASELINE helper module of the ICAI2026 release tag; implementation errata are judged against this and sccreach.py",
+      "origin": "git show ICAI2026:graph.py (commit 1f1ddfb2631e6b246bb2cfdbf0685dd0b90be4b6)",
+      "retrieved_utc": "2026-10-13"
+    },
+    {
+      "path": "implementation/sccreach.py",
+      "sha256": "791b17e420511aa618090b1a1f1b6ffc4938359fa41a27e285229a299be43e47",
+      "bytes": 24653,
+      "role": "Released implementation cited by the paper [dyngraphrepo]; read-only evidence. BYTE-IDENTICAL to the ICAI2026 release tag (commit 1f1ddfb2631e6b246bb2cfdbf0685dd0b90be4b6)",
+      "origin": "git show f5efb494f0408fa0b8b49412c40ff79c334228f3:sccreach.py (blob c3271dfecaf105985948900ff2762f6d7723511f; same bytes as git show ICAI2026:sccreach.py)",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "implementation/test_ICAI2026.py",
+      "sha256": "40b0afb20bf95f7d952fe2d9797a64c62c1abed3a9a5d903151c4e86aff5501e",
+      "bytes": 5567,
+      "role": "BASELINE benchmark harness of the ICAI2026 release tag (the later test.py differs)",
+      "origin": "git show ICAI2026:test.py (commit 1f1ddfb2631e6b246bb2cfdbf0685dd0b90be4b6)",
+      "retrieved_utc": "2026-10-13"
+    },
+    {
+      "path": "journal_tex/icaiincreachsccfullpaperfinal.tex",
+      "sha256": "b17e0302c85466abff2efc43886e55f922c02233eb849ab8b973f949ceb6f064",
+      "bytes": 85731,
+      "role": "Journal (amiart) LaTeX source; matches the published text; use for exact wording",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/icaiincreachsccfullpaperfinal.tex",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "journal_tex/references.bib",
+      "sha256": "bddd3fb83741cf1ab40a3de0d0707a20adc8141dae0981b00c533ae6a2ca6bba",
+      "bytes": 21632,
+      "role": "Bibliography of the journal source",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/references.bib",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "journal_tex/sccreach.dot",
+      "sha256": "b5b00d943dad622d53fe3c4a487ea40e5e34c31a9284dff5754ca6b8a3c931c8",
+      "bytes": 440,
+      "role": "Graphviz source of published Figure 2 (Appendix A)",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/sccreach.dot",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "journal_tex/sccreachdec.dot",
+      "sha256": "55f2c0b9036298d5af630ef297e959e9f4f7c267232fdc85ae2a597a323c4c4a",
+      "bytes": 172,
+      "role": "Graphviz source of published Figure 4 (Appendix A)",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/sccreachdec.dot",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "journal_tex/sccreachinc.dot",
+      "sha256": "e64487948b5073760405df9153ac7e5928693e07f89338b88eea3fcf59094302",
+      "bytes": 402,
+      "role": "Graphviz source of published Figure 3 (Appendix A)",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/sccreachinc.dot",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "published/88_106.layout.txt",
+      "sha256": "b6a42b6be34611fb36958ed8b4a9d02633a5b4cbd2f4bb1cb47ec12925bb822c",
+      "bytes": 58106,
+      "role": "DERIVED text of the published PDF for grep/page anchoring (not authoritative)",
+      "origin": "pdftotext 4.00 -enc UTF-8 -layout published/88_106.pdf",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "published/88_106.pdf",
+      "sha256": "59f4f9f239dc613e452149e59b5a05a3fb1080ab71860a749c8a178c26058c4c",
+      "bytes": 740613,
+      "role": "AUTHORITATIVE published version (target of formalization and errata)",
+      "origin": "https://publikacio.uni-eszterhazy.hu/9297/1/88_106.pdf",
+      "citation": "G. Morse, T. Kozsik, Fully dynamic strong connectivity and reachability in digraphs, Annales Mathematicae et Informaticae 63 (2026) 88-106, doi:10.33039/ami.2026.06.002",
+      "retrieved_utc": "2026-10-12"
+    },
+    {
+      "path": "reference/icaiincreachsccfullpaper.tex",
+      "sha256": "8ea5f7921893ae1b8676a4456c4155187e5c904e76b05a22c25277f68e93656a",
+      "bytes": 85975,
+      "role": "REFERENCE-ONLY pre-journal version supplied by the user (not the target)",
+      "origin": "D:/OneDrive/Documents/Projects/ELTE/increachscc/icaiincreachsccfullpaper.tex",
+      "retrieved_utc": "2026-10-12"
+    }
+  ]
+}

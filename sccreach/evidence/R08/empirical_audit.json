@@ -1,0 +1,183 @@
+{
+ "tables": {
+  "data3.csv": {
+   "rows": 316,
+   "inc_lt_cumulative_offline": 316,
+   "dec_lt_cumulative_offline": 316,
+   "dec_gt_inc": 316,
+   "inc_gt_single_offline": 312,
+   "violations_inc_not_gt_single_offline": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "violations_dec_not_gt_inc": [],
+   "violations_inc_not_lt_cumulative": [],
+   "violations_dec_not_lt_cumulative": [],
+   "slope_log(Inc/OL)_vs_log(n)": 0.459,
+   "slope_log(Dec/OL)_vs_log(n)": 0.674,
+   "Inc/OL_min_max": [
+    0.43,
+    92.46
+   ],
+   "Dec/OL_min_max": [
+    0.63,
+    1375.42
+   ]
+  },
+  "data.csv": {
+   "rows": 20,
+   "inc_lt_cumulative_offline": 20,
+   "dec_lt_cumulative_offline": 20,
+   "dec_gt_inc": 20,
+   "inc_gt_single_offline": 20,
+   "violations_inc_not_gt_single_offline": [],
+   "violations_dec_not_gt_inc": [],
+   "violations_inc_not_lt_cumulative": [],
+   "violations_dec_not_lt_cumulative": [],
+   "slope_log(Inc/OL)_vs_log(n)": 0.195,
+   "slope_log(Dec/OL)_vs_log(n)": 1.481,
+   "Inc/OL_min_max": [
+    8.42,
+    15.99
+   ],
+   "Dec/OL_min_max": [
+    27.27,
+    1690.24
+   ]
+  },
+  "data2.csv": {
+   "rows": 20,
+   "inc_lt_cumulative_offline": 20,
+   "dec_lt_cumulative_offline": 20,
+   "dec_gt_inc": 20,
+   "inc_gt_single_offline": 20,
+   "violations_inc_not_gt_single_offline": [],
+   "violations_dec_not_gt_inc": [],
+   "violations_inc_not_lt_cumulative": [],
+   "violations_dec_not_lt_cumulative": [],
+   "slope_log(Inc/OL)_vs_log(n)": 0.66,
+   "slope_log(Dec/OL)_vs_log(n)": 0.806,
+   "Inc/OL_min_max": [
+    16.81,
+    107.23
+   ],
+   "Dec/OL_min_max": [
+    93.99,
+    989.62
+   ]
+  }
+ },
+ "table_files": {
+  "data3.csv": "Figure 1 (real CFGs), Section 5",
+  "data.csv": "Appendix C random connected graphs",
+  "data2.csv": "Appendix C locality graphs"
+ },
+ "cfg_counts": {
+  "sendmail": {
+   "gdl_files": 1599,
+   "func_files": 1598,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 940,
+   "max_nodes": 1363
+  },
+  "smbd": {
+   "gdl_files": 799,
+   "func_files": 798,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 286,
+   "max_nodes": 292
+  },
+  "vsftpd": {
+   "gdl_files": 705,
+   "func_files": 704,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 442,
+   "max_nodes": 672
+  },
+  "explorer.exe": {
+   "gdl_files": 11703,
+   "func_files": 11702,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 10709,
+   "max_nodes": 11008
+  },
+  "explorer.exe_sanitized": {
+   "gdl_files": 11703,
+   "func_files": 11702,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 10709,
+   "max_nodes": 11008
+  },
+  "kernel32.dll": {
+   "gdl_files": 2533,
+   "func_files": 2532,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 1671,
+   "max_nodes": 2620
+  },
+  "kernel32.dll_sanitized": {
+   "gdl_files": 2533,
+   "func_files": 2532,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 1671,
+   "max_nodes": 2620
+  },
+  "user32.dll": {
+   "gdl_files": 2651,
+   "func_files": 2650,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 1997,
+   "max_nodes": 2605
+  },
+  "user32.dll_sanitized": {
+   "gdl_files": 2651,
+   "func_files": 2650,
+   "other_files": [
+    "calls.gdl"
+   ],
+   "graphs_loaded_by_get_real_cfgs": 1997,
+   "max_nodes": 2605
+  }
+ },
+ "generators": {
+  "random_digraph": {
+   "trials": 466,
+   "edges_distinct_and_exactly_floor(n^2/2)": 466,
+   "contain_a_self_loop": 457,
+   "every_source_already_reached_(prefix_connectivity)": 466,
+   "contain_a_non_trivial_scc": 466
+  },
+  "sampling_with_replacement_n=10": {
+   "trials": 2000,
+   "without_non_trivial_scc": 0,
+   "note": "n^2/2 draws give fewer distinct edges"
+  },
+  "pigeonhole": "a digraph without self-loops and without cycles has at most n(n-1)/2 edges, so floor(n^2/2) > n(n-1)/2 distinct edges (n >= 3) force a cycle or a self-loop",
+  "random_local_digraph(50,5,5)_distinct": true
+ },
+ "hashing_demo": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list') (results[c] with c a list of edges, as in experiment 2 of timing_dyn_scc_reach)",
+ "static_checks": {
+  "recursion_in_nuutila_or_tarjan": true,
+  "explicit_stack_in_nuutila": true,
+  "self_loop_support_in_nuutila": true,
+  "component_stack_sorting": true
+ }
+}

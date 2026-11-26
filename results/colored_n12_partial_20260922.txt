@@ -1,0 +1,47 @@
+Partial exact core-order contraction for V_some(12) (2026-09-22)
+
+These are not a V_some(12) value or an OEIS A-line term.  The reusable
+constant-free driver is
+  python -B rfg_enum/probes/collect_colored_n11_strata.py 12 9
+
+For core order c and e=12-c, S(c,e) is the signed optional-mark
+contraction sum_{s=2}^c (-1)^(s+1) binom(c,s) F(c,s,e).
+
+ c  e  S(c,e)
+ 2 10  0
+ 3  9  -39943765053119205006236780382
+ 4  8  -12349169748706548104397434748
+ 5  7  -4909838192816857876921735380
+ 6  6  -2629808189241669504363182220
+ 7  5  -1903887704158813845983000952
+ 8  4  -1884843074976728377648529112
+ 9  3  -2663810934354685873124398908
+11  1  -26081057220577674542028482010
+12  0  -302539822980679055619139269516
+
+sum_{c=2}^{9} binom(12,c) S(c,12-c)
+  = -24245916742231512478644343100724.
+
+sum_{c=2..9,11,12} binom(12,c) S(c,12-c)
+  = -24861429251859123628767824154360.
+
+The c=2..8 calculation took 112.79 seconds on a busy local workstation;
+c=9,e=3 took 129.406 seconds in a separate local process.  Memory of
+the latter process rose during the calculation, reached at least 2.76 GB,
+and was monitored; it completed normally.  No work ran on .80 or .111.
+The c<=5 strata use the original core fiber evaluator directly.  The
+c=6..9 strata use the derived colored message index and exact polynomial
+interpolation; small-order controls for this method are documented in
+PROVENANCE.md.  The compact one-label polynomial gave S(11,1) in 1668.398 s
+at about 0.34 GB observed memory; the mass-only zero-label quotient gave
+S(12,0) in 1108.271 s at about 0.18 GB.  These high-order values have not
+yet received a separate independent end-to-end implementation check.  The
+remaining core order c=10, e=2 must be computed before any V_some(12) claim.
+
+For that missing stratum, the optional-mark interpolation node z=0 has
+integer value 469601147413753181567694873.  The independent finite-field
+two-label tower gives residue 164761035 modulo 536870909, exactly the
+residue of that integer.  A zero-factor short circuit now evaluates the
+complete z=0 node in 2.9 seconds.  The next node z=-1 remains open: its
+first top stratum exceeded a 2.55 GiB local watchdog threshold, so this
+partial node check is not a signed S(10,2) certificate.

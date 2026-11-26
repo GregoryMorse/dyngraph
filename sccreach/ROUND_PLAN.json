@@ -1,0 +1,1815 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-12",
+  "paper": {
+    "title": "Fully dynamic strong connectivity and reachability in digraphs",
+    "authors": [
+      "Gregory Morse",
+      "Tamas Kozsik"
+    ],
+    "venue": "Annales Mathematicae et Informaticae 63 (2026) 88-106",
+    "doi": "10.33039/ami.2026.06.002",
+    "authoritative_source": "source/published/88_106.pdf",
+    "wording_source": "source/journal_tex/icaiincreachsccfullpaperfinal.tex"
+  },
+  "goal": "Every mathematical and formalizable claim of the published paper is closed: proved in Lean as stated, or refuted in Lean with a proved correction; every non-formal claim is audited or classified with a rationale; every confirmed erratum is in the errata TeX/PDF; the Lean development passes Palomar's mechanical requirements.",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "lean_policy": {
+    "dependencies": "Lean core only (no Mathlib), following the enum_paper/formal precedent and the 2 GB local budget; change only by a recorded decision in formal/LEAN_NOTES.md approved by the user",
+    "file_header": "every .lean file starts with `module` (Palomar)",
+    "forbidden": [
+      "sorry/admit outside Challenge.lean",
+      "axiom",
+      "native_decide",
+      "implemented_by",
+      "extern",
+      "unsafe",
+      "debug.skipKernelTC",
+      "partial def in anything a theorem mentions"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "limits": {
+      "lines_per_file": 10000,
+      "challenge_lines_hard": 1000,
+      "challenge_lines_target": 600,
+      "challenge_kib_hard": 100
+    },
+    "nondeterminism": "'remove some v' / 'any of' are a choice-function argument; correctness theorems quantify over all valid choices, lower bounds exhibit one",
+    "subroutine": "nuutilaReachSCC is an oracle argument with a stated contract (E10); a verified simple oracle instantiates it so the headline theorems are unconditional"
+  },
+  "gate_templates": {
+    "SRC": "python -I sccreach/tools/source_manifest.py --verify",
+    "LEDGER": "python -I sccreach/tools/plan_tool.py --check --render",
+    "LEAN": "cd sccreach/formal; python ../../lnf/formal/tools/memory_exec.py --stats .lake/<round>_memory.json -- lake build; python -I tools/check.py",
+    "ERRATA": "python -I sccreach/tools/render_errata.py --build   (after R02)",
+    "PY": "python -I <script> with all paths passed as arguments; one local job at a time"
+  },
+  "phases": {
+    "P0": "Provenance and ledgers",
+    "P1": "Computational falsification (Python, non-admissible)",
+    "P2": "Lean infrastructure and Palomar mechanics",
+    "P3": "Specification and graph theory",
+    "P4": "Algorithm 1 (insertion)",
+    "P5": "Algorithm 2 (deletion)",
+    "P6": "Fully dynamic correctness and union-find",
+    "P7": "Complexity and space",
+    "P8": "Appendices and remaining claims",
+    "P9": "Closure, packaging, errata, release",
+    "PX": "Optional extensions (only on user request, after R49 or explicitly interleaved)",
+    "P10": "Extension rounds (X-series): ports, cost, release refresh"
+  },
+  "current_round": "none",
+  "rounds": [
+    {
+      "id": "R00",
+      "phase": "P0",
+      "title": "Planning bootstrap",
+      "objective": "Create sccreach/, snapshot the sources with hashes, draft the claim inventory and errata candidates, and write this plan.",
+      "steps": [
+        "Download the published PDF; copy the journal and reference TeX, figure sources, and the released implementation at HEAD f5efb494.",
+        "Write source/SOURCES.json and tools/source_manifest.py.",
+        "Draft claims.json (all sections) and errata/errata.json (candidates), with planning prechecks in evidence/planning.",
+        "Write PLAN.md, AGENTS.md, README.md, ROUND_PLAN.json, tools/plan_tool.py, progress/HANDOFF.md."
+      ],
+      "deliverables": [
+        "source/**",
+        "claims.json",
+        "errata/errata.json",
+        "PLAN.md",
+        "AGENTS.md",
+        "README.md",
+        "ROUND_PLAN.json",
+        "tools/source_manifest.py",
+        "tools/plan_tool.py",
+        "progress/HANDOFF.md",
+        "progress/LOG.md",
+        "evidence/planning/**"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER"
+      ],
+      "depends_on": [],
+      "evidence": "doc",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R01",
+      "phase": "P0",
+      "title": "Anchor and complete the claim inventory",
+      "objective": "Turn claims.json into a verified, complete inventory of the published paper.",
+      "steps": [
+        "Check every quote against source/journal_tex (exact wording) and source/published/88_106.layout.txt (page); fix pages and quotes.",
+        "Sweep every sentence of Sections 1-6, every algorithm line and Appendices A-C; add missing declarative claims (continue the ID prefixes, never renumber).",
+        "Extend tools/plan_tool.py --check to verify each quote (whitespace/math-normalized) occurs in the journal TeX.",
+        "Record the per-section sweep (sentence ranges, decisions) in audit/SWEEP_R01.md; record the sha256 of the frozen claims.json in progress/LOG.md."
+      ],
+      "deliverables": [
+        "claims.json (v1)",
+        "CLAIMS.md",
+        "audit/SWEEP_R01.md",
+        "tools/plan_tool.py (quote check)"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "all quotes verified by plan_tool",
+        "every claim has class, page (or null with reason) and >=1 round"
+      ],
+      "depends_on": [
+        "R00"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R02",
+      "phase": "P0",
+      "title": "Errata pipeline (JSON -> TeX -> PDF)",
+      "objective": "Make errata/errata.json the single source of the user-facing errata document.",
+      "steps": [
+        "Write tools/render_errata.py: emits errata/sccreach_errata.tex (title, citation with DOI, legend, summary table, one subsection per erratum: location, published text, problem, correction, evidence, status). errata/ERRATA.md stays rendered by plan_tool.py.",
+        "Main body lists confirmed-* errata only; an appendix 'Under investigation' lists candidates (flag on until R48).",
+        "Reserve an appendix for the corrected Algorithms 1-2 (algorithmicx), filled in R48.",
+        "Build twice with MiKTeX pdflatex through the memory runner; fail on LaTeX errors, undefined references or overfull boxes > 10pt."
+      ],
+      "deliverables": [
+        "tools/render_errata.py",
+        "errata/sccreach_errata.tex",
+        "errata/sccreach_errata.pdf",
+        "errata/build.log"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "render_errata.py --build exits 0 and the PDF exists"
+      ],
+      "depends_on": [
+        "R01"
+      ],
+      "evidence": "doc",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R03",
+      "phase": "P1",
+      "title": "Python reference model",
+      "objective": "An independent executable reference for ground truth, the literal Algorithms 1-2, and the proposed corrections.",
+      "steps": [
+        "ref/model.py: digraph with succ/pred sets; ground truth by two independent methods (per-vertex DFS, Floyd-Warshall) cross-checked; canonical state; query semantics (paths of length >= 1).",
+        "Literal Algorithm 1 (vertex-based visited test) and literal Algorithm 2 with explicit STUCK when line 13 or 22 has no candidate.",
+        "Variants: Alg2-min (line 13 over Q only), Alg2-seednew (seed P with new sub-roots), corrected Alg1/Alg2 (root visited test, saved S0, external-predecessor seed, DFS order).",
+        "Choice strategies FIFO, LIFO, min, max, seeded random; Appendix A instance; ref/test_model.py.",
+        "Compare per-component member sets (root names may differ) with Figures 2-4."
+      ],
+      "deliverables": [
+        "ref/model.py",
+        "ref/test_model.py",
+        "evidence/R03/appendixA_replay.json"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "tests pass",
+        "literal Alg2 STUCK on every split",
+        "Alg2-min leaves reach of component 2 containing 3,4,9 (E02)",
+        "Alg2-seednew counterexample found or E03 rejected",
+        "corrected algorithms equal ground truth"
+      ],
+      "depends_on": [
+        "R01"
+      ],
+      "evidence": "python",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R04",
+      "phase": "P1",
+      "title": "Exhaustive and differential testing (incl. the released implementation)",
+      "objective": "Falsify on all small graphs before proving; test the released sccreach.py read-only.",
+      "steps": [
+        "All digraphs with n <= 3 and n = 4 (65,536 graphs, self-loops included) x every single insertion/deletion; seeded random update sequences up to n = 8 (>= 100,000 updates).",
+        "Run corrected and literal algorithms under every choice strategy against ground truth.",
+        "Import source/implementation/sccreach.py and graph.py from a temporary copy (python -I, explicit sys.path); run do_inc/do_dec and both batch functions against ground truth; never edit the repository copies.",
+        "Minimize every failure; write audit/IMPLEMENTATION_DIVERGENCE.md (E12, E13); open a new erratum candidate for any implementation failure."
+      ],
+      "deliverables": [
+        "ref/differential.py",
+        "evidence/R04/report.json",
+        "audit/IMPLEMENTATION_DIVERGENCE.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "corrected algorithms: 0 failures",
+        "literal Alg1: 0 failures",
+        "every literal Alg2 outcome classified"
+      ],
+      "depends_on": [
+        "R03"
+      ],
+      "evidence": "python",
+      "host": "local (server .111/.78 if > 15 min)",
+      "status": "done"
+    },
+    {
+      "id": "R05",
+      "phase": "P1",
+      "title": "Cost instrumentation and adversarial families",
+      "objective": "Measure the quantities the complexity claims are about before freezing a Lean cost model.",
+      "steps": [
+        "Draft doc/COST_MODEL_DRAFT.md: unit costs for component visits, adjacency entries scanned, set elements touched by union/difference, membership probes, find steps; map each to the paper's own accounting phrases.",
+        "Instrument the reference model (ref/cost.py).",
+        "Families: F1 layered 2-cycles (E04); F2 layered deletion (E05a); F3 hub-split DAG (E05b); F4 halves (COR-19); F5 union-find chain via Algorithm 1 merges (E07); F6 transitive tournament and loop variants (E16).",
+        "Fit growth exponents; write evidence tables (CSV) and audit/COST_EVIDENCE.md."
+      ],
+      "deliverables": [
+        "doc/COST_MODEL_DRAFT.md",
+        "ref/cost.py",
+        "evidence/R05/*.csv",
+        "audit/COST_EVIDENCE.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "each family matches the predicted growth, or the erratum is downgraded/rejected with the reason"
+      ],
+      "depends_on": [
+        "R03"
+      ],
+      "evidence": "python",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R06",
+      "phase": "P1",
+      "title": "Figures and Appendix A provenance",
+      "objective": "Check Figures 2-4 and the Appendix A text against the algorithms and the figure generator.",
+      "steps": [
+        "Run sccreach.paper_inc_dec_scc from a temporary copy into a temp directory; diff its dot output against source/journal_tex/*.dot and the published figure text.",
+        "Explain the missing edge 1->3 in Figure 3 (generator vs hand edit) (E14).",
+        "Check every label and DAG edge of Figures 2-4, and each Appendix A sentence (E12, E15)."
+      ],
+      "deliverables": [
+        "audit/FIGURES_AUDIT.md",
+        "evidence/R06/*"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "every figure element and Appendix A sentence classified"
+      ],
+      "depends_on": [
+        "R03"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R07",
+      "phase": "P1",
+      "title": "Citation audit",
+      "objective": "Verify every cited bound and the union-find literature claim.",
+      "steps": [
+        "For each CITED claim and COR-8/E07: find the primary source (DOI landing page or author copy), record exact bound, model (worst-case/amortized/expected/randomized), a quote of at most 25 words, URL and access date.",
+        "Check Tarjan-van Leeuwen 1984 for linking without rank (E07); Nuutila 1994 and Purdom 1970 for closure bounds (E18); Bernstein et al. 2019 and the other dynamic bounds (E19).",
+        "Never circumvent paywalls; mark 'unverifiable-access' instead of guessing."
+      ],
+      "deliverables": [
+        "audit/CITATION_AUDIT.md",
+        "audit/citation_audit.json"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "every CITED claim has a verdict",
+        "E07/E18/E19 literature parts confirmed-audit or rejected"
+      ],
+      "depends_on": [
+        "R01"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R08",
+      "phase": "P1",
+      "title": "Empirical and Appendix C audit",
+      "objective": "Audit the experimental statements against the repository and the embedded data.",
+      "steps": [
+        "Re-run the embedded-table checks (E24) from the journal TeX.",
+        "Count functions per binary in cfgs/ against EXP-3.",
+        "Read graph.random_digraph / random_local_digraph: distinct edges, self-loops, connectivity maintenance (E25, APC-1).",
+        "Confirm iterative (non-recursive) implementations and self-loop support (EXP-1).",
+        "Optional: re-run a small benchmark subset on .111 or .78 (not required for closure)."
+      ],
+      "deliverables": [
+        "audit/EMPIRICAL_AUDIT.md",
+        "evidence/R08/*"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "every EMPIRICAL claim has a verdict"
+      ],
+      "depends_on": [
+        "R01"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R09",
+      "phase": "P2",
+      "title": "Lean scaffold and compliance checker",
+      "objective": "A Palomar-shaped, core-only Lean project that builds under the memory runner.",
+      "steps": [
+        "Create formal/ with lean-toolchain (v4.35.0-rc3), lakefile.toml (package sccreach; lean_libs SccReach, Challenge, Solution; low-memory Lean args as in enum_paper/formal), SccReach.lean, Challenge.lean, Solution.lean, Audit.lean, .gitignore.",
+        "Spike the module system: `module`, `public import`, `@[expose] public section`; confirm decide/rfl across modules on exposed definitions; write findings to formal/LEAN_NOTES.md.",
+        "tools/check.py: module header on every .lean; forbidden tokens; per-file line cap; Challenge caps; #print axioms audit of every theorem named in comparator.json/Audit.lean against the allowed set."
+      ],
+      "deliverables": [
+        "formal/lean-toolchain",
+        "formal/lakefile.toml",
+        "formal/*.lean",
+        "formal/tools/check.py",
+        "formal/LEAN_NOTES.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "peak memory recorded from the runner stats"
+      ],
+      "depends_on": [
+        "R01"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R10",
+      "phase": "P2",
+      "title": "Comparator and Palomar mechanics spike",
+      "objective": "Prove the end-to-end Palomar mechanics on a toy result before any real content.",
+      "steps": [
+        "Confirm `lake comparator` (or Palomar's documented command) in v4.35.0-rc3.",
+        "Read (do not run blindly) PalomarTemplate's comparator.json, scripts/verify-comparator.sh, validate-formalization.rb and the formalization.yaml schema; save copies under formal/palomar_reference/ as untrusted data.",
+        "Write formal/comparator.json for the toy; run Comparator (locally under the runner, or on .111/.78 with a cgroup cap if memory exceeds the runner).",
+        "Negative control: a Solution whose statement differs must fail.",
+        "Decide the Challenge generation scheme: SccReach/Defs.lean is the single source; tools/gen_challenge.py copies its exposed definitions verbatim into Challenge.lean; confirm Comparator accepts the duplicated definitions."
+      ],
+      "deliverables": [
+        "formal/comparator.json",
+        "formal/PALOMAR_NOTES.md",
+        "formal/tools/gen_challenge.py (skeleton)",
+        "evidence/R10/comparator_*.log"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "comparator passes on the toy and fails on the negative control"
+      ],
+      "depends_on": [
+        "R09"
+      ],
+      "evidence": "lean",
+      "host": "local or server",
+      "status": "done"
+    },
+    {
+      "id": "R11",
+      "phase": "P2",
+      "title": "Vertex-set layer and kernel-evaluation spike",
+      "objective": "Pick and verify the finite-set representation used by all algorithms.",
+      "steps": [
+        "Implement VSet n as a Nat bitmask bounded by 2^n (kernel-accelerated land/lor/xor/shift/testBit), with mem, empty, singleton, union, inter, diff, card, extensionality, and simp lemmas.",
+        "Spike: closure of the Appendix A graph (n = 10) by bitmask iteration; prove a reachability fact by decide; record time and memory.",
+        "If too slow, switch representation (Array Bool / List) and record the decision in LEAN_NOTES.md."
+      ],
+      "deliverables": [
+        "formal/SccReach/Basic/VSet.lean",
+        "formal/SccReach/Test/KernelEval.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "decide on the n = 10 closure finishes within the runner limits"
+      ],
+      "depends_on": [
+        "R10"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R12",
+      "phase": "P3",
+      "title": "Digraphs, edge updates, paths",
+      "objective": "Graph foundations with path lemmas for single-edge updates.",
+      "steps": [
+        "Digraph n (successor masks), edge count m, insertEdge, deleteEdge, pred, succ, subGraph.",
+        "Reaches (paths of length >= 1, TransGen-style) and ReachesRefl.",
+        "reaches_insert_iff (paths through the new edge), reaches_delete_mono, reaches_delete_iff_avoid, edgeCount_le_sq."
+      ],
+      "deliverables": [
+        "formal/SccReach/Basic/Digraph.lean",
+        "formal/SccReach/Basic/Paths.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R11"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R13",
+      "phase": "P3",
+      "title": "SCCs, triviality, condensation",
+      "objective": "SCC theory used by every later round.",
+      "steps": [
+        "SameSCC (equal or mutually reachable) is an equivalence; SCCs are maximal.",
+        "Nontrivial v := Reaches v v; prove it matches the paper's intent; prove the literal trivial-node condition is unsatisfiable with reflexive reachability (E08).",
+        "Condensation relation on components is acyclic (INT-5, COR-3).",
+        "Loopless DAG edge count <= n(n-1)/2, attained by the transitive tournament (COR-28)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Basic/SCC.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R12"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "split"
+    },
+    {
+      "id": "R13a",
+      "phase": "P3",
+      "title": "SCCs, triviality, condensation (SCC theory)",
+      "objective": "SCC theory used by every later round.",
+      "steps": [
+        "SameSCC (equal or mutually reachable) is an equivalence; SCCs are maximal.",
+        "Nontrivial v := Reaches v v; prove it matches the paper's intent; prove the literal trivial-node condition is unsatisfiable with reflexive reachability (E08).",
+        "Condensation relation on components is acyclic (INT-5, COR-3)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Basic/SCC.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R12"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R13b",
+      "phase": "P3",
+      "title": "Loopless DAG edge bound (COR-28)",
+      "objective": "Edge-count extremes for acyclic digraphs.",
+      "steps": [
+        "Loopless DAG edge count <= n(n-1)/2, attained by the transitive tournament (COR-28)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Basic/DAG.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R13a"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R14",
+      "phase": "P3",
+      "title": "Maintained state, invariant and queries",
+      "objective": "Specify exactly what lp/scc/reach must contain and prove the queries correct.",
+      "steps": [
+        "State: root map, members per root, reach per root (VSet).",
+        "Inv G st: roots are SCC representatives (any choice), members are exact SCCs, reach r = vertices reachable by paths of length >= 1 from the component.",
+        "query_correct: Inv -> (find y in reach[find x] <-> Reaches G x y), with the x = y case stated explicitly (E09); sccOf_correct; reachesSet_correct.",
+        "Root-choice independence: any two Inv states for G answer all queries identically (INT-6, ALG-10); reach relation among roots acyclic (COR-3)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Spec/State.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R13a"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R15",
+      "phase": "P3",
+      "title": "Executable closure, offline state, initialization",
+      "objective": "Ground truth inside Lean and the base case of the dynamic theorem.",
+      "steps": [
+        "Bitmask closure fixpoint proved equal to Reaches.",
+        "offline G: canonical state (minimum-index roots) with offline_inv.",
+        "Empty-graph state (every vertex a singleton, empty reach) satisfies Inv."
+      ],
+      "deliverables": [
+        "formal/SccReach/Spec/Offline.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R14"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R16",
+      "phase": "P3",
+      "title": "Insertion lemmas (graph theory)",
+      "objective": "Everything Algorithm 1 relies on, proved on graphs, independent of the algorithm.",
+      "steps": [
+        "Self-loop insertion: SCC partition unchanged; reachability gains only (x,x).",
+        "Insertion inside an SCC changes nothing.",
+        "Merge happens iff y reaches x; the new SCC of x is SCC(x) together with every SCC reachable from y that reaches x (ALG-8, ALG-9).",
+        "New reach of u = old reach + (reach of y plus y) exactly when u reaches* x (ALG-13).",
+        "Insertion case classification (ALG-6, cases i-ii)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Update/Insert.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R15"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R17",
+      "phase": "P3",
+      "title": "Deletion lemmas (graph theory)",
+      "objective": "Everything Algorithm 2 relies on, proved on graphs.",
+      "steps": [
+        "Self-loop deletion: partition unchanged; reach loses only (x,x), and only if x is a singleton component.",
+        "S stays strongly connected iff x still reaches y inside S (ALG-5, COR-11 criterion).",
+        "Locality: SCCs of G-e inside S are the SCCs of subGraph(S) (ALG-12).",
+        "Lost-set lemma: a lost pair (u,t) has u reaching x and t in R; own vertices of an ancestor component are disjoint from R.",
+        "Successor decomposition of the new reach of a component; deletion case classification (cases iii-iv)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Update/Delete.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R15"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R18",
+      "phase": "P3",
+      "title": "Processing orders (selection rule and DFS postorder)",
+      "objective": "Justify the order used by the decremental propagation (ALG-14, COR-4, E06).",
+      "steps": [
+        "Under Inv the selection rule of lines 13/22 always has a candidate on a nonempty set of roots (acyclicity).",
+        "Any run following the rule processes every successor component before its predecessor.",
+        "Iterative DFS over predecessor components yields a postorder; reverse postorder is successors-first (the [Tarjan1976] fact) and satisfies the selection rule at every step."
+      ],
+      "deliverables": [
+        "formal/SccReach/Update/Order.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R14"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R19",
+      "phase": "P4",
+      "title": "Algorithm 1 transcribed literally",
+      "objective": "A line-by-line Lean transcription of AddEdgeReachSCC, cost-instrumented.",
+      "steps": [
+        "In SccReach/Defs.lean (exposed): addEdgeLit (choice) G st x y returning (State, Cost); one comment per printed line number; V holds roots and line 17 tests the vertex z literally.",
+        "Fuel parameter plus a fuel-adequacy theorem under Inv (e.g. weight (n+1)^depth decreases).",
+        "Line-to-Lean correspondence table in formal/TRANSCRIPTION.md.",
+        "Evaluate on Appendix A (add (5,3)) and compare with the R03 reference output."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (Algorithm 1)",
+        "formal/TRANSCRIPTION.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "decide/rfl agreement with the R03 Appendix A output"
+      ],
+      "depends_on": [
+        "R15",
+        "R11"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R20",
+      "phase": "P4",
+      "title": "Algorithm 1: early branches and merge phase",
+      "objective": "Correctness of lines 1-12.",
+      "steps": [
+        "Lines 1-3 (self-loop) and 4-5 (same SCC) give Inv for G+e.",
+        "After line 12, root/members are the SCC partition of G+e and reach[x_c] is exact; record the intermediate invariant needed by the propagation."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/AddMerge.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R16",
+        "R19"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R21",
+      "phase": "P4",
+      "title": "Algorithm 1: propagation and correctness of the literal algorithm",
+      "objective": "Theorem addEdgeLit_correct for every valid choice function.",
+      "steps": [
+        "Loop invariant for lines 13-17 with the literal visited test (pending and processed roots are ancestors of x_c; processed roots carry their new reach; revisits are idempotent).",
+        "Completion via the fuel-adequacy theorem.",
+        "addEdgeLit_correct: Inv G st -> Inv (insertEdge G x y) (addEdgeLit ch G st x y).1 for all valid ch, including an already-present edge."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/AddCorrect.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R20"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R22",
+      "phase": "P4",
+      "title": "Algorithm 1 corrected (root visited test)",
+      "objective": "addEdgeFix with lp.find(z) notin V; correctness and at-most-once visits.",
+      "steps": [
+        "Define addEdgeFix (only line 17 changes); reuse the R21 proof.",
+        "addEdgeFix_visits_le_one: every root processed at most once (COR-6 corrected).",
+        "Both algorithms give identical query answers (via R14 uniqueness)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (addEdgeFix)",
+        "formal/SccReach/Proof/AddFix.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R21"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R23",
+      "phase": "P5",
+      "title": "Algorithm 2 transcribed literally",
+      "objective": "A line-by-line transcription of RemoveEdgeReachSCC with explicit 'stuck' semantics.",
+      "steps": [
+        "removeEdgeLit (choice) (oracle) G st x y : Option (State x Cost); none exactly when a choice at line 13 or 22 has no candidate.",
+        "Keep the literal S mutation at line 17 and the vertex-based test at line 24.",
+        "Extend formal/TRANSCRIPTION.md."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (Algorithm 2 literal)"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R19",
+        "R17"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R24",
+      "phase": "P5",
+      "title": "Algorithm 2 refuted as printed",
+      "objective": "Lean theorems for E01-E03.",
+      "steps": [
+        "removeEdgeLit_stuck_of_split: whenever the deletion splits the SCC, the literal algorithm is stuck at line 13 (general theorem + Appendix A instance by decide) (E01).",
+        "removeEdgeMin (line 13 over Q, otherwise literal) violates Inv on Appendix A: component 2 still lists 3 (E02).",
+        "removeEdgeSeedNew (P seeded with new sub-roots) violates Inv on a concrete example (E03).",
+        "Set E01-E03 to confirmed-lean with theorem names."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/RemoveRefute.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R23",
+        "R03"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R25",
+      "phase": "P5",
+      "title": "nuutilaReachSCC contract and a verified oracle",
+      "objective": "State the subroutine contract (E10) and discharge it.",
+      "steps": [
+        "SccReachOracle spec: given S, return the components of subGraph(S) in sink-first order, each with a member root, members, and subreach (paths of length >= 1 inside subGraph(S)).",
+        "simpleOracle from the R15 closure restricted to S, ordered by |subreach cup members| ascending (sink-first), proved to meet the spec.",
+        "Record its cost function for R36."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (oracle spec)",
+        "formal/SccReach/Proof/Oracle.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R17",
+        "R18"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R26",
+      "phase": "P5",
+      "title": "Algorithm 2 corrected",
+      "objective": "Define removeEdgeFix with the minimal fixes F1-F5.",
+      "steps": [
+        "F1 line 13 takes components in oracle emission order (equivalently from Q with subreach); F2 save S0 before line 10; F3 after the rebuild loop seed P with the external predecessor components of S0; F4 visited test on lp.find(z); F5 line 22 via DFS reverse postorder from R18.",
+        "Total function (no Option); succ use documented (E11).",
+        "Evaluate on Appendix A and compare with offline."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (removeEdgeFix)"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "decide: Appendix A deletion equals offline"
+      ],
+      "depends_on": [
+        "R24",
+        "R25"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R27",
+      "phase": "P5",
+      "title": "Corrected Algorithm 2: intact check and rebuild loop",
+      "objective": "Correctness of lines 5-17 (corrected).",
+      "steps": [
+        "Line 8 early return is correct (A2-2).",
+        "Rebuild loop: processed sub-components get exact members, union-find roots and reach for G-e (sink-first invariant; external successors unchanged)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/RemoveRebuild.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R26"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R28",
+      "phase": "P5",
+      "title": "Corrected Algorithm 2: subtraction propagation (non-split case)",
+      "objective": "Correctness of lines 19-25 when x_c != y_c.",
+      "steps": [
+        "Line 23 gives the exact new reach of v provided every successor component already has its final reach (uses R17 lost-set and successor decomposition, R18 order).",
+        "All ancestors of x_c are processed exactly once; nothing else changes."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/RemovePropagate.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R26"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R29",
+      "phase": "P5",
+      "title": "Corrected Algorithm 2: split case and main theorem",
+      "objective": "Theorem removeEdgeFix_correct for every valid choice and every oracle meeting the contract.",
+      "steps": [
+        "Propagation after a split, seeded with the external predecessors of S0 and R = reach[x_c] cup {x_c}.",
+        "Self-loop branch (lines 1-3).",
+        "removeEdgeFix_correct: Inv G st -> Inv (deleteEdge G x y) (removeEdgeFix ch O G st x y).1; instance with simpleOracle."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/RemoveCorrect.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R27",
+        "R28"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R30",
+      "phase": "P6",
+      "title": "Fully dynamic correctness and semantic determinism",
+      "objective": "The headline theorem of the paper.",
+      "steps": [
+        "Update = insert x y | delete x y; run a finite list of updates from the empty graph with addEdgeFix/removeEdgeFix.",
+        "run_inv: Inv holds after every prefix; every query is correct at every point.",
+        "Semantic determinism: final query answers do not depend on the choice functions, the oracle, or root choices (ABS-2, IMP-2)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Proof/Dynamic.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R22",
+        "R29"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R31",
+      "phase": "P6",
+      "title": "Union-find refinement",
+      "objective": "The concrete lp of the paper refines the abstract root map.",
+      "steps": [
+        "Parent-array forest; find with path compression; union x y links the root of y under the root of x (argument order); unmerge S resets parents of S.",
+        "Forest invariant; find returns the abstract root; unmerge is correct when S is a complete set (ALG-1) - optional counterexample for an incomplete set.",
+        "The algorithms run on the concrete structure produce the same abstract states."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (UnionFind)",
+        "formal/SccReach/Proof/UnionFind.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R30"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R32",
+      "phase": "P7",
+      "title": "Freeze the cost model",
+      "objective": "One reviewed cost model for every complexity theorem.",
+      "steps": [
+        "Finalize Cost in Defs.lean from doc/COST_MODEL_DRAFT.md; make sure every algorithm returns its cost.",
+        "doc/COST_MODEL.md: each unit, why it matches the paper's accounting, and what is abstracted (hashing, word size).",
+        "Cross-check: Lean-evaluated costs equal the R05 Python counts on small family members (decide)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Defs.lean (Cost)",
+        "doc/COST_MODEL.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "cross-check theorems pass"
+      ],
+      "depends_on": [
+        "R05",
+        "R31"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R33",
+      "phase": "P7",
+      "title": "Constant-time cases and query cost",
+      "objective": "COR-2 and the query part of INT-11/ALG-17; union-find worst case (E07).",
+      "steps": [
+        "Self-loop branches cost at most a constant.",
+        "With a root array, every query costs a constant independent of n.",
+        "With the paper's union-find, a sequence of Algorithm 1 insertions yields a vertex at find depth n-1, so a single query costs at least n-1 (refutes worst-case O(1)); E07 -> confirmed-lean."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/Query.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R32"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R34",
+      "phase": "P7",
+      "title": "Insertion upper bound",
+      "objective": "addEdgeFix_cost_le: cost <= C (m + n^2 + n) with explicit C (COR-9, INT-11).",
+      "steps": [
+        "Bound merge enumeration, reach unions, predecessor scans and propagation unions separately; sum.",
+        "State the bound for the root-array variant and, separately, with union-find find costs as an explicit term."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/InsertUpper.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R32"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R35",
+      "phase": "P7",
+      "title": "Insertion lower bounds",
+      "objective": "E04 and COR-19 as theorems.",
+      "steps": [
+        "addEdgeLit_visits_exponential: for the layered family on 4k+2 vertices and the LIFO choice, at least 2^k root visits (target the exact 2^(k+1)-1); hence no polynomial bound for the literal line 17.",
+        "Halves family: one insertion adds exactly (n/2)^2 reach pairs and its deletion removes exactly (n/2)^2; any state satisfying Inv must change that many entries."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/InsertLower.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R32"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R36",
+      "phase": "P7",
+      "title": "Deletion upper bound",
+      "objective": "removeEdgeFix_cost_le: cost <= C (n m + n^2 + n) + oracle cost (COR-7, COR-11, COR-15, A2-6).",
+      "steps": [
+        "Intact check cost O(m_S + |S|); rebuild loop O(n^2); DFS order O(m + n); subtraction step bounded by |R| times out-degree per ancestor.",
+        "Each root processed at most twice overall (COR-7).",
+        "simpleOracle cost bound; combined unconditional bound."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/DeleteUpper.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R32"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R37",
+      "phase": "P7",
+      "title": "Deletion lower bound",
+      "objective": "E05 as a theorem: O(m + n^2) is false for the deletion step as specified.",
+      "steps": [
+        "Layered family (n = 3k+2, m = O(k^2)): evaluating line 23 as printed costs at least k^3.",
+        "Conclude: there is no C with cost <= C (m + n^2) for all instances; the O(n m) upper bound of R36 is tight for this evaluation.",
+        "Optional: hub-split family showing Omega(|S| m_S) for set-union closure in the oracle.",
+        "E05 -> confirmed-lean."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/DeleteLower.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R36"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R38",
+      "phase": "P7",
+      "title": "Space bounds and set identity",
+      "objective": "COR-20, COR-22, COR-25, COR-26, REL-11, E16.",
+      "steps": [
+        "Sum of member-set sizes = n; sum of reach-set sizes <= n(n+1)/2 with the extremal characterization; loopless maximum n(n-1)/2 + 1; transitive tournament exactly n(n-1)/2.",
+        "A - union S = A - union (A cap S).",
+        "Optional: reverse index changes equal forward changes (COR-26)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Complexity/Space.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R14"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R39",
+      "phase": "P8",
+      "title": "Appendix A in Lean",
+      "objective": "Figures 2-4 and the Appendix A narrative checked by evaluation.",
+      "steps": [
+        "Encode the Figure 2 graph and the published labels; prove they equal the offline state up to root naming (decide).",
+        "addEdgeLit on (5,3) yields the Figure 3 labels; the published Figure 3 edge list differs from the graph exactly by 1->3 (E14).",
+        "Figure 4 equals simpleOracle on subGraph(S) after the deletion; removeEdgeFix equals offline; component 9 is not reached from {5,6,7} (E15); merge test is reaching component 7."
+      ],
+      "deliverables": [
+        "formal/SccReach/Appendix/ExampleA.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R26",
+        "R24"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R40",
+      "phase": "P8",
+      "title": "Appendix B: insertion batching",
+      "objective": "APB-2, APB-6, APB-7, APB-10.",
+      "steps": [
+        "Filtering self-loops (applied separately) and intra-SCC insertions is sound.",
+        "Condensation commutes with batch insertion: SCCs and reach of G + A are obtained from the condensation plus the mapped edges (method 1).",
+        "Merges are confined to components reachable from the batch endpoints (method 2).",
+        "Stale reachability can miss a merge (counterexample)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Appendix/BatchInsert.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "R16",
+        "R15"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R41",
+      "phase": "P8",
+      "title": "Appendix B: deletion and intermixed batching",
+      "objective": "APB-4, APB-8, APB-9, APB-13, E20-E22.",
+      "steps": [
+        "Components with no deleted internal edge stay strongly connected (method 1 collapse is valid); batch locality and lost-set lemmas (method 2).",
+        "Filter checked in the post-batch graph is sound; per-edge filtering is unsound (E20 counterexample, decide).",
+        "Netting theorem for valid sequences; counterexample without validity (E21); self-loop deletions must still be applied (E22)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Appendix/BatchDelete.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R17",
+        "R15"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R42",
+      "phase": "P8",
+      "title": "Appendix C and remaining introduction claims",
+      "objective": "APC-2, APC-3, APC-5, REL-8, REL-12, REL-16, INT-10, E17, E25.",
+      "steps": [
+        "More than n(n-1)/2 distinct edges force a non-trivial SCC; n^2/2 > n(n-1)/2.",
+        "Reverse-order deletion visits only prefix graphs, so rootedness (APC-5) is kept.",
+        "Virtual root: a fresh vertex with edges to all vertices is a trivial SCC and changes no SCC or reachability among old vertices.",
+        "Insertion coarsens the SCC partition; the SCC count never increases; the non-trivial vertex set never shrinks (E17).",
+        "Strong bridge: deletion increases the SCC count only for an intra-SCC edge.",
+        "Optional: all-sources DFS closure is correct with cost O(n(n+m)) (REL-12)."
+      ],
+      "deliverables": [
+        "formal/SccReach/Appendix/RandomGraphs.lean",
+        "formal/SccReach/Misc/Intro.lean"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R13a",
+        "R16"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R43",
+      "phase": "P9",
+      "title": "Coverage closure",
+      "objective": "No claim and no erratum left open.",
+      "steps": [
+        "Give every INFORMAL claim its rationale; settle E23.",
+        "Set every claim to a terminal status with its Lean declaration, audit file, or rationale.",
+        "Generate audit/COVERAGE.md (claim -> Lean declaration / audit / rationale; erratum -> evidence)."
+      ],
+      "deliverables": [
+        "claims.json (closed)",
+        "errata/errata.json (no candidates)",
+        "audit/COVERAGE.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "python -I sccreach/tools/plan_tool.py --check --closure",
+        "LEAN",
+        "ERRATA"
+      ],
+      "depends_on": [
+        "R30",
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R42",
+        "R04",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R44",
+      "phase": "P9",
+      "title": "Challenge and Solution",
+      "objective": "The auditable Palomar surface.",
+      "steps": [
+        "gen_challenge.py builds Challenge.lean from Defs.lean plus the headline statements (with sorry) and plain-language docstrings citing paper section/page and errata.",
+        "Solution.lean proves each headline statement from the development; comparator.json lists every compared theorem and definition.",
+        "Budget: <= 1000 lines hard, target <= 600. If over budget, split into two entries (correctness; complexity and errata) and record the decision."
+      ],
+      "deliverables": [
+        "formal/Challenge.lean",
+        "formal/Solution.lean",
+        "formal/comparator.json",
+        "formal/tools/gen_challenge.py"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "Challenge within limits"
+      ],
+      "depends_on": [
+        "R43",
+        "R10"
+      ],
+      "evidence": "lean",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R45",
+      "phase": "P9",
+      "title": "Mechanical gates",
+      "objective": "Pass everything Palomar checks mechanically.",
+      "steps": [
+        "Comparator (with nanoda replay) on the full project, on .111 or .78 under a cgroup cap if needed; fetch logs.",
+        "Axiom audit, module headers, line caps, no forbidden tokens, clean build from a fresh clone of the export tree."
+      ],
+      "deliverables": [
+        "evidence/R45/*.log",
+        "formal/PALOMAR_NOTES.md (results)"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN",
+        "comparator PASS"
+      ],
+      "depends_on": [
+        "R44"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "R46",
+      "phase": "P9",
+      "title": "formalization.yaml and documentation",
+      "objective": "Metadata and an honest scope statement.",
+      "steps": [
+        "formalization.yaml (v0.4): project, authors, responsible maintainers, classification (cs.DS; 68R10, 68W27, 05C20, 05C85, 68Q25 - confirm), sources (the AMI paper: relationship formalizes/adapts, author_endorsement participated), automation, fidelity.divergences (every correction with its erratum), review, alignment.statements generated from claims.json.",
+        "Validate against the schema; README for the export (scope, what is corrected, how to build).",
+        "LICENSE is a user decision - leave a placeholder and record it in HANDOFF."
+      ],
+      "deliverables": [
+        "formal/formalization.yaml",
+        "formal/README.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "schema validation passes"
+      ],
+      "depends_on": [
+        "R45"
+      ],
+      "evidence": "doc",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R47",
+      "phase": "P9",
+      "title": "Independent fidelity and vacuity audit",
+      "objective": "A fresh agent with no prior context audits the statements.",
+      "steps": [
+        "Read only Challenge.lean, formalization.yaml and the published paper; for each headline statement judge fidelity to the cited claim (or to the stated correction).",
+        "Check non-vacuity: witness theorems that Inv is satisfiable, valid choice functions and oracles exist, and every family in a lower bound is a genuine instance.",
+        "Each finding becomes a new round (R47a, R47b, ...) before R48."
+      ],
+      "deliverables": [
+        "audit/FIDELITY_AUDIT.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "no unresolved finding"
+      ],
+      "depends_on": [
+        "R46"
+      ],
+      "evidence": "audit",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R48",
+      "phase": "P9",
+      "title": "Final errata document",
+      "objective": "The errata TeX/PDF the user can use.",
+      "steps": [
+        "Turn off the candidates appendix; every erratum is confirmed-* or rejected.",
+        "Each entry cites its Lean theorem names (or audit file) and the formal tree hash.",
+        "Typeset corrected Algorithms 1-2 in the appendix (algorithmicx), matching the Lean definitions.",
+        "Proofread against the published PDF; build the PDF."
+      ],
+      "deliverables": [
+        "errata/sccreach_errata.tex",
+        "errata/sccreach_errata.pdf"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "ERRATA",
+        "no candidate errata remain"
+      ],
+      "depends_on": [
+        "R47"
+      ],
+      "evidence": "doc",
+      "host": "local",
+      "status": "done"
+    },
+    {
+      "id": "R49",
+      "phase": "P9",
+      "title": "Release bundle and user decisions",
+      "objective": "Everything ready for a standalone public repository; stop for the user.",
+      "steps": [
+        "tools/export.py writes a standalone tree (formal/ as repository root, LICENSE placeholder) - required because Palomar checks every .lean file in the submitted repository and dyngraph contains non-module Lean files.",
+        "Clean-clone build and comparator run of the export on a server; manifests with hashes; RELEASE_READINESS.md.",
+        "Stop. User decisions: licence, public GitHub repository, Palomar submission, sending the errata to the journal. No external action without explicit approval."
+      ],
+      "deliverables": [
+        "tools/export.py",
+        "export/ (generated)",
+        "RELEASE_READINESS.md"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "clean-clone build and comparator PASS on the export"
+      ],
+      "depends_on": [
+        "R48"
+      ],
+      "evidence": "doc",
+      "host": "server",
+      "status": "done"
+    }
+  ],
+  "optional_rounds": [
+    {
+      "id": "X01",
+      "phase": "PX",
+      "title": "Port and verify sccreach.py insertion (with pruning)",
+      "objective": "Prove do_inc_reach_scc correct, including its 'ycomp in reach[v]' pruning.",
+      "depends_on": [
+        "R30"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X02",
+      "phase": "PX",
+      "title": "Port and verify or refute sccreach.py deletion (reachFrom)",
+      "objective": "Prove do_dec_reach_scc correct or give a Lean counterexample.",
+      "depends_on": [
+        "R30",
+        "R04"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X03",
+      "phase": "PX",
+      "title": "Port and verify nuutila_reach_scc",
+      "objective": "Show the released Nuutila implementation meets the oracle contract.",
+      "depends_on": [
+        "R25"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X04",
+      "phase": "PX",
+      "title": "Port and verify the batch implementations",
+      "objective": "do_inc_batch_reach_scc and do_dec_batch_reach_scc against Appendix B.",
+      "depends_on": [
+        "R40",
+        "R41"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X05",
+      "phase": "PX",
+      "title": "Union by rank with inverse-Ackermann bound",
+      "objective": "Formalize the corrected union-find claim (heavy).",
+      "depends_on": [
+        "R31"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X06",
+      "phase": "PX",
+      "title": "Closure reduction for split deletions",
+      "objective": "Lean reduction: a split deletion forces the closure of an arbitrary DAG (context for E05).",
+      "depends_on": [
+        "R37"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X07",
+      "phase": "PX",
+      "title": "Iterative nuutila_reach_scc machine and its simulation of the recursive model",
+      "objective": "Transcribe the released explicit-stack loop as a small-step machine, prove it halts and equals the recursive model for every key order, covering subg=None and the full-succ call shape; differential test against the released function.",
+      "depends_on": [
+        "X03"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X08",
+      "phase": "PX",
+      "title": "Machines for visited, reachFrom and check_reach in the released deletion",
+      "objective": "Replace the specification stand-ins VisIn/RFSpec/Reaches of DecRun by transcribed worklist and memoised-DFS machines proved to meet them.",
+      "depends_on": [
+        "X02",
+        "X07"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X09",
+      "phase": "PX",
+      "title": "Port and verify or refute the released decremental batch",
+      "objective": "Prove do_dec_batch_reach_scc correct or give a Lean counterexample (X04 left it test-validated only).",
+      "depends_on": [
+        "X04",
+        "X08"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X10",
+      "phase": "PX",
+      "title": "Kernel-level definition match and fidelity re-audit of the Palomar files",
+      "objective": "Check every Challenge.lean definition against the library by a kernel-level rfl check, and re-audit every formalization.yaml alignment statement against the paper and the Lean text.",
+      "depends_on": [
+        "X09"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "X11",
+      "phase": "P10",
+      "title": "Inverse-Ackermann amortized bound for union by rank with path compression",
+      "objective": "Prove (3 alpha n + 5) k nodes for k finds/unions (Ackermann, AmortSums, AmortUF).",
+      "steps": [
+        "Prove (3 alpha n + 5) k nodes for k finds/unions (Ackermann, AmortSums, AmortUF)."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X10"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X12",
+      "phase": "P10",
+      "title": "Union-find cost in the dynamic bound",
+      "objective": "Cost counters ufu/unm/rops; dynamic_uf_time and dynamic_time_tau.",
+      "steps": [
+        "Cost counters ufu/unm/rops; dynamic_uf_time and dynamic_time_tau."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X11"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X13",
+      "phase": "P10",
+      "title": "Reverse reachability index cost (COR-26)",
+      "objective": "State.rev, repair count, rops bounds.",
+      "steps": [
+        "State.rev, repair count, rops bounds."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X12"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X14",
+      "phase": "P10",
+      "title": "All-sources DFS closure cost (REL-12)",
+      "objective": "Counted worklist search from every node, O(n^2+nm).",
+      "steps": [
+        "Counted worklist search from every node, O(n^2+nm)."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X10"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X15",
+      "phase": "P10",
+      "title": "Nuutila inner-loop cost divergence",
+      "objective": "mergeLoopC: r(r+1)/2 tests for r distinct successor components; divergence D11.",
+      "steps": [
+        "mergeLoopC: r(r+1)/2 tests for r distinct successor components; divergence D11."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X10"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X16",
+      "phase": "P10",
+      "title": "Batch decremental cost (decision)",
+      "objective": "Batch cost claims (APB-1/11/12/15) kept classified-informal design goals; DecRunB cost not formalized.",
+      "steps": [
+        "Batch cost claims (APB-1/11/12/15) kept classified-informal design goals; DecRunB cost not formalized."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X09"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X17",
+      "phase": "P10",
+      "title": "Release refresh",
+      "objective": "Claims, Challenge (unionfind_amortized, dynamic_uf_time), yaml, errata E07, clean-clone, Comparator, DefMatch.",
+      "steps": [
+        "Claims, Challenge (unionfind_amortized, dynamic_uf_time), yaml, errata E07, clean-clone, Comparator, DefMatch."
+      ],
+      "deliverables": [
+        "formal/SccReach"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X18",
+      "phase": "P10",
+      "title": "Oracle and batch cost, erratum E29",
+      "objective": "Machine bound for the oracle (repaired Nuutila, E29 source fix), counted MemoDFS, decremental batch cost DecRunBC.cost_le; errata, claims, yaml, release refresh.",
+      "steps": [
+        "E29 source fix and differential test (evidence/X18)",
+        "NuutilaWork, OracleCost, MemoDFSCost, LoopsCost, BatchCost",
+        "errata/claims/yaml/docs, clean-clone, Comparator, DefMatch"
+      ],
+      "deliverables": [
+        "formal/SccReach",
+        "sccreach.py",
+        "errata/errata.json"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X17"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    },
+    {
+      "id": "X19",
+      "phase": "P10",
+      "title": "Incremental batch repair (E28), cost, offline reference",
+      "objective": "Minimal repair of do_inc_batch_reach_scc in the repository sccreach.py, correctness, totality and cost in Lean for both fullrebuild variants, offline recomputation reference; E28 rewritten.",
+      "steps": [
+        "repair and differential test (evidence/X19)",
+        "IncBatch1-7 correctness and totality",
+        "IncBatchCost1-6 and OfflineCost",
+        "errata/claims/yaml/docs, clean-clone, Comparator, DefMatch"
+      ],
+      "deliverables": [
+        "formal/SccReach",
+        "sccreach.py",
+        "errata/errata.json"
+      ],
+      "gate": [
+        "SRC",
+        "LEDGER",
+        "LEAN"
+      ],
+      "depends_on": [
+        "X18"
+      ],
+      "evidence": "lean",
+      "host": "server",
+      "status": "done"
+    }
+  ]
+}

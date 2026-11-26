@@ -1,0 +1,15 @@
+ℹ [2/2] Built SccReach.Proof.Scratch (996ms)
+info: SccReach/Proof/Scratch.lean:3:0: @List.length_erase_of_mem : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a : α} {l : List α},
+  a ∈ l → (l.erase a).length = l.length - 1
+info: SccReach/Proof/Scratch.lean:4:0: @List.mem_erase_of_ne : ∀ {α : Type u_1} [inst : BEq α] [LawfulBEq α] {a b : α} {l : List α},
+  a ≠ b → (a ∈ l.erase b ↔ a ∈ l)
+info: SccReach/Proof/Scratch.lean:5:0: @List.length_pos_of_mem : ∀ {α : Type u_1} {a : α} {l : List α}, a ∈ l → 0 < l.length
+info: SccReach/Proof/Scratch.lean:6:0: @List.sublist_append_left : ∀ {α : Type u_1} (l₁ l₂ : List α), l₁.Sublist (l₁ ++ l₂)
+info: SccReach/Proof/Scratch.lean:7:0: @List.Nodup.sublist : ∀ {α : Type u_1} {l₁ l₂ : List α}, l₁.Sublist l₂ → l₂.Nodup → l₁.Nodup
+info: SccReach/Proof/Scratch.lean:8:0: @List.nodup_append : ∀ {α : Type u_1} {l₁ l₂ : List α},
+  (l₁ ++ l₂).Nodup ↔ l₁.Nodup ∧ l₂.Nodup ∧ ∀ (a : α), a ∈ l₁ → ∀ (b : α), b ∈ l₂ → a ≠ b
+info: SccReach/Proof/Scratch.lean:9:0: @List.Sublist : {α : Type u_1} → List α → List α → Prop
+info: SccReach/Proof/Scratch.lean:10:0: @List.mem_of_mem_take : ∀ {α : Type u_1} {i : Nat} {a : α} {l : List α}, a ∈ List.take i l → a ∈ l
+info: SccReach/Proof/Scratch.lean:11:0: @List.IsPrefix : {α : Type u_1} → List α → List α → Prop
+Build completed successfully (2 jobs).
+memory limits: {"commit_limit_bytes": 1250000000, "per_process_hard_working_set_bytes": 350000000, "maximum_child_processes": 4, "wrapper_hard_working_set_bytes": 96000000, "aggregate_resident_budget_bytes": 1496000000, "hard_limits_verified_before_every_process_continuation": true, "peak_job_committed_bytes": 486649856, "peak_observed_sum_working_set_bytes": 250404864, "peak_individual_working_set_bytes": 189337600, "processes_capped": 4, "executables_seen": {"lake.exe": 2, "conhost.exe": 1, "lean.exe": 1}, "shared_memory_budget_mutex_held": true, "raw_exit_code": 0}

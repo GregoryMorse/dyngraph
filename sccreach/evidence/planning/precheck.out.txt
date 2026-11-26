@@ -1,0 +1,19 @@
+fig2 roots/scc: {1: {1}, 2: {2}, 3: {3, 4}, 5: {5, 6, 7}, 8: {8}, 9: {9}, 10: {10}}
+fig2 reach: {1: [2, 3, 4, 5, 6, 7, 8, 9, 10], 2: [5, 6, 7, 8, 10], 3: [3, 4, 5, 6, 7, 8, 9, 10], 5: [5, 6, 7, 8, 10], 8: [], 9: [], 10: []}
+after add (5,3) ok: True {1: {1}, 2: {2}, 5: {3, 4, 5, 6, 7}, 8: {8}, 9: {9}, 10: {10}}
+after del (5,3) ok: False
+  root 1 [1] [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  root 2 [2] [3, 4, 5, 6, 7, 8, 9, 10]
+  root 3 [3, 4] [3, 4, 5, 6, 7, 8, 9, 10]
+  root 5 [5, 6, 7] [5, 6, 7, 8, 10]
+  root 8 [8] []
+  root 9 [9] []
+  root 10 [10] []
+k=1 vertices=6 roots=4 visits=3 ok=True
+k=2 vertices=10 roots=6 visits=7 ok=True
+k=3 vertices=14 roots=8 visits=15 ok=True
+k=4 vertices=18 roots=10 visits=31 ok=True
+k=5 vertices=22 roots=12 visits=63 ok=True
+k=6 vertices=26 roots=14 visits=127 ok=True
+k=7 vertices=30 roots=16 visits=255 ok=True
+k=8 vertices=34 roots=18 visits=511 ok=True

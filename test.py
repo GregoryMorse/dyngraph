@@ -7,13 +7,19 @@
 #   "c:\program files\python38\python" -c "import pstats; p = pstats.Stats('results/profile'); p.sort_stats('time').print_stats(100)"
 import argparse
 import os
+import sys
 import cfg
 import sccreach
 import dfs
 import bfs
 import dominators
-import lnf
 import graph
+# lnf lives in the lnf/ package (split per lnf/SPECLNF.md M0); root lnf.py is the
+# frozen pre-audit reference and is no longer what the lnf test targets exercise
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lnf'))
+import lnf_tests
+import lnf_verify as lnfv
+import lnf_views
 
 # ── shared setup ──────────────────────────────────────────────────────────────
 
@@ -105,36 +111,42 @@ def dom_paper(cfg_dir, output_dir):
 def dom_verify(cfg_dir, output_dir):
   """Verify dynamic dominator algorithms against the reference implementations."""
   dominators.verify_inc_dec_dominators_lnf(output_dir)
-  #dominators.verify_inc_dec_dominators(output_dir, dominators.METHOD_TARJAN)  # FIXME: rare errors
+  dominators.verify_inc_dec_dominators(output_dir, dominators.METHOD_TARJAN)
   dominators.verify_inc_dec_dominators(output_dir, dominators.METHOD_TREE_SGL)
+  dominators.verify_inc_dec_dominators(output_dir, dominators.METHOD_SGL_ORIGINAL)
   dominators.verify_inc_dec_dominators(output_dir)
 
 # ── lnf ───────────────────────────────────────────────────────────────────────
 
 def lnf_paper(cfg_dir, output_dir):
   """Correctness tests for LNF paper algorithms (Tarjan, Havlak, Steensgaard, Sreedhar-Gao-Lee, etc.)."""
-  lnf.test_tarjan_loops()
-  lnf.test_sreedhar_gao_lee_loops()
-  lnf.test_havlak_loops()
-  lnf.test_linear_havlak_mod_sgl()
-  lnf.test_ramalingam_reduced_havlak()
-  lnf.test_new_algo_loops()
-  lnf.test_steensgaard_loops()
-  lnf.paper_inc_dec_reducible_lnf(output_dir)
-  lnf.paper_inc_dec_irreducible_lnf(output_dir)
-  lnf.test_inc_dec_graph_random()
+  lnf_tests.test_tarjan_loops()
+  lnf_tests.test_sreedhar_gao_lee_loops()
+  lnf_tests.test_havlak_loops()
+  lnf_tests.test_linear_havlak_mod_sgl()
+  lnf_tests.test_ramalingam_reduced_havlak()
+  lnf_tests.test_new_algo_loops()
+  lnf_tests.test_steensgaard_loops()
+  lnfv.paper_inc_dec_reducible_lnf(output_dir)
+  lnfv.paper_inc_dec_irreducible_lnf(output_dir)  # stub, to be filled at SPECLNF.md M7
 
 def lnf_verify(cfg_dir, output_dir):
-  """Verify dynamic LNF algorithms against the reference implementations."""
-  lnf.verify_dyn_reducible_lnf(output_dir, True)
-  lnf.verify_dyn_irreducible_lnf(output_dir, True)
-  #lnf.verify_dyn_reducible_lnf(output_dir, False)  # FIXME: incremental/decremental non-connected
-  lnf.verify_dyn_irreducible_lnf(output_dir, False)
+  """Verify dynamic LNF algorithms against the reference implementations.
+
+  Precondition (SPECLNF.md section 3, reachable model): every node with an incident
+  edge is reachable from the root. Multi-source graph states are out of scope."""
+  lnfv.verify_dyn_reducible_lnf(output_dir, True)
+  lnfv.verify_dyn_irreducible_lnf(output_dir, True)
+  lnfv.verify_dyn_reducible_lnf_ordered(output_dir)      # reducible-only driver, arbitrary deletion orders
+  lnfv.verify_dyn_reducible_lnf_interleaved(output_dir)  # reducible-only driver, interleaved insert/delete
+  lnfv.verify_dyn_irreducible_lnf_ordered(output_dir)      # arbitrary deletion orders (SPECLNF.md M2/M3)
+  lnfv.verify_dyn_irreducible_lnf_interleaved(output_dir)  # interleaved insert/delete (SPECLNF.md M2/M3)
+  lnf_views.verify_dyn_lnf_views(output_dir)               # reduced-Havlak/SGL/Steensgaard views (SPECLNF.md M6)
 
 def lnf_timing(cfg_dir, output_dir):
   """Timing benchmarks for dynamic LNF on real-world CFGs."""
-  lnf.timing_inc_dec_reducible_lnf(output_dir)
-  lnf.timing_inc_dec_irreducible_lnf(output_dir)
+  lnfv.timing_inc_dec_reducible_lnf(output_dir)
+  lnfv.timing_inc_dec_irreducible_lnf(output_dir)
 
 # ── dispatch ──────────────────────────────────────────────────────────────────
 

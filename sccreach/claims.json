@@ -1,0 +1,2741 @@
+{
+  "schema_version": 1,
+  "target": "published version, Annales Mathematicae et Informaticae 63 (2026) 88-106 (source/published/88_106.pdf); quotes taken from source/journal_tex/icaiincreachsccfullpaperfinal.tex",
+  "class_values": {
+    "DEF": "definition or convention to encode faithfully (with clarification if the paper is ambiguous)",
+    "PROVE": "mathematical statement expected true as stated; prove in Lean",
+    "CORRECT": "statement expected false or ill-defined as printed; Lean refutation of the literal reading + Lean proof of the corrected statement",
+    "COST": "complexity or space claim; prove (or refute) in the frozen Lean cost model",
+    "EXAMPLE": "concrete instance; check in Lean by evaluation (decide/rfl, no native_decide)",
+    "CITED": "statement about cited literature; citation audit (non-Lean) unless the paper relies on it mathematically",
+    "EMPIRICAL": "experimental statement; reproducibility/data audit (non-Lean)",
+    "INFORMAL": "motivation, opinion or heuristic; recorded with a rationale, not formalized"
+  },
+  "terminal_status_values": [
+    "proved",
+    "proved-corrected",
+    "refuted-with-correction",
+    "audited",
+    "classified-informal"
+  ],
+  "claims": [
+    {
+      "id": "ABS-1",
+      "section": "Abstract",
+      "page": 88,
+      "quote": "supports O(1) reachability queries while updates have worst-case complexity O(m+n^2)",
+      "class": "COST",
+      "target": "see INT-11",
+      "rounds": [
+        "R33",
+        "R34",
+        "R36",
+        "R37"
+      ],
+      "errata": [
+        "E05",
+        "E07"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Complexity.Layered.deletion_not_linear",
+        "SccReach.Complexity.Layered.removeEdgeFix_cost_lower",
+        "SccReach.Complexity.addEdgeFix_cost_le",
+        "SccReach.Complexity.addEdgeFix_cost_le_uf",
+        "SccReach.Complexity.dynamic_uf_time",
+        "SccReach.Complexity.query_cost_rootArray",
+        "SccReach.Complexity.removeEdgeFix_cost_le",
+        "SccReach.Complexity.selfLoop_cost_const",
+        "SccReach.UnionFind.RUF.Run.total_cost",
+        "SccReach.UnionFind.unionFind_find_worst_linear"
+      ]
+    },
+    {
+      "id": "ABS-2",
+      "section": "Abstract",
+      "page": 88,
+      "quote": "the method is simple, deterministic",
+      "class": "PROVE",
+      "target": "Dynamic.semantics_independent_of_choices",
+      "rounds": [
+        "R30"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Dynamic.semantics_independent_of_choices"
+      ]
+    },
+    {
+      "id": "ABS-3",
+      "section": "Abstract",
+      "page": 88,
+      "quote": "significantly outperforms repeated offline recomputation in practical scenarios",
+      "class": "EMPIRICAL",
+      "target": "audit/EMPIRICAL_AUDIT.md [closure: audit/EMPIRICAL_AUDIT.md EXP-4/EXP-5 verdicts]",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "INT-1",
+      "section": "1",
+      "page": 89,
+      "quote": "An unweighted directed graph (digraph) is an ordered pair G=(V,E) ... directed edges in E in the form (x,y)",
+      "class": "DEF",
+      "target": "Digraph (self-loops allowed, simple edge set)",
+      "rounds": [
+        "R12"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.edgeCount_le_sq"
+      ]
+    },
+    {
+      "id": "INT-2",
+      "section": "1",
+      "page": 89,
+      "quote": "Reachability ... can be defined as the existence of any path s ->* t",
+      "class": "CORRECT",
+      "target": "Reaches (paths of length >= 1) and ReachesRefl; query semantics theorem",
+      "rounds": [
+        "R12",
+        "R14"
+      ],
+      "errata": [
+        "E09"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Inv.query_correct",
+        "SccReach.query_reflexive_reading_fails"
+      ]
+    },
+    {
+      "id": "INT-3",
+      "section": "1",
+      "page": 89,
+      "quote": "A strongly connected component (SCC) ... is defined as a maximal set of nodes S where all nodes are reachable from all other nodes",
+      "class": "DEF",
+      "target": "SameSCC, scc_is_maximal",
+      "rounds": [
+        "R13"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.condensation_acyclic",
+        "SccReach.Digraph.sccOf_maximal"
+      ]
+    },
+    {
+      "id": "INT-4",
+      "section": "1",
+      "page": 89,
+      "quote": "A non-trivial SCC is one where ... |S|>1 or a single node x which has a self-loop ... (x,x) notin E ... nexists y in V",
+      "class": "CORRECT",
+      "target": "Nontrivial, nontrivial_iff_reaches_self; literal_trivial_unsatisfiable",
+      "rounds": [
+        "R13"
+      ],
+      "errata": [
+        "E08"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Digraph.nontrivial_iff",
+        "SccReach.Digraph.not_literallyTrivial"
+      ]
+    },
+    {
+      "id": "INT-5",
+      "section": "1",
+      "page": 89,
+      "quote": "If every SCC is collapsed into a single representative node with only its inter-SCC edges remaining, then the resulting graph is a directed acyclic graph (DAG)",
+      "class": "PROVE",
+      "target": "condensation_acyclic",
+      "rounds": [
+        "R13"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.condensation_acyclic",
+        "SccReach.Digraph.sccOf_maximal"
+      ]
+    },
+    {
+      "id": "INT-6",
+      "section": "1",
+      "page": 89,
+      "quote": "Any element of an SCC can be selected to be a root node for the SCC",
+      "class": "PROVE",
+      "target": "Inv admits any root choice; queries independent of root choice",
+      "rounds": [
+        "R14"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.query_root_independent",
+        "SccReach.Inv.scc_root_independent"
+      ]
+    },
+    {
+      "id": "INT-7",
+      "section": "1",
+      "page": 89,
+      "quote": "the relationship between the number of edges and vertices as m <= n^2",
+      "class": "PROVE",
+      "target": "edgeCount_le_sq",
+      "rounds": [
+        "R12"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.edgeCount_le_sq"
+      ]
+    },
+    {
+      "id": "INT-8",
+      "section": "1",
+      "page": 89,
+      "quote": "Although the worst-case amortized time complexity of the algorithm can seem less than ideal, in practice, the performance is sufficient when dealing with sparse graphs",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [
+        "E23"
+      ],
+      "status": "classified-informal"
+    },
+    {
+      "id": "INT-9",
+      "section": "1",
+      "page": 89,
+      "quote": "optimized variants which use batching ... can often significantly improve update throughput",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement; batching correctness in APB-*",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "INT-10",
+      "section": "1",
+      "page": 89,
+      "quote": "it is trivially shown that the more dense a graph becomes, then SCCs in the graph become more or larger",
+      "class": "CORRECT",
+      "target": "insert_coarsens_scc, sccCount_antitone, nontrivialSet_monotone",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [
+        "E17"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Misc.insert_coarsens_scc",
+        "SccReach.Misc.nontrivialSet_monotone",
+        "SccReach.Misc.sccCount_antitone"
+      ]
+    },
+    {
+      "id": "INT-11",
+      "section": "1 (Contributions)",
+      "page": 89,
+      "quote": "yielding O(1) query time and worst-case O(m+n^2) update complexity",
+      "class": "COST",
+      "target": "query_cost_rootArray, addEdge_cost_le, removeEdge_cost_le (corrected bounds), removeEdge_lit_cost_lower",
+      "rounds": [
+        "R33",
+        "R34",
+        "R36",
+        "R37"
+      ],
+      "errata": [
+        "E05",
+        "E07"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Complexity.Layered.deletion_not_linear",
+        "SccReach.Complexity.Layered.removeEdgeFix_cost_lower",
+        "SccReach.Complexity.addEdgeFix_cost_le",
+        "SccReach.Complexity.addEdgeFix_cost_le_uf",
+        "SccReach.Complexity.dynamic_uf_time",
+        "SccReach.Complexity.query_cost_rootArray",
+        "SccReach.Complexity.removeEdgeFix_cost_le",
+        "SccReach.Complexity.selfLoop_cost_const",
+        "SccReach.UnionFind.RUF.Run.total_cost",
+        "SccReach.UnionFind.unionFind_find_worst_linear"
+      ]
+    },
+    {
+      "id": "INT-12",
+      "section": "1",
+      "page": 89,
+      "quote": "for dense graphs, it is well known that SCCs are a performant method to compute transitive closure",
+      "class": "INFORMAL",
+      "target": "rationale: folklore performance statement (see E18 for the bound)",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [
+        "E18"
+      ],
+      "status": "classified-informal"
+    },
+    {
+      "id": "INT-13",
+      "section": "1",
+      "page": 89,
+      "quote": "SCCs have also been used as abstraction units in logical encodings",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-1",
+      "section": "2",
+      "page": 90,
+      "quote": "Tarjan's algorithm ... time complexity is O(m+n) ... storage complexity is n(2+5w)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-2",
+      "section": "2",
+      "page": 90,
+      "quote": "Nuutila and Soisalon-Soininen ... space complexity improvement to n(1+4w)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-3",
+      "section": "2",
+      "page": 90,
+      "quote": "the addition of transitive closure has the worst case same complexity of its space and time which is O(n^2)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E18"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-4",
+      "section": "2",
+      "page": 90,
+      "quote": "Purdom had previously shown a similar method ... to also run in O(n^2)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E18"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-5",
+      "section": "2",
+      "page": 90,
+      "quote": "Pearce improved the space efficiency of Tarjan's algorithm further to n(1+3w)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-6",
+      "section": "2",
+      "page": 90,
+      "quote": "Haeupler et al. show how to incrementally maintain topological ordering and SCCs in O(m^{3/2})",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-7",
+      "section": "2",
+      "page": 90,
+      "quote": "Georgiadis et al. ... incremental SCCs ... hyperloop nesting forest ... strong bridge with O(n) time complexity",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-8",
+      "section": "2",
+      "page": 90,
+      "quote": "A strong bridge is an edge whose deletion would increase the number of SCCs",
+      "class": "DEF",
+      "target": "StrongBridge; strongBridge_endpoints_same_scc",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Misc.strongBridge_endpoints_same_scc"
+      ]
+    },
+    {
+      "id": "REL-9",
+      "section": "2",
+      "page": 90,
+      "quote": "Bernstein et al. show a method to solve only the decremental SCC algorithm in O(m) time ... previous best ... O(m sqrt n)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E19"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-10",
+      "section": "2",
+      "page": 90,
+      "quote": "Karczmarz and Smulewicz give a randomized fully dynamic SCC data structure with ... O(n^{1.529}) worst-case update time",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E19"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-11",
+      "section": "2",
+      "page": 91,
+      "quote": "Floyd-Warshall ... O(n^3) time ... O(n^2) space ... This will be the worst-case space complexity for the reachability structure used in this paper when every vertex is an SCC",
+      "class": "COST",
+      "target": "reachStorage_le_sq (space part only; Floyd-Warshall itself CITED)",
+      "rounds": [
+        "R07",
+        "R38"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.Space.order_storage",
+        "SccReach.Complexity.Space.reachStorage_le_sq"
+      ]
+    },
+    {
+      "id": "REL-12",
+      "section": "2",
+      "page": 91,
+      "quote": "starting with every node in the graph which gives a time complexity of O(n^2+nm) reducing it to quadratic",
+      "class": "CORRECT",
+      "target": "allSources_exists, allSources_cost, allSources_total (X14: counted worklist DFS from every node, O(n^2+nm))",
+      "rounds": [
+        "R07",
+        "R42"
+      ],
+      "errata": [
+        "E18"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.allSources_cost",
+        "SccReach.Complexity.allSources_exists",
+        "SccReach.Complexity.allSources_total"
+      ]
+    },
+    {
+      "id": "REL-13",
+      "section": "2",
+      "page": 91,
+      "quote": "Even and Shiloach ... O(mn) ... maintaining a BFS tree in a fully dynamic setting is still an open problem ... Henzinger et al. ... sublinear ... randomization",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E19"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-14",
+      "section": "2",
+      "page": 91,
+      "quote": "King ... O(n^2 log n) ... Demetrescu and Italiano ... O(n^2) ... initialization time of O(n^3) ... Sankowski ... worst-case ... Roditty ... initialization time to O(n^2)",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [
+        "E19"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "REL-15",
+      "section": "2",
+      "page": 91,
+      "quote": "Union-Find has been the basis for all efficient incremental algorithms while ES-trees have been the basis for efficient decremental algorithms",
+      "class": "INFORMAL",
+      "target": "rationale: survey generalization",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "REL-16",
+      "section": "2",
+      "page": 92,
+      "quote": "it can also be assumed a virtual root node of the graph which connects implicitly to all nodes is present, thereby reaching all nodes and being a trivial SCC wlog",
+      "class": "PROVE",
+      "target": "virtualRoot_trivial, virtualRoot_preserves_scc_and_reach",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Misc.virtualRoot_trivial",
+        "SccReach.Misc.withRoot_reaches",
+        "SccReach.Misc.withRoot_sameSCC"
+      ]
+    },
+    {
+      "id": "ALG-1",
+      "section": "3",
+      "page": 92,
+      "quote": "Union-Find ... usual path compression but rank specified by order of arguments ... unmerge ... merely resets the parent of all entries in the given set to themselves",
+      "class": "PROVE",
+      "target": "UnionFind.unmerge_correct, UnionFind refinement of root map",
+      "rounds": [
+        "R31"
+      ],
+      "errata": [
+        "E07"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.UnionFind.CState.abs_findC",
+        "SccReach.UnionFind.CState.abs_unionComp",
+        "SccReach.UnionFind.compress_spec",
+        "SccReach.UnionFind.link_spec",
+        "SccReach.UnionFind.reset_spec"
+      ]
+    },
+    {
+      "id": "ALG-2",
+      "section": "3",
+      "page": 92,
+      "quote": "in compilers and static analysis, edge addition tends to be much more common than edge deletion",
+      "class": "INFORMAL",
+      "target": "rationale: domain observation",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "ALG-3",
+      "section": "3",
+      "page": 92,
+      "quote": "Self-loops are considered as though they do not affect SCCs, they do change reachability but only in that very limited aspect",
+      "class": "PROVE",
+      "target": "selfLoop_insert_scc_eq, selfLoop_insert_reach, selfLoop_delete_scc_eq, selfLoop_delete_reach",
+      "rounds": [
+        "R16",
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.reaches_delete_loop",
+        "SccReach.Digraph.reaches_insert_loop",
+        "SccReach.Digraph.reaches_self_delete_loop_iff",
+        "SccReach.Digraph.sameSCC_delete_loop"
+      ]
+    },
+    {
+      "id": "ALG-4",
+      "section": "3",
+      "page": 92,
+      "quote": "Other trivial cases are when an edge is added between two nodes in an SCC, or when an edge is removed between two nodes in an SCC without affecting the SCC",
+      "class": "PROVE",
+      "target": "insert_inside_scc_noop, delete_inside_scc_noop_of_still_reaches",
+      "rounds": [
+        "R16",
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.reaches_delete_of_reaches",
+        "SccReach.Digraph.reaches_insert_sameSCC"
+      ]
+    },
+    {
+      "id": "ALG-5",
+      "section": "3",
+      "page": 92,
+      "quote": "detecting that an edge removal does not affect the SCC requires an offline reachability check",
+      "class": "PROVE",
+      "target": "scc_intact_iff_source_reaches_target_within",
+      "rounds": [
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.scc_intact_iff"
+      ]
+    },
+    {
+      "id": "ALG-6",
+      "section": "3",
+      "page": 92,
+      "quote": "Four update cases are considered: (i) insertion merging SCCs, (ii) insertion without merge, (iii) deletion splitting an SCC, (iv) deletion without SCC change",
+      "class": "PROVE",
+      "target": "updateCase classification is exhaustive and exclusive",
+      "rounds": [
+        "R16",
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.delete_cases",
+        "SccReach.Digraph.insert_cases"
+      ]
+    },
+    {
+      "id": "ALG-7",
+      "section": "3",
+      "page": 92,
+      "quote": "Only the predecessor adjacency lists for the graph are necessary for our part of the algorithm as the successor information is only used in Nuutila's algorithm",
+      "class": "CORRECT",
+      "target": "documented in RemoveEdgeFix (uses succ); errata note [closure: audit-only; E11 confirmed by transcription (progress/TRANSCRIPTION.md): lines 16 and 23 use succ]",
+      "rounds": [
+        "R26"
+      ],
+      "errata": [
+        "E11"
+      ],
+      "status": "audited"
+    },
+    {
+      "id": "ALG-8",
+      "section": "3",
+      "page": 92,
+      "quote": "When an edge addition induces a merging of SCCs, it merely requires a query that the destination edge reaching the source edge",
+      "class": "PROVE",
+      "target": "insert_merges_iff_target_reaches_source",
+      "rounds": [
+        "R16"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.insert_changes_scc_iff"
+      ]
+    },
+    {
+      "id": "ALG-9",
+      "section": "3",
+      "page": 92,
+      "quote": "By traversing all reachable SCCs of the destination node's SCC which can also reach the source, the new component can be readily identified",
+      "class": "PROVE",
+      "target": "insert_new_scc_eq",
+      "rounds": [
+        "R16"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.sameSCC_insert_merge"
+      ]
+    },
+    {
+      "id": "ALG-10",
+      "section": "3",
+      "page": 92,
+      "quote": "This will not lead to root node of the SCC being the same one that might be identified in an offline algorithm",
+      "class": "PROVE",
+      "target": "covered by root-choice independence (INT-6)",
+      "rounds": [
+        "R14"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.query_root_independent",
+        "SccReach.Inv.scc_root_independent"
+      ]
+    },
+    {
+      "id": "ALG-11",
+      "section": "3",
+      "page": 92,
+      "quote": "but if it has not, the reachability information does not help break it into its smaller components",
+      "class": "INFORMAL",
+      "target": "rationale: design motivation (reach of S is uniform over S)",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "ALG-12",
+      "section": "3",
+      "page": 93,
+      "quote": "Nuutila's algorithm can be applied on the sub-graph of the SCC which had an edge removal",
+      "class": "PROVE",
+      "target": "delete_scc_local_to_subgraph",
+      "rounds": [
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.sameSCC_subGraph_iff"
+      ]
+    },
+    {
+      "id": "ALG-13",
+      "section": "3",
+      "page": 93,
+      "quote": "The reachability information in the incremental case is propagated backwards through the DAG of SCCs by adding the newly reachable nodes",
+      "class": "PROVE",
+      "target": "insert_reach_eq (new reach = old reach + R exactly for components reaching x)",
+      "rounds": [
+        "R16"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.reaches_insertEdge_iff"
+      ]
+    },
+    {
+      "id": "ALG-14",
+      "section": "3",
+      "page": 93,
+      "quote": "it can only be done by visiting all predecessor nodes in an order such that all successors to a given predecessor have already been processed. The DFS reverse postordering or topological sort is well known to satisfy this property",
+      "class": "PROVE",
+      "target": "selection_rule_successors_first, dfsPostorder_successors_first",
+      "rounds": [
+        "R18"
+      ],
+      "errata": [
+        "E06"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.candidate_exists",
+        "SccReach.Inv.dfs_meets_selection_rule",
+        "SccReach.exists_minimal",
+        "SccReach.succ_first"
+      ]
+    },
+    {
+      "id": "ALG-15",
+      "section": "3",
+      "page": 93,
+      "quote": "Other methods ... would use successor reaching sets to directly rebuild ... this leads to an O(n^3) algorithm",
+      "class": "INFORMAL",
+      "target": "rationale: alternative not specified precisely enough to formalize",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "ALG-16",
+      "section": "3",
+      "page": 93,
+      "quote": "lp ... scc: Dictionary from SCC root elements to all elements in the SCC. reach: Dictionary from SCC root elements to all vertices reached from that SCC",
+      "class": "DEF",
+      "target": "State, Inv",
+      "rounds": [
+        "R14"
+      ],
+      "errata": [
+        "E09"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv",
+        "SccReach.State"
+      ]
+    },
+    {
+      "id": "ALG-17",
+      "section": "3",
+      "page": 93,
+      "quote": "These data structures allow O(1) queries for locating the SCC ... enumeration of all nodes ... 'x reaches y' (lp.find(y) in reach[lp.find(x)]) or 'x reaches' queries",
+      "class": "PROVE",
+      "target": "query_correct, sccOf_correct, reachesSet_correct (+ costs in R33)",
+      "rounds": [
+        "R14",
+        "R33"
+      ],
+      "errata": [
+        "E07",
+        "E09"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.enumerate_correct",
+        "SccReach.Complexity.query_cost_rootArray"
+      ]
+    },
+    {
+      "id": "ALG-18",
+      "section": "3",
+      "page": 94,
+      "quote": "nuutilaReachSCC implements Nuutila's algorithm, returns SCCs and reachability information, and is used to recompute SCCs for sub-graphs",
+      "class": "CORRECT",
+      "target": "SccReachOracle spec; simpleOracle_meets_spec; nuutilaOracle_good (X03: the released nuutila_reach_scc, modelled as a recursion, meets the contract); X07: the released ITERATIVE explicit-stack code (machine mstep) halts and agrees with the recursive model for every key order, subg given or None (released_call_good, released_call_good_none)",
+      "rounds": [
+        "R25",
+        "X03",
+        "X07"
+      ],
+      "errata": [
+        "E10"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Nuutila.IterRun.unique",
+        "SccReach.Nuutila.callM_spec",
+        "SccReach.Nuutila.iter_final",
+        "SccReach.Nuutila.loopM_spec",
+        "SccReach.Nuutila.loopW_spec",
+        "SccReach.Nuutila.nuutilaOracle_good",
+        "SccReach.Nuutila.nuutila_final",
+        "SccReach.Nuutila.released_call_good",
+        "SccReach.Nuutila.released_call_good_none",
+        "SccReach.Nuutila.runAll_spec",
+        "SccReach.Nuutila.visit_spec",
+        "SccReach.simpleOracle_good"
+      ]
+    },
+    {
+      "id": "ALG-19",
+      "section": "3",
+      "page": 94,
+      "quote": "pred[v] = {x | (x,y) in E, y=v} ... succ[v] = {y | (x,y) in E, x=v} ... subGraph(S) = (S, {(x, y) | (x, y) in E, x in S y in S})",
+      "class": "DEF",
+      "target": "pred, succ, subGraph",
+      "rounds": [
+        "R12"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.edgeCount_le_sq"
+      ]
+    },
+    {
+      "id": "ALG-20",
+      "section": "3",
+      "page": 94,
+      "quote": "The Nuutila implementation is expected to be run only if the reachability between the two nodes in the component actually changed",
+      "class": "PROVE",
+      "target": "covered by ALG-5 (early exit criterion)",
+      "rounds": [
+        "R17"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.scc_intact_iff"
+      ]
+    },
+    {
+      "id": "A1-1",
+      "section": "Algorithm 1 lines 1-3",
+      "page": 94,
+      "quote": "if x = y ... if x in scc ... reach[x] <- reach[x] cup {y} ... return",
+      "class": "PROVE",
+      "target": "addEdge_selfLoop_correct",
+      "rounds": [
+        "R20"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.loop_nonroot",
+        "SccReach.Inv.loop_root"
+      ]
+    },
+    {
+      "id": "A1-2",
+      "section": "Algorithm 1 lines 4-5",
+      "page": 94,
+      "quote": "xc <- lp.find(x); yc <- lp.find(y) ... if xc = yc return no SCC change",
+      "class": "PROVE",
+      "target": "addEdge_sameSCC_correct",
+      "rounds": [
+        "R20"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.same_scc"
+      ]
+    },
+    {
+      "id": "A1-3",
+      "section": "Algorithm 1 lines 6-12",
+      "page": 94,
+      "quote": "if xc in reach[yc] new SCC discovered ... lp.union(xc, v) ... scc.delete(v) ... reach.delete(v)",
+      "class": "PROVE",
+      "target": "addEdge_merge_phase_correct",
+      "rounds": [
+        "R20"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.mergePhase_mid",
+        "SccReach.Inv.merge_mem_iff",
+        "SccReach.Inv.noMerge_mid",
+        "SccReach.fold_spec"
+      ]
+    },
+    {
+      "id": "A1-4",
+      "section": "Algorithm 1 lines 13-17",
+      "page": 94,
+      "quote": "P <- {xc}; V <- {}; R <- reach[yc] cup {yc} (back-propagate reachability) ... remove some v from P",
+      "class": "PROVE",
+      "target": "addEdgeLit_correct (all choice functions), addEdgeFix_correct",
+      "rounds": [
+        "R21",
+        "R22"
+      ],
+      "errata": [
+        "E04"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.AddRun.correct",
+        "SccReach.AddRun.exists",
+        "SccReach.IncRun.correct",
+        "SccReach.IncRun.exists",
+        "SccReach.PI.wt_step_lt",
+        "SccReach.PyProp.correct",
+        "SccReach.prop_correct",
+        "SccReach.prop_exists"
+      ]
+    },
+    {
+      "id": "A1-5",
+      "section": "Algorithm 1 line 17",
+      "page": 94,
+      "quote": "z notin scc[v] ... z notin V",
+      "class": "CORRECT",
+      "target": "addEdgeLit_visits_exponential; addEdgeFix_visits_le_one",
+      "rounds": [
+        "R22",
+        "R35"
+      ],
+      "errata": [
+        "E04"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.AddRun.fixed_visits_le",
+        "SccReach.Complexity.Ladder.addEdgeLit_visits_exponential"
+      ]
+    },
+    {
+      "id": "A1-6",
+      "section": "Algorithm 1 (termination)",
+      "page": 94,
+      "quote": "while P != {} ... remove some v from P",
+      "class": "PROVE",
+      "target": "addEdgeLit_terminates (fuel adequacy), addEdgeFix_terminates",
+      "rounds": [
+        "R19",
+        "R22"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.AddRun.exists",
+        "SccReach.PI.wt_step_lt",
+        "SccReach.prop_exists"
+      ]
+    },
+    {
+      "id": "A2-1",
+      "section": "Algorithm 2 lines 1-3",
+      "page": 95,
+      "quote": "if x = y ... if x in scc ... {x} = scc[x] ... reach[x] <- reach[x] \\ {y} ... return",
+      "class": "PROVE",
+      "target": "removeEdge_selfLoop_correct",
+      "rounds": [
+        "R29"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.loopOther_inv",
+        "SccReach.loopTrivial_inv",
+        "SccReach.removeEdgeFix_correct"
+      ]
+    },
+    {
+      "id": "A2-2",
+      "section": "Algorithm 2 lines 5-8",
+      "page": 95,
+      "quote": "S <- scc[xc] ... (subscc, subreach) <- nuutilaReachSCC(subGraph(S)) ... if |subscc| = 1 return",
+      "class": "PROVE",
+      "target": "removeEdge_intact_correct",
+      "rounds": [
+        "R27",
+        "R29"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.VSet.eq_of_card_eq_one",
+        "SccReach.intact_inv"
+      ]
+    },
+    {
+      "id": "A2-3",
+      "section": "Algorithm 2 lines 9-17",
+      "page": 95,
+      "quote": "Q <- {x | x in subscc}; P <- {} ... v <- any of {w | w in P, (reach[w] \\ {w}) cap Q = {}}",
+      "class": "CORRECT",
+      "target": "removeEdgeLit_line13_stuck; removeEdgeFix_rebuild_correct",
+      "rounds": [
+        "R24",
+        "R27"
+      ],
+      "errata": [
+        "E01",
+        "E10"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.RI.reach_new",
+        "SccReach.RI.step",
+        "SccReach.RebuildRun.correct",
+        "SccReach.RebuildRun.exists",
+        "SccReach.RebuildRun.literal_empty"
+      ]
+    },
+    {
+      "id": "A2-4",
+      "section": "Algorithm 2 lines 11, 19-21",
+      "page": 95,
+      "quote": "Q <- {x | x in subscc}; P <- {} ... else ... P <- {xc}; R <- reach[yc] cup {yc}",
+      "class": "CORRECT",
+      "target": "removeEdgeRepaired_stale_on_appendixA; removeEdgeSeedNew_breaks_nontrivial; removeEdgeFix_correct",
+      "rounds": [
+        "R24",
+        "R29"
+      ],
+      "errata": [
+        "E02",
+        "E03"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.removeEdgeFix_correct",
+        "SccReach.removeEdgeMin_not_inv",
+        "SccReach.removeEdgeSeedNew_not_inv"
+      ]
+    },
+    {
+      "id": "A2-5",
+      "section": "Algorithm 2 lines 20-25",
+      "page": 95,
+      "quote": "reach[v] <- reach[v] \\ (R \\ ... c != v (reach[c] cup {c})",
+      "class": "PROVE",
+      "target": "subtraction_step_correct (successors-first order); removeEdgeFix_correct; X08: the released deletion with check_reach, visited and reachFrom as proved machines (DecRunM.correct, MemoDFS.run_spec, WL.visited_spec, WL.checkReach_spec); X09: the released decremental batch do_dec_batch_reach_scc (DecRunB.correct)",
+      "rounds": [
+        "R28",
+        "R29"
+      ],
+      "errata": [
+        "E04"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.DecRun.correct",
+        "SccReach.DecRunB.correct",
+        "SccReach.DecRunM.correct",
+        "SccReach.MemoDFS.run_spec",
+        "SccReach.SI.new_reach",
+        "SccReach.SubRun.correct",
+        "SccReach.SubRun.exists",
+        "SccReach.WL.checkReach_spec",
+        "SccReach.WL.visited_spec",
+        "SccReach.checkReach_iff",
+        "SccReach.clo_iff_visIn",
+        "SccReach.finalPass_inv",
+        "SccReach.nosplit_inv",
+        "SccReach.removeEdgeFix_correct",
+        "SccReach.rfSpecOn"
+      ]
+    },
+    {
+      "id": "A2-6",
+      "section": "Algorithm 2 lines 13 and 22 (selection)",
+      "page": 95,
+      "quote": "v <- any of {w | w in P, (reach[w] \\ {w}) cap P = {}}",
+      "class": "COST",
+      "target": "selection_rule_exists (DAG); dfs order meets rule; cost in R36",
+      "rounds": [
+        "R18",
+        "R36"
+      ],
+      "errata": [
+        "E06"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.RebuildRun.cost_le",
+        "SccReach.Complexity.SubRun.cost_le",
+        "SccReach.Complexity.removeEdgeFix_cost_le"
+      ]
+    },
+    {
+      "id": "A2-7",
+      "section": "Algorithm 2 (termination)",
+      "page": 95,
+      "quote": "while Q != {} ... while P != {}",
+      "class": "PROVE",
+      "target": "removeEdgeFix_terminates; literal: stuck (E01); X08/X09: the machines halt for every iteration order and the released deletion and decremental batch have runs (DecRunM.exists, DecRunB.exists)",
+      "rounds": [
+        "R23",
+        "R26"
+      ],
+      "errata": [
+        "E01"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.DecRun.exists",
+        "SccReach.DecRunB.exists",
+        "SccReach.DecRunM.exists",
+        "SccReach.MemoDFS.run_exists",
+        "SccReach.RebuildRun.exists",
+        "SccReach.SubRun.exists",
+        "SccReach.WL.checkReach_halts",
+        "SccReach.WL.visited_halts",
+        "SccReach.removeEdgeFix_exists",
+        "SccReach.removeEdgeLit_stuck_of_split"
+      ]
+    },
+    {
+      "id": "COR-1",
+      "section": "4",
+      "page": 95,
+      "quote": "Edge addition which induces a self-loop to a node in a non-trivial component requires no update. For a trivial node, it merely is able to reach itself ... removal ... In a non-trivial single node component, it merely removes its ability to reach itself",
+      "class": "PROVE",
+      "target": "selfLoop lemmas (R16/R17) + A1-1, A2-1",
+      "rounds": [
+        "R16",
+        "R17",
+        "R20",
+        "R29"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.loop_nonroot",
+        "SccReach.Inv.loop_root",
+        "SccReach.loopOther_inv",
+        "SccReach.loopTrivial_inv"
+      ]
+    },
+    {
+      "id": "COR-2",
+      "section": "4",
+      "page": 95,
+      "quote": "Self-loop handling is obviously O(1) for both the incremental and decremental case",
+      "class": "COST",
+      "target": "selfLoop_cost_const",
+      "rounds": [
+        "R33"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.addRun_selfLoop_cost",
+        "SccReach.Complexity.removeRun_selfLoop_cost",
+        "SccReach.Complexity.selfLoop_cost_const"
+      ]
+    },
+    {
+      "id": "COR-3",
+      "section": "4",
+      "page": 95,
+      "quote": "The reachability information always represents a DAG given that any cycle has been collapsed to a single node via SCCs",
+      "class": "PROVE",
+      "target": "Inv -> root reach relation acyclic",
+      "rounds": [
+        "R13",
+        "R14"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.rootEdge_acyclic"
+      ]
+    },
+    {
+      "id": "COR-4",
+      "section": "4",
+      "page": 96,
+      "quote": "The propagation order being correct is proven by the fact that the DFS provides a topological ordering for a DAG",
+      "class": "PROVE",
+      "target": "dfsPostorder_successors_first",
+      "rounds": [
+        "R18"
+      ],
+      "errata": [
+        "E06"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Dfs.dfs_reverse_postorder",
+        "SccReach.Inv.dfs_meets_selection_rule"
+      ]
+    },
+    {
+      "id": "COR-5",
+      "section": "4",
+      "page": 96,
+      "quote": "The proofs are straight-forward based on these well-known properties and omitted for brevity",
+      "class": "CORRECT",
+      "target": "the formalization supplies them: addEdgeLit_correct, removeEdgeFix_correct; literal Algorithm 2 refuted",
+      "rounds": [
+        "R21",
+        "R24",
+        "R29"
+      ],
+      "errata": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.AddRun.correct",
+        "SccReach.removeEdgeFix_correct",
+        "SccReach.removeEdgeLit_stuck_of_split"
+      ]
+    },
+    {
+      "id": "COR-6",
+      "section": "4",
+      "page": 96,
+      "quote": "Graph nodes are visited only once when computing SCC adjustments and SCC root nodes are visited a maximum of one time when propagating reachability information in the incremental algorithm",
+      "class": "CORRECT",
+      "target": "merge loop visits each root once; addEdgeLit_visits_exponential; addEdgeFix_visits_le_one",
+      "rounds": [
+        "R22",
+        "R35"
+      ],
+      "errata": [
+        "E04"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.AddRun.fixed_visits_le",
+        "SccReach.Complexity.Ladder.addEdgeLit_visits_exponential"
+      ]
+    },
+    {
+      "id": "COR-7",
+      "section": "4",
+      "page": 96,
+      "quote": "The decremental or batching algorithm can require two visits when determining the new reachability information",
+      "class": "COST",
+      "target": "removeEdgeFix_visits_le_two",
+      "rounds": [
+        "R36"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.RebuildRun.cost_le",
+        "SccReach.Complexity.SubRun.cost_le",
+        "SccReach.Complexity.removeEdgeFix_cost_le"
+      ]
+    },
+    {
+      "id": "COR-8",
+      "section": "4",
+      "page": 96,
+      "quote": "Any Union-Find data structure operation takes O(m alpha(n)) ... which makes any operation essentially O(1)",
+      "class": "CORRECT",
+      "target": "Run.total_cost (CLRS 21.4 potential argument for union by rank + path compression, (3 alpha(n)+5) per op, resets counted separately); dynamic_uf_time integrates it into the dynamic bound; unionFind_find_worst_linear (family reachable by Algorithm 1 without ranks); literature note T-vL 1984",
+      "rounds": [
+        "R07",
+        "R31",
+        "R33"
+      ],
+      "errata": [
+        "E07"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Complexity.dynamic_uf_time",
+        "SccReach.UnionFind.RUF.Reachable.find_depth",
+        "SccReach.UnionFind.RUF.Run.total_cost",
+        "SccReach.UnionFind.RUF.abs_union",
+        "SccReach.UnionFind.RUF.find_amortized",
+        "SccReach.UnionFind.RUF.reset_pot",
+        "SccReach.UnionFind.RUF.union_amortized",
+        "SccReach.UnionFind.RUF.union_good",
+        "SccReach.UnionFind.RUF.union_pot",
+        "SccReach.UnionFind.chain_depth",
+        "SccReach.UnionFind.compress_depth_le_one",
+        "SccReach.UnionFind.unionFind_find_worst_linear"
+      ]
+    },
+    {
+      "id": "COR-9",
+      "section": "4",
+      "page": 96,
+      "quote": "In the incremental case, merging SCCs requires O(n) ... O(n^2) ... propagating reachability ... O(m+n) ... O(n^2) ... the worst case total update time is O(m+n^2)",
+      "class": "COST",
+      "target": "addEdgeFix_cost_le; addEdgeLit_cost_lower (exponential)",
+      "rounds": [
+        "R34",
+        "R35"
+      ],
+      "errata": [
+        "E04",
+        "E07"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.Ladder.addEdgeLit_visits_exponential",
+        "SccReach.Complexity.addEdgeFix_cost_le",
+        "SccReach.Complexity.addEdgeFix_cost_le_uf",
+        "SccReach.Complexity.prop_fixed_cost"
+      ]
+    },
+    {
+      "id": "COR-10",
+      "section": "4",
+      "page": 96,
+      "quote": "The algorithm will be expected to perform favorably when edge insertions are expected to be frequent",
+      "class": "INFORMAL",
+      "target": "rationale: performance expectation",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-11",
+      "section": "4",
+      "page": 96,
+      "quote": "determining if an SCC needs to be decomposed requires the worst case of DFS, e.g., O(m+n) operations",
+      "class": "COST",
+      "target": "intactCheck_correct, intactCheck_cost_le",
+      "rounds": [
+        "R17",
+        "R36"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.closureCost_single",
+        "SccReach.Complexity.removeEdgeFix_intact_cost_le"
+      ]
+    },
+    {
+      "id": "COR-12",
+      "section": "4",
+      "page": 96,
+      "quote": "When decomposing ... the time complexity of Nuutila's algorithm ... O(n^2) union operations when building the reachFrom dictionary as well as O(n^2) for finally doing the set subtraction operations",
+      "class": "CORRECT",
+      "target": "removeEdgeFix_cost_le (with oracle cost); removeEdgeLit_cost_lower; oracle closure lower family; nuutila_work_le (machine work of the repaired oracle, E29)",
+      "rounds": [
+        "R36",
+        "R37",
+        "X18"
+      ],
+      "errata": [
+        "E05",
+        "E12",
+        "E29"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Closure.closure_reduction",
+        "SccReach.Closure.cut_closure",
+        "SccReach.Complexity.Layered.deletion_not_linear",
+        "SccReach.Complexity.Layered.removeEdgeFix_cost_lower",
+        "SccReach.Complexity.nuutilaOn_work_le",
+        "SccReach.Complexity.removeEdgeFix_cost_le",
+        "SccReach.Complexity.removeEdgeFix_cost_machine",
+        "SccReach.Nuutila.mergeLoopC_quadratic",
+        "SccReach.Nuutila.nuutila_work_le"
+      ]
+    },
+    {
+      "id": "COR-13",
+      "section": "4",
+      "page": 96,
+      "quote": "This could be substituted for Tarjan's algorithm as the reachability information obtained only provides an optimization, but there will be a significant performance penalty",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement; correctness is oracle-parametric (R25)",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-14",
+      "section": "4",
+      "page": 96,
+      "quote": "running a O(m+n) topological search with early termination is considered an important optimization",
+      "class": "PROVE",
+      "target": "covered by COR-11 (criterion + cost)",
+      "rounds": [
+        "R17",
+        "R36"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.RebuildRun.cost_le",
+        "SccReach.Complexity.SubRun.cost_le",
+        "SccReach.Complexity.removeEdgeFix_cost_le"
+      ]
+    },
+    {
+      "id": "COR-15",
+      "section": "4",
+      "page": 96,
+      "quote": "the reachability propagation in the decremental case is O(m+n) to traverse the predecessors and compute their DFS postorder ... worst case O(m+n^2) ... This still makes the worst case total update time O(m+n^2)",
+      "class": "CORRECT",
+      "target": "removeEdgeFix_cost_le O(n*m+n^2); removeEdgeLit_cost_lower",
+      "rounds": [
+        "R36",
+        "R37"
+      ],
+      "errata": [
+        "E05",
+        "E06"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Closure.closure_reduction",
+        "SccReach.Closure.cut_closure",
+        "SccReach.Complexity.Layered.deletion_not_linear",
+        "SccReach.Complexity.Layered.removeEdgeFix_cost_lower",
+        "SccReach.Complexity.removeEdgeFix_cost_le"
+      ]
+    },
+    {
+      "id": "COR-16",
+      "section": "4",
+      "page": 97,
+      "quote": "it can be worth checking reachability with a DFS before doing the computation, perhaps based on a fixed heuristic",
+      "class": "INFORMAL",
+      "target": "rationale: heuristic",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-17",
+      "section": "4",
+      "page": 97,
+      "quote": "the complexity is mostly dependent on the cost of set union and intersection operations",
+      "class": "INFORMAL",
+      "target": "rationale: the set-work counters (union, diff, closure, ufu, unm) and dynamic_time_tau (X12) make the dependence on set operations explicit",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal",
+      "lean": [
+        "SccReach.Complexity.dynamic_time_tau"
+      ]
+    },
+    {
+      "id": "COR-18",
+      "section": "4",
+      "page": 97,
+      "quote": "dense graphs tend to have more and larger SCCs so in practice it will be very efficient in this context as well",
+      "class": "INFORMAL",
+      "target": "rationale: probabilistic/practical; see E17 for the deterministic monotonicity",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [
+        "E17"
+      ],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-19",
+      "section": "4",
+      "page": 97,
+      "quote": "adding an edge from a node which is reached by half of nodes to a node which reaches the other half ... requiring n^2/4 set union operations. Deleting that same edge requires n^2/4 set subtraction operations",
+      "class": "COST",
+      "target": "halves_family_delta_eq (exactly n^2/4 new/lost pairs); lower bound for explicit-set maintenance",
+      "rounds": [
+        "R35"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.Halves.deletion_flips",
+        "SccReach.Complexity.Halves.insertion_flips"
+      ]
+    },
+    {
+      "id": "COR-20",
+      "section": "4",
+      "page": 97,
+      "quote": "The worst-case space complexity is O(n) for the Union-Find and SCC dictionary, while being O(n^2) for the reachability information",
+      "class": "COST",
+      "target": "members_total_eq_n, reachStorage_le",
+      "rounds": [
+        "R38"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.Space.members_total_eq_n",
+        "SccReach.Complexity.Space.reachStorage_le_sq",
+        "SccReach.Complexity.Space.reachStorage_le_tri"
+      ]
+    },
+    {
+      "id": "COR-21",
+      "section": "4",
+      "page": 97,
+      "quote": "for dense graphs, matrices are of course preferred ... the proposed dictionary would be better ... to avoid complications from re-labeling",
+      "class": "INFORMAL",
+      "target": "rationale: engineering judgement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-22",
+      "section": "4",
+      "page": 97,
+      "quote": "The worst case storage and time complexity thereby occurs in a DAG where ... each node connects to every other node with a larger label",
+      "class": "CORRECT",
+      "target": "tournament_storage_eq; reachStorage_max_eq; loopless_reachStorage_max_eq",
+      "rounds": [
+        "R38"
+      ],
+      "errata": [
+        "E16"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Complexity.Space.lless_storage",
+        "SccReach.Complexity.Space.order_storage",
+        "SccReach.Complexity.Space.reachStorage_le_tri",
+        "SccReach.Complexity.Space.tournament_not_maximizer",
+        "SccReach.Complexity.Space.tournament_storage"
+      ]
+    },
+    {
+      "id": "COR-23",
+      "section": "4",
+      "page": 97,
+      "quote": "The algorithm is less effective on nearly acyclic graphs ... performs best when SCCs are large or numerous",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-24",
+      "section": "4",
+      "page": 97,
+      "quote": "sets or dictionaries might be implemented with hash tables or balanced trees yielding O(1) vs. O(log n)",
+      "class": "INFORMAL",
+      "target": "rationale: the cost model abstracts the set implementation; dynamic_time_tau (X12) states the bound with a per-element set cost tau",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal",
+      "lean": [
+        "SccReach.Complexity.dynamic_time_tau"
+      ]
+    },
+    {
+      "id": "COR-25",
+      "section": "4",
+      "page": 97,
+      "quote": "A-bigcup S in B (S) ... A-bigcup S in B (A cap S)",
+      "class": "PROVE",
+      "target": "diff_iUnion_eq_diff_iUnion_inter",
+      "rounds": [
+        "R38"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.Space.diff_unionList_eq"
+      ]
+    },
+    {
+      "id": "COR-26",
+      "section": "4",
+      "page": 97,
+      "quote": "maintaining the reverse reachability information ... insignificant additional time complexity ... worst case O(n)",
+      "class": "COST",
+      "target": "revChanged_setReach_le, rev_deleteRoot, rops_le, addEdgeFix_rev_cost, removeEdgeFix_rev_cost (X13)",
+      "rounds": [
+        "R38"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.AddRun.rops_le",
+        "SccReach.Complexity.RemoveRun.rops_le",
+        "SccReach.Complexity.addEdgeFix_rev_cost",
+        "SccReach.Complexity.removeEdgeFix_rev_cost",
+        "SccReach.Complexity.revChanged_setReach_le",
+        "SccReach.Complexity.rev_deleteRoot"
+      ]
+    },
+    {
+      "id": "COR-27",
+      "section": "4",
+      "page": 98,
+      "quote": "any online algorithm should never be worse than linear ... for SCC maintenance or quadratic relative to the nodes for transitive closure",
+      "class": "INFORMAL",
+      "target": "rationale: normative statement (see E18 on offline closure cost)",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [
+        "E18"
+      ],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-28",
+      "section": "4",
+      "page": 98,
+      "quote": "a complete DAG whose vertices are totally ordered and whose n(n-1)/2 edges all go from earlier to later vertices",
+      "class": "PROVE",
+      "target": "dag_edgeCount_le, tournament_edgeCount_eq (note: reference preprint said n^2/2-1; fixed in published)",
+      "rounds": [
+        "R13"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Digraph.dag_edgeCount_le",
+        "SccReach.Digraph.tournament_edgeCount"
+      ]
+    },
+    {
+      "id": "COR-29",
+      "section": "4",
+      "page": 98,
+      "quote": "in the context of decompilation ... the penalty of incremental construction would be a necessity ... average-case complexity ... depends on a lot of averages",
+      "class": "INFORMAL",
+      "target": "rationale: context discussion",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "EXP-1",
+      "section": "5",
+      "page": 98,
+      "quote": "carefully optimized Python 3 ... Intel i7-9750H ... optimized Nuutila implementation which supports self-loops ... stack data structure and avoid use of recursion",
+      "class": "EMPIRICAL",
+      "target": "audit/EMPIRICAL_AUDIT.md (implementation is iterative; self-loop support)",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [],
+      "status": "audited",
+      "audit_verdict": "consistent"
+    },
+    {
+      "id": "EXP-2",
+      "section": "5",
+      "page": 98,
+      "quote": "The public Git repository contains the Python 3 implementation, including sccreach.py, the test.py benchmarking harness ... gengraphs.idc, benchmark inputs in cfgs/",
+      "class": "EMPIRICAL",
+      "target": "audit/EMPIRICAL_AUDIT.md; implementation divergence E13",
+      "rounds": [
+        "R04",
+        "R08"
+      ],
+      "errata": [
+        "E12",
+        "E13",
+        "E27"
+      ],
+      "status": "audited",
+      "audit_verdict": "imprecise"
+    },
+    {
+      "id": "EXP-3",
+      "section": "5",
+      "page": 98,
+      "quote": "sendmail (1,599 functions), smbd (799), and vsftpd (705) ... explorer.exe (11,703), kernel32.dll (2,533), and user32.dll (2,651)",
+      "class": "EMPIRICAL",
+      "target": "audit: counts in cfgs/",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [
+        "E26"
+      ],
+      "status": "audited",
+      "audit_verdict": "imprecise"
+    },
+    {
+      "id": "EXP-4",
+      "section": "5",
+      "page": 99,
+      "quote": "in all the cases, both algorithms outperform cumulative offline computation, the decremental was always slower than the incremental ... and the incremental was slower than a single offline computation",
+      "class": "EMPIRICAL",
+      "target": "audit: check against embedded tables",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [
+        "E24"
+      ],
+      "status": "audited",
+      "audit_verdict": "verified"
+    },
+    {
+      "id": "EXP-5",
+      "section": "5",
+      "page": 99,
+      "quote": "incremental ... only about a constant a1 time slower than ... single offline ... deletion ... roughly a2 n times slower",
+      "class": "EMPIRICAL",
+      "target": "audit: fit on embedded tables (descriptive only)",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [],
+      "status": "audited",
+      "audit_verdict": "verified-qualified"
+    },
+    {
+      "id": "EXP-6",
+      "section": "5",
+      "page": 99,
+      "quote": "realistic CFGs tended to perform more closely to the locality model ... constructed in a way that by the time the SCC is identified, the inter-component edges would have already been added",
+      "class": "INFORMAL",
+      "target": "rationale: interpretation of measurements",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "CON-1",
+      "section": "6",
+      "page": 100,
+      "quote": "fully dynamic algorithms which can compute loop nesting forests for reducible and irreducible graphs are a logical extension to SCC maintenance",
+      "class": "INFORMAL",
+      "target": "rationale: outlook",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APA-1",
+      "section": "Appendix A, Figure 2",
+      "page": 102,
+      "quote": "A digraph and its corresponding SCC DAG with its SCCs and reachability shown",
+      "class": "EXAMPLE",
+      "target": "ExampleA.fig2_state_correct (decide)",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.ExampleA.fig2State_inv",
+        "SccReach.Appendix.ExampleA.fig2_labels"
+      ]
+    },
+    {
+      "id": "APA-2",
+      "section": "Appendix A, Figure 3",
+      "page": 102,
+      "quote": "When the edge (5,3) is added, it creates a new SCC ... The digraph with edge (5, 3) added",
+      "class": "EXAMPLE",
+      "target": "ExampleA.fig3_addEdgeLit_eq (decide); fig3_edge_list_mismatch",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [
+        "E14"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Appendix.ExampleA.add_example",
+        "SccReach.Appendix.ExampleA.fig3State_inv",
+        "SccReach.Appendix.ExampleA.fig3_edge_list",
+        "SccReach.Appendix.ExampleA.fig3_labels"
+      ]
+    },
+    {
+      "id": "APA-3",
+      "section": "Appendix A",
+      "page": 102,
+      "quote": "components 8, 9 and 10 are ignored since they do not reach component 4",
+      "class": "CORRECT",
+      "target": "ExampleA.merge_test_is_reach_source",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [
+        "E15"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.ExampleA.ignored_components",
+        "SccReach.Appendix.ExampleA.merge_test"
+      ]
+    },
+    {
+      "id": "APA-4",
+      "section": "Appendix A",
+      "page": 102,
+      "quote": "The two components are collapsed into a new component and their reachability merged by a union operation. Finally the reachability for the predecessors ... is propagated backwards",
+      "class": "EXAMPLE",
+      "target": "ExampleA.add_trace (decide)",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.ExampleA.add_changes_rows",
+        "SccReach.Appendix.ExampleA.add_example"
+      ]
+    },
+    {
+      "id": "APA-5",
+      "section": "Appendix A, Figure 4",
+      "page": 103,
+      "quote": "The sub-graph and its corresponding SCC DAG with its SCC and reachability when edge (5, 3) is removed",
+      "class": "EXAMPLE",
+      "target": "ExampleA.fig4_subgraph_oracle_eq (decide)",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.ExampleA.delete_example",
+        "SccReach.Appendix.ExampleA.fig4_oracle"
+      ]
+    },
+    {
+      "id": "APA-6",
+      "section": "Appendix A",
+      "page": 102,
+      "quote": "component 8, 9 and 10 are not in the sub-graph so as the SCCs are rebuilt all of them are included in the new reachability sets",
+      "class": "CORRECT",
+      "target": "ExampleA.after_delete_reach_eq (9 not reached from {5,6,7})",
+      "rounds": [
+        "R39"
+      ],
+      "errata": [
+        "E15"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Appendix.ExampleA.component9",
+        "SccReach.Appendix.ExampleA.delete_example"
+      ]
+    },
+    {
+      "id": "APA-7",
+      "section": "Appendix A",
+      "page": 102,
+      "quote": "Then the SCCs which reach the target as well as all SCCs the target reaches is computed in a single topological ordered predecessor-based traversal ... propagation starts from the new SCCs",
+      "class": "CORRECT",
+      "target": "ExampleA.removeEdgeLit_stale (literal fails on this example); removeEdgeFix_eq_offline",
+      "rounds": [
+        "R24",
+        "R39"
+      ],
+      "errata": [
+        "E02",
+        "E03",
+        "E12"
+      ],
+      "status": "proved-corrected",
+      "lean": [
+        "SccReach.Appendix.ExampleA.delete_example",
+        "SccReach.Appendix.ExampleA.literal_stuck"
+      ]
+    },
+    {
+      "id": "APB-1",
+      "section": "Appendix B",
+      "page": 103,
+      "quote": "the time complexity for processing a batch of edges must have the same worst case as the non-batching dynamic algorithms making the number of edges in the batch an additive term",
+      "class": "INFORMAL",
+      "target": "rationale: design goal; proved for both batches: DecRunBC.cost_le (b(n+3)+O(nm+n^2)) and, for the repaired incremental batch (E28), IncRunBC.cost_le (b(3n+7)+O(nm+n^2)); the offline recomputation costs O(nm) (offline_cost_le)",
+      "rounds": [
+        "R43",
+        "X18",
+        "X19"
+      ],
+      "errata": [],
+      "status": "classified-informal",
+      "lean": [
+        "SccReach.DecRunBC.cost_le",
+        "SccReach.DecRunBC.exists",
+        "SccReach.IncRunB.correct",
+        "SccReach.IncRunB.exists_full",
+        "SccReach.IncRunB.exists_part",
+        "SccReach.IncRunBC.cost_le",
+        "SccReach.IncRunBC.exists_full",
+        "SccReach.IncRunBC.exists_part",
+        "SccReach.offline_cost_le",
+        "SccReach.offlineOf_inv"
+      ]
+    },
+    {
+      "id": "APB-2",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "In the incremental context, self-loops and edge additions which are already within the same component should be filtered out",
+      "class": "PROVE",
+      "target": "batchInsert_filter_sound",
+      "rounds": [
+        "R40"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchInsert.batchInsert_filter_sound"
+      ]
+    },
+    {
+      "id": "APB-3",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "if this filtering yields only a single edge then it should be processed with the non-batching algorithm",
+      "class": "INFORMAL",
+      "target": "rationale: engineering choice (correct by A1/A2 theorems; the single-pair case of the repaired batch is IncRunB.single, correct by IncRunB.correct)",
+      "rounds": [
+        "R43",
+        "X19"
+      ],
+      "errata": [],
+      "status": "classified-informal",
+      "lean": [
+        "SccReach.IncRunB.correct"
+      ]
+    },
+    {
+      "id": "APB-4",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "In the decremental context, self-loops should be filtered out and optionally traversal reachability checks can filter out edges within a component where the source still reaches the target via a longer path",
+      "class": "CORRECT",
+      "target": "batchDelete_filter_sound_post_batch; batchDelete_perEdge_filter_unsound",
+      "rounds": [
+        "R41"
+      ],
+      "errata": [
+        "E20",
+        "E22"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchDelete.batchDelete_filter_sound_post_batch",
+        "SccReach.Appendix.BatchDelete.batchDelete_perEdge_filter_unsound",
+        "SccReach.Appendix.BatchDelete.selfloop_deletion_matters"
+      ]
+    },
+    {
+      "id": "APB-5",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "Nuutila's algorithm will need to be applied regardless in all situations with batching but in different ways",
+      "class": "INFORMAL",
+      "target": "rationale: design statement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-6",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "The first method for the incremental context simply uses Nuutila to recompute the SCCs and reachability for the graph assumed to have the new edges already present but having its existing SCCs collapsed",
+      "class": "PROVE",
+      "target": "condensation_insert_commutes (SCCs and reach); repaired algorithm: IncRunB.correct (fullrebuild=True and the subgnodes variant), IncRunBC.cost_le",
+      "rounds": [
+        "R40",
+        "X19"
+      ],
+      "errata": [
+        "E28"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchInsert.condensation_insert_commutes",
+        "SccReach.Appendix.BatchInsert.condensation_sameSCC",
+        "SccReach.IncRunB.correct",
+        "SccReach.IncRunB.exists_full",
+        "SccReach.IncRunB.exists_part",
+        "SccReach.IncRunBC.cost_le",
+        "SccReach.IncRunBC.exists_full",
+        "SccReach.IncRunBC.exists_part",
+        "SccReach.Appendix.IncBatchRefute.not_inv_A_order1",
+        "SccReach.Appendix.IncBatchRefute.not_inv_B_order1"
+      ]
+    },
+    {
+      "id": "APB-7",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "The second method uses Nuutila on the subgraph induced only by the filtered added edges and any components reachable from source or target nodes of these edges",
+      "class": "PROVE",
+      "target": "batchInsert_merge_local; repaired algorithm: IncRunB.correct (fullrebuild=True and the subgnodes variant), IncRunBC.cost_le",
+      "rounds": [
+        "R40",
+        "X19"
+      ],
+      "errata": [
+        "E28"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchInsert.batchInsert_merge_local",
+        "SccReach.IncRunB.correct",
+        "SccReach.IncRunB.exists_full",
+        "SccReach.IncRunB.exists_part",
+        "SccReach.IncRunBC.cost_le",
+        "SccReach.IncRunBC.exists_full",
+        "SccReach.IncRunBC.exists_part",
+        "SccReach.Appendix.IncBatchRefute.not_inv_A_order1",
+        "SccReach.Appendix.IncBatchRefute.not_inv_B_order1"
+      ]
+    },
+    {
+      "id": "APB-8",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "For the decremental case, the first method ... having SCCs collapsed except the ones which are being decomposed",
+      "class": "PROVE",
+      "target": "batchDelete_untouched_scc_stays_strong",
+      "rounds": [
+        "R41"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchDelete.batchDelete_untouched_scc_stays_strong"
+      ]
+    },
+    {
+      "id": "APB-9",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "The second method only uses Nuutila for the components to be decomposed, and then re-merges the resulting components followed by propagating reachability",
+      "class": "PROVE",
+      "target": "batchDelete_local_and_lostSet lemmas (full batch algorithm optional X04)",
+      "rounds": [
+        "R41"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchDelete.batchDelete_local",
+        "SccReach.Appendix.BatchDelete.batchDelete_lost_local"
+      ]
+    },
+    {
+      "id": "APB-10",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "the detection of merging components via reachability is possible only if the reachability information is continuously updated",
+      "class": "PROVE",
+      "target": "stale_reach_misses_merge (counterexample)",
+      "rounds": [
+        "R40"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchInsert.stale_reach_misses_merge",
+        "SccReach.Appendix.BatchInsert.updated_reach_detects"
+      ]
+    },
+    {
+      "id": "APB-11",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "One strategy could be to process the edges ... in sub-batches ... would lead to a worst case time complexity equivalent to using the non-batching incremental algorithm",
+      "class": "INFORMAL",
+      "target": "rationale: strategy not specified precisely",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-12",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "a reasonable threshold being a constant factor for the edge insertion case and a factor of n for the edge deletion scenario",
+      "class": "INFORMAL",
+      "target": "rationale: tuning heuristic",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-13",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "filtering out additions and deletions of identical edges, followed by dividing it into separate sets of edge additions and edge deletions and using the respective ... algorithms only once each",
+      "class": "CORRECT",
+      "target": "batch_netting_valid; batch_netting_invalid_counterexample",
+      "rounds": [
+        "R41"
+      ],
+      "errata": [
+        "E21"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.BatchDelete.batch_netting_invalid_counterexample",
+        "SccReach.Appendix.BatchDelete.batch_netting_valid"
+      ]
+    },
+    {
+      "id": "APC-1",
+      "section": "Appendix C",
+      "page": 105,
+      "quote": "random connectivity maintained graphs with 10-200 nodes by adding n^2/2 random edges ... delete those same edges in the reverse order",
+      "class": "EMPIRICAL",
+      "target": "audit: generator semantics in graph.py",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [
+        "E25"
+      ],
+      "status": "audited",
+      "audit_verdict": "verified"
+    },
+    {
+      "id": "APC-2",
+      "section": "Appendix C",
+      "page": 105,
+      "quote": "This number of edges guarantees at least one non-trivial SCC will be present",
+      "class": "PROVE",
+      "target": "many_edges_has_nontrivial (> n(n-1)/2 distinct edges)",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [
+        "E25"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.RandomGraphs.many_edges_has_nontrivial",
+        "SccReach.Appendix.RandomGraphs.random_graph_nontrivial"
+      ]
+    },
+    {
+      "id": "APC-3",
+      "section": "Appendix C",
+      "page": 105,
+      "quote": "Then we delete those same edges in the reverse order to maintain connectivity",
+      "class": "PROVE",
+      "target": "reverse_deletion_prefix_rooted",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.RandomGraphs.reverse_deletion_prefix_rooted",
+        "SccReach.Appendix.RandomGraphs.reverse_deletion_step"
+      ]
+    },
+    {
+      "id": "APC-4",
+      "section": "Appendix C",
+      "page": 105,
+      "quote": "eventually a single large component will emerge ... a better method is to use an out-degree and locality parameter",
+      "class": "INFORMAL",
+      "target": "rationale: experiment design",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APC-5",
+      "section": "Appendix C",
+      "page": 106,
+      "quote": "A graph is said to be connected if there exists one or more nodes which can reach every other node",
+      "class": "DEF",
+      "target": "Rooted (flow-graph connectivity)",
+      "rounds": [
+        "R42"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Appendix.RandomGraphs.connected_iff"
+      ]
+    },
+    {
+      "id": "APC-6",
+      "section": "Appendix C",
+      "page": 106,
+      "quote": "maintaining connectivity of the graph skews the randomness towards nodes which became part of the graph earlier",
+      "class": "INFORMAL",
+      "target": "rationale: sampling bias discussion",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "IMP-1",
+      "section": "implicit (whole paper)",
+      "page": null,
+      "quote": "fully dynamic algorithm that simultaneously maintains SCCs and reachability",
+      "class": "PROVE",
+      "target": "Dynamic.run_inv (any finite insert/delete sequence from the empty graph keeps Inv; every query correct)",
+      "rounds": [
+        "R30"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Dynamic.prefix_inv",
+        "SccReach.Dynamic.run_exists",
+        "SccReach.Dynamic.run_inv"
+      ]
+    },
+    {
+      "id": "IMP-2",
+      "section": "implicit (Algorithms 1-2)",
+      "page": 94,
+      "quote": "remove some v from P ... any of",
+      "class": "PROVE",
+      "target": "results independent of the choice function and root choice (semantic determinism)",
+      "rounds": [
+        "R30"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Dynamic.semantics_independent_of_choices",
+        "SccReach.Inv.query_root_independent"
+      ]
+    },
+    {
+      "id": "IMP-3",
+      "section": "implicit (Section 5)",
+      "page": 98,
+      "quote": "The public Git repository contains the Python 3 implementation",
+      "class": "EMPIRICAL",
+      "target": "differential test of sccreach.py vs offline (R04); optional Lean port X01-X04",
+      "rounds": [
+        "R04",
+        "R08"
+      ],
+      "errata": [
+        "E13",
+        "E27"
+      ],
+      "status": "audited",
+      "audit_verdict": "consistent"
+    },
+    {
+      "id": "INT-14",
+      "section": "1",
+      "page": 89,
+      "quote": "we say the current number of vertices and edges after any update are |V|=n and |E|=m respectively",
+      "class": "DEF",
+      "target": "Digraph.n, Digraph.m (cost-model size parameters)",
+      "rounds": [
+        "R12",
+        "R32"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Cost.total",
+        "SccReach.Digraph.edgeCount"
+      ]
+    },
+    {
+      "id": "INT-15",
+      "section": "1",
+      "page": 89,
+      "quote": "Our focus is on deterministic algorithms that provide exact reachability information and constant-time O(1) queries",
+      "class": "COST",
+      "target": "queryReach_cost_const (with the corrected union-find, E07)",
+      "rounds": [
+        "R33"
+      ],
+      "errata": [
+        "E07"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.query_cost_rootArray"
+      ]
+    },
+    {
+      "id": "INT-16",
+      "section": "1",
+      "page": 89,
+      "quote": "in the usual contexts where SCCs are computed, these graphs are often control-flow graphs (CFGs) and tend to be sparse",
+      "class": "INFORMAL",
+      "target": "rationale: empirical characterization of CFGs",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "INT-17",
+      "section": "1",
+      "page": 89,
+      "quote": "The algorithm uses union-find structures to efficiently merge SCCs during edge insertions and recomputes components locally during deletions using Nuutila's algorithm",
+      "class": "INFORMAL",
+      "target": "rationale: summary of the algorithms; covered by A1-*/A2-*",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "REL-17",
+      "section": "2",
+      "page": 90,
+      "quote": "This algorithm uses two interleaved traversals of the graph to identify components as well as a representative node considered to be its entry",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-18",
+      "section": "2",
+      "page": 90,
+      "quote": "The first algorithm does not store component root nodes, while the second one stores only possible root nodes for non-trivial components ... it leads to a simple extension to yield transitive closure information",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-19",
+      "section": "2",
+      "page": 90,
+      "quote": "The primary difference is that Purdom's algorithm computes the SCCs in advance and did not make use of a stack thus requiring an extra topological sort",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-20",
+      "section": "2",
+      "page": 90,
+      "quote": "This was improving on the previous best known decremental time of O(m sqrt{n})",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-21",
+      "section": "2",
+      "page": 91,
+      "quote": "However, edge addition still requires a BFS recomputation starting from the target vertex ... ES-trees will not be used in this fully dynamic context as no known efficient computation can be done incrementally",
+      "class": "CITED",
+      "target": "audit/CITATION_AUDIT.md",
+      "rounds": [
+        "R07"
+      ],
+      "errata": [],
+      "status": "audited"
+    },
+    {
+      "id": "REL-22",
+      "section": "2",
+      "page": 91,
+      "quote": "an ideal algorithm could likely look at the exact changes that occurred to the DFS-tree to recompute SCCs very efficiently",
+      "class": "INFORMAL",
+      "target": "rationale: speculation about an alternative design",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "REL-23",
+      "section": "2",
+      "page": 91,
+      "quote": "Thus the fact that SCCs can significantly reduce the amount of storage needed to make reachability queries makes their combination in dynamic algorithms appropriate",
+      "class": "INFORMAL",
+      "target": "rationale: motivation; the precise storage statement is COR-20",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "ALG-21",
+      "section": "3",
+      "page": 92,
+      "quote": "This operation, referred to as unmerge, will require as input a complete disjoint set, and will effectively divide them back into individual set elements",
+      "class": "PROVE",
+      "target": "unmerge_complete_class (precondition) and unmerge_singletons",
+      "rounds": [
+        "R31"
+      ],
+      "errata": [
+        "E07"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.UnionFind.CState.abs_unmerge",
+        "SccReach.UnionFind.reset_incomplete",
+        "SccReach.UnionFind.reset_spec",
+        "SccReach.UnionFind.scc_complete"
+      ]
+    },
+    {
+      "id": "ALG-22",
+      "section": "3",
+      "page": 92,
+      "quote": "Obviously, this improves the time complexity of the incremental case at the expense of the decremental one",
+      "class": "INFORMAL",
+      "target": "rationale: design judgement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "ALG-23",
+      "section": "3",
+      "page": 93,
+      "quote": "Successor reachability information is maintained only as this is sufficient for any query regarding any edge in a digraph",
+      "class": "PROVE",
+      "target": "reach_query_complete (every pair query is decided by reach)",
+      "rounds": [
+        "R14"
+      ],
+      "errata": [
+        "E09"
+      ],
+      "status": "proved",
+      "lean": [
+        "SccReach.Inv.query_correct"
+      ]
+    },
+    {
+      "id": "ALG-24",
+      "section": "3",
+      "page": 93,
+      "quote": "before removal, reachability must be constructed for all nodes which reach the target node to make sure there is not another pathway to the source node",
+      "class": "PROVE",
+      "target": "deleteReach_recompute_sound (R17); subtractive propagation in R28",
+      "rounds": [
+        "R17",
+        "R28"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.SI.new_reach",
+        "SccReach.nosplit_inv"
+      ]
+    },
+    {
+      "id": "COR-30",
+      "section": "4",
+      "page": 96,
+      "quote": "Nuutila's algorithm with a single SCC has the same complexity but it cannot terminate early",
+      "class": "COST",
+      "target": "intactCheck_cost_le vs nuutila cost (R32 model)",
+      "rounds": [
+        "R36"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.Complexity.closureCost_single",
+        "SccReach.Complexity.removeEdgeFix_intact_cost_le"
+      ]
+    },
+    {
+      "id": "COR-31",
+      "section": "4",
+      "page": 97,
+      "quote": "In fact, as far as the SCCs are concerned, the incremental algorithm is reasonably efficient, as we perform only a single propagation",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement; the exact bound is COR-9",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "COR-32",
+      "section": "4",
+      "page": 97,
+      "quote": "The classical algorithms and the proposed algorithm are generally intended for sparse graphs",
+      "class": "INFORMAL",
+      "target": "rationale: usage statement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "EXP-7",
+      "section": "5",
+      "page": 98,
+      "quote": "The results exactly confirm the suspicion that if the graphs have a lot of non-trivial components or large components as in the first experiment, the incremental algorithm will perform exceptionally well ... the quadratic propagation of reachability information becomes the predominant factor",
+      "class": "EMPIRICAL",
+      "target": "audit/EMPIRICAL_AUDIT.md",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [],
+      "status": "audited",
+      "audit_verdict": "not-verifiable"
+    },
+    {
+      "id": "EXP-8",
+      "section": "5",
+      "page": 98,
+      "quote": "IDA provides IDC scripting and can export function flow graphs in textual Graph Description Language (GDL) format ... the public repository redistributes only sanitized graph topology and labels sufficient to rerun the benchmark",
+      "class": "EMPIRICAL",
+      "target": "audit/EMPIRICAL_AUDIT.md (rerun instructions and sanitized corpus)",
+      "rounds": [
+        "R08"
+      ],
+      "errata": [
+        "E26"
+      ],
+      "status": "audited",
+      "audit_verdict": "consistent"
+    },
+    {
+      "id": "CON-2",
+      "section": "6",
+      "page": 100,
+      "quote": "although worst-case bounds are known for such an algorithm, there is more to be done to make this practical for very large graphs",
+      "class": "INFORMAL",
+      "target": "rationale: outlook",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "CON-3",
+      "section": "6",
+      "page": 100,
+      "quote": "both strong connectivity and reachability are used to lower the complexity and assist with computing the other",
+      "class": "INFORMAL",
+      "target": "rationale: claim of mutual assistance; the precise statements are ALG-8 and ALG-12",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-14",
+      "section": "Appendix B",
+      "page": 103,
+      "quote": "multiple edges which all come from a single source node or go to a single target node ... However, we consider only arbitrary edges",
+      "class": "INFORMAL",
+      "target": "rationale: scope remark",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-15",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "there are cases where the proposed batching algorithms would perform slower than the non-batching algorithms, unless the batch sizes are large",
+      "class": "INFORMAL",
+      "target": "rationale: performance judgement",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APB-16",
+      "section": "Appendix B",
+      "page": 104,
+      "quote": "the algorithm as written is very easily adapted to the batching setting",
+      "class": "INFORMAL",
+      "target": "rationale: ease-of-adaptation judgement; the precise statements are APB-8 and APB-9",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "APC-7",
+      "section": "Appendix C",
+      "page": 105,
+      "quote": "large loops can and do occur in real programs ... So instead we opt for testing with both methods",
+      "class": "INFORMAL",
+      "target": "rationale: experimental design remark",
+      "rounds": [
+        "R43"
+      ],
+      "errata": [],
+      "status": "classified-informal"
+    },
+    {
+      "id": "A2-8",
+      "section": "Algorithm 2 line 4",
+      "page": 95,
+      "quote": "xc <- lp.find(x); yc <- lp.find(y)",
+      "class": "PROVE",
+      "target": "removeEdgeLit_find_lines (component lookup agrees with the SCC partition under the invariant)",
+      "rounds": [
+        "R23",
+        "R27"
+      ],
+      "errata": [],
+      "status": "proved",
+      "lean": [
+        "SccReach.intact_inv",
+        "SccReach.removeEdgeFix_correct"
+      ]
+    }
+  ]
+}

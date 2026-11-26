@@ -1,0 +1,260 @@
+{
+ "counts": {
+  "A model n<=4": {
+   "add fixed [cross-scc]: ok": 1233440,
+   "add fixed [same-scc]: ok": 740400,
+   "add fixed [selfloop]: ok": 659285,
+   "add literal [cross-scc]: ok": 1233440,
+   "add literal [same-scc]: ok": 740400,
+   "add literal [selfloop]: ok": 659285,
+   "del fixed [cross-scc]: ok": 494440,
+   "del fixed [same-scc, split]: ok": 739000,
+   "del fixed [same-scc]: ok": 740400,
+   "del fixed [selfloop]: ok": 659285,
+   "del literal [cross-scc]: ok": 98888,
+   "del literal [same-scc]: ok": 148080,
+   "del literal [selfloop]: ok": 131857,
+   "del literal: stuck13 on split": 147800,
+   "del min [cross-scc]: ok": 584,
+   "del min [same-scc, split]: WRONG": 48,
+   "del min [same-scc, split]: ok": 680,
+   "del min [same-scc]: ok": 240,
+   "del min [selfloop]: ok": 785,
+   "del seednew [cross-scc]: ok": 584,
+   "del seednew [same-scc, split]: WRONG": 630,
+   "del seednew [same-scc, split]: ok": 98,
+   "del seednew [same-scc]: ok": 240,
+   "del seednew [selfloop]: ok": 785
+  },
+  "B model random": {
+   "add fixed fifo: ok": 11416,
+   "add fixed lifo: ok": 11416,
+   "add fixed max: ok": 11416,
+   "add fixed min: ok": 11416,
+   "add fixed rand7: ok": 11416,
+   "add literal fifo: ok": 11416,
+   "add literal lifo: ok": 11416,
+   "add literal max: ok": 11416,
+   "add literal min: ok": 11416,
+   "add literal rand7: ok": 11416,
+   "del fixed fifo: ok": 8584,
+   "del fixed lifo: ok": 8584,
+   "del fixed max: ok": 8584,
+   "del fixed min: ok": 8584,
+   "del fixed rand7: ok": 8584
+  },
+  "C released implementation": {
+   "batch dec: ok": 11865,
+   "batch inc fullrebuild=False: ok": 6573,
+   "batch inc fullrebuild=True: ok": 6568,
+   "exhaustive dec: ok": 526625,
+   "exhaustive inc: ok": 526625,
+   "random dec: ok": 42709,
+   "random inc: ok": 57291
+  }
+ },
+ "examples": {
+  "A model n<=4 / del min [same-scc, split]: WRONG": [
+   {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "n": 3,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     1
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "n": 3,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     1
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "n": 3,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     2
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "n": 3,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     2
+    ]
+   }
+  ],
+  "A model n<=4 / del seednew [same-scc, split]: WRONG": [
+   {
+    "edges": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "n": 2,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     1
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "n": 2,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     1,
+     0
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "n": 2,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     0,
+     1
+    ]
+   },
+   {
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "n": 2,
+    "strategy": "fifo",
+    "update": [
+     "del",
+     1,
+     0
+    ]
+   }
+  ]
+ },
+ "parameters": {
+  "max_n": 4,
+  "parts": "ABC",
+  "random_updates": 100000,
+  "seed": 1
+ }
+}
