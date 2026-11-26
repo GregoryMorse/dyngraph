@@ -1,0 +1,137 @@
+{
+ "pass1_edits": {
+  "irred:alg:reparent": {
+   "remaining_append": " M17 (2026-11-14, closure handoff batch 3): Algorithm 4 was split into two floats at the Phase-2/3 boundary because PDF page 15 clipped the deletion Phase 4; line numbering continues via algstore/algrestore and no pseudo-code line changed. Phases 3-4 are row irred:alg:reparent4."
+  },
+  "irred:alg:reparent4": {
+   "status": "verified",
+   "statement_review": "exact",
+   "proof_roots_add": [
+    "LNF.Irreducible.detach_exact",
+    "LNF.Irreducible.detach_run",
+    "LNF.Irreducible.p3_run_exact",
+    "LNF.Irreducible.prog_rec_exact",
+    "LNF.Irreducible.r5ins_adopt",
+    "LNF.Irreducible.CandSet",
+    "LNF.Irreducible.candset_covers",
+    "LNF.Irreducible.covdel",
+    "LNF.Irreducible.covdel_cases",
+    "LNF.Irreducible.phase1_covers",
+    "LNF.Irreducible.eviction_exact",
+    "LNF.Irreducible.del_records_exact_run",
+    "LNF.Irreducible.mem_phase1List",
+    "LNF.Irreducible.phase1List_nodup",
+    "LNF.Irreducible.phase1List_length_le",
+    "LNF.Irreducible.climbSteps_le_anc",
+    "LNF.Irreducible.climbSteps_le_depth",
+    "LNF.Irreducible.climbSteps_le_verts",
+    "LNF.Irreducible.climbSteps_le_edges",
+    "LNF.Irreducible.ncaWalks_le",
+    "LNF.Irreducible.phase1_walks_total",
+    "LNF.Irreducible.ancList_parent_lt",
+    "LNF.Irreducible.tree_insert_exact",
+    "LNF.Irreducible.tree_delete_exact",
+    "LNF.Irreducible.nontree_delete_exact",
+    "LNF.Irreducible.nt_stale_cone",
+    "LNF.Irreducible.del_evict_noop",
+    "LNF.Irreducible.unpropagate_forward_exact",
+    "LNF.Irreducible.candset_ins_covers",
+    "LNF.Irreducible.r4_program",
+    "LNF.Irreducible.p3_loop_exact",
+    "LNF.Irreducible.p3Rec_exact",
+    "LNF.Irreducible.del_records_exact",
+    "LNF.Irreducible.closeAt_exact",
+    "LNF.Irreducible.mem_groupPairs",
+    "LNF.Irreducible.pairStep_lift",
+    "LNF.Irreducible.p3Rec_lift",
+    "LNF.Irreducible.flhP_test",
+    "LNF.Irreducible.ins_phase4",
+    "LNF.Irreducible.sweepRun_eq",
+    "LNF.Irreducible.del_phase4",
+    "LNF.Irreducible.coneSweep_covers",
+    "LNF.Irreducible.coneSweep_done",
+    "LNF.Irreducible.del_phase4_records",
+    "LNF.Irreducible.del_evict_records",
+    "LNF.Irreducible.sweepNb_done",
+    "LNF.Irreducible.sweepNb_raw",
+    "LNF.Irreducible.sweepNb_rec"
+   ],
+   "remaining_append": "Continuation float of Algorithm 4 (Phases 3-4), split from irred:alg:reparent in M17 (layout only, pseudo-code unchanged); proved by the same roots as irred:alg:reparent and the Phase-3/4 program rows (p3_run_exact, prog_rec_exact, eviction_exact, ins_phase4, del_phase4, r5ins_adopt)."
+  },
+  "irred:inline:phase2_program": {
+   "remaining_append": " M17 (2026-11-14, closure handoff batch 3): Algorithm 4 was split into two floats at the Phase-2/3 boundary because PDF page 15 clipped the deletion Phase 4; line numbering continues via algstore/algrestore and no pseudo-code line changed. Phases 3-4 are row irred:alg:reparent4."
+  },
+  "irred:inline:python_refinement": {
+   "remaining_append": " M17 (2026-11-14, closure handoff batch 3): Algorithm 4 was split into two floats at the Phase-2/3 boundary because PDF page 15 clipped the deletion Phase 4; line numbering continues via algstore/algrestore and no pseudo-code line changed. Phases 3-4 are row irred:alg:reparent4."
+  },
+  "irred:prop:worst": {
+   "remaining_append": " M17 manuscript (2026-11-14): the proposition now states the positive convention R_max>=1 and the structural admissible value R_s=n(m+m')+1 (Lean Rs; inc_update_structural, dec_update_structural), and the Phase-1 sentence charges symptoms to records, O(n^2+n R_max) (matching phase1_walks_total)."
+  },
+  "irred:inline:zero_record_cost": {
+   "proof_roots_add": [
+    "LNF.Irreducible.inc_update_structural",
+    "LNF.Irreducible.dec_update_structural",
+    "LNF.Irreducible.rs_pos",
+    "LNF.Irreducible.paperBound_rs_le"
+   ],
+   "remaining_append": " M17 (2026-11-14): the R_max=0 / m=0 boundary is settled by the positive convention R_max>=1 with R_s=n(m+m')+1 (rs_pos), now stated in prop:worst; the Phase-1 term reads O(n^2+n R_max)."
+  }
+ },
+ "pass2_phase_ranges": {
+  "irred:inline:phase2_program": {
+   "remaining_append": " M17 range correction (2026-11-14): the inline range now covers exactly this phase of Algorithm 4 (the Phase-2 detach loop); the earlier range had drifted across the neighbouring phase. Pseudo-code text unchanged; the roots above prove it."
+  },
+  "irred:inline:phase3_program": {
+   "remaining_append": " M17 range correction (2026-11-14): the inline range now covers exactly this phase of Algorithm 4 (the Phase-3 re-collapse loop in the continuation float); the earlier range had drifted across the neighbouring phase. Pseudo-code text unchanged; the roots above prove it."
+  },
+  "irred:inline:phase4_program": {
+   "remaining_append": " M17 range correction (2026-11-14): the inline range now covers exactly this phase of Algorithm 4 (both Phase-4 sweeps through the end of the continuation float); the earlier range had drifted across the neighbouring phase. Pseudo-code text unchanged; the roots above prove it."
+  }
+ },
+ "pass3_paths_scope_layout": {
+  "red:alg:addedgelnf": {
+   "remaining_append": " M17 (2026-11-14): the last two caption sentences of Algorithm addedgelnf (caller restores the snapshotted jungle; the probe variant skips the commit) moved verbatim into the lead-in paragraph, because the float overran the page by 15pt; pseudo-code unchanged."
+  },
+  "red:inline:probe_commit": {
+   "remaining_append": " M17 (2026-11-14): the last two caption sentences of Algorithm addedgelnf (caller restores the snapshotted jungle; the probe variant skips the commit) moved verbatim into the lead-in paragraph, because the float overran the page by 15pt; pseudo-code unchanged."
+  },
+  "red:inline:python_refinement": {
+   "remaining_append": " M17 (2026-11-14): the last two caption sentences of Algorithm addedgelnf (caller restores the snapshotted jungle; the probe variant skips the commit) moved verbatim into the lead-in paragraph, because the float overran the page by 15pt; pseudo-code unchanged."
+  },
+  "red:inline:real_cfg_evidence": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:lem:reexec": {
+   "remaining_append": " M17 (2026-11-14): slash-joined routine names rewritten as a list ('the add_edge, add_edge_first and add_edge_after calls') to remove a 57pt overfull line; meaning unchanged."
+  },
+  "irred:inline:backend_window": {
+   "remaining_append": " M17 (2026-11-14): slash-joined routine names rewritten as a list ('the add_edge, add_edge_first and add_edge_after calls') to remove a 57pt overfull line; meaning unchanged."
+  },
+  "irred:inline:dfs_d5": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:inline:records_stage_induction": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:inline:fallback_program_binding": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:inline:oracle_refinement": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:inline:cost_family_evidence": {
+   "remaining_append": " M17 (2026-11-14): artifact paths in the text corrected from the former lnf_audit/ to lnf/audit/ (live location); no mathematical change."
+  },
+  "irred:inline:replay_evidence": {
+   "remaining_append": " M17 (2026-11-14): Section 8 now states that every replay and timing exercises the artifact's Python implementation (earlier repair tail, Appendix app:drivers), as historical measurements, not of the restructured listings proved in Lean; the lnf_audit/ paths are corrected to lnf/audit/. Counts and transcripts unchanged."
+  },
+  "irred:inline:real_random_evidence": {
+   "remaining_append": " M17 (2026-11-14): Section 8 now states that every replay and timing exercises the artifact's Python implementation (earlier repair tail, Appendix app:drivers), as historical measurements, not of the restructured listings proved in Lean; the lnf_audit/ paths are corrected to lnf/audit/. Counts and transcripts unchanged."
+  }
+ },
+ "pass4_probe_range": {
+  "red:inline:probe_commit": {
+   "remaining_append": " M17 range: now starts at the lead-in paragraph of Algorithm addedgelnf, which carries the moved probe/commit sentences."
+  }
+ }
+}

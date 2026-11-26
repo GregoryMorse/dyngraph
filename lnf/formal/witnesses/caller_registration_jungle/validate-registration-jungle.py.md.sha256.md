@@ -1,0 +1,1 @@
+d80f84a0fa6e800630c9b5e0eb6713c235b1e1cfd869877bccca58d485cab1da  validate-registration-jungle.py.md

@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-22
+
+Goal active/incomplete; R01 turn262; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: sourceUfSweep_disjointSetRows derives the exact initial forest content domain from actual pred.keys()/DisjointSet initialization: a key is absent iff it is absent from the actual input list; every stored value is an item reference with value equal to its key, parent equal to itself and rank zero. Induction allows repeated keys and preserves earlier item reads through actual allocations and native dictionary writes.
+
+Exact domain: Only actual SourceUfSweepDsuCallRun, no storage/registry assumption needed for this content theorem. Generic loop invariant starts with an actual typed forest, receiver field and previously valid entries, all derived from actual constructor initialization at the public boundary. No desired AFTER/frame/content/domain equality or SourceOuterMemory premise. Domain is actual call-state predecessor iteration list, not assumed semantic vertex universe; iteration order/completeness and chronological prefix equality remain separate.
+
+Acceptance met for exact DSU initial content domain and item fields; chronological prefix composition and sweep loop remain open. Caller receiver/history binding and other rejection paths remain open; recursive binding pending resource failure. Lean4.35.0-rc3 passed: one new module, all logs/SHA and exact cache counts retained. One Lean root registered; recursive source-binding validation pending the preserved 256 MiB failure, for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary 26a69ce16f62 verified 1517 sources/10009 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial. Next sourceUfSweep_seedDsuPrefix: derive actual predecessor dictionary equality through both constant comprehensions and zero overrides using fresh-address/native-write frames; compose seed and DSU call to identify SAME original predecessor keys and preserve both seeded rows through constructor. Then bind sweep loop/results/rebuild counters, initializer ownership and fixed-vertex histories, scratch/DSU layout and other rejection paths. Jungle/clock/current semantic-node correspondence open. Recursive binding pending preserved256MiB failure; finite DSU rows leaf does not discharge it. D1/D2, accepted repair/caller, totality, physical/cost and both papers incomplete; correction prepared/unapplied, general_restoration_proved=false.

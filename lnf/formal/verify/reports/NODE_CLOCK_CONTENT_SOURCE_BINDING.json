@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 56,
+  "checked_previous_caller_body_binding_sha256": "fdd6f162ec3187840a8d9fa9425db0b7957ff5d95f5d70e44c80507114e46139",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c"
+  },
+  "whole_DFS_node_templates": {
+    "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+    "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+  },
+  "whole_DFS_node_ast_sha256": {
+    "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+    "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+  },
+  "lean_module_sha256": {
+    "SourceNodeClockPayloadPrimitives": "529f1d56d02ade1d3dafaba6527987498a88a1c4da3eace22a6aba797fb6f92d",
+    "SourceTreeNodeClockPayloadFrames": "f764f80347d353161a5633625f2188d33728647624700cccb443713f9aaea307",
+    "SourceNodeClockAddData": "f6a2e2cc0ebd15646d17aff59bebb7a5f08fb245888f298681dd02df85052fc2",
+    "SourceNodeClockRemovePostData": "0486625b309be206d5623b5e47eecfd9858a848e60f1fb17958e258e9dcdc1c7",
+    "SourceNodeClockTailInverse": "b8df352cb7da5a0c323162aefb49e4e96eba3e90f1e27d452337d1bd3fbe4ddc"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.nodeClock_slotData",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_role",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_allocate",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_write",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_store",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_delete",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_append",
+    "LNF.Reducible.DfsD3.nodeTree_clockFrame_remove",
+    "LNF.Reducible.DfsD3.nodeClock_intervalData_frame",
+    "LNF.Reducible.DfsD3.sourceTreeAddNode_clockPayloadFrame",
+    "LNF.Reducible.DfsD3.sourceVirtualTreeAddEdge_clockPayloadFrame",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_clockPayloadFrame",
+    "LNF.Reducible.DfsD3.sourceVirtualTreeRemoveEdge_clockPayloadFrame",
+    "LNF.Reducible.DfsD3.nodeClock_freshStore_data",
+    "LNF.Reducible.DfsD3.nodeClock_store_otherDictionary",
+    "LNF.Reducible.DfsD3.sourceAddNodeDfs_clockData",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeRangeLoop_finished",
+    "LNF.Reducible.DfsD3.nodeClock_removeRootPost_data",
+    "LNF.Reducible.DfsD3.nodeClock_lastRange_data",
+    "LNF.Reducible.DfsD3.nodeClock_pairOrder_erase",
+    "LNF.Reducible.DfsD3.nodeClock_reverseTail_cancel",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_lastClockData",
+    "LNF.Reducible.DfsD3.sourceAddRemoveFreshNodeDfs_clockData",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_freshDfsClockData"
+  ],
+  "finite_necessary_dependency": "Original caller recovery after fresh registration requires interval/reverse content/key-order inverse in addition to Tree/LNF/graph keys. Actual full DFS methods, root-end and range semantics are necessary for that exact clause. Existing storage/region primitives reused; no runtime layer.",
+  "add_contents": "Actual Tree node/virtual edge methods derive all old non-Tree object/owner protection. Actual current root end determines new [end,end+1] row allocation/store; chained reverse writes overwrite root end with node, append end+1; repeated augmented root/current row reads derive root end+=2 and final RHS-before-LHS reverse[end+2]=root. Exact full interval data/key order and reverse dictionary/key order derived from ordinary BEFORE data/absence, not supplied after clocks.",
+  "remove_contents": "For the last fresh appended node, actual current node/root end reads derive range index=end+2 and limit=end+3. Actual run cannot be done initially; exactly one source step and termination are derived. Ordinary rootPre\u2260end+2 rules out preorder; actual postorder current reads derive root post-=2 and reverse[index-2]=reverse[index]. Current root data independently derives BOTH final reverse delete keys end+1/end+2, then interval-node delete. Original full logical interval data/key order and reverse dictionary contents/key order recover.",
+  "paired_binding": "sourceAddRemoveFreshNodeDfs_clockData composes consecutive SAME full default DFS methods; middle clock data/order come from actual add theorem. sourceJointCallerConstructor_freshDfsClockData derives method-entry metadata from origin live plus actual constructor/supported history, without current owner interface. No middle/after contents/frame/range/branch/guard/owner/interface/history/unchanged-state/correct oracle/idempotence certificate.",
+  "before_domain": "Ordinary original interval data lacks node; interval key order lacks node; root row is [low,end]; original reverse[end]=root and end+1/end+2 entries/key orders absent; low\u2260end+2. Plain integer logical keys, finite successful normal runs/default use_depth/check_validity False. These facts have not yet been derived for every legal reachable root1/NoNil/Jungle/clock/caller domain. Normal remove guards remain in its actual source run; arbitrary successful-run existence is not inferred.",
+  "boundary": "This is CONSECUTIVE full DFS node-method clock inverse, not intervening caller capture/restore/graph/LNF registration/cleanup composition or two-fresh-node longer range inverse. Interval logical contents/order do not imply old row identities after copy restore, bitwise/whole heap/detached-alias/native set-order equality. Fresh private/row/set allocations may remain. Actual general range steps stay in frozen source semantics; only last-fresh one-step inverse is closed here.",
+  "actual_complete_default_DFS_add_clock_contents_and_order_proved": true,
+  "actual_last_fresh_remove_range_postorder_and_current_end_deletes_derived": true,
+  "consecutive_actual_full_DFS_node_clock_content_order_inverse_proved": true,
+  "constructor_history_derives_method_entry_metadata": true,
+  "middle_or_after_clock_frame_range_branch_or_state_assumed": false,
+  "whole_single_caller_body_clock_inverse_closed": false,
+  "two_fresh_nodes_shifted_range_and_clock_inverse_closed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "NODE_CLOCK_CONTENT_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial, advance only entire proof/review. Both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual intervening caller capture/restore/current fresh row and graph/LNF registration/cleanup clock payload transport; complete SINGLE BODY original clock inverse. Then actual two-fresh-node longer range/preorder-postorder/current-end/order composition and outer CURRENT [a,b] guards/repeated/two-node/paired graph/LNF/key/order/root1/reachable/NoNil/Jungle/clock domain; accepted deletion dispatcher. All other caller/optional-depth/bitwise/alias/native set-order/UF/native/physical/error/existence/termination/math acceptance/D1/D2/configuration/repair/cost/refutation/correction clauses retained."
+}

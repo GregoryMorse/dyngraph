@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_complete_outer_binding_sha256": "13b91cb36a0f88b17804dfbaa463552e9ae213e1a55301e0843668189d225f21",
+  "complete_insertion_ast_sha256": "04c772bbb3e4dc5da7cfa409bf466555e8e5bb1bbac5f36d3cd796f4e07b3ec6",
+  "complete_deletion_ast_sha256": "89c64204e0423bf67aaf382d7112d80bb3bdf9957fa3d5521818efe1113c8a48",
+  "source_anchors": {
+    "insertion_guard": {
+      "lines": [
+        110,
+        110
+      ],
+      "ast_sha256": "242f8dae598f3ec9e30e179febd4d4809a04d32d35382ee445cd95d03c5967cc"
+    },
+    "literal_stack": {
+      "lines": [
+        81,
+        81
+      ],
+      "ast_sha256": "a24277c2d78b5599f25df1a8bd9252d6d918aed2f2a510bc1f51a18370b4c038"
+    },
+    "literal_while": {
+      "lines": [
+        82,
+        82
+      ],
+      "ast_sha256": "6763a30f72799136dca906d027fad222a9ba4a1a829af5dfa012465154b0f84b"
+    },
+    "literal_f_header": {
+      "lines": [
+        83,
+        83
+      ],
+      "ast_sha256": "3a411293775f177b437bf154a2f36c755f2d46675121db680d22539661da1b30"
+    },
+    "literal_u_header": {
+      "lines": [
+        84,
+        84
+      ],
+      "ast_sha256": "dea7aa13204ce638e4deca69798cb0bd384f8ffca91b6e618f9aa8c57bd2b286"
+    },
+    "pending_branch": {
+      "lines": [
+        85,
+        94
+      ],
+      "ast_sha256": "e6465f4c9af3dfa99ead5f0481c5062b8aa2788704ce175dcb5f5cedf2bd449f"
+    },
+    "graph_root_snapshot_rhs": {
+      "lines": [
+        92,
+        92
+      ],
+      "ast_sha256": "6acb9ad4a57fc84d4ee27a06a22d675fa6ffe27a9c11a52c295467300880ed59"
+    },
+    "finish_pop_continue": {
+      "lines": [
+        95,
+        99
+      ],
+      "ast_sha256": "9788270e31297559811fb61d18f65c0545bee02d637c3e0f16b2089bf96f0ce2"
+    },
+    "old_index_select": {
+      "lines": [
+        100,
+        100
+      ],
+      "ast_sha256": "8525e1b745512831a5161fd4cc8700152f12dff9be2a62721687db2c1609d56c"
+    },
+    "same_frame_increment": {
+      "lines": [
+        100,
+        100
+      ],
+      "ast_sha256": "cdcb898eb331c9b385cca12ff1bce9277f6795d584f49a3c6c17783e89b705d1"
+    },
+    "both_candidate_modes": {
+      "lines": [
+        101,
+        109
+      ],
+      "ast_sha256": "6890b9527c52747277df0c64de5697908d022227a8ab981670e1c585a295239d"
+    },
+    "deletion_fresh_visited": {
+      "lines": [
+        119,
+        119
+      ],
+      "ast_sha256": "bcf8e9bee413f9cdd4e8672929f80883ed1d08bb33f1a831818a94cde9a71cdd"
+    },
+    "deletion_return_guard": {
+      "lines": [
+        215,
+        215
+      ],
+      "ast_sha256": "419196c93bfd522ce78ed85f8bbe39d7d4a0a2db04693b0286cb3d4c208cda95"
+    }
+  },
+  "lean_module_sha256": {
+    "SourceDfsEntryObservations": "a1266534c44b9b9b79dd5cfa5b17af4083f7672458d6b9e46f2a63ae7d1a44f9",
+    "SourceDfsLiteralBody": "b227a4d2556f6b5292e8a2bc0be64a5be82c769209954522f23d8b36bf5e2f8d",
+    "SourceDfsLiteralCall": "32a018134e60b7f8fe31c1eac76985754736ef8458df3cfb4842c5642ee66ab5",
+    "SourceDfsLiteralDeletionFrame": "05855fff65ff6e3903600c3fbd841c9234dedfa6d276457fd8825416aac275e2"
+  },
+  "pure_observations": "sourcePendingEntry_pureObservations CONSTRUCTS while=true, same header environment and children initialized=false-test on the produced heap using actual visited/time/mode/clear/fresh-copy/children writes. Header identity comes from actual retained f/u values and unchanged stack top, not an after-header certificate. The graphSafe before condition is DERIVED from actual preceding phase Reach and its prefix/protected alternative.",
+  "literal_body": "SourceLiteralTailRun has exactly finish/pop/continue, skip, Tree-push and graph-reparent/max/push effects, and NO extra while/header/pending observations. SourceLiteralBodyStep includes original header/pending direction and sequences pending entry then literal tail in one iteration. sourceLiteralBodyRun_phases inducts actual literal bodies; extra phase observations are DERIVED after writes. Computed Tree indices come from same raw remove/add/clear arguments, not chosen correct future Trees.",
+  "root_exhaustiveness": "SourceLiteralRootPrefix retains actual graph entry, live mutable clear and false root comparison and overapproximates every possible remaining root-comprehension continuation/output. sourceLiteralRootPrefix_impossible derives node!=root from before parent/root invariant and actual helper result, frames actual root attribute through clear and contradicts the actual comparison. This branch is included in literal body coverage and excluded by proof BEFORE any unmodeled comprehension result. No broader reverse/root enumeration, physical count or cost is asserted.",
+  "literal_call": "SourceLiteralHybridCallRun includes literal stack initializer, arbitrary finite literal body Reach and actual final while=false. Current final memory/empty stack and actual Tree.pred[y] field/dictionary-chain read are outputs. Actual outer startup and OLD Jungle derive active final Tree.pred[y]=x and old parent!=x. SourceInsertionLiteralRun retains both original top-level guard branches with actual fresh visited/definitions/startup/call. Non-adoption is the actual final Tree.pred[y]!=x observation; it is NOT unchanged Jungle/heap/parents supplied as a premise.",
+  "all_fields": "sourceInsertionLiteral_nonAdopting_frame derives that non-adopting completed literal execution takes the early-return branch, since actual active execution adopts. Fresh allocation frames EVERY pre-existing heap object without role/separation inputs. ExistingObjectFrame preserves complete object contents and ordered dictionaries/arrays, all attributes, key absence/domain and aliasing. allFields specializes every one of seven Tree attributes and every old container read, including all interval cells and reverse mapping; the new private visited object is not an existing backend object.",
+  "deletion": "SourceDeletionLiteralRun retains actual fresh visited and three inert definitions, actual != guard and an ARBITRARY mutating-suffix relation. Current old parent/label reads derive guard true for non-tree input, so every continuation is excluded. Fresh-allocation object frames preserve every old field/key/list/alias as in insertion. No desirable suffix or after-state certificate is assumed.",
+  "normal_domain": "Ordinary native integer labels, typed current graph/Tree/clock views and normal source operation semantics. Before SourceOuterMemory contains logical ownership/current field invariants, not a desired after configuration. Normal optional Tree level-write/read-only-validation footprints are retained. No total exception/termination, physical callback/read-count/event/ABI/allocator/GC/GIL/compiler or cost equality is newly proved.",
+  "residual_scope": "NEXT whole D3 domain/statement review and smallest necessary current BEFORE ownership/constructor/restore-history bridge: connect SourceOuterMemory to actual maintained constructor/update/caller objects without an ownership or current-history certificate, or document and prove the exact already-authorized ordinary representation interface for the entire paper scope. Do not silently narrow to a chosen normal trace. The literal body/top-level classification and every-field frames are now derived within the explicit normal current-representation domain; whole D3 status remains partial until this remaining domain/scope is discharged and reviewed. Then concrete snapshot/restore binding, D1/D2 and repair/caller. Preserve broader reverse/root, full configuration, total exception/termination and physical/cost gaps; all prior proofs/counterexamples/corrections/retractions/original checkers/resource guards unchanged. Both papers incomplete; Goal active, reducible first; statuses may advance on complete reviewed scopes."
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "insertion": {
+    "function": "do_inc_add_edge_dfs",
+    "parameters": [
+      "succ",
+      "dfs_tree",
+      "dfs_int",
+      "dfs_revint",
+      "x",
+      "y"
+    ],
+    "function_lines": [
+      59,
+      116
+    ],
+    "guard_line": 110,
+    "guard_ast": "Compare(left=Subscript(value=Subscript(value=Name(id='dfs_int', ctx=Load()), slice=Name(id='x', ctx=Load()), ctx=Load()), slice=Constant(value=1), ctx=Load()), ops=[Gt()], comparators=[Subscript(value=Subscript(value=Name(id='dfs_int', ctx=Load()), slice=Name(id='y', ctx=Load()), ctx=Load()), slice=Constant(value=0), ctx=Load())])",
+    "full_function_ast_sha256": "04c772bbb3e4dc5da7cfa409bf466555e8e5bb1bbac5f36d3cd796f4e07b3ec6",
+    "prefix_statement_ast_sha256": [
+      "bcf8e9bee413f9cdd4e8672929f80883ed1d08bb33f1a831818a94cde9a71cdd",
+      "adc280c51114d54690e1ee22fea507d5cbb60c02c9229404f1ab9a50c2c848bb",
+      "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+      "242f8dae598f3ec9e30e179febd4d4809a04d32d35382ee445cd95d03c5967cc"
+    ],
+    "deferred_local_bodies": [
+      {
+        "name": "insHybridDFSRecursive",
+        "ast_sha256": "adc280c51114d54690e1ee22fea507d5cbb60c02c9229404f1ab9a50c2c848bb"
+      },
+      {
+        "name": "insHybridDFS",
+        "ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510"
+      }
+    ],
+    "excluded_mutating_suffix_ast_sha256": [
+      "c3e378fff3a5064aaec8ee723b7231f48eef57e9bf01d4ac6df271ef752a43ac",
+      "97247940ddadec7a2c01c3d397166621625c0b3c266bb26d106c9f7f1e35ed14",
+      "e441af4779232a5da5ae0d462f58ce76def629a3c3a357da82ddf50004f109c5",
+      "71664891ae794d26330c0aa22f3c7ba6ac02b1d6d50058373c1031d2e0ebeed3",
+      "541845dd9e1edeff209e72ec1a23836a0c244895fca59b73fdb507b8a50c5ddf",
+      "71cacc175db20f824d6813e631cf10f9fcdd80fb9bd7b7c654d24159f84e2ee8"
+    ],
+    "lean_program": "{ prelude := [.emptySet \"visited\", .defineFunction \"insHybridDFSRecursive\", .defineFunction \"insHybridDFS\"]\n    returnGuard := { comparison := .greater, left := (.subscript (.subscript (.variable \"dfs_int\") (.variable \"x\")) (.integer 1)), right := (.subscript (.subscript (.variable \"dfs_int\") (.variable \"y\")) (.integer 0)) }\n    suffixSourceName := \"do_inc_add_edge_dfs\" }"
+  },
+  "deletion": {
+    "function": "do_dec_remove_edge_dfs",
+    "parameters": [
+      "succ",
+      "pred",
+      "dfs_tree",
+      "dfs_int",
+      "dfs_revint",
+      "x",
+      "y"
+    ],
+    "function_lines": [
+      118,
+      222
+    ],
+    "guard_line": 215,
+    "guard_ast": "Compare(left=Subscript(value=Attribute(value=Name(id='dfs_tree', ctx=Load()), attr='pred', ctx=Load()), slice=Name(id='y', ctx=Load()), ctx=Load()), ops=[NotEq()], comparators=[Name(id='x', ctx=Load())])",
+    "full_function_ast_sha256": "89c64204e0423bf67aaf382d7112d80bb3bdf9957fa3d5521818efe1113c8a48",
+    "prefix_statement_ast_sha256": [
+      "bcf8e9bee413f9cdd4e8672929f80883ed1d08bb33f1a831818a94cde9a71cdd",
+      "bcdc92eb8d45715163a5736dd03769e2b248242fa1e948d7169fe4a587c39cc3",
+      "c4172719377f9825273eb21eda877e7515324f0b26d9ffef35608b926c661b02",
+      "6d6d6a4a63c522b04b24e00ebfb2563b492a0d78dbefbda49394fd4ec5cb73d6",
+      "419196c93bfd522ce78ed85f8bbe39d7d4a0a2db04693b0286cb3d4c208cda95"
+    ],
+    "deferred_local_bodies": [
+      {
+        "name": "delHybridDFSRecursive",
+        "ast_sha256": "bcdc92eb8d45715163a5736dd03769e2b248242fa1e948d7169fe4a587c39cc3"
+      },
+      {
+        "name": "delHybridDFS",
+        "ast_sha256": "c4172719377f9825273eb21eda877e7515324f0b26d9ffef35608b926c661b02"
+      },
+      {
+        "name": "locateNextTrigger",
+        "ast_sha256": "6d6d6a4a63c522b04b24e00ebfb2563b492a0d78dbefbda49394fd4ec5cb73d6"
+      }
+    ],
+    "excluded_mutating_suffix_ast_sha256": [
+      "e40d17e470da0c7db0b62d361bdd4fd62474244d80b03754ff8201c8785de89c",
+      "2f0484cee4e6c024f5dd0854215936c432c2e7b287c1db550ff46ed57222f2ac",
+      "c1c02d10f203d98a43ba1074276422f3e0c0f0fa700ca30b0c32295d52cc3bb3",
+      "e3a6422a095ebcc6c2e44a94bd1b98a18d9b3949f104b098cab1224816c69b20",
+      "541845dd9e1edeff209e72ec1a23836a0c244895fca59b73fdb507b8a50c5ddf",
+      "e31ddec0ba4eac09f58994f391f24ec4d1452194a11f6f7d239c5b41cee4b0ee",
+      "8364d6c12fc334e2a4c471d9da5353ca40dd163dbec34dcf6a3f95c3ad713f5d"
+    ],
+    "lean_program": "{ prelude := [.emptySet \"visited\", .defineFunction \"delHybridDFSRecursive\", .defineFunction \"delHybridDFS\", .defineFunction \"locateNextTrigger\"]\n    returnGuard := { comparison := .unequal, left := (.subscript (.attribute (.variable \"dfs_tree\") \"pred\") (.variable \"y\")), right := (.variable \"x\") }\n    suffixSourceName := \"do_dec_remove_edge_dfs\" }"
+  },
+  "forward_cross_classifier_ast_sha256": "3c96990d7c371fb1b0e3fc7f126a632d4205f57ef3e712fbe666e90123e84754",
+  "forward_cross_guard": "{ comparison := .less, left := (.subscript (.subscript (.variable \"dfs_int\") (.variable \"x\")) (.integer 1)), right := (.subscript (.subscript (.variable \"dfs_int\") (.variable \"y\")) (.integer 0)) }",
+  "tree_fields": [
+    "check_validity",
+    "level",
+    "pred",
+    "root_succ",
+    "succ",
+    "use_depth",
+    "virtual_root"
+  ],
+  "tree_class_ast_sha256": "02e042a330ef924b370788c413efdc9c608dc2107da089c63a637ce341b59b28",
+  "generated_lean_sha256": "79a1d4e61c6c9c4584da86282bffbf5a733b74b89857711ce4128785dcf778bd",
+  "semantic_scope": "Ordinary sequential graph.Tree, builtin integer-key dictionaries/lists and builtin set; private fresh local allocations; no local body invoked before the guard; false guards enter an unproved mutating suffix."
+}

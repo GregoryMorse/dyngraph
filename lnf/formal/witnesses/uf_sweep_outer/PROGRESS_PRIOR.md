@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-22
+
+Goal active/incomplete; R01 turn265; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: sourceUfSweep_headerRunMemory proves actual UF header private closure and body freshness through scratch allocations, back-edge/find comprehension, SELF removal/type write, REDUCIBLE type write and general nested work loop. Includes exact extra not-in-worklist guard and ValueError escape. sourceUfSweep_seedHeaderMemory composes SAME actual prefix to derive original-state lp/types freshness and retain original objects/owners on both verdict paths.
+
+Exact domain: General header root uses only BEFORE private memory and lp/types original-state freshness; composed prefix/header root derives them from ordinary BEFORE StorageLive and actual chronological runs. Actual native reads, membership/length guards, find, writes and loop transitions; no desired AFTER/frame/content/domain/ownership or SourceOuterMemory premise. False denotes source ValueError escape, not boolean return. Exact UF enqueue guard modeled separately; no offline-loop identity assumption.
+
+Acceptance met for actual UF header/work-loop private closure and prefix composition; outer writes/traversal and results remain open. Caller receiver/history binding and other rejection paths remain open; recursive binding pending resource failure. Lean4.35.0-rc3 passed: one new module, all logs/SHA and exact cache counts retained. Two Lean roots registered; recursive source-binding validation pending the preserved 256 MiB failure, for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary 7406da503ac1 verified 1520 sources/10012 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial. Next sourceUfSweep_outerRunMemory: bind actual loopParent[z]=w followed by ordered union for each loopBody element, actual reverse-index traversal and skip guard; induct SAME UF outer run using prefix-derived parent/types/lp freshness and header closure, both normal and ValueError paths. Then sweep return tuple/result field writes/rebuild counters, chronological initializer/fixed-vertex caller histories and other rejection paths. Jungle/clock/current semantic-node correspondence and semantic loop correctness open. Recursive binding pending preserved256MiB failure; finite leaf cannot discharge it. D1/D2, accepted repair/caller, totality, physical/cost and both papers incomplete; correction prepared/unapplied, general_restoration_proved=false.

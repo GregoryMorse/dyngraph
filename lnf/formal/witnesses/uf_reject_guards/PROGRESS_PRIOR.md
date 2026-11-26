@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-17
+
+Goal active/incomplete; R01 turn240; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: One complete helper root now derives the three restored self DFS references, original loop parent/type/count dictionaries or array and scheduler values/references, all six DFS observations, original forest dictionary and lp reference, and every original forest item parent/rank at the FINAL helper state after actual rejection graph cleanup. Forest/link and loop suffix preservation is composed; tuple/child/lp/forest receivers and child/interval row selections/key coverage are derived.
+
+Exact domain: Prepared unapplied correction; fixed-vertex scope with empty newly_added loop, finite normal native runs and independent recorded cleanup booleans. Ordinary original maintained graph/DFS storage, loop/self roles and exclusions, lp attributes/role71 distinct from self, forest role72, native payload/item typing and complete original forest keys. Actual capture, registration, paired graph add, incremental DFS, dry call, cleanup and complete helper run. No supplied row selection/key coverage, desired AFTER reads/storage/contents, unchanged dry state, or SourceOuterMemory. Normal helper restoration is proved; concrete reject dispatch/guards and execution totality are not.
+
+Acceptance met for complete normal helper restoration after actual cleanup, including forest/link and loop suffixes; concrete rejection branch and whole claims remain open. Lean4.35.0-rc3 passed: one changed module, all logs/SHA and exact cache counts retained. One root/versioned binding registered for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary 3199997470db verified 1490 sources/9962 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial. Next sourceUfReject_fixedVertex_guardBinding: derive newly_added=[] and recorded had_succ/had_pred from the actual preamble under original fixed-vertex endpoint membership, and connect literal reject cleanup/helper/counter/return order without assuming restored graph values. Reuse sourceUfDryReject_restoreHelper_observations for the helper. Original forest key coverage must be bound to legal history; chronological DSU role71/entry and Jungle/graph/read/self/operand/semantic-node layout remain open. Full rejection/fallback/rebuild branches, graph-value rollback, counter/return/raise, D1/D2, repair/caller, totality, physical/cost and both papers remain open. Witness/prior proofs retained; correction prepared/unapplied.

@@ -1,0 +1,1 @@
+b94872547047819c4eb9acea2d99665f792f6abaad4eb49fd8e931bb36674a20  lnf-registration-snapshot-history-2.log.md

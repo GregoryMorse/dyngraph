@@ -1,0 +1,22 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceCallerRetainedD3JungleGuards",
+    "LNF.Reducible.SourceCallerSeededRetainedD3Jungle"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-retained-jungle-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 700
+    },
+    {
+      "log": "lnf-seeded-retained-jungle-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 701
+    }
+  ],
+  "notes": "Both changed targets passed under Lean4.35.0-rc3: 1/700 and 1/701 compiled/cache. First target initial missing DecidableEq declaration diagnostic retained/fixed; second passed first attempt. No unchanged rechecking or full audit. Finite predecessor module/source hash binding only; recursive ancestor gate pending preserved256MiB failure. No source/checker/resource or whole-scope status change.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

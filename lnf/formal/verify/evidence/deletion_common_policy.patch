@@ -1,0 +1,24 @@
+diff --git a/lnf/lnf_red.py b/lnf/lnf_red.py
+--- a/lnf/lnf_red.py
++++ b/lnf/lnf_red.py
+@@ -203,7 +203,7 @@
+   #general virtual-root semantics x can head a loop whose body-sustaining edge is
+   #being removed, e.g. deleting (4,6) from 1[isolated], 10->4, 6->4, 4->6)
+   if loopheaders[x] == 0 and (looptypes[x] == NONHEADER or looptypes[x] == SELF): return
+-  if dfs.do_isBackCrossEdge(dfs_int, x, y):
++  if moved is None and dfs.do_isBackCrossEdge(dfs_int, x, y):
+     head = loopheaders[y]
+     while head != 0 and not dfs.do_isAncestor(dfs_int, head, x):
+       head = loopheaders[head]
+diff --git a/lnf_paper/reducibleloopnestingforest.tex b/lnf_paper/reducibleloopnestingforest.tex
+--- a/lnf_paper/reducibleloopnestingforest.tex
++++ b/lnf_paper/reducibleloopnestingforest.tex
+@@ -970,7 +970,7 @@
+   \Return \Comment{$x$ neither belongs to nor heads a loop; under virtual-root generality $x$ can head a loop whose body-sustaining edge is being removed, so heading alone must not short-circuit}
+ \EndIf
+ 
+-\If{\Fn{isBackCrossEdge}(x,y)}
++\If{$\Id{moved} = \Const{NONE}$ \textbf{and} \Fn{isBackCrossEdge}(x,y)}
+   \State $h \gets \Id{loopHeaders}[y]$
+   \While{$h \neq \Const{NONE} \land \neg \Fn{isAncestor}(h, x)$}
+     $h \gets \Id{loopHeaders}[h]$

@@ -1,0 +1,53 @@
+{
+ "schema": "lnf_module_plan_manual_v1",
+ "notes": {
+  "LNF.Irreducible.ConfigurationBridge": "toNJungle's structure body names the private shiftedPre/shiftedPost; a public body that mentions private helpers cannot be exposed (renaming the helpers would change names), so it is @[no_expose].",
+  "LNF.Reducible.QueryBodyWitness": "repeatedQueryBodyRows's body names private witness helpers; @[no_expose] for the same reason.",
+  "LNF.RepairStageReview": "proofs unfold core List.mergeSort with simp; core does not expose its body to modules, so this file reads it privately with `import all Init.Data.List.Sort.Basic` (not re-exported).",
+  "LNF.DeletionReleaseReview": "same as LNF.RepairStageReview.",
+  "LNF.AuditPart01": "executed axiom-audit script (only `#print axioms` lines, no declarations): plain import of the aliases, no section.",
+  "LNF.AuditPart02": "same as LNF.AuditPart01.",
+  "LNF.Audit": "convenience wrapper importing both audit parts (excluded from the checker's compile order, as before): plain imports, no section."
+ },
+ "modules": {
+  "LNF.Irreducible.ConfigurationBridge": {
+   "attrs": {
+    "43": [
+     "no_expose"
+    ]
+   },
+   "names": {
+    "43": "LNF.Irreducible.toNJungle"
+   }
+  },
+  "LNF.Reducible.QueryBodyWitness": {
+   "attrs": {
+    "25": [
+     "no_expose"
+    ]
+   },
+   "names": {
+    "25": "LNF.Reducible.repeatedQueryBodyRows"
+   }
+  },
+  "LNF.RepairStageReview": {
+   "extra_imports": [
+    "import all Init.Data.List.Sort.Basic"
+   ]
+  },
+  "LNF.DeletionReleaseReview": {
+   "extra_imports": [
+    "import all Init.Data.List.Sort.Basic"
+   ]
+  },
+  "LNF.AuditPart01": {
+   "section": "none"
+  },
+  "LNF.AuditPart02": {
+   "section": "none"
+  },
+  "LNF.Audit": {
+   "section": "none"
+  }
+ }
+}

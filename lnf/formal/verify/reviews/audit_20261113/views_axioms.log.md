@@ -1,0 +1,6 @@
+'LNF.Irreducible.SglCtx.sgl_conversion_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.steen_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.steen_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.steen_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.reduced_havlak_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.refined_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]

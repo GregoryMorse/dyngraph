@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "complete_hybrid_ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+  "complete_template": "\ndef insHybridDFS(u, t, ts):\n  stack = [{\"u\": u, \"children\": None, \"idx\": 0, \"in_graph_search\": False}]\n  while len(stack) != 0:\n    f = stack[-1]\n    u = f[\"u\"]\n    if f[\"children\"] is None:\n      visited.add(u)\n      if dfs_int[u][0] >= dfs_int[t][0]:\n        dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1\n      f[\"in_graph_search\"] = dfs_tree.isAncestor(u, t)\n      if f[\"in_graph_search\"]:\n        for x in dfs_tree.succ[u]: dfs_tree.remove_edge(u, x)\n        f[\"children\"] = list(succ[u]) if u != dfs_tree.virtual_root else [dfs_revint[w] for w in dfs_revint if w == dfs_int[dfs_revint[w]][0]]\n      else:\n        f[\"children\"] = list(dfs_tree.succ[u])\n    if f[\"idx\"] >= len(f[\"children\"]):\n      if dfs_int[u][1] <= ci[1]:\n        dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1\n      stack.pop()\n      continue\n    v = f[\"children\"][f[\"idx\"]]; f[\"idx\"] += 1\n    if f[\"in_graph_search\"]:\n      if range_overlap(dfs_int[v], ci) and not range_subsetof(ci, dfs_int[v]) and not v in visited:\n        dfs_tree.remove_edge(dfs_tree.pred[v], v)\n        dfs_tree.add_edge(u, v)\n        ci[1] = max(ci[1], dfs_int[v][1])\n        stack.append({\"u\": v, \"children\": None, \"idx\": 0, \"in_graph_search\": False})\n    else:\n      if range_overlap(dfs_int[v], ci) and not v in visited:\n        stack.append({\"u\": v, \"children\": None, \"idx\": 0, \"in_graph_search\": False})\n",
+  "lines": [
+    80,
+    109
+  ],
+  "prefix_rules": {
+    "initialize": {
+      "line": 81,
+      "effect": "one fresh pending frame u/None/0/False and the already-created empty visited set"
+    },
+    "enter_tree": {
+      "line": 85,
+      "effect": "mark visited; conditional entry/reverse timestamp and increment; actual false ancestor guard; copy current Tree children; graph=False"
+    },
+    "finish": {
+      "line": 95,
+      "effect": "idx>=len; conditional exit/reverse timestamp and increment; pop then continue"
+    },
+    "advance": {
+      "line": 100,
+      "effect": "read child at current idx then increment idx in the SAME frame"
+    },
+    "tree_push_or_skip": {
+      "line": 108,
+      "effect": "literal overlap and not-visited guard; push a fresh pending child or retain only the advanced parent"
+    }
+  },
+  "stack_representation": "Lean head is Python stack[-1]; remaining frames reverse lower Python stack order. None and Some [] remain distinct. Mutable frame fields are represented by their literal record effects; visited list represents set membership only.",
+  "kernel_result": "Every finite tree-search prefix from the actual-shaped initial record derives stack ancestry, exact child snapshots, false guards and earlier visited nodes. First true guard extracts FirstGraphPathRun as an output, yielding node=y and earlier visited x without a supplied path certificate.",
+  "ordinary_input": "Current tree child-parent representation; actual helper read-run semantics; current timestamp data roles. Concrete heap ownership and preservation of this view through timestamp writes are still to be coupled.",
+  "residual_scope": "Concrete private dictionary/list/fresh-storage representation, actual shared-heap child/interval/level roles and ownership through initial Tree calls and timestamps, actual LCA heap seek, later graph clear/adopt target/incoming-list invariant and complete normal suffix/D3 integration. No full D3, physical runtime or post-jungle validity claim."
+}

@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-10T19:45:03.534395+00:00",
+  "baseline_checkpoint": "20261010T193036Z-84326bcf991f",
+  "baseline_commit": "84326bcf991f8e6fc4983104c73fe398c2ed9b64",
+  "baseline_claims_sha256": "0b296a2c4f1a20923d09fede11425e9a53c104750b89dcae3c75e31cf1c09f2a",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "round_count": 32,
+  "turns_per_round": null,
+  "review_budget_turns": null,
+  "user_authorized_review_pause": false,
+  "budget_policy": "User revoked turn limits and automatic review stops on2026-10-11. Continue until complete or user pause; preserve passive history. User check-ins assess progress.",
+  "scheduling": "Lowest dependency-ready unfinished reducible round first; detailed irreducible rounds are gated by the original reducible completion check. A minimal irreducible lemma strictly necessary for R13 is a recorded prerequisite, not a new irreducible phase.",
+  "coverage": {
+    "all_claims": 187,
+    "unfinished": 165,
+    "by_paper": {
+      "red": 55,
+      "irred": 110
+    },
+    "all_unfinished_have_one_owner": true,
+    "previously_complete_preserved": [
+      "irred:lem:treepath",
+      "red:cor:noop",
+      "red:def:collapse",
+      "red:def:jred",
+      "red:inline:acyclic_empty",
+      "red:inline:candidate_definition",
+      "red:inline:dominance_semantics",
+      "red:inline:edge_taxonomy",
+      "red:inline:finite_graph",
+      "red:inline:idom_counterexample",
+      "red:inline:members_and_parent",
+      "red:inline:reachable_equivalence",
+      "red:inline:self_transitions",
+      "red:inline:sentinel_encoding",
+      "red:inline:virtual_root",
+      "red:lem:dominance",
+      "red:lem:flh",
+      "red:lem:laminar",
+      "red:lem:rigid",
+      "red:lem:term",
+      "red:lem:treepath",
+      "red:thm:forward"
+    ]
+  },
+  "rounds": [
+    {
+      "id": "R01",
+      "number": 1,
+      "paper": "red",
+      "title": "Constructor/history field and row reads",
+      "depends_on": [],
+      "turn_allowance": null,
+      "claim_ids": [],
+      "supporting_claim_ids": [
+        "red:inline:dfs_d3",
+        "red:inline:snapshot_binding"
+      ],
+      "proof_strategy": "Reuse audited sourceDfsRestore_rowKeyDomain, sourceDfsRestore_rowReferences and sourceInitDfs_registrationOuterReads. Next sourceDfsSnapshot_registrationRestore_rowDomain composes actual registration saved-content protection with the six-part restore-domain theorem. Then derive the in-scope deletion transition, graph-synchronized legal caller and semantic-node/address layout. Respect fixed-vertex edge updates; do not add unrelated node APIs or assume AFTER reads.",
+      "acceptance": "The first five of the 17 current-read clauses follow from actual constructor/legal history and native types/ownership. No assumed SourceOuterMemory, desired reads or AFTER frame. This is a finite support milestone, not whole D3."
+    },
+    {
+      "id": "R02",
+      "number": 2,
+      "paper": "red",
+      "title": "DFS validity and concrete configuration",
+      "depends_on": [
+        "R01"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:def:config",
+        "red:inline:dfs_d1",
+        "red:inline:reachable_dominance_lift"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Induct over the actual hybrid DFS update/traversal stack. Maintain discovery/parent/interval/edge-classification invariants; compose allocation and mutation results from R01. Instantiate the graph-jungle configuration and entry-first reachable/virtual-root specialization. Cover every in-scope branch/callback or identify the precise missing case.",
+      "acceptance": "Actual backend updates establish D1/configuration on the exact registered domain; entry reachability derives the single virtual entry edge and dominator lift. No desired final Jungle or valid-update certificate."
+    },
+    {
+      "id": "R03",
+      "number": 3,
+      "paper": "red",
+      "title": "DFS confinement and old deletion inputs",
+      "depends_on": [
+        "R02"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:deletion_class_snapshot",
+        "red:inline:dfs_d2"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Use source parent-write sites and old/new subtree geometry to prove D2. Bind classification and deletion subtree to the pre-update snapshot; adoption confinement uses the new subtree. Resolve the preserved TREE-deletion counterexample through an explicit reviewed corrected edition and general proof.",
+      "acceptance": "All old classification/subtree and changed-parent confinement clauses are proved; no oracle classification or subtree-output premise replaces the literal computation."
+    },
+    {
+      "id": "R04",
+      "number": 4,
+      "paper": "red",
+      "title": "Whole outcome-based D3",
+      "depends_on": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:dfs_d3"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Finish the remaining all17 map: Jungle/unique/root correspondence, clock/reverse contents and enabled mode fields. Compose sourceOuter_literalCall_adopts and sourceInsertionLiteral_nonAdopting_allFields with derived caller inputs; cover actual non-tree deletion and all promised stored fields.",
+      "acceptance": "The entire red:inline:dfs_d3 scope has an exact statement review and source/caller theorem. A greater-than guard lemma or reference equality alone cannot promote it."
+    },
+    {
+      "id": "R05",
+      "number": 5,
+      "paper": "red",
+      "title": "Whole snapshot and UF rollback",
+      "depends_on": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:snapshot_binding"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Reuse audited UF capture, saved parent/rank, native payload, loop and complete add_node frames. Compose the real registration loop, DFS/sweep/rebuild, shared direct/fallback/raise rejection and fresh graph cleanup. Prove the minimal prepared correction generally, then version/apply it with CORRECTIONS.json and affected bindings.",
+      "acceptance": "Every promised graph/Jungle/interval/reverse/header/type/counter field and required identity is restored on every rejection path. No rebuilt-equals-saved assumption, unchanged-probe premise or replay-only proof."
+    },
+    {
+      "id": "R06",
+      "number": 6,
+      "paper": "red",
+      "title": "Static oracle and collapse identity",
+      "depends_on": [],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:forest_agreement",
+        "red:inline:jungle_dependence",
+        "red:inline:oracle_refinement"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Reuse static accepted-loop/return-set and reachable DFS-independence proofs. Prove the remaining Tarjan/Havlak collapse equivalence and actual offline-oracle refinement; retain multi-source graph-Jungle dependence witnesses and exact source enumeration domains.",
+      "acceptance": "Whole jungle-dependence, forest-agreement and independent oracle scopes close, including unreachable components and declared external forest definitions."
+    },
+    {
+      "id": "R07",
+      "number": 7,
+      "paper": "red",
+      "title": "Collapse and worklist helpers",
+      "depends_on": [
+        "R06"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:alg:collapse",
+        "red:alg:find-loop-head",
+        "red:inline:closure_worklist",
+        "red:inline:edge_effects"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Extend the existing total findLoopHead/collect/validate programs at the specific missing guards. Induct on actual worklists and representatives; derive first-stop, least closure, subtree abort, atomic overlay and edge effects. Reuse single-pop and finite termination bounds.",
+      "acceptance": "Entire helper/source/edge-effect scopes close from ordinary BEFORE representation and literal transitions; no accepted current oracle or desired header is supplied."
+    },
+    {
+      "id": "R08",
+      "number": 8,
+      "paper": "red",
+      "title": "Joint repair correctness",
+      "depends_on": [
+        "R02",
+        "R03",
+        "R06",
+        "R07"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:alg:rehang",
+        "red:lem:affected",
+        "red:lem:order",
+        "red:lem:overlay",
+        "red:lem:repair"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Compose actual candidate A/K completeness, capture-family deltas, overlay, ordered detach/rebuild and enclosing guards. Derive unchanged-edge closure/back saturation and source-containing OUTER candidates. Resolve preserved repair/first-shortcut counterexamples by explicit minimal corrections with a general joint repair/caller invariant.",
+      "acceptance": "All five R3 rows close: candidate completeness, overlay, order commutation, rehang and repair. Correctness comes from the executed stages, not an assumed successful repair."
+    },
+    {
+      "id": "R09",
+      "number": 9,
+      "paper": "red",
+      "title": "Complete insertion and atomic probe",
+      "depends_on": [
+        "R04",
+        "R05",
+        "R07",
+        "R08"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:alg:addedgelnf",
+        "red:inline:probe_commit",
+        "red:inline:rejection_protocol",
+        "red:thm:inc"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Compose every source insertion dispatch, rejection-before-commit and accepted forest reconstruction with exact backend/caller frames. Couple probe and applying insertion to the same tentative execution/verdict; prove every rejecting path preserves the promised complete state.",
+      "acceptance": "Insertion algorithm/theorem, complete transaction rejection and probe/commit rows close for all in-scope branches and termination cases."
+    },
+    {
+      "id": "R10",
+      "number": 10,
+      "paper": "red",
+      "title": "Complete deletion and cache validity",
+      "depends_on": [
+        "R03",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:alg:removeedgelnf",
+        "red:alg:removeedgelnf-cont",
+        "red:inline:ancestor_shortcut",
+        "red:inline:deletion_cache",
+        "red:inline:deletion_dispatch",
+        "red:inline:deletion_release",
+        "red:inline:deletion_reseed",
+        "red:lem:delmono",
+        "red:thm:dec"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Reuse total source ascent/release and current-return results. Discharge final fixed-jungle stopping guards, deletion cache stability, surviving reseed/dissolution and enclosing-header release. Apply the corrected TREE selector/shortcut through all dispatches. Derive algorithmic deletion monotonicity from oracle/collapse equivalence.",
+      "acceptance": "Both deletion algorithm parts, correctness, cache, dispatch, reseed, ancestor shortcut, release and deletion-monotonicity scopes close."
+    },
+    {
+      "id": "R11",
+      "number": 11,
+      "paper": "red",
+      "title": "Whole maintained R1-R3 invariant",
+      "depends_on": [
+        "R09",
+        "R10"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:state_and_counts",
+        "red:inv:r1",
+        "red:inv:r2",
+        "red:inv:r3"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Package a simultaneous invariant over actual initialized state and every complete insertion/deletion. Derive exact forest families/immediate headers, dominance/nesting and all header/type/counter promotions and demotions. Reuse helper results without assuming the final invariant.",
+      "acceptance": "R1, R2, R3 and complete state/count rows are exact after every legal operation; helper-level conditional results are insufficient."
+    },
+    {
+      "id": "R12",
+      "number": 12,
+      "paper": "red",
+      "title": "All reducible costs and locality",
+      "depends_on": [
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:cor:worst",
+        "red:inline:cost_model",
+        "red:inline:cost_multiplicity",
+        "red:prop:cb",
+        "red:prop:local",
+        "red:prop:work"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Compose existing occurrence/selected-attempt, iterator/native and machine charges on the SAME drivers. Prove candidate/degree/depth/root-path/pair multiplicities and change-bounded locality; retain explicit corrected 2n/2m bounds and dictionary/set assumptions.",
+      "acceptance": "Every R5 row closes with exact charged executions, all zero/boundary cases and reviewed asymptotic arithmetic. Process RAM is not a criterion."
+    },
+    {
+      "id": "R13",
+      "number": 13,
+      "paper": "red",
+      "title": "Reducible source and backend closure",
+      "depends_on": [
+        "R04",
+        "R05",
+        "R06",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:con:dfs",
+        "red:inline:backend_genericity",
+        "red:inline:fallback_switch",
+        "red:inline:python_refinement"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Review all source bindings against actual corrected algorithms, drivers, caches and iterator/sentinel mutation semantics. Compose the whole DFS/backend contract and genericity. For fallback-switch, prove only the minimal general-representation prerequisite needed here, preserving/reusing it in the later irreducible development; expose any dependency cycle rather than assume the conclusion.",
+      "acceptance": "Remaining R6 and fallback-switch whole scopes close without opaque runtime/oracle/whole-run certificates. Any native representation work has a named finite paper prerequisite."
+    },
+    {
+      "id": "R14",
+      "number": 14,
+      "paper": "red",
+      "title": "Reducible external theory and evidence",
+      "depends_on": [
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:all_labeled_evidence",
+        "red:inline:cfg_classes_evidence",
+        "red:inline:dominator_evidence",
+        "red:inline:enumeration_bridge",
+        "red:inline:lifo_coverage",
+        "red:inline:random_regression_evidence",
+        "red:inline:real_cfg_evidence",
+        "red:inline:reduction_dominators"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Discharge the exact collapse/DAG/dominance reduction and LIFO workload restriction. Reuse audited enumeration uniqueness/completeness, masks/order/counter arithmetic and corpus evidence. Verify source/data/command provenance for labeled/classes/random/real-CFG/dominator experiments; retrieve missing authorized inputs or name the missing artifact.",
+      "acceptance": "Every non-completion R7 scope closes. Timing stays empirical; paper assertions or arbitrary new experiments do not substitute for required historical provenance."
+    },
+    {
+      "id": "R15",
+      "number": 15,
+      "paper": "red",
+      "title": "Reducible completion gate",
+      "depends_on": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "red:inline:completion"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Re-review the exact full ledger and unboxed sections, including all corrected editions. Compose the end-to-end root, refresh supported inventories and request ONE trusted gate audit. Preserve the 21 previously complete rows.",
+      "acceptance": "Original full checker plus inventory.py --check --require-complete reducible pass; red flag true and all 76 rows complete. Do not start detailed irreducible rounds beforehand."
+    },
+    {
+      "id": "R16",
+      "number": 16,
+      "paper": "irred",
+      "title": "General-graph backend foundations",
+      "depends_on": [
+        "R15"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:def:jungle",
+        "irred:inline:backend_window",
+        "irred:inline:dfs_d1",
+        "irred:inline:dfs_d2",
+        "irred:inline:finite_graph",
+        "irred:inline:multisource_semantics",
+        "irred:lem:reexec"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Reuse the completed finite graph, native DFS and source-history infrastructure. Instantiate arbitrary/multi-source graph-Jungle semantics, actual timeline/window/re-execution and D1/D2. Check that every reused reducible lemma truly has the required unrestricted domain.",
+      "acceptance": "Owned I0 rows close on arbitrary graphs, with no reducibility/reachability assumption smuggled into the general backend."
+    },
+    {
+      "id": "R17",
+      "number": 17,
+      "paper": "irred",
+      "title": "Irreducible confinement and backend contract",
+      "depends_on": [
+        "R16"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:con:dfs",
+        "irred:inline:dfs_d3",
+        "irred:inline:dfs_d3_prime",
+        "irred:inline:dfs_d4",
+        "irred:inline:dfs_d5",
+        "irred:inline:dfs_d6",
+        "irred:thm:backend"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Extend actual parent-write confinement to old deletion subtree, post-adoption new subtree, leavers/no-returning-entry and NCA/virtual-root rehang. Bind old classification/snapshot and compose the complete backend instantiation, including irreducibility-inducing adoption.",
+      "acceptance": "All remaining D3/D4/D3-prime/D5/D6 and concrete/backend I0 rows close in their full domains."
+    },
+    {
+      "id": "R18",
+      "number": 18,
+      "paper": "irred",
+      "title": "Marking collapse and record identity",
+      "depends_on": [
+        "R16",
+        "R17"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:cor:collapsed",
+        "irred:def:collapse",
+        "irred:inline:record_absorption",
+        "irred:inline:records_stage_induction",
+        "irred:lem:recid"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Define literal marking-collapse execution and one simultaneous partition-stage invariant. Induct through unconditional inherited-record re-examination; external pairs stay records and newly internal pairs are absorbed. Derive record identity and collapsed predecessors without importing body identity circularly.",
+      "acceptance": "Owned I1 identities and programs close for all stages, records and enumeration orders allowed by the source."
+    },
+    {
+      "id": "R19",
+      "number": 19,
+      "paper": "irred",
+      "title": "Body identity and I1-I4 structure",
+      "depends_on": [
+        "R18"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:body_header_characterization",
+        "irred:inline:laminarity",
+        "irred:inline:whitepath_scc",
+        "irred:inv:entries",
+        "irred:inv:forest",
+        "irred:inv:subtree",
+        "irred:inv:types",
+        "irred:lem:body",
+        "irred:lem:chainid",
+        "irred:lem:whitepath"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Prove white-path/SCC minimum-preorder containment, return-set/body/header characterization, laminarity and strict finite chains from the shared stage invariant. Derive exact forests/subtrees/entries/types/counts, with SELF separate from non-self loop seeds.",
+      "acceptance": "All remaining I1 rows close, including every invariant component and finite multi-source case."
+    },
+    {
+      "id": "R20",
+      "number": 20,
+      "paper": "irred",
+      "title": "Propagators and predecessor collectors",
+      "depends_on": [
+        "R19"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:alg:loop-preds",
+        "irred:alg:loop-preds-actual",
+        "irred:alg:loop-preds-actual-dec",
+        "irred:alg:propagate",
+        "irred:alg:unpropagate",
+        "irred:inline:collectors",
+        "irred:inline:propagation_program",
+        "irred:inline:self_case",
+        "irred:inline:unpropagation_program"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Translate both propagation/unpropagation variants and all three collectors. Induct on strict header chains; cover inherited-record filtering, duplicates, eviction versus record-only, empty-map removal, demotion, exact counters, staleness and self updates.",
+      "acceptance": "All owned helper/collector/self-case I2 rows close with source bindings and terminating executions."
+    },
+    {
+      "id": "R21",
+      "number": 21,
+      "paper": "irred",
+      "title": "Non-restructuring insertion/deletion",
+      "depends_on": [
+        "R19",
+        "R20"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:cor:affected",
+        "irred:cor:affecteddel",
+        "irred:cor:noop",
+        "irred:inline:reducible_delegation",
+        "irred:lem:kappa",
+        "irred:thm:forward",
+        "irred:thm:o2o3",
+        "irred:thm:o5o6"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Derive insertion/deletion localization and closure/single-pop identities; compose forward, back and cross branches into exact states and counts. Prove zero-irreducible-count delegation and safe representation switching using the completed reducible drivers.",
+      "acceptance": "All remaining I2 rows close, including no-op, both directions and boundary cases."
+    },
+    {
+      "id": "R22",
+      "number": 22,
+      "paper": "irred",
+      "title": "Phase-1 candidates and scan completeness",
+      "depends_on": [
+        "R17",
+        "R19",
+        "R20"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:phase1_program",
+        "irred:inline:sink_scc_bridge",
+        "irred:lem:candint",
+        "irred:lem:scancomp",
+        "irred:lem:setlocal",
+        "irred:lem:straddle",
+        "irred:thm:covdel",
+        "irred:thm:r1cov",
+        "irred:thm:rloc",
+        "irred:thm:rlocdel",
+        "irred:thm:scan",
+        "irred:thm:sink",
+        "irred:unlabelled:theorem:1"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Execute actual symptoms/path collection and one-visit scan for both directions. Prove insertion/deletion coverage, straddlers, candidate intervals and reduced scan. Derive chain-sink forcedness from checked SCC containment/pre-chain identities and set-only locality from actual write sites.",
+      "acceptance": "All owned phase-1/localization/candidate/sink I3 rows close; no candidate-completeness or chain-sink oracle premise."
+    },
+    {
+      "id": "R23",
+      "number": 23,
+      "paper": "irred",
+      "title": "Detach and reverse-preorder rebuilding",
+      "depends_on": [
+        "R19",
+        "R20",
+        "R22"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:alg:flh",
+        "irred:inline:partial_climb_program",
+        "irred:inline:phase2_program",
+        "irred:inline:phase3_program",
+        "irred:lem:normclimb",
+        "irred:thm:r3",
+        "irred:thm:r4"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Prove full/normalized partial climbs terminate with exact sentinels. Induct through preorder detach/static targets/reset and reverse-preorder rebuild/global loopBody guards/re-derived records. Bind literal dictionary mutations to the corrected-stage invariant.",
+      "acceptance": "Phase-2/3, detach/re-collapse and climb rows close on the actual mixed states, without assuming corrected outputs."
+    },
+    {
+      "id": "R24",
+      "number": 24,
+      "paper": "irred",
+      "title": "Eviction, normalization and repair tail",
+      "depends_on": [
+        "R21",
+        "R22",
+        "R23"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:alg:reparent",
+        "irred:inline:phase4_program",
+        "irred:inline:repair_tail_preconditions",
+        "irred:thm:r5",
+        "irred:thm:r5ins"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Compose Phase-4 deletion backward-cone eviction and insertion subtree normalization, including guarded no-ops. Derive identification/mixed-state conditions for the dispatch tail and the complete four-phase reparent routine.",
+      "acceptance": "All remaining I3 rows close, including the complete source reparent algorithm and tail preconditions."
+    },
+    {
+      "id": "R25",
+      "number": 25,
+      "paper": "irred",
+      "title": "Complete irreducible drivers and fallback",
+      "depends_on": [
+        "R17",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:alg:dec-driver",
+        "irred:alg:inc-driver",
+        "irred:inline:complete_deletion",
+        "irred:inline:complete_insertion",
+        "irred:inline:fallback_program_binding",
+        "irred:inline:oracle_refinement",
+        "irred:inline:python_refinement",
+        "irred:thm:fallback"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Compose all adopting/non-adopting/self/delegation insertion and deletion branches into total I1-I4 maintenance. Prove independent offline Havlak/marking equivalence, actual Python refinement and optimized/fallback state agreement from repair correctness.",
+      "acceptance": "Both drivers, complete update theorems, general oracle/source and certified fallback rows close; equality is derived rather than supplied."
+    },
+    {
+      "id": "R26",
+      "number": 26,
+      "paper": "irred",
+      "title": "Record space, work and lower-bound families",
+      "depends_on": [
+        "R19",
+        "R20",
+        "R25"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:per_term_cost",
+        "irred:inline:record_churn_lower_bound",
+        "irred:inline:record_size_definition",
+        "irred:inline:rescan_family",
+        "irred:inline:space_family",
+        "irred:inline:zero_record_cost",
+        "irred:prop:rescan",
+        "irred:prop:space",
+        "irred:prop:worst"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Define distinct output incidences separately from examination counts. Prove actual per-term driver work; construct general nested-header, churn and p,q rescan families with valid DFS and exact counts. Cover Rmax=0/m=0 and retain unabsorbed (m+Rmax)*n terms where required.",
+      "acceptance": "All remaining I4 space/work/lower-bound rows close, including universal families and boundary arithmetic."
+    },
+    {
+      "id": "R27",
+      "number": 27,
+      "paper": "irred",
+      "title": "SCC/entry and reduced forest views",
+      "depends_on": [
+        "R19",
+        "R25"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:reduced_havlak",
+        "irred:inline:reduced_havlak_cost",
+        "irred:inline:steensgaard_recursion",
+        "irred:inline:views_scope",
+        "irred:thm:entries",
+        "irred:thm:scc"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Derive SCCs and entries from the verified core. Prove view reachability guards, reduced-Havlak merge/union-find with declared dominator input and its charges, and recursive Steensgaard SCC/reducible-region copying.",
+      "acceptance": "Owned I5 views and costs close; unreachable counterexamples are preserved and required domains are explicit."
+    },
+    {
+      "id": "R28",
+      "number": 28,
+      "paper": "irred",
+      "title": "Conversions and canonicality limits",
+      "depends_on": [
+        "R27"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:canonical_family",
+        "irred:inline:dominance_limits",
+        "irred:inline:noncanonical_witness",
+        "irred:inline:refined_havlak",
+        "irred:inline:sgl_conversion",
+        "irred:thm:noncanon"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Formalize SGL conversion/reach-under and preheader splitting/refined Havlak, with exact costs and DFS triggers. Prove canonical-family comparison/header-election quotient/self recovery; kernel-check the actual two-order noncanonical witness and exact dominator limitations.",
+      "acceptance": "All remaining I5 conversion/canonicality/non-canonicity/dominance rows close."
+    },
+    {
+      "id": "R29",
+      "number": 29,
+      "paper": "irred",
+      "title": "Irreducible enumeration and experiment evidence",
+      "depends_on": [
+        "R25",
+        "R26",
+        "R27",
+        "R28"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:cost_family_evidence",
+        "irred:inline:counting_inputs",
+        "irred:inline:dominator_procedure",
+        "irred:inline:pointed_augmentation",
+        "irred:inline:real_random_evidence",
+        "irred:inline:replay_evidence",
+        "irred:inline:scan_ablation",
+        "irred:inline:view_evidence",
+        "irred:obs:rate"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Reuse reducible enumeration/corpus/provenance work for pointed augmentation, class counts, replay, full/reduced scan, views, churn/rescan, dominator and real/random suites. Prove finite arithmetic/coverage and validate actual input/output hashes; retrieve or specifically report missing data.",
+      "acceptance": "All non-completion I6 rows close with actual provenance; empirical timing and universal Lean theorems stay correctly labelled."
+    },
+    {
+      "id": "R30",
+      "number": 30,
+      "paper": "irred",
+      "title": "Irreducible completion gate",
+      "depends_on": [
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [
+        "irred:inline:completion"
+      ],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Review every claim and unboxed section, compose the full end-to-end root and verify exact current editions. Preserve the previously verified tree-path result. Request ONE trusted complete gate audit.",
+      "acceptance": "Original full checker and inventory.py --check --require-complete all pass, with both flags true and all 187 rows complete."
+    },
+    {
+      "id": "R31",
+      "number": 31,
+      "paper": "delivery",
+      "title": "Independent GitHub verification",
+      "depends_on": [
+        "R15",
+        "R30"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Prepare a workflow template inside allowed lnf/formal documentation; the delivery operator installs it in .github when publication is authorized. Use the exact committed Lean 4.35.0-rc3 pin and frozen original checker in a fresh Linux checkout with cold project caches. Verify compiler commit; run original check.py --require-complete all and archive reports/logs. Record real GitHub run URL, head SHA, success conclusion and artifact hashes in GITHUB_COMPLETION_EVIDENCE.json. No local RAM quota applies to CI.",
+      "acceptance": "Independent full kernel/admission/root/axiom/source/inventory completion audit passes on the intended delivery commit; a library-only green build is insufficient."
+    },
+    {
+      "id": "R32",
+      "number": 32,
+      "paper": "delivery",
+      "title": "Final checkpoint and closure report",
+      "depends_on": [
+        "R31"
+      ],
+      "turn_allowance": null,
+      "claim_ids": [],
+      "supporting_claim_ids": [],
+      "proof_strategy": "Deliver the reviewed corrected editions, original baseline/witnesses, both complete ledgers, proof dependency/source bindings and reports. Fetch all final sources and evidence locally. Bind the successful GitHub run to the exact intended pushed commit once publication is authorized; fix any actual final failure using remaining round turns.",
+      "acceptance": "Both full paper flags true on the delivered commit, original gates and independent CI green, exact sources/evidence recovered, corrections disclosed. Mark Goal complete only on this evidence."
+    }
+  ],
+  "previous_turn_limits": {
+    "per_milestone": 3,
+    "total": 96,
+    "revoked_on_client_date": "2026-10-11"
+  },
+  "updated_at_utc": "2026-10-10T23:45:02.370747+00:00",
+  "auto_pause_enabled": false,
+  "workflow_mode": "continuous_until_complete_or_user_pause"
+}

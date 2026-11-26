@@ -1,0 +1,17 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfRebuildSavedDictionaries",
+    "LNF.Reducible.SourceUfFallbackSavedDictionaries"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-fallback-saved-dictionaries-2.log",
+      "compiled": 2,
+      "exact_cache_hits": 532
+    }
+  ],
+  "notes": "Two new modules passed under Lean4.35.0-rc3 after fixing two first-check elaboration errors. Actual rebuild loop induction derives private dictionary protection; DFS and interrupted sweep composition reuse passed roots. Three roots close original dictionary protection, not captured arrays/rows or whole caller scope. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

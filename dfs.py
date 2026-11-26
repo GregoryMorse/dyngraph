@@ -58,7 +58,7 @@ def remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):
 
 def do_inc_add_edge_dfs(succ, dfs_tree, dfs_int, dfs_revint, x, y):
   visited = set()
-  def insHybridDFS(u, t, ts):
+  def insHybridDFSRecursive(u, t, ts):
     visited.add(u)
     if dfs_int[u][0] >= dfs_int[t][0]:
       dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1
@@ -69,14 +69,44 @@ def do_inc_add_edge_dfs(succ, dfs_tree, dfs_int, dfs_revint, x, y):
           dfs_tree.remove_edge(dfs_tree.pred[v], v)
           dfs_tree.add_edge(u, v)
           ci[1] = max(ci[1], dfs_int[v][1])
-          ts = insHybridDFS(v, t, ts)
+          ts = insHybridDFSRecursive(v, t, ts)
     else: #Tree Search
       for v in dfs_tree.succ[u]:
         if range_overlap(dfs_int[v], ci) and not v in visited:
-          ts = insHybridDFS(v, t, ts)
+          ts = insHybridDFSRecursive(v, t, ts)
     if dfs_int[u][1] <= ci[1]:
       dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1
     return ts
+  def insHybridDFS(u, t, ts):
+    stack = [{"u": u, "children": None, "idx": 0, "in_graph_search": False}]
+    while len(stack) != 0:
+      f = stack[-1]
+      u = f["u"]
+      if f["children"] is None:
+        visited.add(u)
+        if dfs_int[u][0] >= dfs_int[t][0]:
+          dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1
+        f["in_graph_search"] = dfs_tree.isAncestor(u, t)
+        if f["in_graph_search"]:
+          for x in dfs_tree.succ[u]: dfs_tree.remove_edge(u, x)
+          f["children"] = list(succ[u]) if u != dfs_tree.virtual_root else [dfs_revint[w] for w in dfs_revint if w == dfs_int[dfs_revint[w]][0]]
+        else:
+          f["children"] = list(dfs_tree.succ[u])
+      if f["idx"] >= len(f["children"]):
+        if dfs_int[u][1] <= ci[1]:
+          dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1
+        stack.pop()
+        continue
+      v = f["children"][f["idx"]]; f["idx"] += 1
+      if f["in_graph_search"]:
+        if range_overlap(dfs_int[v], ci) and not range_subsetof(ci, dfs_int[v]) and not v in visited:
+          dfs_tree.remove_edge(dfs_tree.pred[v], v)
+          dfs_tree.add_edge(u, v)
+          ci[1] = max(ci[1], dfs_int[v][1])
+          stack.append({"u": v, "children": None, "idx": 0, "in_graph_search": False})
+      else:
+        if range_overlap(dfs_int[v], ci) and not v in visited:
+          stack.append({"u": v, "children": None, "idx": 0, "in_graph_search": False})
   if dfs_int[x][1] > dfs_int[y][0]: return #not a forward cross edge
   r = dfs_tree.lca(x, y)
   ci = [dfs_int[x][1], dfs_int[y][1]]
@@ -87,7 +117,7 @@ def do_inc_add_edge_dfs(succ, dfs_tree, dfs_int, dfs_revint, x, y):
   
 def do_dec_remove_edge_dfs(succ, pred, dfs_tree, dfs_int, dfs_revint, x, y):
   visited = set()
-  def delHybridDFS(u, ts, trigger, r):
+  def delHybridDFSRecursive(u, ts, trigger, r):
     visited.add(u)
     if dfs_int[u][0] >= ci[0] or u in vc:
       dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1
@@ -98,17 +128,76 @@ def do_dec_remove_edge_dfs(succ, pred, dfs_tree, dfs_int, dfs_revint, x, y):
         if v in vc and not v in visited:
           dfs_tree.remove_edge(dfs_tree.pred[v], v)
           dfs_tree.add_edge(u, v)
-          ts, trigger, r = delHybridDFS(v, ts, trigger, r)
+          ts, trigger, r = delHybridDFSRecursive(v, ts, trigger, r)
     else: #Tree Search
       for v in dfs_tree.succ[u] if u != dfs_tree.virtual_root else dfs_tree.root_succ:
         if range_overlap(dfs_int[v], ci) or v in vc:
-          ts, trigger, r = delHybridDFS(v, ts, trigger, r)
+          ts, trigger, r = delHybridDFSRecursive(v, ts, trigger, r)
           if v == trigger:
             if len(vc) == 0: ci[1] = ts - 1
             else: trigger, r = locateNextTrigger(trigger, r)
     if ci[1] is None or dfs_int[u][1] <= ci[1]:
       dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1
       ci[0] = ts
+    return ts, trigger, r
+  def delHybridDFS(u, ts, trigger, r):
+    def child_iter(u0):
+      if u0 in vc and u0 != dfs_tree.virtual_root:
+        return iter(succ[u0])
+      if u0 == dfs_tree.virtual_root:
+        return iter(dfs_tree.root_succ)
+      return iter(dfs_tree.succ[u0])
+    def child_candidates(u0):
+      if u0 == dfs_tree.virtual_root:
+        return (dfs_revint[w] for w in dfs_revint if w == dfs_int[dfs_revint[w]][0])
+      return iter(succ[u0])
+    stack = [{"u": u, "iter": None, "in_vc": False, "trigger": trigger, "r": r, "pending_child": None}]
+    while len(stack) != 0:
+      f = stack[-1]
+      u = f["u"]
+      if f["iter"] is None:
+        visited.add(u)
+        if dfs_int[u][0] >= ci[0] or u in vc:
+          dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1
+        f["in_vc"] = u in vc
+        if f["in_vc"]:
+          vc.remove(u)
+          for x in dfs_tree.succ[u]:
+            dfs_tree.remove_edge(u, x)
+          f["iter"] = child_candidates(u)
+        else:
+          f["iter"] = child_iter(u)
+      if f["pending_child"] is not None:
+        child = f["pending_child"]
+        f["pending_child"] = None
+        if child == f["trigger"]:
+          if len(vc) == 0:
+            ci[1] = ts - 1
+          else:
+            f["trigger"], f["r"] = locateNextTrigger(child, f["r"])
+      try:
+        v = next(f["iter"])
+      except StopIteration:
+        if ci[1] is None or dfs_int[u][1] <= ci[1]:
+          dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1
+          ci[0] = ts
+        finished_trigger, finished_r = f["trigger"], f["r"]
+        stack.pop()
+        if len(stack) == 0: return ts, finished_trigger, finished_r
+        parent = stack[-1]
+        parent["trigger"], parent["r"] = finished_trigger, finished_r
+        parent["pending_child"] = u
+        continue
+      if f["in_vc"]:
+        if v in vc and not v in visited:
+          dfs_tree.remove_edge(dfs_tree.pred[v], v)
+          dfs_tree.add_edge(u, v)
+          f["pending_child"] = v
+          stack.append({"u": v, "iter": None, "in_vc": False, "trigger": f["trigger"], "r": f["r"], "pending_child": None})
+      else:
+        if range_overlap(dfs_int[v], ci) or v in vc:
+          f["pending_child"] = v
+          stack.append({"u": v, "iter": None, "in_vc": False, "trigger": f["trigger"], "r": f["r"], "pending_child": None})
     return ts, trigger, r
   def locateNextTrigger(trigger, r):
     earlyVisitCache = {}

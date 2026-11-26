@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-09
+
+Goal active: both papers, reducible first; both completion flags false. snapshot_binding and whole D3 partial; correction prepared/unapplied.
+
+Closed necessary finite gap: sourceUfInsertionCapture_outerSavedMemory derives ownership of forestValues, linksList, every item-parent-rank tuple, parentValues/typeValues/countValues and outer tuple from actual fresh capture allocation/append. sourceUfInsertionRestore_forestInputs derives exact captured forest dictionary/order, saved link list/rows and outer17 tuple contents at complete DFS restore exit, plus all outer saved roles. Actual UF/prefix container frames and child/interleave/interval/reverse private frames derive protection. Ordinary BEFORE maintained storage/payload, existing old forest item objects, captured selection reads and finite source runs suffice. No protected-input/unchanged AFTER premise. This proves inputs to forest/link restore, not that restore outcome.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed: SourceUfOuterSavedMemory 1 compiled/244 exact cache hits; SourceUfForestInputs 1 compiled/245 hits. Retained field-shadowing and ownership-only transport failures plus success logs in witnesses/uf_forest_inputs. Two unused completeness-input warnings retained. Six roots/imports registered. UF_FOREST_INPUTS_SOURCE_BINDING.json binds exact17 capture and DFS prefix while preserving predecessors/originals. Metadata cap unchanged256MiB.
+
+WIP pending controller audit; queue refreshed from matching immutable audited ledger. No whole status promoted. Stop captures sources; controller owns audits.
+
+Next exact lemma: sourceUfInsertionRestore_forestLinks. Acceptance: derive original lp.djs_forest receiver/actual outer locals, restore BEFORE forest identity/key order and every old item parent/rank, retaining proved DFS outcomes. First tactic: prove sourceUfOperations_namedFieldFrame for observed names distinct from parent/rank by induction on actual compression/ordered-union writes and ufAttributeAssign_read/other. Carry djs_forest through prefix/DFS container mutations; bind tuple positions6/7/8; apply sourceShallowRestore_data and sourceUfRestoreValues_originalLinks to the now-derived saved inputs. Derive ordinary UF item separation for DFS frames.
+
+Residual: forest/link restore outcome; remaining loop/UF/scheduler/full17 helper; use_depth/disabled-level; actual caller/registration/DFS/rebuild/graph/fresh keys and exact wholeD3/domain review. D1/D2, accepted repair/caller, totality/native/physical/cost and both completion gates remain open. Reuse audited SourceUfRejectionWitness.

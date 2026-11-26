@@ -1,0 +1,13 @@
+    for fr in (ACT[0] or []):
+      if fr['u'] == p and fr.get('iter') is not None and not fr['in_vc']:
+        red = fr['iter'].__reduce__()
+        if len(red) == 3 and isinstance(red[1][0], list):
+          L, idx = red[1][0], red[2]
+          geo('reloc_active_tree_frame')
+          if v == p: geo('reloc_v_is_p')
+          elif v in L:
+            geo('reloc_v_in_list')
+            if L.index(v) + 1 < idx: geo('VIOL_RELOC_insert_before_cursor')
+            elif L.index(v) + 1 == idx: geo('reloc_at_cursor')
+            else: geo('reloc_after_cursor')
+          else: geo('reloc_v_elsewhere')

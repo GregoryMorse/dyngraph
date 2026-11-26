@@ -1,0 +1,324 @@
+{
+  "contract": "Net-edit theorem and head-local selector audit; all-head live feed OPEN",
+  "seed": 20261004,
+  "random_words": 100,
+  "random": {
+    "reference_head_LT_calls": 15158,
+    "reference_input_records_inspected": 330960,
+    "reference_ancestor_steps": 11082,
+    "reference_query_nodes": 18285,
+    "reference_query_parent_steps": 9709,
+    "global_LT_checker_calls": 1395,
+    "head_queries_before_postsolve": 1295,
+    "node_births": 30,
+    "node_removals": 786,
+    "net_edge_insertions": 302,
+    "net_edge_deletions": 1058,
+    "marked_loop_deaths": 740,
+    "n": 562,
+    "m": 1295,
+    "marks": 1085,
+    "peak_retained_skeleton_nodes": 32,
+    "retained_full_failure_trees": 0,
+    "new_marked_ancestor_facts": 440,
+    "edge_charge_new_fact": 224,
+    "edge_charge_child_birth": 30,
+    "edge_charge_suppression": 29,
+    "edge_charge_parent_birth": 19
+  },
+  "exhaustive_four": {
+    "reference_head_LT_calls": 221184,
+    "reference_input_records_inspected": 1757184,
+    "reference_query_nodes": 281088,
+    "reference_query_parent_steps": 218496,
+    "global_LT_checker_calls": 49152,
+    "head_queries_before_postsolve": 24576,
+    "node_births": 0,
+    "node_removals": 7680,
+    "net_edge_insertions": 768,
+    "net_edge_deletions": 8448,
+    "marked_loop_deaths": 7680,
+    "n": 98304,
+    "m": 159744,
+    "marks": 119808,
+    "peak_retained_skeleton_nodes": 9,
+    "retained_full_failure_trees": 0,
+    "reference_ancestor_steps": 118272,
+    "new_marked_ancestor_facts": 1536,
+    "edge_charge_new_fact": 768
+  },
+  "mixed_names_parallel": {
+    "reference_head_LT_calls": 26,
+    "reference_input_records_inspected": 198,
+    "reference_ancestor_steps": 7,
+    "reference_query_nodes": 30,
+    "reference_query_parent_steps": 20,
+    "global_LT_checker_calls": 7,
+    "token_cursor_advances": 1,
+    "head_queries_before_postsolve": 6,
+    "node_births": 0,
+    "node_removals": 2,
+    "net_edge_insertions": 0,
+    "net_edge_deletions": 2,
+    "marked_loop_deaths": 2,
+    "n": 3,
+    "m": 6,
+    "marks": 4,
+    "peak_retained_skeleton_nodes": 4,
+    "retained_full_failure_trees": 0,
+    "native_output_sensitive_updater": false
+  },
+  "selector_union_guard": {
+    "vertices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "input_arcs": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "selected_arcs": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "lost_vertices": [
+      1,
+      3,
+      6
+    ],
+    "conclusion": "Correct per-head full-background selectors cannot be unioned as a global certificate."
+  },
+  "flat_certificate_miss_guard": {
+    "vertices": [
+      "r",
+      "b",
+      "c",
+      "p",
+      "q"
+    ],
+    "input_arcs": [
+      [
+        "r",
+        "b"
+      ],
+      [
+        "r",
+        "c"
+      ],
+      [
+        "b",
+        "p"
+      ],
+      [
+        "b",
+        "q"
+      ],
+      [
+        "c",
+        "p"
+      ],
+      [
+        "c",
+        "q"
+      ],
+      [
+        "p",
+        "b"
+      ],
+      [
+        "q",
+        "b"
+      ],
+      [
+        "r",
+        "p"
+      ]
+    ],
+    "deletions": [
+      8,
+      0
+    ],
+    "flat_first_deletion": true,
+    "first_token_outside_divergent_pair": true,
+    "newly_needed_branch": "c",
+    "correct_next_parent": "c",
+    "stale_next_parent": "r",
+    "conclusion": "A main-D/certificate-miss-only feed does not maintain the marked failure skeletons."
+  },
+  "combinatorial_charge_audit": {
+    "exhaustive_labels": 5,
+    "old_full_trees": 125,
+    "admissible_transitions": 3128,
+    "marked_cases": 100096,
+    "charges": {
+      "node_births": 2816,
+      "node_removals": 51906,
+      "net_edge_insertions": 45059,
+      "net_edge_deletions": 94149,
+      "marked_loop_deaths": 47618,
+      "new_marked_ancestor_facts": 81988,
+      "edge_charge_new_fact": 37418,
+      "edge_charge_child_birth": 2816,
+      "edge_charge_parent_birth": 1704,
+      "edge_charge_suppression": 3120,
+      "edge_charge_mark_death": 1
+    },
+    "seven_label_mark_death_case": true,
+    "scope": "Combinatorial net-edit lemma only; not a legal-graph producer."
+  },
+  "padded_chain_state": [
+    {
+      "reference_head_LT_calls": 96,
+      "reference_input_records_inspected": 26656,
+      "reference_ancestor_steps": 705,
+      "reference_query_nodes": 560,
+      "reference_query_parent_steps": 95,
+      "global_LT_checker_calls": 2,
+      "head_queries_before_postsolve": 1,
+      "node_births": 0,
+      "node_removals": 15,
+      "net_edge_insertions": 0,
+      "net_edge_deletions": 15,
+      "marked_loop_deaths": 15,
+      "n": 33,
+      "m": 272,
+      "marks": 272,
+      "peak_retained_skeleton_nodes": 287,
+      "retained_full_failure_trees": 0,
+      "native_output_sensitive_updater": false,
+      "t": 16,
+      "q": 16
+    },
+    {
+      "reference_head_LT_calls": 186,
+      "reference_input_records_inspected": 175216,
+      "reference_ancestor_steps": 2701,
+      "reference_query_nodes": 1896,
+      "reference_query_parent_steps": 183,
+      "global_LT_checker_calls": 2,
+      "head_queries_before_postsolve": 1,
+      "node_births": 0,
+      "node_removals": 31,
+      "net_edge_insertions": 0,
+      "net_edge_deletions": 31,
+      "marked_loop_deaths": 31,
+      "n": 63,
+      "m": 932,
+      "marks": 932,
+      "peak_retained_skeleton_nodes": 963,
+      "retained_full_failure_trees": 0,
+      "native_output_sensitive_updater": false,
+      "t": 32,
+      "q": 30
+    },
+    {
+      "reference_head_LT_calls": 336,
+      "reference_input_records_inspected": 800384,
+      "reference_ancestor_steps": 8481,
+      "reference_query_nodes": 4800,
+      "reference_query_parent_steps": 319,
+      "global_LT_checker_calls": 2,
+      "head_queries_before_postsolve": 1,
+      "node_births": 0,
+      "node_removals": 63,
+      "net_edge_insertions": 0,
+      "net_edge_deletions": 63,
+      "marked_loop_deaths": 63,
+      "n": 113,
+      "m": 2368,
+      "marks": 2368,
+      "peak_retained_skeleton_nodes": 2431,
+      "retained_full_failure_trees": 0,
+      "native_output_sensitive_updater": false,
+      "t": 64,
+      "q": 48
+    }
+  ],
+  "aggregation_scope": "Random/exhaustive fields are instance totals, except the skeleton peak is the maximum over independent instances. Bounds are checked separately inside each instance.",
+  "counting_scope": "Static per-head reference rebuilds and linear query walks are counted, not a fast algorithm. LT internals are outside the input-inspection count."
+}

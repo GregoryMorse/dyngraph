@@ -1,0 +1,17 @@
+from pathlib import Path
+s=Path('/tmp/lnf-uf-graph-register.py').read_text()
+s=s.replace("modules=['SourceUfRejectGraphReceivers']","modules=['SourceUfRejectActualReceivers','SourceUfCandidateDfsArguments']").replace('len(roots)==4','len(roots)==2')
+closed='sourceUfReject_dryEscape_actualReceiverCalls binds both graph receivers on the SAME actual ESCAPE execution, including native candidate intermediate reads and shared conditional cleanup/helper/tail states. sourceUfInsertionPreamble_candidateDfsArguments derives the actual candidate-entry dfs_tree/dfs_int/dfs_revint/self.succ reads from capture source reads and native frames, with no supplied original DFS argument reads.'
+domain='Original maintained backend/pred registry and native integer graph rows/x-y reads; actual capture/fixed registration/native edge edit. Receiver composition additionally uses BEFORE self.succ/self.pred reads, self ownership token != 0, DFS and normal dry ESCAPE rejection. DFS arguments need no self ownership or rejection premise. No AFTER read/frame/content/storage or SourceOuterMemory, no new runtime constructor.'
+residual='R01/D3/snapshot_binding partial. Next sourceUfReject_dryEscape_boundObservations: compose complete snapshot/counter/completion observations, actualReceiverCalls and candidateDfsArguments under the existing whole original domain. Then discharge BEFORE self graph reads and scratch/forest/DSU layout through chronological constructor/legal history. Early rejection/fallback/rebuild and Jungle/clock/current semantic-node layout remain open. Recursive source binding pending preserved 256MiB failure; finite leaf hashes do not discharge it. D1/D2, accepted repair/caller, totality, physical/cost and both papers incomplete; correction prepared/unapplied, general_restoration_proved=false.'
+lines=s.splitlines()
+for i,line in enumerate(lines):
+ if line.startswith('closed='):lines[i]='closed='+repr(closed)
+ if line.startswith('domain='):lines[i]='domain='+repr(domain)
+ if line.startswith('residual='):lines[i]='residual='+repr(residual)
+s='\n'.join(lines)+'\n'
+s=s.replace('uf_reject_original_counter/CONTROLLER_AUDIT_BOUNDARY.json','uf_reject_graph_receivers/CONTROLLER_AUDIT_BOUNDARY.json').replace("witnesses/uf_reject_graph_receivers'","witnesses/uf_reject_actual_receivers'")
+s=s.replace("['lnf-uf-graph-receivers-2.log']","['lnf-uf-actual-receivers-1.log','lnf-uf-dfs-arguments-1.log']")
+s=s.replace('turn250','turn251').replace('actual graph receiver fields and evaluation points','shared receiver execution and actual DFS arguments').replace('four public roots','two public roots').replace('Four Lean roots','Two Lean roots').replace('four focused-pass','two focused-pass').replace("'registered_new_roots':4","'registered_new_roots':2").replace("'sourceUfReject_dryEscape_actualReceiverCalls'","'sourceUfReject_dryEscape_boundObservations'")
+s=s.replace('graph pointer phase frames and native candidate/cleanup evaluation reads','shared actual receiver execution and capture-derived DFS arguments').replace('one new module','two new modules').replace('One changed target passed','Two changed targets passed').replace('Failed Lean attempt retained.','Both first focused attempts passed.').replace('Compose both graph pointer phase bindings with candidate/cleanup evaluation reads on the same rejection constructor','Compose complete snapshot/count/completion observations with shared receiver execution and actual candidate DFS arguments')
+Path('/tmp/lnf-uf-actual-register.py').write_text(s)

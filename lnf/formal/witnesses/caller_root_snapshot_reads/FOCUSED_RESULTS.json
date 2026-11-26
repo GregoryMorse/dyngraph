@@ -1,0 +1,27 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceCallerRootRegistrationData",
+    "LNF.Reducible.SourceCallerRootClockData",
+    "LNF.Reducible.SourceCallerRootSnapshotReads"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-root-registration-data-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 262
+    },
+    {
+      "log": "lnf-root-clock-data-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 269
+    },
+    {
+      "log": "lnf-root-snapshot-reads-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 279
+    }
+  ],
+  "notes": "All checks passed. The second check also recompiled the first module after exporting the native dictionary attributes helper needed by clock composition. The third check composed both into the actual root constructor. Two inherited unused-simp warnings are retained; no proof errors.",
+  "whole_scopes_closed": false
+}

@@ -1,0 +1,1 @@
+9d075ba8eb83bef11d33e24bc8769fc86e4e9883e8edf9a29da5f5bcae4bd8ed  prepare-uf-registration-operations-register.py.md

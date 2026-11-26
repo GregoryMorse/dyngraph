@@ -1,0 +1,27 @@
+{
+  "irred:lem:normclimb": {
+    "status": "verified",
+    "statement_review": "exact",
+    "remaining_append": " M16 (2026-11-13, U4): statement (i)-(iii) rewritten to the post-state-chain form the Lean proof establishes: (i) every step moves a corrected element to its innermost post-state stage, so the climb ascends p0's post-state chain and o is its first non-corrected element (normLand_walk2, walk_to_p, sigma_eq_p); (ii) read-through: a finished stage (strictly inside T'(w)) contains x_s and its construction header is o (clause_B1); (iii) bare representative (clause_B2). The STATEMENT_REVIEW_M14b residual 'normclimb(i) prose still the old induction' is CLOSED; reviewed line by line against the roots."
+  },
+  "irred:inline:records_stage_induction": {
+    "status": "verified",
+    "statement_review": "exact",
+    "proof_roots_add": ["LNF.Irreducible.Havlak.havlak_flow_eq_collapse", "LNF.Evidence.wei_crosscheck_counts"],
+    "remaining_append": " M16 (2026-11-13, U4): the Havlak sentence now says 'Havlak's irreducible branch included' (proved: havlak_flow_eq_collapse, headers/types/representatives equal the marking collapse); the Wei et al. agreement is now stated as checked, not proved, with its exact scope (all labeled digraphs n <= 4 incl. self edges and multi-source states, 50,000 seeded digraphs per n = 5..8; counts: wei_crosscheck_counts on check_wei_collapse.log)."
+  },
+  "irred:inline:per_term_cost": {
+    "status": "verified",
+    "statement_review": "exact",
+    "remaining_append": " M16 (2026-11-13, U4) CLOSED. Manuscript: the unproved clause 'each term individually reaching its stated worst case on an adversarial family' is removed (the X_chain/X_path family values are lower bounds on model charges such as lift*pairs, not on executed work); the text now states what is proved: every unit of work is charged to exactly one term (identity), each term is within prop:worst, no tight per-term worst cases are claimed, and the one superlinear lower bound is prop:rescan for X_rec (rf_xrec_progI / popCostI_exact). Lean: residual (i) closed by ChainCost (chain steps of every walk in X_chain), the claim-list worklist pops are in the run and in X_scan (claimParts), and update_parts_ins/del name the parts (IncPartsOf/DecPartsOf) instead of an arbitrary CostParts: cost + Phase 1 = total of the five named terms <= 60 (n^2+m+(m+R_max) n R_max). X_scan as worded (Phase-1 scan + one unit per chain stage, closure pop, driver step) = phase1Parts.xscan + dispParts/claimParts/step units. LCA = the tree-path walk of X_path (p1HdrWalk/p1RecWalk); the backend repair is excluded by the statement. Families PerTermPath/PerTermRescan stay as supplementary Lean facts (not paper claims)."
+  },
+  "irred:inline:oracle_refinement": {
+    "status": "evidence_checked",
+    "statement_review": "exact",
+    "remaining_append": " M16 (2026-11-13, U4): DISPOSITION evidence_checked. The manuscript range now makes two claims: (1) the construction coincides with Havlak's algorithm on H, T incl. the irreducible branch -- PROVED (havlak_flow_eq_collapse and the Havlak.* roots above); (2) its records agree with Wei et al.'s re-entry edge sets 'on every graph we compared', explicitly 'checked but not proved', with its exact scope -- an empirical claim whose counts are checked (wei_crosscheck_counts, check_wei_collapse.log). No Python program is verified (scope rulings 2026-10-22, 2026-11-09)."
+  },
+  "irred:inline:real_random_evidence": {
+    "status": "evidence_checked",
+    "remaining_append": " M16 (2026-11-13): dense-churn timings corrected to the committed bench_dense_churn.log means (3.4 ms insertion, 4.3 ms deletion, 2.9 ms recomputation; dense_churn_loses) and the Ramalingam totals to run_irred_artifact_big.log (0.40/2.9/25.7/205 s; ramalingam_totals_rounded). Timings are measurements, not Lean-checked; their roundings and orderings are."
+  }
+}

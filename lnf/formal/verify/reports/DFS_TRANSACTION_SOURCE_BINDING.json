@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_previous_init_binding_sha256": "45e061199a4c314df6734cf96ef5008c0fff3b9492b275497141ada9a2a2bef4",
+  "literal_restore_template": "def restore_dfs(snap, dfs_tree, dfs_int, dfs_revint):\n  tsucc, tpred, root_succ, level, ints, revints = snap\n  dfs_tree.succ.clear(); dfs_tree.succ.update({x: list(y) for x, y in tsucc.items()})\n  dfs_tree.pred.clear(); dfs_tree.pred.update(tpred)\n  dfs_tree.root_succ[:] = root_succ\n  if level is not None: dfs_tree.level.clear(); dfs_tree.level.update(level)\n  dfs_int.clear(); dfs_int.update({x: list(y) for x, y in ints.items()})\n  dfs_revint.clear(); dfs_revint.update(revints)\n",
+  "literal_restore_body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+  "caller_restore_binding": {
+    "lnf/lnf_verify.py": {
+      "lines": [
+        206,
+        214
+      ],
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "function_ast_sha256": "bc226c7321b05ab17e7a7d49d6f983e307cf77670f29cae35f5701bd46109983"
+    },
+    "lnf/lnf_dom.py": {
+      "lines": [
+        164,
+        171
+      ],
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "function_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654"
+    },
+    "lnf/lnf_inc_unionfind.py": {
+      "lines": [
+        154,
+        161
+      ],
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "function_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654"
+    }
+  },
+  "actual_root_only_constructor_sites": {
+    "init_dfs": {
+      "lines": [
+        42,
+        42
+      ],
+      "ast_sha256": "5129516f916f2047a35c52d6731099cbf915ae9e220c9f7f61a58b75a477746b",
+      "default_init_pred_dict_none": true,
+      "default_check_and_depth_false": true
+    },
+    "do_dfs": {
+      "lines": [
+        259,
+        259
+      ],
+      "ast_sha256": "4bedae6d3582f329188f67c58cce3f56e755b89015e38428ef6b010a9e7bbe93",
+      "default_init_pred_dict_none": true,
+      "default_check_and_depth_false": true
+    }
+  },
+  "actual_constructor_defaults_ast_sha256": [
+    "dcce64221460ae02ade35eabf689c8afe44d59a36c7cf9a2a9db244a4284ded2",
+    "8f2cda988d9ca73053c7f508ff6d429ab1df0a26a6352507088f780e596b398c",
+    "8f2cda988d9ca73053c7f508ff6d429ab1df0a26a6352507088f780e596b398c",
+    "8f2cda988d9ca73053c7f508ff6d429ab1df0a26a6352507088f780e596b398c",
+    "bfdbc42f821a1db381d3e9bdb4df55b131e34807d7bcc9c647bdccb5708365a9",
+    "bfdbc42f821a1db381d3e9bdb4df55b131e34807d7bcc9c647bdccb5708365a9"
+  ],
+  "caller_init_rebuild_sites": {
+    "lnf/lnf_verify.py": [
+      {
+        "context": "paper_inc_dec_reducible_lnf",
+        "lines": [
+          79,
+          79
+        ],
+        "function": "dfs.init_dfs",
+        "ast_sha256": "a532bd73f4677ac5ad06c44117e2c10f786d0cd52d6d1fd5038be00200e88d30"
+      },
+      {
+        "context": "init_dfs_with_root",
+        "lines": [
+          118,
+          118
+        ],
+        "function": "dfs.init_dfs",
+        "ast_sha256": "a532bd73f4677ac5ad06c44117e2c10f786d0cd52d6d1fd5038be00200e88d30"
+      },
+      {
+        "context": "timing_inc_dec_reducible_lnf",
+        "lines": [
+          134,
+          134
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "7990f4020d5a4256c4c7e096d7b9f17b4e89324a2552ee90da9207837e9cbab6"
+      },
+      {
+        "context": "timing_inc_dec_irreducible_lnf",
+        "lines": [
+          180,
+          180
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "7990f4020d5a4256c4c7e096d7b9f17b4e89324a2552ee90da9207837e9cbab6"
+      },
+      {
+        "context": "verify_dyn_irreducible_lnf",
+        "lines": [
+          240,
+          240
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "839c5023aa3ac9f0e356167883a43ecec20dbd14130ecd0f2ff978c70bd396c4"
+      },
+      {
+        "context": "verify_dyn_reducible_lnf",
+        "lines": [
+          277,
+          277
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "839c5023aa3ac9f0e356167883a43ecec20dbd14130ecd0f2ff978c70bd396c4"
+      },
+      {
+        "context": "_lnf_seq_check",
+        "lines": [
+          376,
+          376
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "453ece6ea9565bafdeceb15ec774b0adae14ba389c5f45b8bf3ffd3dcd375577"
+      },
+      {
+        "context": "_red_seq_check",
+        "lines": [
+          443,
+          443
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "453ece6ea9565bafdeceb15ec774b0adae14ba389c5f45b8bf3ffd3dcd375577"
+      }
+    ],
+    "lnf/lnf_dom.py": [
+      {
+        "context": "init_dom_lnf",
+        "lines": [
+          111,
+          111
+        ],
+        "function": "dfs.init_dfs",
+        "ast_sha256": "a532bd73f4677ac5ad06c44117e2c10f786d0cd52d6d1fd5038be00200e88d30"
+      },
+      {
+        "context": "_crosscheck_rejected_add",
+        "lines": [
+          510,
+          510
+        ],
+        "function": "_dfs.do_dfs",
+        "ast_sha256": "bdaf0509f4353d15836ae997335cd844949ea9d5fab1bc9bb8c521a31d834db6"
+      },
+      {
+        "context": "verify_dom_lnf.check",
+        "lines": [
+          525,
+          525
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "41f7ab29029348f5df435305867c653825862d84b4d839baf8ae96076cbd6e6f"
+      }
+    ],
+    "lnf/lnf_inc_unionfind.py": [
+      {
+        "context": "UFHybridLNF._rebuild",
+        "lines": [
+          196,
+          196
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "b4b2a7a7672a7194671141561c8262f542607f325ac4261cb670812b74103239"
+      },
+      {
+        "context": "_crosscheck_rejected_add",
+        "lines": [
+          381,
+          381
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "38f40c0d70a2c1424e703b8d3ab1f5bdf07c2ec976ea04dc13a43e992f844159"
+      },
+      {
+        "context": "verify_uf_hybrid.check",
+        "lines": [
+          393,
+          393
+        ],
+        "function": "dfs.do_dfs",
+        "ast_sha256": "45caf9ccffa84be830878d252f2cc9eb0d877ac0f8c3786d2d62b96252fb5de7"
+      }
+    ]
+  },
+  "lean_module_sha256": {
+    "SourceDfsMaintainedRestoreCopies": "24349e9a850b776aa4371574946825c776b65df7de4ef24f85e4b6c3fae50b46",
+    "SourceDfsMaintainedRestoreRun": "5140335f291b7f3ef11ceb756d9f06c0741bbafdbdaa81b5dac52650fbf55446",
+    "SourceDfsTransactionHistory": "7e23fd78ebd3360c4a67f69a9bc87b256788690ef6c677d120acce746ee15cc1",
+    "SourceDfsTransactionOuter": "b41ce3f7fa4bae7c50057ca12af983671a097c55affd24ea9ca6baec3d2dc083",
+    "SourceDfsTransactionFrame": "e88f10143715a7d2295d24912904cb6e03ed22e0df87c9905afd5255813ce405"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.maintainedStorage_childClear",
+    "LNF.Reducible.DfsD3.maintainedStorage_intervalClear",
+    "LNF.Reducible.DfsD3.maintainedStorage_temporaryCopy",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_maintained",
+    "LNF.Reducible.DfsD3.sourceListComprehension_maintained",
+    "LNF.Reducible.DfsD3.maintainedStorage_childUpdate",
+    "LNF.Reducible.DfsD3.maintainedStorage_intervalUpdate",
+    "LNF.Reducible.DfsD3.sourceCopiedChildRestore_maintained",
+    "LNF.Reducible.DfsD3.sourceCopiedIntervalRestore_maintained",
+    "LNF.Reducible.DfsD3.maintainedStorage_auxiliaryClear",
+    "LNF.Reducible.DfsD3.maintainedStorage_auxiliaryUpdate",
+    "LNF.Reducible.DfsD3.sourceShallowRestore_maintained",
+    "LNF.Reducible.DfsD3.sourceOptionalLevelRestore_maintained",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_maintained",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_allKeyGraphRegistry",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_graphIndependentCore",
+    "LNF.Reducible.DfsD3.SourceBackendTransactionHistory",
+    "LNF.Reducible.DfsD3.sourceBackendTransactions_projection",
+    "LNF.Reducible.DfsD3.sourceBackendTransactions_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceBackendTransactions_dictionaryType",
+    "LNF.Reducible.DfsD3.sourceOptionalLevelRestore_absent",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_absentLevel",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_attributes",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_dictionaryTypes",
+    "LNF.Reducible.DfsD3.sourceEmptySeedTransactions_attributes",
+    "LNF.Reducible.DfsD3.sourceEmptySeedTransactions_dictionaryTypes",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_outerMemory",
+    "LNF.Reducible.DfsD3.sourceEmptySeedTransactions_outerMemory",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_defaultFlags",
+    "LNF.Reducible.DfsD3.sourceEmptySeedTransactions_defaultFlags",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_nonAdopting_allFields",
+    "LNF.Reducible.DfsD3.sourceInitTransactions_nonTree_allFields"
+  ],
+  "literal_restore_all_keys": "sourceDfsRestore_maintained derives BackendStorageCore AND GraphCellRegistry for ALL actual integer keys through literal clear -> COMPLETE temporary copy comprehension -> bulk update, parent shallow restore, root slice assignment, optional level, interval complete copy, reverse shallow restore. No graph N/payload/currentGraphReads or after-registry/interface certificate is needed at any restore. Actual field reads and the constructed core derive parent/level/reverse receiver ownership. No old snapshot-content equality is assumed.",
+  "temporary_comprehension": "Fresh temporary role7 and copied list roles are produced by successful allocation. Every current item/list read supplies the actual source copy payload. Produced ArrayCellRegistry supplies actual target update roles, while logical type/role separation frames the whole graph registry. Current temp/core/graph registries are outputs of preceding steps; arbitrary source references and normal completed copy operations are allowed.",
+  "repeated_history": "SourceBackendTransactionHistory alternates finite supported normal primitive histories and WHOLE literal restores on SAME produced heaps, arbitrarily many times. sourceBackendTransactions_projection derives maintained core/all-key registry at every completion; attributeFrame preserves ENTIRE old Tree attribute object/order and dictionaryType derives every old dictionary remains a dictionary. Source-level method/control exhaustion and correct transaction verdict/content are not assumed or inferred from this relation.",
+  "current_interfaces": "sourceInitTransactions_outerMemory and sourceEmptySeedTransactions_outerMemory start respectively from literal init_dfs or actual empty do_dfs constructor/clock seed on the ordinary initial graph heap with derived erased annotation. They derive the COMPLETE next-call interface from repeated supported transactions plus ordinary CURRENT BEFORE-call graph/payload/Jungle/env reads. Graph domain and successors are decoded ONLY there; no graph view is supplied before intermediate restores and no current owner/live/interface/scalar/pointer/type or desired after configuration/snapshot certificate is an input.",
+  "actual_default_flags": "Both actual production initializer constructor sites call graph.Tree with exactly the root positional argument and no keywords. Tree defaults are AST-checked None/None/None/False/False. Kernel roots derive use_depth=False, check_validity=False and level ABSENCE through the supported repeated histories. sourceOptionalLevelRestore_absent/sourceDfsRestore_absentLevel derive that any completed literal restore with an absent current level field must have snapshot.level=None and skip that optional field. This closes the default-path optional branch from actual observations, not a correct snapshot premise. General enabled/custom initializer scope is retained pending exact whole-domain acceptance; these static sites alone do not prove every caller trace exhaustive.",
+  "all_field_D3": "sourceInitTransactions_nonAdopting_allFields applies the actual normal insertion guard/startup/body/exit theorem to the internally constructed interface. Non-adoption is the actual FINAL pred[y]!=x read, not unchanged after data. sourceInitTransactions_nonTree_allFields proves the actual deletion guard excludes an ARBITRARY suffix. Both frame EVERY old object, each Tree field and every old subscript/interval/reverse/extra key/absence/alias. Their supported-history/current BEFORE normal domain remains explicit.",
+  "whole_D3_review": "DFS_TRANSACTION_REVIEW.md repeats exact statement/domain review BEFORE further layers. Named repeated-restore all-key/core provenance and next-call bridge gaps are closed. Whole D3 remains PARTIAL because exact actual method/control traces, constructor/rebuild and maintained domain must pass final source acceptance; generic primitive/transaction histories are not exhaustion proofs. Statuses may advance when WHOLE scope is proved and reviewed.",
+  "residual_scope": "NEXT necessary actual source-level Tree/DFS node/edge/rebuild and graph membership operation annotation/control embedding, exact caller creation/domain acceptance and enabled/custom initializer relevance or full data/NoNil proof if required. Do not add irrelevant runtime layers. Full snapshot contents/copy iteration/identities/aliases/every rejection/graph-new-node rollback and caller correctness remain snapshot_binding NEXT after D3, then D1/D2 and repair/caller. No probe/apply idempotence assumption. Ordinary BEFORE Jungle/payload conditions are not full D1 correctness; exception/termination, physical/cost, all old proofs/counterexamples/corrections/retractions/source/checker/resource guards preserved. Both papers incomplete; full Goal active, reducible first."
+}

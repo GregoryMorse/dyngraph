@@ -1,0 +1,27 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceRegistrationJungle",
+    "LNF.Reducible.SourceCallerSeedOuterJungle",
+    "LNF.Reducible.SourceCallerSeedNonAdoptingFields"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-registration-jungle-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 451
+    },
+    {
+      "log": "lnf-seed-jungle-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 453
+    },
+    {
+      "log": "lnf-seed-nonadopting-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 454
+    }
+  ],
+  "notes": "Three changed modules passed. The pure Jungle structure literal needed a syntax fix, with failed log retained; live correspondence and non-adoption passed first checks. No guard/limit changes.",
+  "whole_scopes_closed": false
+}

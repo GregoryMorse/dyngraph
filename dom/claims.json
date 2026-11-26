@@ -1,0 +1,271 @@
+{
+ "claims": [
+  {
+   "id": "dom:chain",
+   "title": "dominators of a vertex form a chain; idom exists and is unique",
+   "round": "D01",
+   "status": "verified",
+   "roots": [
+    "Dom.dom_total",
+    "Dom.idom_unique",
+    "Dom.idom_exists",
+    "Dom.dom_trans",
+    "Dom.dom_antisymm"
+   ]
+  },
+  {
+   "id": "dom:entry",
+   "title": "edges enter a dominated region only from inside it",
+   "round": "D02",
+   "status": "verified",
+   "roots": [
+    "Dom.entry",
+    "Dom.exists_deepest",
+    "Dom.exists_nca"
+   ]
+  },
+  {
+   "id": "dom:inc:semantic",
+   "title": "insertion: affected set = ({y} u IDF(y)) above level(z)+1, new idom = nca, J-edge update",
+   "round": "D04",
+   "status": "verified",
+   "roots": [
+    "Dom.dom_ins_iff",
+    "Dom.ins_idom_lost",
+    "Dom.ins_idom_kept",
+    "Dom.affected_iff_idf",
+    "Dom.level_le_df",
+    "Dom.dfj_iff_dfr",
+    "Dom.idom_ins_iff",
+    "Dom.inc_jedge"
+   ]
+  },
+  {
+   "id": "dom:inc:idf",
+   "title": "compute_idf (piggy bank) returns {y} u IDF(y), terminates in <= 3n steps",
+   "round": "D05",
+   "status": "verified",
+   "roots": [
+    "Dom.PB.inv_run",
+    "Dom.PB.steps_le",
+    "Dom.PB.compute_idf_spec",
+    "Dom.idfA_iff_idf",
+    "Dom.compute_idf_correct"
+   ],
+   "residual": "Modelled as small-step system with arbitrary max-level pop order. The Python GetNode restarts the level scan from maxLevel at each pop (extra O(n) per pop); the model uses the monotone pointer of the paper (see ERRATA.md)."
+  },
+  {
+   "id": "dom:inc:correct",
+   "title": "SGL incremental insertion maintains dominator tree and J-edges",
+   "round": "D05",
+   "status": "partial",
+   "roots": [
+    "Dom.inc_correct",
+    "Dom.idom_ins_iff",
+    "Dom.inc_jedge",
+    "Dom.dom_ins_dead",
+    "Dom.idom_ins_dead",
+    "Dom.jedge_ins_dead",
+    "Dom.idom_fresh",
+    "Dom.jedge_fresh"
+   ],
+   "residual": "Proved: one insertion between reachable vertices (tree + J update from the compute_idf output, including the pre-added (x,y) J-edge), dead-source insertion (no change), and one discovery step for a fresh sink vertex (idom = discoverer, J unchanged). Not formalized as a loop: the DFS bookkeeping that decides which withheld edges are queued (each queued insertion is an instance of inc_correct on the intermediate graph)."
+  },
+  {
+   "id": "dom:inc:cost",
+   "title": "SGL incremental insertion cost bound",
+   "round": "D05",
+   "status": "partial",
+   "roots": [
+    "Dom.PB.work_le",
+    "Dom.PB.steps_le",
+    "Dom.inc_correct"
+   ],
+   "residual": "Proved: compute_idf work <= 2*sum(1+deg_DJ) and <= 3n steps; tree/J update touches |A| vertices. The lca cost (depth) and the final totals per fresh insertion are stated in PLAN.md, not as a Lean theorem over a cost model of the whole loop."
+  },
+  {
+   "id": "dom:dec:semantic",
+   "title": "deletion locality, quotient characterization, and the unreachable-subtree (detach) replay",
+   "round": "D06",
+   "status": "verified",
+   "roots": [
+    "Dom.dom_del_loc",
+    "Dom.dom_sub",
+    "Dom.dom_static",
+    "Dom.exists_kid",
+    "Dom.kid_unique",
+    "Dom.Dec.Ctx.fo_tgt",
+    "Dom.cover_hcov",
+    "Dom.aff_idom",
+    "Dom.idf_dom_z",
+    "Dom.Detach.reach_g'_iff",
+    "Dom.Detach.reroute",
+    "Dom.Detach.replay_cov",
+    "Dom.Dec.Ctx.ofRem",
+    "Dom.Detach.final_cut",
+    "Dom.replay_exists",
+    "Dom.replay_correct",
+    "Dom.detach_iff",
+    "Dom.replay_total",
+    "Dom.dom_static_gen"
+   ],
+   "residual": "Proved incl. coverage (cover_hcov) and the detach replay (Dom.Replay.*): the guard of line 159 is Detach (detach_iff); R = subtree(y) is exactly the set that becomes unreachable (reach_g'_iff); each do_dec(None, b) is a decremental update on G - R x P -> G - R x (P u A) (Ctx.ofRem, coverage replay_cov by rerouting through (x,y), restricted IDF IdfR with its J-edge form dfjR_iff_dfrR); the calls are always performable (replay_exists); after the calls on all targets the tree and J-edges on V \\ R equal those of G - (x,y) (replay_total, idom_cut, jedge_cut). Each call inherits the ORIG/MON/TREE-MEET theorems and bounds (Dec.ctx_*). Scope: the loop state is modelled semantically as in the non-detach case (jsucc/tree bookkeeping, immDom search not simulated step by step); targets already in the removed set are re-called harmlessly."
+  },
+  {
+   "id": "dom:dec:orig:correct",
+   "title": "SGL-ORIG (set-iterative) correct",
+   "round": "D07",
+   "status": "verified",
+   "roots": [
+    "Dom.Dec.Ctx.orig_correct",
+    "Dom.Dec.Ctx.orig_total",
+    "Dom.Dec.Ctx.final_le",
+    "Dom.val_le_dom",
+    "Dom.dom_eq",
+    "Dom.sgl_orig_dec",
+    "Dom.immDom_iff",
+    "Dom.immDom_search",
+    "Dom.immDom_exists",
+    "Dom.relCnt_eq"
+   ],
+   "residual": "Baseline, not a dissertation algorithm. Verified at the level of full dominator sets: correct, terminating, unconditional coverage (sgl_orig_dec / sgl_mon_dec), exact tree/J-edge update (sgl_final_update). Decided out of scope 2026-11-11 (python is read as pseudocode, ORIG/MON are unpublished): the step-by-step run of the code's z-relative sets and the immDom scan loop; their faithfulness is proved at the fixed-point level (rel_outside, rel_inj, relCnt_eq, immDom_search, immDom_exists)."
+  },
+  {
+   "id": "dom:dec:orig:cost",
+   "title": "SGL-ORIG pop bound and weighted per-pop cost (unit-cost model, O(a^2 D n^2)); NOT O(mn)",
+   "round": "D07",
+   "status": "verified",
+   "roots": [
+    "Dom.Dec.Ctx.orig_pops_le",
+    "Dom.WL.run_bound",
+    "Dom.Dec.Ctx.orig_cost",
+    "Dom.sgl_orig_cost",
+    "Dom.WL.run_cost",
+    "Dom.WL.run_moves"
+   ],
+   "residual": "Verified (a = |Aff|, D = max in-degree of an affected vertex): pops <= a(n+1)(a+1)+a and weighted cost <= (a(n+1)(a+1)+a)((D+1)(n+1)) + a(n+1)a, i.e. O(a^2 D n^2) per update under the unit-cost model (sets cost O(n) per operation). The README O(mn) is not established and not claimed (ERRATA E). This is weaker than recomputing from scratch in O(m) (COMPARISON.md)."
+  },
+  {
+   "id": "dom:dec:mon:correct",
+   "title": "SGL-MON (monitor-narrowed) correct",
+   "round": "D08",
+   "status": "verified",
+   "roots": [
+    "Dom.Dec.mon_sys",
+    "Dom.Dec.Ctx.mon_correct",
+    "Dom.Dec.Ctx.mon_total",
+    "Dom.sgl_mon_dec"
+   ],
+   "residual": "Baseline, not a dissertation algorithm. Verified at the level of full dominator sets: correct, terminating, unconditional coverage (sgl_orig_dec / sgl_mon_dec), exact tree/J-edge update (sgl_final_update). Decided out of scope 2026-11-11 (python is read as pseudocode, ORIG/MON are unpublished): the step-by-step run of the code's z-relative sets and the immDom scan loop; their faithfulness is proved at the fixed-point level (rel_outside, rel_inj, relCnt_eq, immDom_search, immDom_exists)."
+  },
+  {
+   "id": "dom:dec:mon:cost",
+   "title": "SGL-MON steps <= SGL-ORIG",
+   "round": "D08",
+   "status": "verified",
+   "roots": [
+    "Dom.Dec.Ctx.mon_sim",
+    "Dom.Dec.Ctx.mon_pops_le",
+    "Dom.Dec.Ctx.mon_cost",
+    "Dom.sgl_mon_cost",
+    "Dom.WL.run_cost"
+   ],
+   "residual": "Verified: every MON run is simulated by an ORIG run (mon_sim), same pop bound, and the weighted cost with monitor-scan charge cntP (mon_cost, sgl_mon_cost) obeys the same O(m^2 n^3) bound."
+  },
+  {
+   "id": "dom:dec:tree:correct",
+   "title": "SGL-TREE (tree-iterative; repaired rule TREE-MEET, ERRATA B) correct, terminating, and its tree/J-edge update exact",
+   "round": "D09",
+   "status": "verified",
+   "roots": [
+    "Dom.idom_iff_nca_preds",
+    "Dom.tree_le_dom",
+    "Dom.tree_fix_correct",
+    "Dom.treeFix_dom",
+    "Dom.Dec.Ctx.tinv_init",
+    "Dom.Dec.Ctx.tinv_step",
+    "Dom.Dec.Ctx.tprogress",
+    "Dom.Dec.Ctx.trun_inv",
+    "Dom.Dec.Ctx.tree_final",
+    "Dom.Dec.Ctx.fixed_eq_tgt'",
+    "Dom.Dec.Ctx.tree_total",
+    "Dom.Dec.Ctx.tree_dec",
+    "Dom.sgl_tree_dec",
+    "Dom.Dec.Ctx.unaff_idom",
+    "Dom.Dec.Ctx.new_idom",
+    "Dom.Dec.Ctx.new_jedge",
+    "Dom.Dec.Ctx.exists_np",
+    "Dom.sgl_tree_final",
+    "Dom.sgl_final_update",
+    "Dom.sgl_dec_main",
+    "Dom.dec_discovery",
+    "Dom.idfA_minus"
+   ],
+   "residual": "Verified in Lean, unconditionally and for every pop order (Decremental/Anc, TreeModel, TreeInv, TreeList, TreeRun, TreeDec, Final): for the repaired rule TREE-MEET (ERRATA B; a resolved vertex moves to lca(candidate, current parent)) the invariant TInv (rooted live tree = acyclicity, VR, UNRES, K3, DS, LISTU, LISTP, WLA) holds initially and is preserved by every pop (tinv_init, tinv_step); a nonempty worklist always has a next pop (tprogress); some run empties the worklist (tree_total); every run that empties it leaves par c = the immediate dominator of c after the deletion for every affected c (tree_final, tree_dec, sgl_tree_dec); the tree and J-edge update of lines 250-253 is exact (unaff_idom: unaffected vertices keep their idom; new_idom, new_jedge; sgl_tree_final), and the same update is exact for the ORIG/MON immediate dominators (sgl_final_update). Not changed: dominators.py is NOT patched (dom/patches/dominators_tree_meet.patch stays unapplied), so the Lean model is the repaired algorithm, not line 230 of the current code. The unpatched rule remains unproved (termination needs the open TreeNRP; TreeNET is false, ERRATA D). Open elsewhere: the unreachable-subtree detach/replay case (dom:dec:semantic) and the Python z-relative sets (the Lean sets are full dominator sets)."
+  },
+  {
+   "id": "dom:dec:tree:cost",
+   "title": "SGL-TREE (TREE-MEET) cost: acts <= |Aff|n, pops <= |Aff| + m_A(n+1), never above SGL-ORIG",
+   "round": "D09",
+   "status": "verified",
+   "roots": [
+    "Dom.Dec.Ctx.trun_acts",
+    "Dom.Dec.Ctx.trun_pops",
+    "Dom.Dec.Ctx.tree_bounds",
+    "Dom.Dec.Ctx.tree_pops_le_orig",
+    "Dom.Dec.Ctx.tree_cost",
+    "Dom.Dec.Ctx.ActOK.psi_mono",
+    "Dom.Dec.Ctx.ActOK.psi_drop",
+    "Dom.Dec.Ctx.ActOK.psiT_drop",
+    "Dom.Dec.Ctx.trun_pops_pair",
+    "Dom.Dec.Ctx.tree_pops_pair",
+    "Dom.Dec.Ctx.tree_bounds_pair",
+    "Dom.Dec.Ctx.tree_cost_pair",
+    "Dom.sgl_tree_dec",
+    "Dom.sgl_tree_pairs"
+   ],
+   "residual": "Verified in Lean for TREE-MEET (ERRATA B), no hypothesis, every pop order: acts <= |Aff|*n (strict potential: sum over affected of chain length, n+1 if unresolved); pops <= |Aff| + m_A*(n+1) where m_A = number of reachable edges entering affected vertices (pair potential over those edges: no term grows, every re-added vertex has a predecessor whose term strictly drops; tree_pops_pair, sgl_tree_pairs); also pops <= |Aff| + acts(|Aff|+1) <= |Aff| + |Aff|n(|Aff|+1), itself below the proved ORIG/MON bound |Aff|(n+1)(|Aff|+1)+|Aff| (tree_pops_le_orig). Unit-cost corollaries with kappa=(Delta+2)(n+1) per pop and mu=(|Aff|+m_A)(n+1) per act (tree_cost, tree_cost_pair): total O(m n^3) against the proved ORIG/MON O(m^2 n^3) (the Python/paper cost model; per-pop cost for ORIG/MON is still open, dom:dec:orig:cost). O(mn) is established for neither (ERRATA E). The unpatched rule's bound remains conditional on the open TreeNRP (ERRATA D). dominators.py is unpatched."
+  },
+  {
+   "id": "dom:dynamic",
+   "title": "fully dynamic O(mn) per update, O(m+n) space",
+   "round": "D10",
+   "status": "open",
+   "roots": []
+  },
+  {
+   "id": "dom:lnf:bridge",
+   "title": "LNF dominance bridge",
+   "round": "D11",
+   "status": "open",
+   "roots": []
+  },
+  {
+   "id": "dom:dec:main",
+   "title": "Dissertation decremental dominator update (discovery + tree-iterative loop TREE-MEET + exact update), one statement",
+   "round": "D09",
+   "status": "verified",
+   "roots": [
+    "Dom.sgl_dec_main",
+    "Dom.dec_discovery",
+    "Dom.sgl_tree_dec",
+    "Dom.sgl_tree_pairs",
+    "Dom.sgl_tree_final",
+    "Dom.replay_total"
+   ],
+   "residual": "Rational reconstruction: the printed rule is provable only after the one-line meet (ERRATA B). Bounds are worst-case upper bounds under unit-cost set/LCA operations: acts <= |Aff| n, pops <= |Aff| + m_A (n+1), discovery <= 3n steps and O(n+m) work. They do NOT beat recomputation in O(m alpha) (COMPARISON.md); no asymptotic improvement over the literature is claimed. Correspondence with the printed pseudocode: PSEUDOCODE.md."
+  },
+  {
+   "id": "dom:dec:discovery",
+   "title": "compute_idf for a deletion returns {y} u IDF(y) in <= 3n steps with linear work",
+   "round": "D09",
+   "status": "verified",
+   "roots": [
+    "Dom.dec_discovery",
+    "Dom.idfA_minus",
+    "Dom.compute_idf_correct"
+   ],
+   "residual": "Piggy-bank model with a monotone level pointer (ERRATA C.1); the code's restart from maxLevel costs an extra O(n) per pop."
+  }
+ ]
+}

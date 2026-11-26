@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_claim_id": "red:inline:snapshot_binding",
+  "preceding_binding_count": 68,
+  "checked_previous_complete_deletion_caller_binding_sha256": "fdde96654de293d7851767f03c6613c12549766d29fb0b60ab9e8591150a4cba",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_red.py": "23176d5146f29e143b5b9e214bbd7cd498312e4f95977b88c9b4688019fd6f2f",
+    "lnf/lnf_common.py": "8b4bc55d67b8b4599ff4395fb497c39974d113d9b39ede0708127ab524178f70",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "independent_template_commit": "7f21f75317f1c378065c8077dcc6d48a9f5d0077",
+  "whole_tree_init_template": "def __init__(self, root=1, init=None, pred_init=None, dict_pred_init=None, check_validity=False, use_depth=False):\r\n    self.virtual_root = root; self.succ, self.pred = {root: []}, {root: None}\r\n    if use_depth: self.level = {root: 0}\r\n    self.check_validity = check_validity; self.use_depth = use_depth\r\n    self.root_succ = []\r\n    if not init is None:\r\n      for x in range(1, len(init)+1):\r\n        if x != root: self.add_node(x)\r\n      for i, x in enumerate(init):\r\n        for y in x: self.add_edge(i + 1, y)\r\n    elif not pred_init is None:\r\n      for i, x in enumerate(pred_init):\r\n        if i + 1 == self.virtual_root: continue\r\n        self.add_node(i + 1)\r\n      for i, x in enumerate(pred_init):\r\n        if i + 1 == self.virtual_root: continue\r\n        self.add_edge(x, i + 1)\r\n    elif not dict_pred_init is None:\r\n      for x in dict_pred_init:\r\n        if x == self.virtual_root: continue\r\n        self.add_node(x)\r\n      for x in dict_pred_init:\r\n        if x == self.virtual_root: continue\r\n        self.add_edge(dict_pred_init[x], x)",
+  "whole_tree_init_ast_sha256": "8ecadcfb9dfaec725befa9739002d2cad925bcf0e01bbe048dd495f1239ff9c9",
+  "whole_constructor_templates": {
+    "init_dfs": "\ndef init_dfs():\n    root = 0\n    return graph.Tree(root), {root: [1, 2]}, {1: root, 2: root}\n",
+    "init_dfs_with_root": "\ndef init_dfs_with_root(root):\n    d = dfs.init_dfs()\n    dfs.add_node_dfs(*d, root)\n    return d\n",
+    "_red_seq_state": "\ndef _red_seq_state(root):\n    d = init_dfs_with_root(root)\n    l = init_with_root_lnf(root, init_lnf())\n    return {root: set()}, {root: set()}, d, l\n"
+  },
+  "whole_constructor_ast_sha256": {
+    "init_dfs": "481700901e4ebf897283e6404b2db1d2dbbb0e968ae77728b28c2565982dc8c4",
+    "init_dfs_with_root": "0896c2b3a6cc98f60c4b6e0602fd69532d3577548b73f1120a9b5580707962b1",
+    "_red_seq_state": "6f27916540bc8f74e43dfa38d9cb2d0855e83dfde620b1b6c062929928086269"
+  },
+  "lean_module_sha256": {
+    "SourceCallerTreeAttributeFrames": "f22414e3c8f3b90b5a700504b8b010779a14bf1403285fbdebebbb6e645c8eb6",
+    "SourceCallerConstructorAttributes": "43e22e30decc0d9d43bc07c071984992f4f1c067e6b05eb3b03e5e0de7acc772",
+    "SourceCallerCompleteAttributeFrames": "f512b1abb187d42d53216860967b449ff22a89d4fd6a777fad13f4ab75ab9a43",
+    "SourceCallerDefaultFieldHistory": "afdd9cb1758fe2df8d8bd981fb695183b6448c540730534d2b02955c7f2d6263"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterRun_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterLoop_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupLoop_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerDeletionCleanupLoop_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerTreeAddNode_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerAddNodeDfs_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCallerInitDfsTupleRun_attributes",
+    "LNF.Reducible.DfsD3.sourceCallerInitDfsRootRun_attributes",
+    "LNF.Reducible.DfsD3.sourceCallerRootGraphRun_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_attributes",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceRedSeqDeletionRun_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceRedSeqCompleteCallsHistory_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_completeCalls_attributes",
+    "LNF.Reducible.DfsD3.SourceCallerDefaultFields",
+    "LNF.Reducible.DfsD3.sourceCallerDefaultFields_ofAttributes",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_completeCalls_defaultFields",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_completeCalls_allAttributeReads",
+    "LNF.Reducible.DfsD3.sourceCallerDefaultFields_levelTyped"
+  ],
+  "finite_necessary_dependency": "Current SourceOuterReads contains exact child/parent/root/optional-level observations. Ordinary storage owner metadata does not imply their literal values or absence. Actual constructor plus complete source calls must derive these reads. Reuse literal heap mutation/field frames; no runtime layer.",
+  "constructor": "Default init_dfs Tree(root0) actual constructor attributes, source root/node/clock updates and d tuple precede LNF/root/l tuple, both graph literal allocations and outer tuple. Direct typed mutation frames derive exact attributes without a dummy graph or before/after ownership certificate.",
+  "complete_calls": "Actual registration and cleanup pair graph operations, full DFS node/clock writes and LNF writes; complete insertion normal/rejected/applyError/diagnostic and deletion accepted/root-parameter cleanup/own restore/reinsert/crosscheck/diagnostic derive exact Tree attribute object frame. Actual child/parent/root-list/clock CONTENTS can change and are not framed by this theorem.",
+  "derived_current_fields": "SAME actual constructor plus ONLY complete root1 insertion/deletion calls derives exact constructorAttributes layout0/checkFalse/depthFalse with preserved object/order. Every actual attribute read derives; current succ/pred/root_succ references, virtual_root0, check_validity=false, use_depth=false, level absence and all other absent fields. Optional level typing follows actual absence; no forged optional dictionary.",
+  "scope": "Default root1 caller histories and their finite source normal/explicit error domains. Generic constructor attributes result permits arbitrary real root argument but does not assert valid Jungle for root0. Broader nonempty/optional/custom caller initializers retain prior exact qualifications. No total existence/termination/implicit error/interpreter/driver continuation theorem.",
+  "SourceOuterReads_discharged": [
+    "childField",
+    "parentField",
+    "rootRead",
+    "levelTyped"
+  ],
+  "layout_qualification": "Actual callee tree/children/parent addresses match derived constructor references; encoded virtual-root label is0. Environment/endpoint bindings are ordinary source inputs. No imaginary mutable child-row identity is inferred after restore.",
+  "SourceOuterReads_semantic_residual": [
+    "childCells",
+    "childValues",
+    "parentReads",
+    "parentTyped",
+    "consistent",
+    "unique",
+    "rootNil",
+    "intervalCells",
+    "intervalValues",
+    "reverseTyped",
+    "reverseRead",
+    "nilOnlyRoot",
+    "bindings"
+  ],
+  "other_residual": "Normal GraphInputReads exact enumeration/real-child and Jungle parent/pre/post correspondence, legal reachable histories and fresh/incoming-nonisolation domains; D1/D2/configuration/repair/caller math, cache/selector/shortcut refutations/corrections, old-row/detached-alias/bitwise/native order/UF/native physical/error/existence/termination/cost/evidence/irreducible scopes preserved.",
+  "actual_constructor_complete_calls_derive_exact_current_Tree_attribute_object_and_all_reads": true,
+  "desired_current_after_field_flag_absence_owner_frame_state_or_oracle_certificate_assumed": false,
+  "child_parent_root_list_clock_contents_unchanged_by_complete_calls_claimed": false,
+  "unrestricted_primitive_history_or_dummy_graph_used": false,
+  "universal_legal_history_normal_BEFORE_Jungle_clock_DFS_LNF_domain_closed": false,
+  "full_native_physical_interpreter_source_cost_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "CALLER_TREE_FIELDS_REVIEW.md reviews literal paper D3 and every SourceOuterReads requirement before further dependency; whole statuses may advance only entire scope/proof/review. Both papers incomplete and Goal active/reducible first.",
+  "next_scope": "Derive current parent dictionary typing/no-None-key/root data from constructor/complete actual operations; then exact child-parent consistency/unique/nil root and interval/reverse/Jungle normal inputs. Whole D3/snapshot review, then D1/D2/configuration/repair/caller correctness."
+}

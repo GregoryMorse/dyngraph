@@ -1,0 +1,582 @@
+{
+  "schema": "lnf_local_rounds_v1",
+  "created": "2026-11-09",
+  "full_verification": {
+    "checked_at_utc": "2026-11-14T00:43:44.967042+00:00",
+    "status": "passed",
+    "source_commit": "56f84426d6a58c782bfaa7dae4c0610f2b6535cf",
+    "lean_sources": 1955,
+    "audited_roots": 13641,
+    "report": "verify/reports/verification_report.json",
+    "review": "verify/reviews/U3_CLOSURE_20261114.md",
+    "note": "Supersedes historical U3-pending notes below. Module migration remains required before publication/Palomar. Server research Goal remains paused."
+  },
+  "rounds": [
+    {
+      "id": "L01",
+      "title": "Ledger catch-up from already-proved theorems",
+      "status": "done",
+      "rows": [
+        "irred:alg:propagate",
+        "irred:alg:unpropagate",
+        "irred:thm:o2o3",
+        "irred:inline:propagation_program",
+        "irred:inline:unpropagation_program",
+        "irred:inline:phase3_program"
+      ],
+      "started": "2026-11-09",
+      "note": "propagate + propagation_program verified (exact); unpropagate, o2o3, phase3 rows carry one-clause statement-review residuals",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L02",
+      "title": "Collectors and loopPreds bindings",
+      "status": "done",
+      "rows": [
+        "irred:alg:loop-preds",
+        "irred:alg:loop-preds-actual",
+        "irred:alg:loop-preds-actual-dec",
+        "irred:inline:collectors"
+      ],
+      "started": "2026-11-09",
+      "note": "loop-preds, loop-preds-actual, collectors verified; actual-dec partial (superseded by FIXES I15)",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L03",
+      "title": "Phase-1 candidate programs (all shapes)",
+      "status": "done",
+      "rows": [
+        "irred:alg:reparent"
+      ],
+      "started": "2026-11-09",
+      "note": "Phase1Lists: membership/Nodup/length for all three scan modes; tree-path step count residual",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L04",
+      "title": "Remaining irreducible driver charges",
+      "status": "done",
+      "rows": [
+        "irred:prop:worst",
+        "irred:inline:record_size_definition",
+        "irred:inline:zero_record_cost"
+      ],
+      "started": "2026-11-09",
+      "note": "UNPARK pass (2026-11-10): ClaimListCost (claim-list worklist pops charged: claim_list_cost/claim_list_runs/terminal_run_claims), ScanFreeTotal (nontree_insert_total_cost, phase1_work_le, inc/dec_total_costI), Phase1Cost (instrumented phase1Run <= phase1Work), PaperBound (worst_arith, inc/dec_paper_bound(_run), nontree_insert_paper_bound: <= 30 (n^2+m+(m+Rmax) n Rmax) for Rmax>=1, P<=n+1, W=0). prop:worst stays partial: P<=n+1 and the Phase-1 walk bounds (ancestor counts) are model-level; Rmax=0 delegated path is PAPER_FIX I10; statement review pending. record_size_definition verified; zero_record_cost PAPER_FIX.",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL: propCostI + popCostI proved scan-free (PropCostI, PopCostI). Not done: claimsCost/dispCost/insCost/pairsCost/DriverCost still on scan; H (entry not on chain) undischarged at callsOf; steps 1-5. For a higher-effort pass: next is DispatchCost.claimsCost_le on popCostI.",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L05",
+      "title": "Irreducible per-term cost decomposition",
+      "status": "done",
+      "rows": [
+        "irred:inline:per_term_cost"
+      ],
+      "started": "2026-11-09",
+      "note": "CostSplit: all six driver branches split into CostParts by identity; IncCostI/DecCostI.total_eq_parts; X_rec family exists (popCostI_exact); families for other terms and Phase-1 X_path not built",
+      "parked_on": "2026-11-09",
+      "prev_note": "FINAL: CostParts record + propagation-walk split (X_rec, X_chain) proved; driver-level split and non-rec families remain, blocked on L04 scan-free dispCost/pairsCost",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L06",
+      "title": "Rescan family: instrumented closure loop",
+      "status": "done",
+      "rows": [
+        "irred:prop:rescan",
+        "irred:inline:rescan_family"
+      ],
+      "started": "2026-11-09",
+      "note": "Real dispatch (insCostI) instantiated on the family: claims of the only affected stage issue exactly the p calls, X_rec = p*q exactly (rf_recPart, rf_insCostI); both rows verified/exact.",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL: popCostI_exact proves p*q for the real instrumented pop on the rescan shape; family instantiation (discharge hyps on RescanFamily, link to realCl) remains",
+      "reopened": "2026-11-10",
+      "second_pass": true,
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L07",
+      "title": "Fallback recomputation cost and state space",
+      "status": "done",
+      "rows": [
+        "irred:thm:fallback",
+        "irred:prop:space"
+      ],
+      "started": "2026-11-09",
+      "note": "Fallback recomputation cost: worklist stages via RunC, total <= n(n+2(m+R)) for any terminal run (fallback_cost); registered on irred:thm:fallback; program binding of fast-path/fallback remains",
+      "parked_on": "2026-11-09",
+      "prev_note": "FINAL: prop:space verified; fallback cost still needs the per-stage closure cost of the marking collapse instantiated with closure_cost_bound (items per stage <= n + R_h, emit degree <= preds + records) and summed over the n stages; an abstract 'each stage <= B' assumption was NOT accepted since the scope rules forbid unjustified bounds",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L08",
+      "title": "Irreducible driver statements, I1-I4 wrapper, finite universe",
+      "status": "done",
+      "rows": [
+        "irred:thm:o5o6",
+        "irred:alg:inc-driver",
+        "irred:alg:dec-driver",
+        "irred:inline:complete_insertion",
+        "irred:inline:complete_deletion",
+        "irred:inline:finite_graph"
+      ],
+      "started": "2026-11-09",
+      "note": "DriverFinal.lean: scan-free I1-I4 driver theorems (R_max), finite update-universe case covers, o5o6 I1-I4 form; rows stay partial: lem:reexec (L10), reducible delegation (L09/L11), cross-paper tie of finite_graph (L09), o5o6 statement review (artifact dispatch vs restructured repair, FIXES I15)",
+      "parked_on": "2026-11-09",
+      "prev_note": "FINAL: exact_invariants + inc/dec_driver_invariants proved; finite_graph/o5o6 statements and scan-free costs remain",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L09",
+      "title": "Collapse bridge and reducible delegation",
+      "status": "done",
+      "rows": [
+        "irred:def:collapse",
+        "irred:inline:reducible_delegation",
+        "red:inline:fallback_switch"
+      ],
+      "started": "2026-11-09",
+      "note": "Collapse bridge (collapse_bridge: reducible collapse none iff irreducible typ present; pointwise agreement; HU iff), delegation_insert/delete, fallback_insert/delete, maintained_of_exact; rows stay partial: FlowRep tie of NConf to reducible input is a hypothesis, static Havlak/Wei coincidence (oracle rows), statement review",
+      "parked_on": "2026-11-09",
+      "prev_note": "FINAL (medium): cross-paper stage-by-stage bridge not attempted beyond the three-gap plan in the def:collapse row; needs higher effort (M/H)",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L10",
+      "title": "Backend re-execution semantics (E1-E4)",
+      "status": "done",
+      "rows": [
+        "irred:lem:reexec",
+        "irred:inline:backend_window"
+      ],
+      "started": "2026-11-09",
+      "note": "E1-E4 and window all proved: E2 dispatch adequacy (isAncestor vs gs membership, visit_adq), E1 deepest-open-vertex on the explicit stacks (BackendReexecStack); FIXES R5; both rows verified/exact.",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL (medium): H-effort; E1-E4 untouched; rerun at higher effort",
+      "reopened": "2026-11-10",
+      "second_pass": true,
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L11",
+      "title": "Reducible cost model and itemized work",
+      "status": "done",
+      "rows": [
+        "red:inline:cost_model",
+        "red:prop:work"
+      ],
+      "started": "2026-11-09",
+      "note": "ItemizedCost: rehang_itemized_cost/total charge walks+clearing, sort, seed scans, closures, pops, root paths and per-climb<=d on the single rehangRepair call; dispatch B_tests<=nd. Partial: uncharged E(W_disp)d dispatch-sweep scans, one-lift-per-scan model statement, moved Nodup premise, driver wiring; Delta,S symbolic",
+      "parked_on": "2026-11-09",
+      "prev_note": "FINAL (medium): reducible pseudo-code cost annotation needs a design over executeSourceInsertionReported/DeletionReported and their Source* callees (about 600 lines of drivers over a nested collapse/repair stack); not built; rerun at higher effort",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L12",
+      "title": "Reducible multiplicities and coarse worst case",
+      "status": "done",
+      "rows": [
+        "red:inline:cost_multiplicity",
+        "red:cor:worst"
+      ],
+      "started": "2026-11-09",
+      "note": "cor:worst and cost_multiplicity verified/exact: all clauses proved, cost model in FIXES R3, Delta/S symbolic",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL (medium): blocked on L11's reducible cost annotation; no independent subtheorem attempted",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L13",
+      "title": "Reducible change-bounded paths",
+      "status": "done",
+      "rows": [
+        "red:prop:cb"
+      ],
+      "started": "2026-11-09",
+      "note": "prop:cb verified/exact: fast paths <=d+2 (3d+2 deletions), accepted back/cross <=(d+2)(1+E(delta)); cost model FIXES R3",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL (medium): blocked on L11's reducible cost annotation; no independent subtheorem attempted",
+      "reopened": "2026-11-10",
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L14",
+      "title": "Reducible locality clause (i)",
+      "status": "done",
+      "rows": [
+        "red:prop:local"
+      ],
+      "started": "2026-11-09",
+      "note": "prop:local verified/exact: clause (i) sharp for all update kinds, clause (ii) for whole tree insertion/deletion actions (TreeEdgeLocality, TreeEdgeLocalityTop, TreeEdgeLocalityDelTop); wording refinement FIXES R4",
+      "parked_on": "2026-11-10",
+      "prev_note": "FINAL (medium): clause (i) read as 'loops whose membership changes are on the endpoints' header chains' (representatives themselves may be anywhere); the existing frame theorems give existential touched sets only; stating the chain-confined frame needs the repair/commit stack read end to end; not attempted; rerun at higher effort",
+      "reopened": "2026-11-10",
+      "second_pass": true,
+      "closed": "2026-11-10"
+    },
+    {
+      "id": "L15",
+      "title": "Reducible rejection protocol (pseudo-code level)",
+      "status": "done",
+      "rows": [
+        "red:inline:rejection_protocol"
+      ],
+      "started": "2026-11-09",
+      "note": "rejection_protocol verified at pseudo-code level from existing *ReportedClient theorems (verdict iff HU, rollback, accepted snapshot)",
+      "parked_on": "2026-11-09",
+      "second_pass": true,
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L16",
+      "title": "Forest agreement and jungle dependence",
+      "status": "done",
+      "rows": [
+        "red:inline:forest_agreement",
+        "red:inline:jungle_dependence"
+      ],
+      "started": "2026-11-09",
+      "note": "jungle_dependence: PAPER_FIX R2; forest_agreement: proved characterization + EXTERNAL note",
+      "parked_on": "2026-11-09",
+      "second_pass": true,
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L17",
+      "title": "Irreducible views, dominance limits, paper-number rows",
+      "status": "done",
+      "rows": [
+        "irred:inline:views_scope",
+        "irred:inline:dominance_limits",
+        "irred:inline:record_churn_lower_bound",
+        "irred:obs:rate"
+      ],
+      "started": "2026-11-09",
+      "note": "obs:rate and record_churn recorded against FIXES I9/I11; views/dominance rows dispositioned as exploratory with proved witnesses",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L18",
+      "title": "External conversions and counting inputs",
+      "status": "done",
+      "rows": [
+        "irred:inline:reduced_havlak",
+        "irred:inline:reduced_havlak_cost",
+        "irred:inline:steensgaard_recursion",
+        "irred:inline:sgl_conversion",
+        "irred:inline:refined_havlak",
+        "irred:inline:counting_inputs",
+        "red:inline:reduction_dominators",
+        "red:inline:enumeration_bridge"
+      ],
+      "started": "2026-11-09",
+      "note": "all 8 rows carry EXTERNAL/disposition notes with statements; none claimed verified",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L19",
+      "title": "Evidence rows: arithmetic and provenance",
+      "status": "done",
+      "rows": [
+        "red:inline:lifo_coverage",
+        "red:inline:all_labeled_evidence",
+        "red:inline:cfg_classes_evidence",
+        "red:inline:random_regression_evidence",
+        "red:inline:real_cfg_evidence",
+        "red:inline:dominator_evidence",
+        "irred:inline:dominator_procedure",
+        "irred:inline:replay_evidence",
+        "irred:inline:view_evidence",
+        "irred:inline:cost_family_evidence",
+        "irred:inline:real_random_evidence"
+      ],
+      "started": "2026-11-09",
+      "note": "TableArithmetic checks totals vs logs; remaining unchecked figures carry exact EVIDENCE NOT YET CHECKED/MISSING notes",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L20",
+      "title": "Out-of-scope refinement rows (dispositions only)",
+      "status": "done",
+      "rows": [
+        "red:inline:python_refinement",
+        "red:inline:oracle_refinement",
+        "red:inline:snapshot_binding",
+        "irred:inline:python_refinement",
+        "irred:inline:oracle_refinement",
+        "irred:inline:fallback_program_binding"
+      ],
+      "started": "2026-11-09",
+      "note": "OUT_OF_SCOPE notes on six rows",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "L21",
+      "title": "Second pass and final closure report",
+      "status": "done",
+      "rows": [
+        "red:inline:completion",
+        "irred:inline:completion"
+      ],
+      "final": true,
+      "started": "2026-11-09",
+      "note": "FINAL_REPORT.md generated",
+      "closed": "2026-11-09"
+    },
+    {
+      "id": "M01",
+      "title": "SGL level lemmas",
+      "status": "done",
+      "rows": [
+        "irred:inline:sgl_conversion"
+      ],
+      "note": "SglLevels.lean: exists_dom_at_level, sccJ_minpre_anc (D6), sccJ_top (D7), sccJ_of_strong (D8) plus earlier D2-D5, nl_iff_natBody registered on sgl_conversion",
+      "closed": "2026-11-12"
+    },
+    {
+      "id": "M02",
+      "title": "Direct SGL equals the closed-form specification",
+      "status": "done",
+      "rows": [
+        "irred:inline:sgl_conversion"
+      ],
+      "note": "sgl_spec_correct registered (SglProgram.lean, 17 roots audited): direct SGL run = closed-form spec (find/par/cl/typ). Residual M03/M04.",
+      "parked_on": "2026-11-13",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M03",
+      "title": "Steensgaard level structure",
+      "status": "done",
+      "rows": [
+        "irred:inline:sgl_conversion",
+        "irred:inline:steensgaard_recursion"
+      ],
+      "note": "SteenLevels.lean + SteenClimb.lean: S0a-S0d, header=minpre, S1 (child_level, levelscc_is_region), S2 single_entry, parent model RegH/Owned/SteenPar (exists, monotone), C1 climb_rep, C2 anchor_iff_top; all audited (propext/choice/Quot.sound). Residual: M04 converter body = spec; Python-parent uniqueness not proved (climb/anchor hold for every par agreeing with SteenPar).",
+      "parked_on": "2026-11-13",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M04",
+      "title": "Converter equals the specification, and its cost",
+      "status": "done",
+      "rows": [
+        "irred:inline:sgl_conversion",
+        "irred:inline:views_scope"
+      ],
+      "note": "SglConvA-R (135 modules, audited): converter = closed-form SGL spec = direct SGL (sgl_conversion_correct/eq_direct/main; arrays+order+run exist via laminarity); memo_sweep_cost (n steps, steen_rank), reach_under_total_cost <= n+3(D+1)m (D=2n+1), removal <= nW, converter_cost_depth; verbatim on reducible states (sgl_view_reducible_verbatim). sgl_conversion and views_scope verified/exact. FIXES I19 revised.",
+      "parked_on": "2026-11-13",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M05",
+      "title": "Steensgaard recursion cost",
+      "status": "done",
+      "rows": [
+        "irred:inline:steensgaard_recursion"
+      ],
+      "started": "2026-11-13",
+      "note": "SteenCost/SteenFamily/SteenFamilyCount: per-call |S|+e(S), total <= d(n_I+e_I), lower-bound family k*e <= 6*work; steensgaard_recursion verified/exact (FIXES I17 revised).",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M06",
+      "title": "Tarjan and Havlak static forests on reducible inputs",
+      "status": "done",
+      "rows": [
+        "red:inline:forest_agreement"
+      ],
+      "started": "2026-11-13",
+      "note": "LoopMachine/TarjanLoops/HavlakLoops/ForestAgreement (4 modules, 49 built, audited): do_tarjan_loops and havlak_loops modelled as programs (any pop order, abstract find); tarjan_agrees_collapse, havlak_agrees_collapse (irreducible branch never taken), tstage_raise_rejects, havlak_tarjan_agree, forest_agreement (+DFS independence, NaturalMembers, exact types); forest_agreement verified/exact",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M07",
+      "title": "Collapse construction: reducible specialization and the cited static algorithm",
+      "status": "done",
+      "rows": [
+        "irred:def:collapse"
+      ],
+      "started": "2026-11-13",
+      "note": "LoopMachineAny + Irreducible/Havlak{Marking,MarkingStage,MarkingRun} + CollapseMain (audited, registered): Havlak havlak_loops with irreducible branch and nonBackPreds modelled as a program (any pop order); havlak_flow_eq_collapse = marking collapse (find=rho, hdr, typ incl. IRREDUCIBLE); collapse_main composes tie_exists + collapse_bridge. irred:def:collapse verified/exact; Wei new_algo_loops coincidence stays on irred:inline:oracle_refinement (now partial, EXTERNAL)",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M08",
+      "title": "Ramalingam reduction over the whole forest",
+      "status": "done",
+      "rows": [
+        "red:inline:reduction_dominators"
+      ],
+      "started": "2026-11-13",
+      "note": "ReductionDominators.lean: whole-forest reduction theorem (collapse/expand/exit + family_cons + forest instantiation), row verified; harness clause = evidence_checked row dominator_procedure",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M09",
+      "title": "Remaining cost clauses",
+      "status": "done",
+      "rows": [
+        "irred:inline:per_term_cost",
+        "irred:alg:reparent",
+        "irred:prop:worst",
+        "irred:inline:zero_record_cost"
+      ],
+      "started": "2026-11-13",
+      "note": "Closed with residuals: zero_record_cost verified; reparent verified (all phases bound to exact theorems after M14b); PathWalkCost; prop:worst climb hypothesis CORRECTED to the compact DFS clock P<=2n+2 (n+1 was false for stars), constant 60, 117 modules rebuilt; cost_family_evidence + scan_ablation reconciled to the committed transcript (1191x; paper table and timings aligned; Lean ratio/timing checks) -> evidence_checked. Residual: prop:worst P is a model parameter (depth-based climb for sparse labels needs fuel-by-depth over ~40 exactness modules); per_term_cost partial: chainSteps of the full-climb pre-pass walk not threaded through IncCostI/DecCostI, no X_pred family.",
+      "parked_on": "2026-11-13",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M10",
+      "title": "Statement reviews",
+      "status": "done",
+      "rows": [
+        "irred:alg:inc-driver",
+        "irred:alg:dec-driver",
+        "irred:inline:complete_insertion",
+        "irred:inline:complete_deletion",
+        "irred:alg:unpropagate",
+        "irred:inline:unpropagation_program",
+        "irred:inline:phase3_program",
+        "irred:alg:loop-preds-actual-dec"
+      ],
+      "started": "2026-11-13",
+      "note": "STATEMENT_REVIEW_M10.md: 8 rows reviewed line by line and verified as models of the cleaned algorithm (FIXES I1-I5, I13-I16 named)",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M11",
+      "title": "Evidence rows: regenerate and check",
+      "status": "done",
+      "rows": [
+        "red:inline:lifo_coverage",
+        "red:inline:all_labeled_evidence",
+        "red:inline:cfg_classes_evidence",
+        "red:inline:random_regression_evidence",
+        "red:inline:real_cfg_evidence",
+        "red:inline:dominator_evidence",
+        "irred:inline:replay_evidence",
+        "irred:inline:view_evidence",
+        "irred:inline:cost_family_evidence",
+        "irred:inline:real_random_evidence",
+        "irred:obs:rate"
+      ],
+      "started": "2026-11-13",
+      "note": "Evidence rows reconciled: red 6 rows + irred replay/view/real_random evidence_checked (Lean arithmetic vs committed transcripts); paper table 37,000/22,000 corrected to 40,000/24,910 (FIXES I20); cost_family_evidence partial (timings and 454x ablation vs ~1191x not reproduced; regeneration: python lnf/run_irred_artifact.py)",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M12",
+      "title": "External counts",
+      "status": "done",
+      "rows": [
+        "red:inline:enumeration_bridge",
+        "irred:inline:counting_inputs"
+      ],
+      "note": "enumeration_bridge and counting_inputs evidence_checked with EXTERNAL-CERTIFIED references (A394955, A398796, A396854 b-files, sha256 recorded)",
+      "closed": "2026-11-12"
+    },
+    {
+      "id": "M13",
+      "title": "Out-of-scope rows (decision U5)",
+      "status": "done",
+      "rows": [
+        "red:inline:snapshot_binding",
+        "red:inline:python_refinement",
+        "red:inline:oracle_refinement",
+        "irred:inline:fallback_program_binding",
+        "irred:inline:python_refinement",
+        "irred:inline:oracle_refinement"
+      ],
+      "started": "2026-11-13",
+      "note": "U5 resolved by the user 2026-11-13 ('either way is fine'): out_of_scope status (inventory.py/check.py/final_report.py accept it; the row must carry an OUT_OF_SCOPE ruling note naming its pseudo-code counterpart). Five Python/runtime rows set out_of_scope (red snapshot_binding, python_refinement, oracle_refinement; irred fallback_program_binding, python_refinement); irred oracle_refinement became evidence_checked instead (Havlak half proved, Wei half stated in the paper as checked).",
+      "done_on": "2026-11-13"
+    },
+    {
+      "id": "M14",
+      "title": "Apply the revision notes to the manuscripts (decision U4)",
+      "status": "done",
+      "rows": [
+        "red:inline:jungle_dependence",
+        "irred:obs:rate",
+        "irred:inline:record_churn_lower_bound",
+        "irred:inline:zero_record_cost",
+        "irred:inline:steensgaard_recursion"
+      ],
+      "note": "U4 approved 2026-11-12: I2,I3,I9,I10,I11,I17,I18,I19,R1,R2,R4 applied (TEX_REVISION_M14.md); claims migrated by verify/migrate_sources.py (M14_decisions.json): jungle_dependence + record_churn verified, obs:rate evidence_checked; zero_record_cost (bridge hypothesis), steensgaard_recursion (M05), sgl_conversion (M01-M04) keep residuals; structural I1/I4/I7/I13-I16 moved to M14b",
+      "closed": "2026-11-12"
+    },
+    {
+      "id": "M14b",
+      "title": "Pseudo-code restructuring in the irreducible manuscript (FIXES I1, I4, I7, I13-I16)",
+      "status": "done",
+      "rows": [
+        "irred:alg:reparent",
+        "irred:alg:inc-driver",
+        "irred:alg:dec-driver",
+        "irred:thm:r5",
+        "irred:thm:o5o6",
+        "irred:lem:normclimb",
+        "irred:prop:worst",
+        "irred:inline:repair_tail_preconditions",
+        "irred:inline:complete_insertion",
+        "irred:inline:complete_deletion"
+      ],
+      "note": "Manuscript restructured to the cleaned algorithm (alg:reparent/propagate/unpropagate/inc-driver/dec-driver, thm:o5o6/covdel/r5/r5ins/o2o3, table, figure; collector alg removed); rows reviewed in STATEMENT_REVIEW_M14b.md, migrated by M14b_decisions.json; PDF builds clean. Residuals: lem:normclimb(i) prose (I7), sharper prop:worst bound not restated",
+      "closed": "2026-11-13"
+    },
+    {
+      "id": "M16",
+      "title": "Rank fuel, chain-step and claim-list charging, per-term wording (closure)",
+      "status": "done",
+      "rows": [
+        "irred:prop:worst",
+        "irred:inline:per_term_cost",
+        "irred:lem:normclimb",
+        "irred:inline:records_stage_induction",
+        "irred:inline:oracle_refinement",
+        "irred:inline:real_random_evidence"
+      ],
+      "note": "PreRank (fuel = preorder rank, P = n, clock hypothesis discharged; 423 modules rebuilt), ChainCost (walk chain steps charged, scan = R_max+1), IncCostI.nontree pays the claim-list worklists (driverBound), CostSplit/PerTermParts name the parts (IncPartsOf/DecPartsOf); inc/dec_paper_bound_n, nontree_insert_paper_bound_n <= 60 (n^2+m+(m+R_max) n R_max). Manuscript (U4): normclimb (i)-(iii) post-state-chain form (FIXES I7), Wei agreement stated as checked (I21), timings (I22), per_term_cost sentence replaced by what is proved (R6). Migrated by M16_decisions.json; PDF 52 pp, 0 undefined refs. prop:worst, per_term_cost, normclimb verified/exact; oracle_refinement evidence_checked.",
+      "done_on": "2026-11-13"
+    },
+    {
+      "id": "M15",
+      "title": "Completion rows and final verification",
+      "status": "done",
+      "rows": [
+        "red:inline:completion",
+        "irred:inline:completion"
+      ],
+      "final": true,
+      "note": "Both completion rows verified/exact 2026-11-13: every other row of both papers is verified, evidence_checked or out_of_scope; inventory.py --check --require-complete all passes locally. All roots compiled and axiom-audited module-wise (guarded runner, v4.35.0-rc3); new declaration names checked for collisions. Remaining (not mathematics, user decision): U3 integrated server/CI run of root LNF + AuditPart files + check.py, started only by the user.",
+      "done_on": "2026-11-13"
+    },
+    {
+      "id": "M17",
+      "title": "Closure handoff: audit plumbing, proof links, delivery",
+      "status": "done",
+      "rows": [
+        "irred:prop:worst",
+        "irred:inline:zero_record_cost",
+        "irred:thm:backend",
+        "irred:inline:reducible_delegation",
+        "irred:alg:reparent",
+        "irred:alg:reparent4"
+      ],
+      "note": "OPUS_CLOSURE_HANDOFF_20261113: malformed selectors split, CandSet + 532 section-aware theorems registered (13,641 selectors), W1 frozen witness excluded and receipt-checked, layout test receipt-based; A3 RecordObsBound (R_s = n(m+m')+1, inc/dec_update_structural unconditional); A4 EncConf/DfsDriver (DFS output -> NConf backend -> driver, certificates derived); manuscripts I23-I26/R7 migrated by M17_decisions.json; artifact transcripts + count_irred_suites packaged, quick runner wired. Remaining: U3 user-run full audit receipt; module migration before publication/Palomar.",
+      "done_on": "2026-11-14"
+    }
+  ]
+}

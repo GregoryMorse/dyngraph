@@ -1,0 +1,152 @@
+/-- The insertion-side Phase-4 sweep over the list `l` (the scanned subtree `T'(y)`): visit each
+vertex under the staleness guard `v ∉ loopBody ∧ M[v] ∈ corrected`, with `corrected` the candidate
+stages inside the repair region. -/
+noncomputable def regSweep (C C' : LNF.Configuration Nat) (verts Oc O : List Nat) (All : Nat → Prop)
+    (sig : Nat → Option Nat) (R : Nat → Prop) (F : Nat) (l : List Nat) : Nat → Option Nat :=
+  sweepRun (fun _ => True) (corrOf O (fun p => All p ∧ R p))
+    (bodyOf' C' verts O All) F (mixMap C C' verts Oc O All sig) l
+
+/-- The conclusion of R5′ at a vertex `u` (see `reg_phase4`). -/
+def Reg4 (C C' : LNF.Configuration Nat) (verts Oc O : List Nat) (All : Nat → Prop)
+    (sig : Nat → Option Nat) (R : Nat → Prop) (F : Nat) (l : List Nat) (u : Nat) : Prop :=
+  ((bodyOf' C' verts O All u = false → ∀ c0, mixMap C C' verts Oc O All sig u = some c0 →
+        corrOf O (fun p => All p ∧ R p) c0 = true → C'.jungle.Anc y u) ∧
+     (bodyOf' C' verts O All u = false → ∀ c0, mixMap C C' verts Oc O All sig u = some c0 →
+        corrOf O (fun p => All p ∧ R p) c0 = true →
+        regSweep C C' verts Oc O All sig R F l u =
+          normLand (mixMap C C' verts Oc O All sig) (corrOf O (fun p => All p ∧ R p))
+            F (some c0) ∧
+        (regSweep C C' verts Oc O All sig R F l u = (KK C' verts O).hdr u ∨
+          ∃ o, regSweep C C' verts Oc O All sig R F l u = some o ∧ All o ∧
+            ¬ C'.jungle.Anc y o ∧ C'.jungle.Anc o y) ∧
+        ∀ o, regSweep C C' verts Oc O All sig R F l u = some o → C'.jungle.Anc y o →
+          o ∈ verts ∧ ¬ All o ∧ ¬ Differs C C' o) ∧
+     (¬ (bodyOf' C' verts O All u = false ∧ ∃ c0, mixMap C C' verts Oc O All sig u = some c0 ∧
+        corrOf O (fun p => All p ∧ R p) c0 = true) →
+        regSweep C C' verts Oc O All sig R F l u = mixMap C C' verts Oc O All sig u) ∧
+     (bodyOf' C' verts O All u = false → ∀ o, regSweep C C' verts Oc O All sig R F l u = some o →
+        corrOf O (fun p => All p ∧ R p) o = false))
+
+include D hsig hsig0 hBk in
+/-- **R5′ (insertion-side normalization).**  Let `u` be a vertex.  (1) If `u` is stale it lies in
+`T'(y)`.  (2) A stale vertex is lifted by the normalization climb; the landing is its post-state
+committed header `hdr'(u)` unless the chain leaves the repair region, in which case it is a
+`J'`-ancestor of `y` (a candidate stage owned by the dispatch tail).  (3) The sweep touches no
+non-stale vertex.  (4) No unclaimed vertex is left pointing at a corrected stage.  (5) A landing
+inside the repair region is a value-unchanged non-candidate stage, so the lift is pointer-only. -/
+theorem reg_phase4 (U : InsUpdate C C' x y)
+    (hcov : ∀ p ∈ O, ¬ All p → ¬ Differs C C' p)
+    (hB : ∀ k p, (KK C verts Oc).hdr k = some p → ¬ C'.jungle.Anc p k →
+      All p ∧ ∀ c, NcaO C'.jungle c k p → ∀ q, (C'.jungle.Anc q k ∨ C'.jungle.Anc q p) →
+        AncO C'.jungle c (some q) → c ≠ some q → All q)
+    (F : Nat) (hF : ∀ w ∈ verts, C'.jungle.pre (some w) < F)
+    (l : List Nat) (hl : ∀ v ∈ verts, C'.jungle.Anc y v → v ∈ l) {u : Nat} (uv : u ∈ verts) :
+    Reg4 C C' verts Oc O All sig R F l u := by
+  unfold Reg4
+  classical
+  have lamC' := laminarity C' verts D.edgeIn D.parentIn D.memO D.sort
+  have ent : ∀ a b, mixMap C C' verts Oc O All sig a = some b →
+      C'.jungle.Anc b a ∧ b ≠ a ∧ b ∈ verts :=
+    fun a b e => mixfin_entry D All sig hsig hsig0 hBk e
+  have hpre : ∀ a b, mixMap C C' verts Oc O All sig a = some b →
+      C'.jungle.pre (some b) < C'.jungle.pre (some a) :=
+    fun a b e => proper_ancestor_pre_lt (ent a b e).1 (ent a b e).2.1
+  have fo : FuelOk (mixMap C C' verts Oc O All sig)
+      (corrOf O (fun p => All p ∧ R p)) F (fun a => C'.jungle.pre (some a) < F) :=
+    fuelOk_of_pre _ _ F (fun a => C'.jungle.pre (some a)) hpre
+  have en : EntriesIn (mixMap C C' verts Oc O All sig)
+      (corrOf O (fun p => All p ∧ R p)) (fun a => C'.jungle.pre (some a) < F) :=
+    fun v c e _ => hF c (ent v c e).2.2
+  have ncs := mixfin_nocorrstale D All sig hsig hsig0 (C'.jungle.Anc y)
+  have sw : regSweep C C' verts Oc O All sig R F l u =
+      if u ∈ l then phase4Pt (fun _ => True) (mixMap C C' verts Oc O All sig)
+        (corrOf O (fun p => All p ∧ R p)) (bodyOf' C' verts O All) F u
+      else mixMap C C' verts Oc O All sig u :=
+    sweepRun_eq l _ fo en ncs u
+  generalize hMd : mixMap C C' verts Oc O All sig = M at *
+  generalize hcd : corrOf O (fun p => All p ∧ R p) = corr4 at *
+  have h4 : ∀ p, corr4 p = true ↔ (corrOf O All p = true ∧ C'.jungle.Anc y p) := by
+    intro p; rw [← hcd]; simp only [corrOf]; simp [and_assoc]
+  have c4c : ∀ p, corr4 p = true → corrOf O All p = true :=
+    fun p h => ((h4 p).mp h).1
+  have pt_stale : ∀ c0, bodyOf' C' verts O All u = false → M u = some c0 → corr4 c0 = true →
+      phase4Pt (fun _ => True) M corr4 (bodyOf' C' verts O All) F u =
+        normLand M corr4 F (some c0) := by
+    intro c0 bf e cc
+    unfold phase4Pt
+    rw [e]
+    simp [bf, cc]
+  have pt_non : ¬ (bodyOf' C' verts O All u = false ∧ ∃ c0, M u = some c0 ∧ corr4 c0 = true) →
+      phase4Pt (fun _ => True) M corr4 (bodyOf' C' verts O All) F u = M u := by
+    intro ns
+    unfold phase4Pt
+    cases e : M u with
+    | none => rfl
+    | some c =>
+      simp only [true_and]
+      have : ¬ (bodyOf' C' verts O All u = false ∧ corr4 c = true) :=
+        fun h => ns ⟨h.1, c, e, h.2⟩
+      simp only [this, ite_false]
+  have cont : ∀ c0, bodyOf' C' verts O All u = false → M u = some c0 → corr4 c0 = true →
+      C'.jungle.Anc y u := by
+    intro c0 bf e cc
+    rw [← hMd] at e
+    rw [← hcd] at cc
+    exact ins_contain D All sig hsig hsig0 U uv bf e cc
+  refine ⟨fun bf c0 e cc => cont c0 bf e cc, ?_, ?_, ?_⟩
+  · intro bf c0 e cc
+    have inl : u ∈ l := hl u uv (cont c0 bf e cc)
+    have eq1 : regSweep C C' verts Oc O All sig R F l u = normLand M corr4 F (some c0) := by
+      rw [sw, if_pos inl]; exact pt_stale c0 bf e cc
+    have full : normLand M (corrOf O All) F (some c0) = (KK C' verts O).hdr u := by
+      rw [← hMd]
+      exact stale_lift D All sig hsig hsig0 hcov hB F hF uv bf (by rw [← hMd] at e; exact e)
+        (c4c c0 cc)
+    have sub := normLand_sub M (corrOf O All) corr4 (C'.jungle.Anc y)
+      (fun a b => C'.jungle.Anc a b) (ancestor_refl C'.jungle) (fun a b c => ancestor_trans) h4
+      (fun a b e' => (ent a b e').1) F c0 _ rfl
+    have yc0 : C'.jungle.Anc y c0 := ((h4 c0).mp cc).2
+    have cases' : normLand M corr4 F (some c0) = (KK C' verts O).hdr u ∨
+        ∃ o, normLand M corr4 F (some c0) = some o ∧ All o ∧ ¬ C'.jungle.Anc y o ∧
+          C'.jungle.Anc o y := by
+      rcases sub with l1 | ⟨o2, eo, co, nr, up⟩
+      · exact Or.inl (l1.trans full)
+      · refine Or.inr ⟨o2, eo, ?_, nr, ?_⟩
+        · have : o2 ∈ O ∧ All o2 := by unfold corrOf at co; simpa using co
+          exact this.2
+        · rcases anc_comparable C'.jungle up yc0 with a | a
+          · exact a
+          · exact absurd a nr
+    refine ⟨eq1, ?_, ?_⟩
+    · rw [eq1]; exact cases'
+    · intro o eo ro
+      rw [eq1] at eo
+      have fc := fo c0 o (hF c0 (ent u c0 e).2.2) eo
+      have ov : o ∈ O := by
+        rcases cases' with l1 | ⟨o2, e2, _, nr, _⟩
+        · exact (lamC'.1 u o (by rw [← l1]; exact eo)).2.2
+        · rw [eo] at e2; cases e2; exact absurd ro nr
+      have na : ¬ All o := fun al => by
+        have : corr4 o = true := (h4 o).mpr ⟨by unfold corrOf; simp [ov, al], ro⟩
+        rw [fc] at this; cases this
+      exact ⟨(D.memO o).mp ov, na, hcov o ov na⟩
+  · intro ns
+    rw [sw]
+    by_cases inl : u ∈ l
+    · rw [if_pos inl]; exact pt_non ns
+    · rw [if_neg inl]
+  · intro bf o eo
+    by_cases st : ∃ c0, M u = some c0 ∧ corr4 c0 = true
+    · obtain ⟨c0, e, cc⟩ := st
+      have inl : u ∈ l := hl u uv (cont c0 bf e cc)
+      rw [sw, if_pos inl, pt_stale c0 bf e cc] at eo
+      exact fo c0 o (hF c0 (ent u c0 e).2.2) eo
+    · have ns : ¬ (bodyOf' C' verts O All u = false ∧ ∃ c0, M u = some c0 ∧ corr4 c0 = true) :=
+        fun h => st h.2
+      have : regSweep C C' verts Oc O All sig R F l u = M u := by
+        rw [sw]
+        by_cases inl : u ∈ l
+        · rw [if_pos inl]; exact pt_non ns
+        · rw [if_neg inl]
+      rw [this] at eo
+      exact Bool.eq_false_iff.mpr (fun h => st ⟨o, eo, h⟩)

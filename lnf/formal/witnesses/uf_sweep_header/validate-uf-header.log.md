@@ -1,0 +1,1 @@
+PASS: actual UF header/type writes, exact enqueue guard, general work-loop private closure and prefix composition; two roots registered; finite binding/evidence hashes checked. Outer/results, recursive gate and whole D3 remain open. Goal active.

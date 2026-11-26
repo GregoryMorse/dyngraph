@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_dependency": "red:inline:snapshot_binding",
+  "checked_predecessors_sha256": {
+    "CALLER_INSERTION_KEY_COVERAGE_SOURCE_BINDING.json": "c896bd6547a2ace1b0213e31aa0c2648f017d72e2150a3fd024118e41ac5a603"
+  },
+  "lean_modules_sha256": {
+    "SourceCallerDeletionKeyCoverage": "5478a79668fd6e5bc61bb8bbd46fd1e769a9bd2c8bd76e7f8eddab8aa540f1ef",
+    "SourceRedSeqDeletionBinder": "c7f48d7b80f29f0eb847a57e40c307d42c191983aed10686cb5f0ac4af6981a8",
+    "SourceDfsNonTreeRowReads": "784a6f60bf258c8b8ffc4e70a55f184c95a374871339c1b3b5714df5963ad294",
+    "SourceDfsCallerMovedCapture": "94718ca1d55d0768cae289127f6654b9a642ef1b6cfb5d58d49d17e79142ce15",
+    "SourceLnfDeletionFields": "1e1d4257f6bca8b6bba1d942972c04744c5e292695e14302c4fb77f08c56695a"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceCallerDeletionPrepareRun_existingFrame",
+    "LNF.Reducible.DfsD3.sourceRedSeqDeletionBinderRun_nonTree_keyCoverage"
+  ],
+  "domain": "Actual SourceCallerDeletionPrepareRun, either prepare constructor. Actual SourceRedSeqDeletionBinderRun returnedNone branch with BEFORE joint memory, ordinary child field and DfsSnapshotReads, literal parent-field/target-parent lookup with parent distinct from source, and BEFORE three-part native-key coverage. Fixed-vertex EDGE scope. No desired AFTER coverage/reads, SourceOuterMemory input or assumed unchanged after-state.",
+  "closed_clause": "Actual skipped/captured preparation preserves every existing heap object, including actual subtree traversal and snapshot allocation. BEFORE tree and parent dictionary reads transport to actual DFS probe; actual non-tree parent guard derives all native child/interval row lookup frames. Actual LNF deletion callback frame and graph payload frames compose to preserve child/interval keys equal to graph successor keys union virtual zero, and paired native successor/predecessor key presence through the normal binder.",
+  "residual": "Whole edge-removal prefix and cleanup composition remain open; this binder result ends before cleanup and excludes tree-edge and rethrow branches. Existing caught-deletion proofs preserved. Fresh registration, cleanup incidence, chronological graph/caller/semantic-node address layout remain necessary for R01 first-five reads. All17 reads, whole D3/snapshot_binding, UF constructor/rebuild/rejection/cleanup, D1/D2/repair/caller/totality/native/physical/cost/both-paper gates remain partial. Correction prepared/unapplied.",
+  "whole_D3_closed": false,
+  "whole_snapshot_binding_closed": false,
+  "physical_native_refinement_complete": false
+}

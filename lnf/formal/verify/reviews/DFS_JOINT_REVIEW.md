@@ -1,0 +1,38 @@
+# D3 joint constructor/storage/history review
+
+Exact claim: **red:inline:dfs_d3** — actual non-adopting insertion and non-tree deletion preserve every Tree/jungle, interval and reverse-interval field. Status/review remain **partial** until the WHOLE source/domain scope is proved and reviewed; the row can advance then.
+
+## Finite gap and acceptance
+
+Derive the joint representation on ONE source heap from graph reads, fresh Tree construction, fresh clock dictionaries and normal interleaved mutations. Derive the complete current outer-call interface using ordinary BEFORE-call reads, with no ownership/live/interface or desired AFTER-call certificate in those reads. Acceptance: kernel-checked joint construction/history and its all-field D3 specialization, frozen AST/source review, unchanged full audit, all prior proofs/inputs preserved and an immutable checkpoint.
+
+## Clauses discharged
+
+- `SourceDfsConstructorJoint`: actual fresh Tree attribute/child/parent/optional-level/separate-root-list operations construct fields, live storage, child registry and graph frames together. Optional level disabled takes no write/allocation. Joint graph projection uses prior tags constructed from ordinary typed graph reads.
+- `SourceDfsJointStorage`: actual Tree then two empty clock dictionaries builds all five joint clauses on the SAME output heap, without a joint after-certificate.
+- `SourceDfsJointStores`: fresh child/interval allocation plus pointer-store and normal array mutation derive joint registry preservation. Array contents may change; this is not a claim of Jungle/timestamp content invariance.
+- `SourceDfsJointRestore`: literal dictionary clear derives empty contents/order and vacuous cell registry; actual source-array read supplies fresh copied values and pointer-store. No desired copied/restored data is assumed.
+- `SourceDfsJointHistory`: a finite interleaving carries every joint clause. Auxiliary parent/level/reverse dictionary replacements allow arbitrary produced contents/order, requiring only actual current typed receiver and its current derived role. Fresh-copy non-alias follows from source read and fresh allocation. Graph contents are readonly in this relation.
+- `SourceDfsJointOuter`: ordinary BEFORE-call payload/environment/Jungle reads plus derived history construct COMPLETE SourceOuterMemory; all owners/live/graph/cell roles are outputs. The actual literal insertion/deletion all-field theorems now take these inputs. Non-adoption is actual final pred[y]!=x, not unchanged Tree; active adoption and non-tree guard directions are derived. Every old heap object, complete payload/order/field/key/absence/alias is framed, covering seven Tree fields, intervals and reverse mapping.
+
+## Source and scope review
+
+`source_dfs_joint_binding.py --check` checks six new module hashes, frozen dfs.py/graph.py and three actual caller sources, exact constructor/do_dfs/init_dfs/add/remove-node and snapshot/restore AST anchors, and seventeen previous source bindings. Restore has eleven AST statements; the two copied dictionary comprehensions read values and allocate new lists before stores. Logical clear/copy semantics cover those primitive steps. These are manually reviewed source models, not a universal Python compiler correctness theorem.
+
+The trace supplies actual successful operations and current role tags, **no correct after-storage or after-Jungle certificate**. Ordinary before content/shape/Jungle facts remain explicit. An arbitrary finite normal history need not itself be a correct backend update or snapshot restore.
+
+## Residual clauses and next finite target
+
+Whole D3 remains PARTIAL: embed actual full maintained histories, including init_dfs nonempty clocks/do_dfs timestamp traversal, optional Tree initializer loops, node and graph changes, child/interval key deletion and actual backend/caller restore sequencing; derive needed scalar root/flags/optional-field absence and before type/data invariants. The joint history does not cover graph payload changes. Current BEFORE read/Jungle facts are conditional, not claimed globally derived from these histories. No full snapshot iteration, content correspondence, exact restoration or all rejecting caller branches was proved.
+
+NEXT: derive actual constructor scalar root/check/use_depth/optional-field absence and exact data/type observations through history, then the smallest necessary initializer/update/history embeddings and whole D3 review. Then concrete caller snapshot/restore binding, D1/D2 and repair/caller. Full configuration, total exception/termination, broader reverse/root and all physical/cost gaps are retained. No physical allocator/ABI/GC/GIL/compiler layer added. Both papers incomplete; Goal active, reducible first.
+
+## Evidence
+
+Six modules / **44** registered declarations; baseline 7f21f75317f1c378065c8077dcc6d48a9f5d0077 is 740 sources / 6,456 roots. Focused target `LNF.Reducible.SourceDfsJointOuter` returned exit0 and passed 81 local modules under Lean 4.35.0-rc3. Resolved failure logs remain in DFS_JOINT_FAILURE_LOGS.json. Frozen binding check returned exit0. Expected full audit: 746 sources / 6,500 roots, D3 826 roots. Original checker, quota/toolchain guards, prior proof bytes/axioms, counterexamples, paper corrections/retractions and 187 rows must pass the preservation comparison. Immutable checkpoint and observed full audit recorded below after they finish.
+
+Observed full verification terminal exit0 at 2026-10-08T09:18:41.858442+00:00: **746 sources /6,500 roots**, exact Lean4.35.0-rc3, every original checker/axiom/source/inventory/resource guard passed. Claims SHA256 05f3a3dd24a7a38d4058469a0a5840be9050f7d5d1b8ecd50e0cdf13c3c803cd. Preservation comparison against 7f21f75317f1c378065c8077dcc6d48a9f5d0077 passed: all prior Lean bytes (aggregators append only), axioms, frozen sources/papers/checkers/tools, runtime retractions and 66 protected inputs unchanged. Only D3 roots/remaining advanced; all187 statuses/counts unchanged because whole D3 remains partial. Queue refreshed from actual audited ledger. Independent immutable checkpoint follows.
+
+Independent immutable checkpoint observed after request terminal exit0 and actual local .lnf-grind/result.json read: **20261008T091955Z-94c4dea21129**, commit 94c4dea211290a73fffc8978c60d2d11ed397408, checked 2026-10-08T09:20:05.623130+00:00; **746 sources /6,500 roots**, exact Lean4.35.0-rc3. Atomic capture and every original checker passed. ClaimsSHA256 05f3a3dd24a7a38d4058469a0a5840be9050f7d5d1b8ecd50e0cdf13c3c803cd; bundleSHA256 f5c928a6b9e5d51dd19b2bf4479862ee7a69497acd5bc0d15085976237e62c99; artifactsSHA256 ea493c1f53476c93be7efc6e13d9e6257cb9d160c7de510e65e76d85ca84084f.
+
+Finite gap discharged: joint SAME-heap constructor/clock/graph/child storage provenance through supported interleaved stores, copies, clears and mutation; complete before-call SourceOuterMemory derived from that history and ordinary before reads, then actual all-field D3 guard/control specialization. D3 remains partial: full actual maintained history/domain embedding, initialization and scalar/type data scope and full caller restore content/rejection proofs remain. NEXT actual constructor scalar/root/flags/absence and data/type history, then initializer/update embedding and whole D3 review; concrete caller snapshot/restore next, followed by D1/D2 and repair/caller. Full configuration, total exceptions/termination, broader reverse/root and physical/cost gaps remain. Prior proofs/counterexamples/corrections/retractions/guards preserved; all187 queue rows refreshed from audited ledger/checkpoint. Both papers incomplete; Goal active, reducible first. Trusted Stop captures final documentation.

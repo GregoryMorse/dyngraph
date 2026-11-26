@@ -1,0 +1,11 @@
+# Current proof state — 2026-10-10
+
+Goal active: both papers, reducible first; completion flags false. Whole D3/snapshot_binding partial; UF correction prepared/unapplied; audited rejection witness reused.
+
+Closed finite clause: sourceDfsLegalHistory_rowRegistry derives current optional child/interval row-address maps, exact reads including absence, child arrays and per-key row ownership from actual SourceInitDfsRun/native graph input followed by SourceBackendMethodHistory. Covers Tree/DFS node/edge calls, primitive steps and interleaved source restores via existing inductive projections. sourceDfsRowAddress decodes actual native entries. No current desired read/registry/SourceOuterMemory/AF premise.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed: 1 compiled/113 exact cache hits. First primitive-history passing build retained before meaningful source-method/restore extension. Both logs/SHA archived witnesses/dfs_legal_rows. Two roots/import/axiom prints registered; DFS_LEGAL_ROWS_SOURCE_BINDING.json passed unchanged constructor/field/source-method predecessors. Queue refreshed from matching pre-edit audited ledger; controller boundary archived; new batch WIP pending controller audit. No whole row promoted.
+
+Finite remaining gap: optional maps do not imply every caller vertex key exists. Native deletion can remove keys and copy/re-registration can change row addresses; fixed cell equality cannot follow from unrestricted history. Next lemma sourceAddNodeDfs_rowKeys: actual SourceAddNodeDfsRun implies new child/interval key reads referencing its fresh cell addresses. Tactic: unfold literal method run, compose native dictionary-write same-key and role/type frames across remaining statements; reuse existing helpers if already proved. Then compose exact legal caller key coverage and bind evolving row layout.
+
+Residual: remaining all17 key-domain/Jungle/clock/root/current-binding clauses, complete caller embedding and enabled callbacks. Snapshot capture-registration wrapper/loop, DFS/sweep/rebuild/shared rejection/cleanup and item/self ownership next; then D1/D2/repair/caller/totality/native/physical/cost and both final gates. No claim of interval clock values from row provenance alone.

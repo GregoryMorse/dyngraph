@@ -1,0 +1,146 @@
+
+========================================================================
+Correctness suites (paper Table 1): dedicated reducible-only drivers
+========================================================================
+arbitrary-order deletions: 18634 insertions, 18634 deletions oracle-checked, 1366 probes rejected (3.9s)
+interleaved updates:       10984 insertions, 10604 deletions oracle-checked, 2986 probes rejected (1.9s)
+
+========================================================================
+Multi-source regression corpus (paper Section 2): all cases PASS
+========================================================================
+red insertion across entry components; old tree-edge precheck wrongly rejected: [(2, 1), (1, 2)] -> PASS
+red 3-cycle across entry components; multi-ancestor discovery: [(3, 12), (7, 3), (12, 7)] -> PASS
+red insertion into a multi-source component re-roots its loop (header migrates): [(5, 3), (3, 5), (1, 3)] -> PASS
+red probe must judge reducibility relative to the maintained jungle: [(10, 4), (6, 4), (4, 6)] -> PASS
+red re-hang dissolves a loop whose member ancestry survives (stale membership): [(6, 7), (7, 9), (9, 5), (10, 4), (5, 10), (4, 6), (1, 9)] -> PASS
+red re-hang re-roots a loop; dissolved header's members re-headed by recomputation: [(5, 9), (10, 5), (9, 4), (4, 3), (3, 10), (1, 7), (7, 3)] -> PASS
+red nested loop discovered inside re-hung subtree; dissolved-chain seeds: [(6, 7), (7, 9), (9, 5), (10, 4), (6, 4), (5, 10), (4, 6), (1, 9)] -> PASS
+red pulled-closure re-hang reverses two back edges at once: [(4, 8), (8, 10), (10, 5), (1, 6), (4, 5), (5, 4), (6, 10)] -> PASS
+red loop SHRINKS (loses one of several back edges); body recomputation evicts: [(6, 7), (9, 8), (8, 6), (7, 9), (6, 4), (4, 6), (1, 9)] -> PASS
+red deletion-side repair after re-attachment (dec mirror of the re-hang repair): [(3, 1), (1, 4), (6, 1), (4, 6), (1, 7), (7, 3)] -> PASS
+red deletion re-hang with multi-component interaction: [(2, 6), (3, 5), (1, 3), (8, 9), (6, 5), (9, 2), (6, 1), (5, 8)] -> PASS
+red deletion whose oracle state is irreducibility-adjacent (rejection semantics): [(10, 3), (1, 5), (5, 9), (10, 5), (9, 4), (4, 3), (3, 10)] -> PASS
+red deletion in a multi-source state (former F3 class): [(3, 7), (6, 2), (2, 7), (7, 5), (2, 3), (5, 6)] -> PASS
+red deletion re-hang pulling the root's component: [(1, 8), (7, 9), (8, 9), (7, 1), (9, 7)] -> PASS
+irr former F3: deletion leaving a stale loop when target was a separate entry component: [(10, 4), (6, 4), (4, 6)] -> PASS
+irr former F3: stale header after deletion in a multi-source state: [(9, 7), (7, 5), (3, 9), (5, 3)] -> PASS
+model boundary corpus: all 16 cases PASS (the reachable-model boundary is gone)
+
+========================================================================
+Exhaustive small-n suite: EVERY labeled digraph, n<=4, both pipelines
+========================================================================
+n=2: 16 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 46 replays oracle-checked per-op, 0 failures
+n=3: 512 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 1952 replays oracle-checked per-op, 0 failures
+n=4: 65536 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 261560 replays oracle-checked per-op, 0 failures
+
+========================================================================
+Exhaustive CFG-class suite: every CFG up to isomorphism, both pipelines
+========================================================================
+t1t2 oracle cross-validated on 256 labeled entry-connected digraphs (n=3)
+n=2: 8 CFG classes (8 reducible), 24 replays oracle-checked per-op, 0 failures (0s)
+n=3: 136 CFG classes (116 reducible), 530 replays oracle-checked per-op, 0 failures (0s)
+n=4: 6752 CFG classes (3896 reducible), 26986 replays oracle-checked per-op, 0 failures (30s)
+  ... 50000 classes, 199996 replays (677s)
+  ... 100000 classes, 399996 replays (1080s)
+  ... 150000 classes, 599994 replays (1479s)
+  ... 200000 classes, 799994 replays (1883s)
+  ... 250000 classes, 999994 replays (2308s)
+  ... 300000 classes, 1199994 replays (2783s)
+  ... 350000 classes, 1399994 replays (3213s)
+  ... 400000 classes, 1599994 replays (3607s)
+  ... 450000 classes, 1799994 replays (4001s)
+  ... 500000 classes, 1999994 replays (4377s)
+  ... 550000 classes, 2199994 replays (4800s)
+  ... 600000 classes, 2399994 replays (5175s)
+  ... 650000 classes, 2599992 replays (5479s)
+  ... 700000 classes, 2799992 replays (5791s)
+  ... 750000 classes, 2999992 replays (6114s)
+  ... 800000 classes, 3199992 replays (6420s)
+  ... 850000 classes, 3399992 replays (6751s)
+  ... 900000 classes, 3599992 replays (7071s)
+  ... 950000 classes, 3799992 replays (7393s)
+  ... 1000000 classes, 3999992 replays (7741s)
+n=5: 1014416 CFG classes (275878 reducible), 4057656 replays oracle-checked per-op, 0 failures (7852s)
+
+========================================================================
+Exhaustive labeled reducible single-source suite (paper enumeration section)
+========================================================================
+n=4: 178 labeled reducible single-source graphs, 698 replays oracle-checked per-op, 0 failures (0s)
+count matches the exact recurrence: S(4) = 178
+n=5: 12717 labeled reducible single-source graphs, 50828 replays oracle-checked per-op, 0 failures (44s)
+count matches the exact recurrence: S(5) = 12717
+  ... 100000 reducible graphs, 399974 replays (460s)
+  ... 200000 reducible graphs, 799966 replays (939s)
+  ... 300000 reducible graphs, 1199964 replays (1440s)
+  ... 400000 reducible graphs, 1599956 replays (1949s)
+  ... 500000 reducible graphs, 1999946 replays (2428s)
+  ... 600000 reducible graphs, 2399938 replays (2925s)
+  ... 700000 reducible graphs, 2799936 replays (3417s)
+  ... 800000 reducible graphs, 3199934 replays (3922s)
+  ... 900000 reducible graphs, 3599926 replays (4415s)
+  ... 1000000 reducible graphs, 3999924 replays (4912s)
+  ... 1100000 reducible graphs, 4399920 replays (5419s)
+  ... 1200000 reducible graphs, 4799918 replays (5928s)
+  ... 1300000 reducible graphs, 5199918 replays (6452s)
+  ... 1400000 reducible graphs, 5599914 replays (6972s)
+  ... 1500000 reducible graphs, 5999908 replays (7462s)
+  ... 1600000 reducible graphs, 6399908 replays (7967s)
+  ... 1700000 reducible graphs, 6799904 replays (8476s)
+  ... 1800000 reducible graphs, 7199904 replays (9000s)
+  ... 1900000 reducible graphs, 7599896 replays (9523s)
+  ... 2000000 reducible graphs, 7999894 replays (10043s)
+  ... 2100000 reducible graphs, 8399894 replays (10579s)
+  ... 2200000 reducible graphs, 8799894 replays (11124s)
+n=6: 2274106 labeled reducible single-source graphs, 9096316 replays oracle-checked per-op, 0 failures (11554s)
+count matches the exact recurrence: S(6) = 2274106
+
+========================================================================
+Reducible counting theory (paper enumeration section): machine checks
+========================================================================
+verify_graph_enum: all checks passed
+
+========================================================================
+Local-edit benchmark (paper Table 2): dynamic vs recompute, nested-loop chains
+========================================================================
+n=100, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic      32.6 +-     5.6 us/op | recompute     349.2 +-     3.8 us/op | ratio     10.7x
+  back-middle (body 8)   dynamic      34.7 +-     5.5 us/op | recompute     349.2 +-     3.8 us/op | ratio     10.1x
+  back-end (body 8)      dynamic      34.3 +-     4.9 us/op | recompute     349.2 +-     3.8 us/op | ratio     10.2x
+  back-random (body 8)   dynamic      34.5 +-     4.7 us/op | recompute     349.2 +-     3.8 us/op | ratio     10.1x
+  back-outer (body n)    dynamic      49.7 +-     4.8 us/op | recompute     349.2 +-     3.8 us/op | ratio      7.0x
+  tree-restructure       dynamic     485.4 +-    10.0 us/op | recompute     349.2 +-     3.8 us/op | ratio      0.7x
+n=400, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic      76.4 +-     2.1 us/op | recompute    1445.8 +-     7.9 us/op | ratio     18.9x
+  back-middle (body 8)   dynamic      81.6 +-     1.3 us/op | recompute    1445.8 +-     7.9 us/op | ratio     17.7x
+  back-end (body 8)      dynamic      88.9 +-     2.0 us/op | recompute    1445.8 +-     7.9 us/op | ratio     16.3x
+  back-random (body 8)   dynamic      81.7 +-     1.4 us/op | recompute    1445.8 +-     7.9 us/op | ratio     17.7x
+  back-outer (body n)    dynamic     186.4 +-     1.9 us/op | recompute    1445.8 +-     7.9 us/op | ratio      7.8x
+  tree-restructure       dynamic    2257.6 +-    51.8 us/op | recompute    1445.8 +-     7.9 us/op | ratio      0.6x
+n=1600, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic     885.6 +-  6174.3 us/op | recompute    5923.3 +-    63.0 us/op | ratio      6.7x
+  back-middle (body 8)   dynamic     284.5 +-    19.0 us/op | recompute    5923.3 +-    63.0 us/op | ratio     20.8x
+  back-end (body 8)      dynamic     311.8 +-    19.2 us/op | recompute    5923.3 +-    63.0 us/op | ratio     19.0x
+  back-random (body 8)   dynamic     885.6 +-  6144.5 us/op | recompute    5923.3 +-    63.0 us/op | ratio      6.7x
+  back-outer (body n)    dynamic     718.3 +-     3.7 us/op | recompute    5923.3 +-    63.0 us/op | ratio      8.2x
+  tree-restructure       dynamic   13981.3 +-  6232.6 us/op | recompute    5923.3 +-    63.0 us/op | ratio      0.4x
+n=6400, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic    3644.3 +- 12713.2 us/op | recompute   36419.9 +- 37357.5 us/op | ratio     10.0x
+  back-middle (body 8)   dynamic    2419.5 +-  9036.2 us/op | recompute   36419.9 +- 37357.5 us/op | ratio     15.1x
+  back-end (body 8)      dynamic    3869.4 +- 12760.8 us/op | recompute   36419.9 +- 37357.5 us/op | ratio      9.4x
+  back-random (body 8)   dynamic    3060.6 +- 10978.3 us/op | recompute   36419.9 +- 37357.5 us/op | ratio     11.9x
+  back-outer (body n)    dynamic    4916.7 +- 11059.9 us/op | recompute   36419.9 +- 37357.5 us/op | ratio      7.4x
+  tree-restructure       dynamic  125713.9 +- 22641.5 us/op | recompute   36419.9 +- 37357.5 us/op | ratio      0.3x
+
+========================================================================
+Adversarial quadratic family (paper Section 8.4)
+========================================================================
+ramalingam k= 100 (n=  302): dynamic insert total   0.514 s, mean    609.0 us (max   7844.4, n=  501)
+ramalingam k= 200 (n=  602): dynamic insert total   4.113 s, mean   2401.3 us (max  32843.6, n= 1001)
+ramalingam k= 400 (n= 1202): dynamic insert total  33.517 s, mean   9895.1 us (max 162281.4, n= 2001)
+ramalingam k= 800 (n= 2402): dynamic insert total 320.413 s, mean  50388.7 us (max 1050970.9, n= 4001)
+
+========================================================================
+Real CFGs: corpus directory not found (/home/morse/dyngraph_red/cfgs) -- skipped; set CFG_DIR
+========================================================================
+
+All reducible-artifact reproductions completed.

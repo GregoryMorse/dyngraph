@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-09
+
+Goal active: both papers, reducible first; both completion flags false. snapshot_binding and whole D3 partial; correction prepared/unapplied.
+
+Closed finite clause: sourceUfInsertionRestore_forestLinks composes literal h.lp assignment, original forest clear/update and arbitrary saved-value restore loop. Final forest dictionary equals BEFORE exactly, including native key order and original item references; h.lp equals original lp; every old forest item parent/rank equals BEFORE. sourceUfInsertionRestore_forestReceiver derives original djs_forest and actual tuple locals6/7/8 through capture/UF/prefix/complete DFS restore. sourceUfOperations_namedFieldFrame proves non-parent/rank read preservation even under observer/item aliasing. Actual tuple reads bind restore loop values; fresh allocation derives forest-copy nonalias. Reuses proved input protection. Ordinary BEFORE maintained DFS storage/payload, lp attribute typing, existing old forest items, native key completeness and captured selections are inputs. No desired AFTER or unchanged receiver premise.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed: SourceUfNamedFields 1 compiled/246 cache hits; SourceUfForestReceiver 1/247; SourceUfForestLinks 1/248. Receiver constructor/dependent elimination failure and deprecated-if warning retained with successes in witnesses/uf_forest_links. Twenty-one roots/imports registered. UF_FOREST_LINKS_SOURCE_BINDING.json binds literal helper through saved link loop and preserves predecessor editions. Metadata cap unchanged256MiB.
+
+WIP pending controller audit; queue refreshed from matching immutable audited ledger. No whole status promoted. Stop captures sources; controller owns audits.
+
+Next exact lemma: sourceUfInsertionRestore_forestLinks_dfsFrames. Acceptance: retain established pred/root/enabled-level, reverse, both old dictionaries and all original rows through the UF suffix while composing forest/link rollback. Tactic: derive current forest role from ordinary BEFORE constructor role and actual owner transport; apply sourceUfShallowRestore_roleFrame to distinguish DFS dictionaries; use array/container frames for literal link writes and sourceUfRestoreValuesLoop_namedFieldFrame for pred/root/level observations. Derive h.lp assignment frames similarly. No AFTER separation or rollback certificate.
+
+Residual: DFS retention through UF suffix; loop dictionaries/counts/work/last_size/full17 helper, entire UF item objects; depth-mode/disabled-level; actual caller/registration/DFS/rebuild/graph/fresh keys and exact wholeD3/domain review. D1/D2, accepted repair/caller, totality/native/physical/cost and both completion gates remain open. Reuse audited SourceUfRejectionWitness.

@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_previous_restore_binding_sha256": "ee861e33a89bbc7e1a7bbaeaa484cbec69e437526f27c6a12e2009677e33a93b",
+  "literal_init_template": "def init_dfs(): root = 0; return graph.Tree(root), {root: [1, 2]}, {1: root, 2: root}",
+  "literal_init_ast_sha256": "481700901e4ebf897283e6404b2db1d2dbbb0e968ae77728b28c2565982dc8c4",
+  "literal_tree_node_templates": {
+    "add_node": "def add_node(self, n):\n  self.succ[n], self.pred[n] = [], self.virtual_root\n  if self.use_depth: self.level[n] = self.level[self.virtual_root] + 1\n  self.succ[self.virtual_root].append(n)\n  if self.check_validity: self.checkTreeValid()\n",
+    "remove_node": "def remove_node(self, n):\n  if len(self.succ[n]) == 0 and self.pred[n] == self.virtual_root and not n in self.root_succ:\n    del self.succ[n]; del self.pred[n]; self.succ[self.virtual_root].remove(n)\n    if self.use_depth: del self.level[n]\n  else: raise ValueError\n  if self.check_validity: self.checkTreeValid()\n"
+  },
+  "tree_node_body_ast_sha256": {
+    "add_node": "4be48b2122d576c95a28657433098efb15291337da773789efea52e515e563d9",
+    "remove_node": "4c2c0d8f97bae1781a029de0bcc3ea3f3b2c089b478cbe615220c2f04c155162"
+  },
+  "do_dfs_empty_seed_ast_sha256": "514435d2c45ec0cf371948003a88d6c06580f49768d17c711805172dffc5c444",
+  "dfs_node_method_ast_sha256": {
+    "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+    "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+  },
+  "reviewed_graph_mutation_sites": {
+    "lnf/lnf_verify.py": [
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          83,
+          83
+        ],
+        "ast_sha256": "68b983988aa1456b7bffa09a0029d6b23361cde2e0ac009e960df22f7b074c8a"
+      },
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          88,
+          88
+        ],
+        "ast_sha256": "71c6af97bd7a3abb0d39278b3977040eb26a46bbbe3db535ff3c6cf284fd21b6"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          91,
+          91
+        ],
+        "ast_sha256": "e6577927361871dc988bbe0380ab2ef82c53fdacf5748d21eccef07b85a760e3"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          98,
+          98
+        ],
+        "ast_sha256": "c81b717e202fa1398f4b3602c8f3a8e0f4e9b5144ffe226455e2167db9c379c9"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          104,
+          104
+        ],
+        "ast_sha256": "c81b717e202fa1398f4b3602c8f3a8e0f4e9b5144ffe226455e2167db9c379c9"
+      },
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          327,
+          327
+        ],
+        "ast_sha256": "11d4c67ceb11a02ca6186018c26e5c4a9ba87b73366abc835f4dd5c2132f7d53"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          330,
+          330
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          342,
+          342
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          349,
+          349
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          360,
+          360
+        ],
+        "ast_sha256": "121c075de5c5bb2a701325da71bdf2fe1efe79139df9d53484bcd42f3cb764a0"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          363,
+          363
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          367,
+          367
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          371,
+          371
+        ],
+        "ast_sha256": "5b22bed9e90dfb969ebbf6604808e7c3462a4e2c484ac44ed9321669786744cd"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          421,
+          421
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          425,
+          425
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          428,
+          428
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          466,
+          466
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          470,
+          470
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          479,
+          479
+        ],
+        "ast_sha256": "121c075de5c5bb2a701325da71bdf2fe1efe79139df9d53484bcd42f3cb764a0"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          482,
+          482
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          488,
+          488
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          491,
+          491
+        ],
+        "ast_sha256": "5b22bed9e90dfb969ebbf6604808e7c3462a4e2c484ac44ed9321669786744cd"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          500,
+          500
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          504,
+          504
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          509,
+          509
+        ],
+        "ast_sha256": "5b22bed9e90dfb969ebbf6604808e7c3462a4e2c484ac44ed9321669786744cd"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          560,
+          560
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          564,
+          564
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          567,
+          567
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          612,
+          612
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          616,
+          616
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          625,
+          625
+        ],
+        "ast_sha256": "5b22bed9e90dfb969ebbf6604808e7c3462a4e2c484ac44ed9321669786744cd"
+      }
+    ],
+    "lnf/lnf_dom.py": [
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          545,
+          545
+        ],
+        "ast_sha256": "121c075de5c5bb2a701325da71bdf2fe1efe79139df9d53484bcd42f3cb764a0"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          547,
+          547
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          554,
+          554
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          555,
+          555
+        ],
+        "ast_sha256": "2600aa254263fb6b9b62f250888ccb8d82569e8c2fbdff7906736612b4ec270f"
+      },
+      {
+        "kind": "successor_set_remove",
+        "lines": [
+          562,
+          562
+        ],
+        "ast_sha256": "450052e1162b1be2affe214907ae2e68c41bc6d7f29721fbad37c8af241b9276"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          565,
+          565
+        ],
+        "ast_sha256": "d490073e3b14b18d0753428bd35cb48ad82bdccefad8b2d9626dc1915473f155"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          572,
+          572
+        ],
+        "ast_sha256": "5b22bed9e90dfb969ebbf6604808e7c3462a4e2c484ac44ed9321669786744cd"
+      }
+    ],
+    "lnf/lnf_inc_unionfind.py": [
+      {
+        "kind": "fresh_successor_set_store",
+        "lines": [
+          209,
+          209
+        ],
+        "ast_sha256": "e4e0c55f253d88bba687b218c1bf22f1658138dc96bb5277fb9e5aa3e880b366"
+      },
+      {
+        "kind": "successor_dictionary_key_delete",
+        "lines": [
+          219,
+          219
+        ],
+        "ast_sha256": "58c72e7c955f0912d33a88725e49dce1cffec6120175130ae61b63805b0af224"
+      },
+      {
+        "kind": "successor_set_add",
+        "lines": [
+          266,
+          266
+        ],
+        "ast_sha256": "eb52a858422ab1ffd60824e95e4793946d8fdaf08402e725d234785e3124d947"
+      },
+      {
+        "kind": "successor_set_discard",
+        "lines": [
+          271,
+          271
+        ],
+        "ast_sha256": "fa3eaa0875d2307c61bfbc7e746eba39cd1d716f46fcdce9fbf85918dccdbcd6"
+      },
+      {
+        "kind": "successor_set_discard",
+        "lines": [
+          287,
+          287
+        ],
+        "ast_sha256": "fa3eaa0875d2307c61bfbc7e746eba39cd1d716f46fcdce9fbf85918dccdbcd6"
+      }
+    ]
+  },
+  "lean_module_sha256": {
+    "SourceDfsInitClock": "305088d94131f594a4f431c71b5605af44bb377a7f7ded05f72a9487851540e3",
+    "SourceDfsBackendCore": "53c78c2a49d4cc3d7edadb4ed2a3a0edfe20d5a2d464f6e3de13ada598134bb7",
+    "SourceDfsGraphRegistry": "753cf11791bf9cca1b1d6868a3f3dad8e82e9050813961d286e5bdbd4398f51e",
+    "SourceDfsDomainMutations": "6e183078aec5b0ad8993a203a76334cb9d43a0f9b9235b79335c5450cec342cc",
+    "SourceDfsMaintainedStorage": "e3adeefb685fba3afd71d41ce75c316c104754a99d63bde9061e0b03372b1cbe",
+    "SourceDfsMaintainedHistory": "b4ae3e67e3fc1b21c5ac59c37dbe4c543e8e95d2734926bbf186770ab1042e1e",
+    "SourceDfsMaintainedInit": "d38498a046e5885b9f20aef2e642a8c0654f1a63f275686865a8e0ce582143dc",
+    "SourceDfsMaintainedOuter": "f6e63d00b1bfccb6ca9f62a5e09be58108e02f619fc409734c5a70eda44c058e"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.initIntervalEntries",
+    "LNF.Reducible.DfsD3.initReverseEntries",
+    "LNF.Reducible.DfsD3.SourceInitClockRun",
+    "LNF.Reducible.DfsD3.sourceInitClock_live",
+    "LNF.Reducible.DfsD3.sourceInitClock_existingFrame",
+    "LNF.Reducible.DfsD3.sourceInitClock_payloads",
+    "LNF.Reducible.DfsD3.sourceInitClock_storage",
+    "LNF.Reducible.DfsD3.SourceInitDfsRun",
+    "LNF.Reducible.DfsD3.sourceInitDfs_attributes",
+    "LNF.Reducible.DfsD3.BackendStorageCore",
+    "LNF.Reducible.DfsD3.backendCore_allocate",
+    "LNF.Reducible.DfsD3.backendCore_array",
+    "LNF.Reducible.DfsD3.backendCore_childStore",
+    "LNF.Reducible.DfsD3.backendCore_intervalStore",
+    "LNF.Reducible.DfsD3.backendCore_otherDictionary",
+    "LNF.Reducible.DfsD3.sourceInitDfs_core",
+    "LNF.Reducible.DfsD3.sourceEmptyBackendSeed_core",
+    "LNF.Reducible.DfsD3.sourceInitDfs_noStorageCertificate",
+    "LNF.Reducible.DfsD3.GraphCellRegistry",
+    "LNF.Reducible.DfsD3.graphRegistry_empty",
+    "LNF.Reducible.DfsD3.graphRegistry_allocate",
+    "LNF.Reducible.DfsD3.graphRegistry_privateFrame",
+    "LNF.Reducible.DfsD3.graphRegistry_roleFrame",
+    "LNF.Reducible.DfsD3.graphRegistry_array",
+    "LNF.Reducible.DfsD3.graphRegistry_set",
+    "LNF.Reducible.DfsD3.graphRegistry_store",
+    "LNF.Reducible.DfsD3.graphRegistry_currentMemory",
+    "LNF.Reducible.DfsD3.NativeGraphInputReads",
+    "LNF.Reducible.DfsD3.nativeGraphOwners",
+    "LNF.Reducible.DfsD3.taggedNativeGraph",
+    "LNF.Reducible.DfsD3.nativeGraphInput_registry",
+    "LNF.Reducible.DfsD3.dictionaryDelete",
+    "LNF.Reducible.DfsD3.dictionaryDelete_result",
+    "LNF.Reducible.DfsD3.dictionaryDelete_mutation",
+    "LNF.Reducible.DfsD3.dictionaryDelete_roleFrame",
+    "LNF.Reducible.DfsD3.dictionaryDelete_lookup",
+    "LNF.Reducible.DfsD3.childRegistry_afterDelete",
+    "LNF.Reducible.DfsD3.timestampStorage_afterDelete",
+    "LNF.Reducible.DfsD3.graphRegistry_delete",
+    "LNF.Reducible.DfsD3.setMutation_dictionary",
+    "LNF.Reducible.DfsD3.childRegistry_afterSet",
+    "LNF.Reducible.DfsD3.timestampStorage_afterSet",
+    "LNF.Reducible.DfsD3.backendCore_set",
+    "LNF.Reducible.DfsD3.backendCore_childDelete",
+    "LNF.Reducible.DfsD3.backendCore_intervalDelete",
+    "LNF.Reducible.DfsD3.MaintainedBackendStorage",
+    "LNF.Reducible.DfsD3.maintainedStorage_allocate",
+    "LNF.Reducible.DfsD3.maintainedStorage_array",
+    "LNF.Reducible.DfsD3.maintainedStorage_set",
+    "LNF.Reducible.DfsD3.maintainedStorage_childStore",
+    "LNF.Reducible.DfsD3.maintainedStorage_intervalStore",
+    "LNF.Reducible.DfsD3.maintainedStorage_childDelete",
+    "LNF.Reducible.DfsD3.maintainedStorage_intervalDelete",
+    "LNF.Reducible.DfsD3.MaintainedAuxiliaryRole",
+    "LNF.Reducible.DfsD3.maintainedStorage_otherDictionary",
+    "LNF.Reducible.DfsD3.maintainedStorage_otherWrite",
+    "LNF.Reducible.DfsD3.maintainedStorage_otherDelete",
+    "LNF.Reducible.DfsD3.SourceGraphCellStoreRun",
+    "LNF.Reducible.DfsD3.maintainedStorage_graphStore",
+    "LNF.Reducible.DfsD3.maintainedStorage_graphDelete",
+    "LNF.Reducible.DfsD3.maintainedStorage_currentJoint",
+    "LNF.Reducible.DfsD3.MaintainedBackendHistory",
+    "LNF.Reducible.DfsD3.maintainedHistory_projection",
+    "LNF.Reducible.DfsD3.setMutation_attributeFrame",
+    "LNF.Reducible.DfsD3.graphCellStore_attributeFrame",
+    "LNF.Reducible.DfsD3.maintainedHistory_attributeFrame",
+    "LNF.Reducible.DfsD3.dictionaryType_setMutation",
+    "LNF.Reducible.DfsD3.graphCellStore_dictionaryType",
+    "LNF.Reducible.DfsD3.maintainedHistory_dictionaryType",
+    "LNF.Reducible.DfsD3.sourceInitClock_graphRegistry",
+    "LNF.Reducible.DfsD3.sourceInitDfs_maintained",
+    "LNF.Reducible.DfsD3.sourceInitDfs_newGraph",
+    "LNF.Reducible.DfsD3.sourceEmptyBackendSeed_maintained",
+    "LNF.Reducible.DfsD3.sourceInitDfs_dictionaryTypes",
+    "LNF.Reducible.DfsD3.sourceInitDfs_maintainedHistory",
+    "LNF.Reducible.DfsD3.sourceInitDfs_historyAttributes",
+    "LNF.Reducible.DfsD3.sourceInitDfs_historyDictionaryTypes",
+    "LNF.Reducible.DfsD3.SourceDefaultPayloadReads",
+    "LNF.Reducible.DfsD3.defaultPayload_outerReads",
+    "LNF.Reducible.DfsD3.sourceInitDfs_currentOuterMemory",
+    "LNF.Reducible.DfsD3.sourceInitDfs_currentRestoreOuterMemory"
+  ],
+  "literal_init": "SourceInitDfsRun is actual Tree(0) with default flags followed by SourceInitClockRun: fresh [1,2] list, containing {0:list} dictionary, then {1:0,2:0} reverse dictionary. THREE RHS allocations in evaluation order produce roles, live storage, exact data and attribute frames. It does not fabricate empty clocks followed by stores. do_dfs empty seed remains distinct and supported.",
+  "graph_domain": "BackendStorageCore contains Tree/child/clock provenance without any graph N or successor payload. GraphCellRegistry covers ALL actual integer dictionary keys, has a typed set reference at every populated key, and permits successor-set aliases. NativeGraphInputReads consists only of actual dictionary/set reference/type reads; nativeGraphOwners derives logical annotation and StorageLive from these. Initial graph contains no chosen future/current vertex universe or successor equality certificate.",
+  "normal_mutations": "dictionaryDelete is the actual normal native integer-key operation: typed dictionary and present key, remove that lookup and erase the key from actual unique order. Result/mutation/role frame/lookup are derived from successful operation. Remaining child/interval/graph cells keep their constructed provenance. SetMutation and ArrayMutation permit normal typed payload changes; their field/dictionary/list/set disjointness and registry transport are derived. They do not certify set iteration order, membership effects of every .add/.discard/.remove, or source-method/control exhaustiveness.",
+  "maintained_history": "MaintainedBackendHistory interleaves actual fresh allocations, child/interval list+pointer stores, graph set+pointer stores, typed list/set payload changes, graph/child/interval key deletes, and actual write/delete on owned parent/level/reverse or separate private auxiliary dictionaries. The only auxiliary role exclusions are graph dictionary5 and successor-set6, derived role separation protects backend targets. No desirable after registry/state/data is supplied. Storage, every constructor attribute object/order/flag/pointer/absence and all old dictionary types are outputs. This finite primitive relation is not yet proved exhaustive for every actual source method/loop/caller/restore-return history.",
+  "current_call_bridge": "sourceInitDfs_currentOuterMemory derives complete SourceOuterMemory from literal init and graph/domain-changing history plus ordinary CURRENT before-call graph/payload/Jungle/env reads. The current node type and successors are first chosen at this call; they need not match an initial graph view. sourceInitDfs_currentRestoreOuterMemory adds the literal ALL-six-field restore using current ordinary graph reads BEFORE restore; actual restore proof preserves that view while deriving storage/attributes/type. Current payload reads refer to BEFORE the NEXT backend call, not desirable after-restore equality with an old snapshot. No current source interface/owner/live/scalar/pointer/type certificate occurs in these final source wrappers.",
+  "exact_domain": "Native plain integer-key dictionaries with actual finite unique key order, native list/set references, fresh logical heap allocation and normal completed operations. Default-depth current outer wrappers are explicit, never a narrowing of the whole D3 row. General enabled-depth NoNil and source method/loop annotation remain reviewed residuals. Erased roles are mathematical provenance, not CPython memory/ABI/allocator/GC/refcount/GIL/compiler refinement.",
+  "whole_D3_review": "DFS_INIT_REVIEW.md reviews every D3 clause before any further layer. Literal initializer RHS and fixed-initial-graph/domain storage obstacle are closed in the documented finite primitive history. Whole D3 remains PARTIAL until source-method/control and full maintained-domain acceptance, enabled-level data and other stated residuals pass. Statuses may advance when WHOLE scope is proved and reviewed.",
+  "residual_scope": "NEXT ONLY the exact source-level annotation/control embedding of required Tree/DFS node/edge/rebuild operations and typed graph membership operations into the finite provenance relation, restore-return histories and enabled level NoNil from integer/snapshot provenance; then repeat whole D3 review. Optional Tree initializer loops need actual relevance/domain analysis rather than silent omission. Full snapshot contents, complete iteration correspondence, every rejecting caller, identities/aliases and graph/new-node rollback remain snapshot_binding NEXT after D3, followed by D1/D2 and repair/caller. No probe/apply idempotence assumption. Preserve original proof/counterexample/correction/retraction/source/checker/resource/physical/cost/exception/termination scopes; both papers incomplete, Goal active, reducible first."
+}

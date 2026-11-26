@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_complete_ast_bindings": {
+    "DFS_STORAGE_SOURCE_BINDING.json": "737b62a023d6b6d7feaf6b99a5a8ea7ad91da491ee84b07926f0013403c0c739",
+    "DFS_TREE_WRITES_SOURCE_BINDING.json": "71fc7380efb49b6116f15e96f3186047b3fc70ba96e393900362c7911e447556"
+  },
+  "source_clauses": {
+    "Tree.__init__ successor RHS": "{root: []} creates a fresh list followed by a fresh dictionary holding that reference; RootChildDictionaryRun derives all registered key/cell types and roles.",
+    "Tree.add_node list/reference store": "self.succ[n]=[] is fresh list creation plus actual dictionary reference store. Registry induction also covers normal list mutation, other dictionary writes and fresh allocations.",
+    "Tree.remove_edge virtual": "retain membership and root guards; optionally erase y from root_succ, with no Tree.succ list or parent change.",
+    "Tree.remove_edge real": "append y to succ[root], erase the FIRST y from succ[x], then assign pred[y]=root; all referenced cells derive from actual attribute/dictionary reads.",
+    "Tree.add_edge virtual": "retain pred[y]==root guard; append root_succ then return, with no Tree.succ list change.",
+    "Tree.add_edge real": "erase the FIRST y from succ[root], append y to succ[x], then assign pred[y]=x; current child view is reconstructed on each produced heap.",
+    "optional level/validation suffix": "all finite integer level writes included; source checkTreeValid is read-only. No correct depth, normal termination or successful validator output is assumed.",
+    "do_inc_add_edge_dfs initial calls": "actual remove(pred[y],y) then add(x,y), on the same intermediate heap; parent results from prior audited module and child/clock results from this batch are compatible.",
+    "hybrid timestamps": "literal checked slot assignment and reverse dictionary assignment preserve the reconstructed Tree view; source conditional guards/order/increments are retained in existing complete hybrid AST binding."
+  },
+  "kernel_results": [
+    "Explicit successor dictionary object type, injective source labels, fresh role separation and exact ordered child arrays form the CURRENT representation input, not a correct after-state.",
+    "Root RHS plus finite normal new-child stores/list mutations/other dictionary writes/fresh allocations derives current successor-cell roles/types from an unowned heap, without an initial ownership certificate.",
+    "Actual append/remove/dictionary/optional-level operations derive their ordered child views, including both root branches and all guard/read dependencies.",
+    "Current duplicate-free child lists and current child/parent consistency imply those properties after exact remove/add list transforms. First-occurrence remove is retained.",
+    "Tree calls frame every owned non-Tree object, thereby constructing clock storage on the same attached heap. Subsequent literal timestamps frame the constructed child view.",
+    "Existing TreeChildrenMemory and TreeChildrenOwnership views are constructed from the new current ChildMemory; no correct after-view is provided as input."
+  ],
+  "ordinary_inputs": "Plain normal integer-node/list/dictionary source semantics; current represented jungle/Tree; injective labels; current actual field/cell/list reads; current unique and child/parent-consistent lists; current root_succ/pred/optional-level pointer ownership. The current constructor RHS registry is derived; full instance attribute initialization and enclosing caller/restore history are not newly derived.",
+  "residual_scope": "Complete Tree attribute initialization/interleaved history and current field-owner binding; joint heap/encoded logical-child decoder and actual private stack/clock coupling; actual LCA heap collect/seek binding; graph-search-x exclusion and actual clear/adopt target/incoming-list invariant; normal suffix/non-adoption classification and full D3 integration; later snapshot/restore, D1/D2 and repair/caller scopes. No full D3, normal termination, rollback, physical allocator/ABI/GC/GIL/compiler or cost completion."
+}

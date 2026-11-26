@@ -1,0 +1,1 @@
+41207f083b2f606a4cc8734d219c248307defe5c6eae2f6165282f35a122db96  uf-reject-guards-binding-template.py.md

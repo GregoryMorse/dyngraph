@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 57,
+  "checked_previous_DFS_clock_inverse_binding_sha256": "000f77b3c5312623467713b8ed379f1d94902df8d14c51ad4b6a160da340b0fa",
+  "frozen_sources": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_caller_templates": {
+    "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+    "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+  },
+  "whole_caller_ast_sha256": {
+    "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+    "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerClockPayloadFrames": "3b2891b15fc13544c15186bbb70ddbdf30f36525d41629ef9166578dbb4373d9",
+    "SourceCallerNodeClockEffects": "a76208c59caf8ba9ef6801131185475484106185575fd3901c9b32648d9cc0f4",
+    "SourceCallerFreshClockRecovery": "40da5a801ae516b1835498c474cf20d4e217025602e53fe7e408665015dc895d",
+    "SourceCallerFreshSnapshotRecovery": "e11978982cacaac904a6f2849a154516a5aa156781c6772d39a984fc924126ea"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.CallerClockPayloadRegion",
+    "LNF.Reducible.DfsD3.CallerClockPayloadFrame",
+    "LNF.Reducible.DfsD3.callerClockPayloadFrame_role",
+    "LNF.Reducible.DfsD3.callerClockPayloadFrame_allocate",
+    "LNF.Reducible.DfsD3.sourceGraphCellStore_clockPayloadFrame",
+    "LNF.Reducible.DfsD3.callerClockPayload_dictionaryDelete",
+    "LNF.Reducible.DfsD3.sourceLnfOutsideFrame_clockPayload",
+    "LNF.Reducible.DfsD3.callerClockPayload_intervals",
+    "LNF.Reducible.DfsD3.callerClockPayload_reverse",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterRun_clockData",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_lastClockData",
+    "LNF.Reducible.DfsD3.sourceCallerSingleFreshReject_clockData",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_singleFreshReject_clockData",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_singleFreshReject_originalSnapshot"
+  ],
+  "finite_necessary_dependency": "Consecutive DFS clock inverse did not bind actual caller graph/LNF prefixes/tails or intervening capture/restore/crosscheck. Their source-derived clock protection and SAME whole single BODY composition are necessary for original snapshot scope; existing owned regions reused, no runtime layer.",
+  "source_clock_protection": "Exact interval dictionary/rows/reverse roles specialize existing owned frames. Actual graph fresh set allocation/store and ordered deletes protect every original clock object/owner. Actual maintained LNF history evaluates BOTH tuple operands BEFORE ordered writes/deletes and protects actual clock objects/owners. Current receivers/metadata derive from SAME preceding operations.",
+  "entire_single_body_clock": "Actual SourceCallerInsertionRegisterRun both graph stores/d operands/complete DFS add/LNF add computes extended clock contents/order. SAME paired edge/full false probe/restore/enabled mutable crosscheck/withdraw supplies OWN capture-before and restored current interval rows/reverse reads. Same-heap view/raw dictionary uniqueness identifies saved clocks from actual registration results. Actual SourceCallerInsertionCleanupRun graph deletes/d operands/complete DFS remove/LNF delete derives last-fresh one-step postorder/range/current-end key deletes and original interval logical contents/key order plus reverse dictionary contents/order. No fixed old row identity, readonly oracle or supplied middle/after clock/frame/guard/range/branch/owner/interface/history/unchanged-state certificate.",
+  "combined_original_snapshot": "sourceJointCallerConstructor_singleFreshReject_originalSnapshot combines SAME single BODY Tree/LNF/graph proofs and clock recovery, returning original six-field DfsSnapshotReads (child/parent/root_succ/default-none-level/interval/reverse, exact logical contents/key orders), all Tree attributes/five LNF field objects/owners and BOTH graph dictionary contents/key order/references. Actual constructor/supported history derives entry metadata/nonalias; original before snapshot supplies NODUP/complete key-order/read observations, not an after recovery result.",
+  "before_domain": "Finite successful normal logical plain integer values/default use_depth/check_validity False and original.level=None. Ordinary BEFORE fresh Tree/LNF/graph/interval entries and order keys absent, node absent root-child/root_succ lists, original root interval [low,end], reverse[end]=root, end+1/end+2 entries/order keys absent and low\u2260end+2. Actual source before Jungle/graph/payload/environment and normal remove guards retained. Metadata is not every legal root1/reachable/NoNil/Jungle/clock/graph-LNF-key/order domain or arbitrary successful-run existence.",
+  "boundary": "Entire SINGLE registration/reject/cleanup BODY, not outer CURRENT [a,b] fresh/isolation guard selection, node equals chosen endpoint, repeated/two-fresh-node alternatives or all original callers. Original graph-set membership/domain remains. Logical row contents/order do not equal old row references/detached aliases/bitwise/whole heap/native set-order state; fresh private/row/set objects can remain. Enabled depth/check callbacks, malformed/bool-int/custom/unowned aliases/concurrent/implicit failure/native/physical interpreter/existence/termination/math verdict correspondence remains.",
+  "whole_single_actual_caller_body_clock_content_order_inverse_proved": true,
+  "SAME_single_body_original_six_default_DFS_snapshot_fields_proved": true,
+  "SAME_body_Tree_five_LNF_fields_and_both_graph_dictionary_inverse_combined": true,
+  "constructor_history_derives_body_entry_metadata_and_graph_nonalias": true,
+  "middle_or_after_clock_frame_range_branch_guard_or_state_assumed": false,
+  "two_fresh_nodes_shifted_range_and_clock_inverse_closed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "CALLER_CLOCK_BODY_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial, advance only entire proof/review. Both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual two-fresh-node longer range/preorder-postorder/current-end/order composition in CURRENT [a,b] cleanup order. Then outer current [a,b] guards/repeated/two-node selection and original paired graph/LNF/key/order/root1/reachable/NoNil/Jungle/clock domain; accepted deletion dispatcher after repair/commit prefix. All other caller/optional-depth/bitwise/old-alias/native set-order/UF/native/physical/error/existence/termination/math acceptance/D1/D2/configuration/repair/cost/refutation/correction clauses retained."
+}

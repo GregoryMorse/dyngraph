@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 61,
+  "checked_previous_fresh_outer_binding_sha256": "a9a51f209859019b8e79e2f108212288a9af05f93e886d033e91bf00cf7af3c1",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerMixedEndpointTransport": "79d9ddd308051035004d07bdc330925c477c5f8da4a437cf35f21496cfdeb6c3",
+    "SourceCallerRejectedMixedBodies": "bbeaf1b62ecbc0a1a49eeb0ea07428d47ba135a1bbe2a41fca74d7542d8adb2b",
+    "SourceCallerMixedRejectedOriginalSnapshot": "86aefda07a997a0c11f13772ddc8651d143bea79676e72d1ef53fcb7ce0f740c"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.nativeGraphSet_absentClosedKey",
+    "LNF.Reducible.DfsD3.sourceCallerRegisterRollback_existingReads",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_existingReads",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupGuard_existingReads",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_existingFreshBody",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_freshExistingBody",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_existingFreshRejected_originalSnapshot",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_freshExistingRejected_originalSnapshot"
+  ],
+  "finite_necessary_dependency": "Mixed registration was classified but whole caller cleanup/original snapshot lacked CURRENT existing skip and fresh removal. Original closed-key graph data must derive absent affected edge rather than supply registered guard certificate; actual incoming query/member transport is needed through registration/rollback/fresh cleanup. Existing source/set/storage frames reused; no runtime layer.",
+  "ordinary_before_missing_edge": "Original fresh graph key absent plus ordinary affected old successor/predecessor integer-members-into-successor-key closure derive native missing-edge absence. Actual registration preserves original existing set object/owner and other key queries, transporting absence to registered edge operands; no desired after guard.",
+  "existing_endpoint": "Original existing successor query and root1-or-incoming witness follow actual registration and rejecting probe/restore/enabled mutable crosscheck/withdraw. Actual membership recovery plus old-set frames retain incoming witness. Fresh-then-existing also transports query/member through actual first fresh cleanup. Literal root1 or nonzero pred length derives CURRENT skip.",
+  "fresh_endpoint": "Actual fresh register returns empty set objects/current refs/owners. Full actual inserted/probed/restored/enabled mutable crosscheck/withdraw returns empty objects/current zero lengths. Original key1 present and fresh absence derive endpoint!=1; current presence/pred length/succ length derive removal.",
+  "whole_mixed_caller": "Existing-then-fresh: actual register selects fresh target; CURRENT existing source skips, fresh target removes. Fresh-then-existing: actual register selects fresh source; fresh source removes then CURRENT existing target skips. WHOLE SourceRedSeqInsertionRun returnedFalse plus actual constructor/supported metadata history derives selected single body and composes original six default DfsSnapshotReads, Tree attributes/five LNF objects-owners/BOTH graph dictionary contents-order-references and original owner-address graph-set MEMBERSHIP. No selected-body/current-after guard/data/frame/state/owner/history/unchanged-state/accepted oracle/idempotence premise.",
+  "ordinary_before_domain": "Finite successful normal plainInt/default depth/check False, levelNone, original fresh Tree/LNF/both graph/interval entries/order/root-list absence, original root interval/reverse-tail/low bounds and root1 key presence. Original existing peer queries/root1-or-incoming witness and affected set integer members closed into original successor key domain. Constructor/history derives metadata/nonalias, not universal root1/reachable/NoNil/Jungle/clock/paired graph-LNF-key/order legality.",
+  "boundary": "Both WHOLE normal mixed insertion rejecting routes. All normal insertion route patterns now covered in their stated BEFORE domains together with previous existing/fresh/repeated results. This is not universal legal history, every caller/deletion direction, run existence/termination/math verdict correctness or native/physical/error interpreter refinement. Graph membership is not native enumeration order; row contents are not old row/detached-alias/bitwise/whole heap equality.",
+  "whole_both_mixed_returnedFalse_caller_original_six_default_fields_proved": true,
+  "actual_existing_skip_and_fresh_remove_in_both_source_orderings_derived": true,
+  "native_missing_edge_absence_derived_from_original_closed_keys": true,
+  "original_before_graph_owned_memberships_recover_through_whole_actual_caller": true,
+  "normal_insertion_route_patterns_covered_in_stated_before_domains": true,
+  "constructor_history_derives_entry_metadata_and_graph_dictionary_nonalias": true,
+  "selected_body_or_after_guard_data_frame_state_owner_certificate_assumed": false,
+  "universal_actual_call_history_before_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "OUTER_MIXED_GUARDS_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual full-call root1-key/paired closed-key and before-domain preservation from constructor/original caller operations; bind whole accepted deletion dispatcher after repair/commit prefix where necessary. Metadata-only unrestricted primitive update histories cannot establish legal graph/clock/Jungle invariants. Preserve every other caller/deletion/optional-depth/D1/D2/configuration/repair/cost/evidence/irreducible/refutation/correction/physical scope."
+}

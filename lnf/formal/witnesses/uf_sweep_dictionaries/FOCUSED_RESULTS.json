@@ -1,0 +1,22 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfSweepDictionaries",
+    "LNF.Reducible.SourceUfSweepReturnDictionaries"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-sweep-dictionaries-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 531
+    },
+    {
+      "log": "lnf-uf-sweep-return-dictionaries-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 533
+    }
+  ],
+  "notes": "Both changed targets passed under Lean4.35.0-rc3. Outer induction initially required generalizing entries/order because actual dictionary writes change contents; fixed with no statement weakening. Five roots close actual sweep dictionary typing and seed/return composition. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

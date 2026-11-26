@@ -1,0 +1,51 @@
+name: LNF clean Lean proof audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['lnf/**', 'dfs.py', 'graph.py', 'rfg_enum/formal/**', 'tools/research_layout.py', 'tools/layout/**', '.github/workflows/lnf-lean.yml']
+  pull_request:
+    paths: ['lnf/**', 'dfs.py', 'graph.py', 'rfg_enum/formal/**', 'tools/research_layout.py', 'tools/layout/**', '.github/workflows/lnf-lean.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  proof-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lnf
+            rfg_enum/formal
+            tools
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          lake-package-directory: lnf/formal
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Rebuild and match every frozen LNF audit selector
+        shell: bash
+        run: |
+          elan toolchain install "$(cat lnf/formal/lean-toolchain)"
+          sudo systemd-run --wait --pipe --collect --service-type=exec \
+            --unit="lnf-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" --working-directory="$GITHUB_WORKSPACE" \
+            --setenv="HOME=$HOME" --setenv="PATH=$PATH" --setenv="LC_ALL=C.UTF-8" \
+            --property=MemoryMax=8000000000 --property=MemorySwapMax=0 \
+            --property=TasksMax=128 --property=RuntimeMaxSec=20400 \
+            /usr/bin/python3 -B lnf/formal/tools/replay_public.py | tee "$RUNNER_TEMP/lnf-audit.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lnf-audit-${{ github.sha }}
+          path: ${{ runner.temp }}/lnf-audit.log
+          if-no-files-found: warn
+          retention-days: 30

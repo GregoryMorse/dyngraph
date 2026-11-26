@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_complete_graph_binding_sha256": "5dee5302f8a1b9d7ed5e1abdaa7f6ed8a195937708e8ea98f835d651f0360d6a",
+  "complete_hybrid_ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+  "source_anchors": {
+    "visited_allocation": {
+      "lines": [
+        60,
+        60
+      ],
+      "ast_sha256": "bcf8e9bee413f9cdd4e8672929f80883ed1d08bb33f1a831818a94cde9a71cdd"
+    },
+    "initial_stack": {
+      "lines": [
+        81,
+        81
+      ],
+      "ast_sha256": "a24277c2d78b5599f25df1a8bd9252d6d918aed2f2a510bc1f51a18370b4c038"
+    },
+    "top_read": {
+      "lines": [
+        83,
+        83
+      ],
+      "ast_sha256": "3a411293775f177b437bf154a2f36c755f2d46675121db680d22539661da1b30"
+    },
+    "node_read": {
+      "lines": [
+        84,
+        84
+      ],
+      "ast_sha256": "dea7aa13204ce638e4deca69798cb0bd384f8ffca91b6e618f9aa8c57bd2b286"
+    },
+    "visited_add": {
+      "lines": [
+        86,
+        86
+      ],
+      "ast_sha256": "ce75dd4d695158700d4a8cb875039ed26b23b4c71dc0b2b4d86460c29f494b75"
+    },
+    "graph_field_write": {
+      "lines": [
+        89,
+        89
+      ],
+      "ast_sha256": "594681e37c210a089ed45fb21b1f8c06c901f47e19065f1aa0f721dde4aeb47c"
+    },
+    "children_field_write": {
+      "lines": [
+        90,
+        94
+      ],
+      "ast_sha256": "c9e4a8397229b5becf17a0084876c5e77e8b6882a78300c5736d72c97930d825"
+    },
+    "pop": {
+      "lines": [
+        98,
+        98
+      ],
+      "ast_sha256": "88dad24638d71ae7774aff1037812c31ec680abbabef94e4a38d89ce172c8e00"
+    },
+    "index_advance": {
+      "lines": [
+        100,
+        100
+      ],
+      "ast_sha256": "cdcb898eb331c9b385cca12ff1bce9277f6795d584f49a3c6c17783e89b705d1"
+    },
+    "graph_push": {
+      "lines": [
+        106,
+        106
+      ],
+      "ast_sha256": "e9df27ef4d6dedaa6c90bdea283d0b5d1ea4e2e15ce38ab9e82446291cb1348c"
+    },
+    "tree_push": {
+      "lines": [
+        109,
+        109
+      ],
+      "ast_sha256": "e9df27ef4d6dedaa6c90bdea283d0b5d1ea4e2e15ce38ab9e82446291cb1348c"
+    }
+  },
+  "object_decoding": {
+    "private_dictionary": "Object.attributes stores the ordinary String-to-Value map payload used for private dictionaries. stringKeyRead/Write are string dictionary indexing; Python attribute lookup is not substituted. Fresh frame role separates these dictionaries from same-shaped Tree attribute maps.",
+    "visited": "Object.set list is a membership enumeration only. Present insertion preserves it; absent insertion conses the value. The source never iterates visited. Equal integer labels and duplicate additions preserve exact membership, with no set layout/order/cost claim.",
+    "stack": "Actual heap array contains frame REFERENCES, bottom first. PrivateStackValues reverses the logical top-first slot list; arrayLastRead models stack[-1] including the negative index, without using the older nonnegative-index primitive.",
+    "private_roles": "Fresh source objects are logically tagged frame=0, buffer=1, stack=2, visited=3. Roles are unobservable ghost annotations derived by allocateOwned, not runtime addresses or a supplied alias-separation certificate. Current actual field/array reads and unique frame references are retained."
+  },
+  "kernel_clauses": {
+    "initial": "Fresh literal four-key dictionary u/None/0/False and stack reference array construct initial PrivateStackMemory/PrivateHybridMemory. Empty visited is separately derived from the outer set allocation; initial stack proof transports the CURRENT empty visited view through actual later fresh allocations, respecting that visited is created before LCA/attachment.",
+    "frame_writes": "Actual dictionary writes derive idx+1, graph flag, and initialized child reference/views; other fields, every lower distinct frame and all buffers are preserved. Before copied-buffer payload is an actual represented array, not a desired after snapshot.",
+    "push_pop": "Fresh pending frame followed by actual stack append derives new unique references/current fields and buffers. Actual pop returns the last frame reference as output and derives the retained lower stack. No correct after stack or path family is input.",
+    "visit": "privateVisitTop reads the actual stack last reference, then its u dictionary key, then performs visitedInsert. Label injection derives exact new visited membership, including repeated additions, and the SAME write frames current stack/dictionaries/buffers.",
+    "tree_interleaving": "Existing actual Tree-write non-Tree frames construct PrivateStorageFrame, which carries every current private heap object/view onto the produced heap. This keeps the BEFORE private control during Tree calls; it does not identify the changed abstract footprint control with unexecuted private writes."
+  },
+  "ordinary_inputs": "Current owned heap, current represented stack/frame/buffer/visited data and label injection, actual normal primitive/allocation traces; fresh allocation derives initial views and frame uniqueness. Current empty visited input to stack initialization comes from the separately proved outer allocation and frame transport. No after-view, correct path, future visited family, final adoption or unchanged whole after-state is an input.",
+  "exact_scope": "PrivateHybridMemory now projects literal private frame fields, buffer references/contents, stack references and visited membership into HeapHybridState. Individual source private operations and initial frame/stack construction are proved. Complete current clock/pre/post/reverse/ts/ci projection, lexical/local environment and call-site chronology through the whole active hybrid are not newly complete. Existing per-step scalar/snapshot interfaces are not silently eliminated.",
+  "residual_scope": "NEXT finite D3 bridge: construct ci=[post[x],post[y]] and ts=ci[0], bind all current interval/reverse/time/window reads and updates, and preserve private views through actual timestamps/window writes. Bind lexical/local stack/visited/f/u/ts references and graph/root snapshot construction; compose complete normal source iterations with prefix/guarded Tree footprint, then normal suffix adoption/non-adoption and whole-field early-return integration. Full current instance/owner/enclosing constructor/restore history remains explicit. D3 stays partial; snapshot_binding then D1/D2 and repair/caller follow. No physical allocator/ABI/GC/GIL/compiler or cost expansion, no total exception/termination/final-jungle or paper/Goal completion."
+}

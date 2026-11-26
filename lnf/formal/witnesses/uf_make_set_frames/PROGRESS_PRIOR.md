@@ -1,0 +1,15 @@
+# Current proof state — 2026-10-09
+
+Goal active: both papers, reducible first; completion flags false. snapshot_binding/whole D3 partial; correction prepared/unapplied.
+
+Closed finite clauses: sourceUfCapture_restore_namedFieldFrame proves arbitrary excluded native field reads, including absence, through complete modeled helper. Original succ pointer supplies attribute typing without requiring the observed field present. sourceUfInsertionRestore_depthMode preserves true/false use_depth and original level absence. UfItemAttributeShape/ufAttributeAssign_itemShape track original attribute order and present parent/rank; actual writes overwrite without appending. sourceUfOperations_itemShape and sourceUfRestoreValuesLoop_itemShape induct on actual loops. sourceUfCapture_restore_itemFrame preserves original order and every other field; sourceUfLoopRestore_attributeOther frames the literal tail. sourceUfInsertionRestore_wholeItems derives entire original native UF item equality, including arbitrary attributes/order, by composing those frames with capture-derived parent/rank rollback. sourceUfRank_readAttribute binds native rank reads.
+
+Whole item bridge retains ordinary BEFORE maintained storage/payload, lp typing, private72 forest role, existing items, forest/child/interval key completeness and selections. Observed original item attributes and item/self separation are BEFORE inputs; parent/rank presence follows actual complete capture. Constructor/caller separation specialization remains open. Probe is SourceUfOperationsRun: registration/DFS/sweep/rebuild/shared rejection still uncomposed.
+
+Focused Lean4.35.0-rc3 commit470d5ce: SourceUfDepthMode 1 compiled/259 cache hits, SourceUfItemOrder 1/260, SourceUfItemFrames 1/261, SourceUfWholeItems 1/262 pass. Two failed tactic logs and ItemOrder deprecation warning retained. Ten roots/imports registered; exact logs in witnesses/uf_whole_items. UF_WHOLE_ITEMS_SOURCE_BINDING.json preserves predecessors/unchanged prepared helper. Metadata cap unchanged256MiB.
+
+UF_D3_CLOSURE_PATH.md refreshed with scoped conditional helper results and actual caller dependencies. WIP pending controller audit; queue refreshed from matching audited ledger; whole statuses unchanged. Stop captures/controller audits. No current compiler error.
+
+Next exact lemma: sourceOfflineDsuItemRun_existingFrame. Signature: actual fresh item constructor run implies ExistingObjectFrame original/final heaps. Tactic: allocateOwned_existingObjects/freshness derive original-object/new-item separation; frame the three actual value/parent/rank writes. Acceptance: every originally defined native object is retained. Then compose makeSet forest insertion for registration saved-memory protection, deriving saved-object separation from capture.
+
+Residual: constructor/item-self domain, actual registration/DFS/sweep/rebuild/shared rejection and graph/fresh keys; complete legal D3/current17 reads; D1/D2/accepted repair/caller/totality/native/physical/cost and both completion gates. Reuse audited witness.

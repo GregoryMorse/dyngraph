@@ -1,0 +1,11 @@
+# Current proof state — 2026-10-10
+
+Goal active: both papers, reducible first; completion flags false. Whole D3/snapshot_binding partial; UF correction prepared/unapplied; audited rejection witness reused.
+
+Closed finite clause: sourceTreeAddNode_oldRowKey and sourceAddNodeDfs_oldRowKeys preserve every OTHER child/interval key lookup, including absence, through complete default native registration. BEFORE MaintainedBackendStorage, actual literal run and queried key different from registered node. Allocation freshness, exact dictionary-write different-key semantics, parent ownership, virtual edge and clock/reverse/array frames derive every equality. No desired AFTER key/read/frame. Existing fresh-key roots complete the complementary branch; reuse both.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed: 1 compiled/269 exact cache hits after two concrete fixes (owner equality composed with old owner, then named heap-prefix equality for simplification). All logs/SHA retained witnesses/dfs_old_row_keys. Two roots/import/axiom prints registered; DFS_OLD_ROW_KEYS_SOURCE_BINDING.json passed unchanged complete native registration predecessors. Queue refreshed from matching pre-edit audited ledger and controller boundary archived. New batch WIP pending controller audit; no whole row promoted.
+
+Next lemma sourceUfAddNode_dfsRowKeyTransition: complete actual SourceUfAddNodeRun preserves old DFS child/interval key reads and supplies fresh refs for registered node. Tactic: graph registration native dictionary role frames; reuse sourceAddNodeDfs_rowKeys/oldRowKeys; loop parent/type writes, makeSet forest dictionary and final work attribute frames from existing ownership/type lemmas. State explicit BEFORE receiver roles/forest references; derive tails, never input protected AFTER frames. Then compose actual legal caller key-domain history and evolving row layout.
+
+Residual: all17 legal vertex coverage/Jungle/clock/root/current-bindings, caller embedding and enabled callbacks; snapshot capture-registration wrapper/loop, DFS/sweep/rebuild/shared rejection/cleanup and item/self ownership. Snapshot binding remains next, then D1/D2/repair/caller/totality/native/physical/cost and both final gates. Exact row key transition is not interval clock correctness.

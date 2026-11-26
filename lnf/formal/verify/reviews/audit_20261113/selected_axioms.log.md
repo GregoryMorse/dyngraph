@@ -1,0 +1,13 @@
+'LNF.Reducible.DfsSys.breach_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Reducible.DfsSys.breach_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Reducible.insert_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Reducible.delete_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.collapse_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.inc_driver_invariantsI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.dec_driver_invariantsI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.inc_paper_bound_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Irreducible.dec_paper_bound_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNF.Evidence.ordered_suite_operations' does not depend on any axioms
+'LNF.Evidence.interleaved_suite_operations' does not depend on any axioms
+'LNF.Evidence.churn_family_closed_form' does not depend on any axioms
+'LNF.Evidence.rescan_family_closed_form' does not depend on any axioms

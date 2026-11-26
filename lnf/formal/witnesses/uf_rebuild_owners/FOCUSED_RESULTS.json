@@ -1,0 +1,18 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfSeedOwners",
+    "LNF.Reducible.SourceUfSweepOwnerFrame",
+    "LNF.Reducible.SourceUfRebuildOwners"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-owner-frame-rebuild-3.log",
+      "compiled": 2,
+      "exact_cache_hits": 579
+    }
+  ],
+  "notes": "Three new modules passed under Lean4.35.0-rc3: seed compiled in the prior focused attempt and was reused as an exact dependency; changed sweep frame and rebuild composition passed in final focused run. Explicit intermediate write state and removal of unused implicit parameters fixed elaboration without weakening statements. Seven roots derive actual auxiliary owners and their preservation. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

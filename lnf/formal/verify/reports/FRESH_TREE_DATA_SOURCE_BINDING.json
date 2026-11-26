@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 53,
+  "checked_previous_fresh_node_keys_binding_sha256": "55fadc5e7b0809a0f2e44eb098984e32c138fb2b71f8c54cc71ddc0eb8be044d",
+  "frozen_sources": {
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "whole_Tree_templates": {
+    "add_node": "\ndef add_node(self, n):\n    self.succ[n], self.pred[n] = [], self.virtual_root\n    if self.use_depth: self.level[n] = self.level[self.virtual_root] + 1\n    self.succ[self.virtual_root].append(n)\n    if self.check_validity: self.checkTreeValid()\n",
+    "remove_node": "\ndef remove_node(self, n):\n    if len(self.succ[n]) == 0 and self.pred[n] == self.virtual_root and not n in self.root_succ:\n        del self.succ[n]; del self.pred[n]; self.succ[self.virtual_root].remove(n)\n        if self.use_depth: del self.level[n]\n    else: raise ValueError\n    if self.check_validity: self.checkTreeValid()\n",
+    "add_edge": "\ndef add_edge(self, x, y, delay_redepth=False):\n    if self.pred[y] != self.virtual_root: raise ValueError\n    if x == self.virtual_root:\n        self.root_succ.append(y)\n        return\n    self.succ[self.virtual_root].remove(y)\n    self.succ[x].append(y); self.pred[y] = x\n    if self.use_depth and not delay_redepth: self.level[y] = self.level[x] + 1; self.redepthSubTree(y)\n    if self.check_validity: self.checkTreeValid()\n",
+    "remove_edge": "\ndef remove_edge(self, x, y, delay_redepth=False):\n    if not y in self.succ[x]: raise ValueError\n    if x == self.virtual_root:\n        if y in self.root_succ: self.root_succ.remove(y)\n    else: self.succ[self.virtual_root].append(y); self.succ[x].remove(y); self.pred[y] = self.virtual_root\n    if self.use_depth and not delay_redepth: self.level[y] = self.level[self.virtual_root] + 1; self.redepthSubTree(y)\n    if self.check_validity: self.checkTreeValid()\n"
+  },
+  "whole_Tree_ast_sha256": {
+    "add_node": "b4097985b1720268cc390614d23c52cd0fbd9fe4de15c991885931e1e8c03034",
+    "remove_node": "a9d54f66ca05c2f4cc9588c51a7d5524ec3a85cde4d3515297c325fc710c2c1d",
+    "add_edge": "26a77e358b57ac2b273a2a479fef72eb5bd7b2c2caefe55813c73d6a2b74c154",
+    "remove_edge": "c90fbd403ba9a30eafbd4a32e9415c8eb6b7bb2d753145079c832bbda43908eb"
+  },
+  "lean_module_sha256": {
+    "SourceNodePayloadPrimitives": "3a6b1fe84a628e9aa1d54da3c60029a45df49b4406d3f55ba620858c551672d0",
+    "SourceTreeNodeAddData": "9632812ede30abde79a5b6abf25be6bc061b1873526e139ec004f0345747190b",
+    "SourceTreeNodeRemoveData": "e1e26bf2f87cb07bbb714f0a7784dd15f4c5168dd5284cc1a3ab9238688242dc",
+    "SourceFreshTreeNodeRecovery": "f889b88a2e87cee9cb031fb4967bb27b33ac66f5a22623e9459668c66452591d"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_dataRead",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_replaceRow",
+    "LNF.Reducible.DfsD3.snapshotChildLists_append",
+    "LNF.Reducible.DfsD3.snapshotChildLists_remove",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_otherWrite",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_delete",
+    "LNF.Reducible.DfsD3.sourceTreeAddNode_data",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_otherDelete",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_data",
+    "LNF.Reducible.DfsD3.sourceTreeFreshNode_add_remove_data",
+    "LNF.Reducible.DfsD3.sourceVirtualTreeAddEdge_rootValues",
+    "LNF.Reducible.DfsD3.sourceVirtualTreeRemoveEdge_freshRootValues",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_freshTreeMethods_data"
+  ],
+  "finite_necessary_dependency": "Fresh registration precedes capture. Actual Tree method payload changes and their inverse are necessary for eventual original pre-registration caller recovery. This is a direct finite method/content dependency, no runtime layer.",
+  "source_payload_effects": "Actual current indexed child-row read, allocate/store/append and ordered delete/delete/root-child first-remove produce complete child data/key order and parent dictionary data/key order. Role-index separation proves row/root-list nonalias; type-derived frames protect other fields. No middle/after data/guard/frame/interface certificate.",
+  "method_pair": "Actual consecutive default Tree.add_node then normal Tree.remove_node restores original logical child contents/key order, complete parent dictionary object/contents/key order, root_succ array object and Tree attribute object. Ordinary BEFORE node absent from child/parent entries and key orders and root child list retained. Fresh node row can remain allocated. Normal remove run contains source empty-child, parent virtual-root and not-in-root_succ guard; guard existence for arbitrary inputs is not inferred.",
+  "virtual_edges": "Separate actual default virtual add-edge derives root_succ append; actual remove-edge with before appended list and ordinary old element absence derives first-erase cancellation. These roots are not composition of node pair and both virtual edges/clock tails/caller restore.",
+  "constructor_history_binding": "Actual joint constructor and supported whole insertion history derive operation-entry storage for sourceJointCallerConstructor_freshTreeMethods_data, without supplied current ownership interface. Original field references/payload/absence/order/root observations remain ordinary BEFORE inputs; not every legal reachable caller domain.",
+  "domain": "Finite successful normal logical plain integer values; default use_depth/check_validity False. Enabled depth/callback, implicit exception, arbitrary malformed/bool-int/custom/unowned-alias/concurrent and physical interpreter domains remain. Child views describe current row addresses and primitive effects support constructed storage; consecutive method theorem does not transport its payload across an intervening caller restore.",
+  "actual_default_Tree_method_pair_content_inverse_proved": true,
+  "constructor_history_derives_method_entry_metadata": true,
+  "whole_block_after_guard_or_frame_assumed": false,
+  "fresh_complete_DFS_Tree_clock_content_inverse_closed": false,
+  "intervening_caller_restore_Tree_payload_composition_closed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "FRESH_TREE_DATA_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial, advance only entire proof/review. Both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Complete actual DFS node clock-tail protection and Tree payload transport across caller restore/fresh rows; appended/shifted interval/reverse CONTENT inverse. Then outer guard CURRENT [a,b] repeated/two-node composition and original paired graph/LNF/key/order/root1/reachable/NoNil/Jungle/clock domain; accepted deletion dispatcher after repair/commit prefix. All other caller/bitwise/old-alias/native set-order/UF fallback/native/physical/error/existence/termination/math acceptance/D1/D2/configuration/repair/cost/refutation/correction clauses retained."
+}

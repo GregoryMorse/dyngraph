@@ -1,0 +1,1 @@
+PASS: chronological UF seed/constructor original-key domain composition and retained rows/DSU fields; root registered; finite source binding/evidence hashes checked. Actual UF sweep, private-origin closure, recursive gate and whole D3 remain open. Goal active.

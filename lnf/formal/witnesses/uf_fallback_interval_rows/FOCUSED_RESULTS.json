@@ -1,0 +1,29 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfFallbackRetainedOwners",
+    "LNF.Reducible.SourceUfFallbackChildEntry",
+    "LNF.Reducible.SourceUfFallbackIntervalRows",
+    "LNF.Reducible.SourceUfFallbackHelperRows"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-fallback-retained-owners-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 569
+    },
+    {
+      "log": "lnf-fallback-interval-rows-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 571
+    },
+    {
+      "log": "lnf-fallback-helper-rows-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 572
+    }
+  ],
+  "notes": "Four modules passed under Lean4.35.0-rc3. Seven roots derive original owner transport, native helper entry/child-block memory and exact original child/interval dictionaries and referenced row arrays after actual interleaved restoration. Reverse and UF suffix remain open. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

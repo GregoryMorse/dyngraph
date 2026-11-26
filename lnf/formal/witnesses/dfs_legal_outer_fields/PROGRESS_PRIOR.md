@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-09
+
+Goal active: both papers, reducible first; completion flags false. snapshot_binding/whole D3 partial; correction prepared/unapplied.
+
+Closed finite clause: sourceUfAddNode_outerSnapshotFrame preserves native UfInsertionPayloadContents (DFS payload/tuple, child/interval row maps, forest/parent/type/count copies), exact outer17 tuple, link list and every saved parent/rank row through actual complete add_node. sourceUfAddNode_payloadFrame composes actual stored-payload frames. sourceUfAddNode_privateArrayFrame derives old-array equality from allocation freshness, native dictionary typing, DFS private frame, makeSet forest72 separation and work attribute array frame. BEFORE domain: prior maintained/current receiver/ownership facts plus capture-derived native saved typing/owners, including DFS tuple32. No AFTER/protected-frame premise.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed: 1 compiled/301 exact cache hits. Initial error was untyped frame endpoints; fixed by named makeSet payload helper. Both logs/SHA retained in witnesses/uf_add_node_outer_snapshot. Five roots/imports registered; UF_ADD_NODE_OUTER_SNAPSHOT_SOURCE_BINDING.json preserves predecessors/frozen inputs. Queue refreshed from matching audited ledger; batch WIP pending controller audit. No whole row promoted.
+
+Exact whole-D3 review: original paper1165–1166 requires outcome non-adoption, not merely greater-than guard. Existing sourceOuter_literalCall_adopts and sourceInsertionLiteral_nonAdopting_allFields already prove that connection/preservation under SourceOuterMemory. Reuse them. Remaining domain gap is deriving SourceOuterMemory/current all17 reads from constructor/legal history; stale early-guard-only review is supplemented explicitly. UF rejection is a separate adopting caller failure.
+
+Next exact lemma: sourceDfsLegalHistory_outerFieldReads. Signature: actual constructor/native references and prior legal source history imply current childField, parentField and parentTyped at caller entry. Tactic: constructor field reads plus existing maintained/restore reference and native attribute/dictionary type frames. Acceptance: derive those current clauses without assuming SourceOuterMemory or a desired AFTER state; then discharge remaining published17-field map. Keep snapshot_binding next.
+
+Residual: remaining all17 legal caller/constructor/Jungle/clock/root bindings and enabled callbacks; direct capture-to-registration wrapper/loop, DFS/sweep/rebuild/shared rejection/graph cleanup; original item/self/ownership; D1/D2/accepted repair/caller/totality/native/physical/cost and both completion gates.

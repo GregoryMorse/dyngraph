@@ -1,0 +1,1 @@
+PASS: actual UF rebuild sweep result fields/storage and chronological DFS composition; three roots registered, finite binding/evidence hashes checked. Counter suffix, recursive gate and whole D3 remain open. Goal active.

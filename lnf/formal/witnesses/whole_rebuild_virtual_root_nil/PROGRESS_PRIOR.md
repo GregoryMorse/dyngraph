@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-12
+
+Goal active/incomplete; R01 turn111; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness preserved; correction prepared/unapplied.
+
+Closed: Actual fixed-vertex caller registration/chronological seeds/native whole rebuild produce a joint graph/child/parent/interval address layout with common labels. The graph is owned/typed and its real edge membership equals the chronological seed list; child arrays decode to real lists and are fresh relative to sourced input; parent rows decode to real-or-virtual values; interval cells contain two actual integers. Actual tuple pushes and descent at a different child key preserve arbitrary old parent entries, including Python None, and dictionary address. Three roots; no desired AFTER reads or SourceOuterMemory.
+
+Exact domain: Native rebuild order=None; BEFORE live storage, injective Option V labels (virtual0/root1), actual fixed-vertex coverage, initializer/registration/chronological seed edges/source argument/whole run. Joint layout witnesses are derived from executed storage/row domains. Integer pre/post values are not claimed ordered or equal to a paper clock. Old-parent preservation uses actual BEFORE maintained storage/parent view, different candidate/child keys and actual push/descent; it does not yet prove all loop children avoid virtual0.
+
+Acceptance met for actual common-label graph/tree/interval row layout and arbitrary old-parent entry preservation through descent. Both focused Lean4.35.0-rc3 targets passed first attempts, 1 compiled each/502 and 503 cache hits. Two logs/SHA retained; three roots and versioned binding registered for trusted capture/controller audit. No whole-scope promotion.
+
+Controller boundary cd216650c94f verified 1229 sources/9315 roots. Queue refreshed from hash-matching immutable audited ledger; both papers incomplete.
+
+Residual and exact next lemma/tactic: Next sourceRebuildScan_virtualRootNil: preserve actual BEFORE parent view entry0=Python None through native root/real scans. Use sourceRebuildDescend_oldParentEntry after deriving child nonzero from actual root-list or graph cursor contents and injective virtual0 labels; frame next/exit clocks by actual dictionary/attribute writes. Compose with semantic pending-row while induction and actual constructor seed to prove whole virtual-root nil. Child/parent consistency and semantic Jungle/clock correspondence, timestamp order/reverse exactness, sorted traversal, remaining12, whole R01/D3/snapshot_binding, UF correction/constructor/rebuild/rejection/cleanup, D1/D2/repair/caller/totality/native/physical/cost and both-paper gates remain open.

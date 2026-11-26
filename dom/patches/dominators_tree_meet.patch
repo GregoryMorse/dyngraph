@@ -1,0 +1,16 @@
+diff --git a/dominators.py b/dominators.py
+index 3600dfb..01637be 100644
+--- a/dominators.py
++++ b/dominators.py
+@@ -227,6 +227,11 @@ def do_dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int,
+         if d in domAffected and not d in changed: continue
+         if domTemp is None: domTemp = d
+         else: domTemp = dom_tree.lca(domTemp, d)
++      #TREE-MEET (dom/ERRATA.md item 9): a resolved w only ever moves UP, to the meet of its candidate
++      #with its current parent; side moves (gather-exit) are cut to that lca.  Every live chain then only
++      #shrinks, which gives the proved act bound; partial correctness is unchanged
++      if not domTemp is None and w in changed and domTemp != dom_tree.pred[w]:
++        domTemp = dom_tree.lca(domTemp, dom_tree.pred[w])
+       if not domTemp is None and (domTemp != dom_tree.pred[w] or not w in changed):
+         changed.add(w)
+         #changes = domAffected - {w}

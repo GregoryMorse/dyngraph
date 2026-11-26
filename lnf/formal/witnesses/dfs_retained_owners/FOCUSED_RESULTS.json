@@ -1,0 +1,21 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceDfsRetainedOwners",
+    "LNF.Reducible.SourceUfDryCallRestoreStorage"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-dfs-old-owners-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 317
+    },
+    {
+      "log": "lnf-uf-restore-storage-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 318
+    }
+  ],
+  "notes": "Two changed modules passed with exact cache reuse. Six theorem roots. Actual six-field DFS restore and insertion maintained history composed; no complete UF caller or Configuration correctness asserted. No guard/limit changes.",
+  "whole_scopes_closed": false
+}

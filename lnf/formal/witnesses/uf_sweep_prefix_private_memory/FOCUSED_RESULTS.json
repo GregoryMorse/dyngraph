@@ -1,0 +1,16 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfSweepSeedDsuPrivateMemory"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-sweep-prefix-private-memory-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 528
+    }
+  ],
+  "notes": "Focused pinned target passed: one public root. First attempt exposed over-eager intermediate OwnedHeap inference; second names actual transition states and the post-parent-zero heap explicitly. Failed source/log retained. General induction over actual constant-row writes, fresh allocation and native zero writes; existing DSU constructor private closure reused with SAME origin. No runtime/checker/guard/resource change or whole claim advance; recursive binding pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

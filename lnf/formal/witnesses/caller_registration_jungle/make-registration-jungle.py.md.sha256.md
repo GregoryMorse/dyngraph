@@ -1,0 +1,1 @@
+892d92501ec6476dcfd3d15e80de70cd18f63e8c59398908ca81cd657d9c01f1  make-registration-jungle.py.md

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 62,
+  "checked_previous_mixed_outer_binding_sha256": "a7dd9965d96c6abb1ccb01a8d83981ba41873336bb14e421ad57cb4e52e3ec17",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerRoot1KeyFrames": "b1f4cd63aaff9c9180e3a0615d86ff4c04970e4acf38bafedbe122a39daa63bb",
+    "SourceCallerInsertionRoot1Key": "046ba9c6e6ceecc378b3eb6939c960b164786a459d91dbc8d39df1d27b1c5576",
+    "SourceCallerRoot1KeyHistory": "efd76885a82402eb30fbedf9aa523519f518b17d2b7c0c8f5313dd7d7611027b"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterLoop_root1Reads",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupLoop_root1Reads",
+    "LNF.Reducible.DfsD3.sourceCallerEdgeRun_keyReads",
+    "LNF.Reducible.DfsD3.graphPayloadFrame_callerKeyReads",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_root1Reads",
+    "LNF.Reducible.DfsD3.SourceRedSeqInsertionCallsHistory",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionCallsHistory_root1Reads",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_insertionCalls_root1Reads",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_insertionCalls_root1Keys"
+  ],
+  "finite_necessary_dependency": "Original fresh/mixed rejecting snapshot proofs require root1 key presence before call. Metadata-only histories allow arbitrary graph deleteKey. Derive root1 BOTH key/reference retention from actual constructor and complete insertion calls, reusing source-derived graph frames; no runtime layer.",
+  "registration_cleanup": "CURRENT root1 reference implies successor key present, forbidding fresh register of1. Literal cleanup guard forbids remove1. Actual other-key writes preserve BOTH queries; induction uses produced current memory, not after key/frame certificates.",
+  "whole_caller": "SourceRedSeqInsertionRun accepted, rejected, applyError and falsePositive compose actual paired edge dictionary frames; rejecting rollback dictionary objects/current cleanup; own snapshot/probe result; separate actual apply callback outside graph frame; actual restore/enabled mutable crosscheck including diagnostic graph frame. Both original root references retained across ALL modeled outcomes.",
+  "constructor_history": "SourceRedSeqInsertionCallsHistory is a finite sequence of COMPLETE SourceRedSeqInsertionRun calls, ALL modeled outcomes, never unrestricted primitive graph histories. Actual SourceRedSeqStateRun root1 plus StorageLive origin derives initial current memory, dictionary nonalias and original layout root1 references. Induction derives final metadata/BOTH original references and actual contains-key reads without a current/after root key/read/owner/frame/validity premise.",
+  "ordinary_before_domain": "Whole-call lemma requires ordinary SourceJointCallerMemory, distinct successor/predecessor dictionary addresses and BEFORE root1 reads. Actual constructor/history corollaries derive every such premise. Conditional on successful modeled source operations and represented callback/control outcomes. Finite call history does not assert existence/termination or that Python catches errors and continues.",
+  "boundary": "Reference/key retention is not root set content/membership equality, paired key sets/closed members/cross-cell nonalias, reachability/NoNil/Jungle/clock/LNF/key/order legality, complete mixed insertion/deletion history or mathematical verdict correctness. Native/interpreter errors outside represented outcomes, optional depth/check/caller routes, old row/detached aliases/bitwise/native enumeration/UF fallback remain qualified.",
+  "whole_insertion_all_modeled_outcomes_root1_both_references_retained": true,
+  "actual_constructor_complete_insertion_calls_derive_root1_keys_references_and_memory": true,
+  "actual_after_key_frame_owner_validity_or_unchanged_state_assumed": false,
+  "unrestricted_primitive_history_used_for_root1_legality": false,
+  "paired_closed_keys_and_full_insertion_deletion_before_domain_closed": false,
+  "exception_catching_continuation_or_run_existence_termination_proved": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "CALLER_ROOT1_KEY_REVIEW.md reviews WHOLE D3/snapshot/source/domain before further dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Paired successor/predecessor key sets and closed members through complete actual calls; full legal insertion/deletion before-domain including accepted deletion dispatcher after actual repair/commit prefix where necessary. Preserve all other scopes and prior proofs/inputs/checker/caps."
+}

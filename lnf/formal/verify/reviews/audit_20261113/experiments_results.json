@@ -1,0 +1,67 @@
+{
+  "completed_utc": "2026-11-13T21:10:23.432128+00:00",
+  "mode": "experiments",
+  "results": [
+    {
+      "name": "current_code_suites",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-I",
+        "-c",
+        "import sys; sys.path[:0]=['D:\\\\Source\\\\Repos\\\\dyngraph', 'D:\\\\Source\\\\Repos\\\\dyngraph\\\\lnf', 'D:\\\\Source\\\\Repos\\\\dyngraph\\\\lnf\\\\audit']; import lnf_verify as v; v.verify_dyn_irreducible_lnf_ordered(None); v.verify_dyn_irreducible_lnf_interleaved(None); v.verify_dyn_reducible_lnf_ordered(None); v.verify_dyn_reducible_lnf_interleaved(None); print(\"PASS: both directions and both LNF variants, default seeded suites\"); import exhaustive_small as e; e.main(2); e.main(3); import model_boundary as m; m.main(); import negative_checks as n; n.main()"
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph",
+      "returncode": 0,
+      "expected": 0,
+      "passed": true,
+      "log_sha256": "7ca3c0c40e791af23966a1046d0e7aa39deae6ad39a93ea59cf095af1f547868",
+      "output_tail": " (10, 4), (6, 4), (5, 10), (4, 6), (1, 9)] -> PASS\nred pulled-closure re-hang reverses two back edges at once: [(4, 8), (8, 10), (10, 5), (1, 6), (4, 5), (5, 4), (6, 10)] -> PASS\nred loop SHRINKS (loses one of several back edges); body recomputation evicts: [(6, 7), (9, 8), (8, 6), (7, 9), (6, 4), (4, 6), (1, 9)] -> PASS\nred deletion-side repair after re-attachment (dec mirror of the re-hang repair): [(3, 1), (1, 4), (6, 1), (4, 6), (1, 7), (7, 3)] -> PASS\nred deletion re-hang with multi-component interaction: [(2, 6), (3, 5), (1, 3), (8, 9), (6, 5), (9, 2), (6, 1), (5, 8)] -> PASS\nred deletion whose oracle state is irreducibility-adjacent (rejection semantics): [(10, 3), (1, 5), (5, 9), (10, 5), (9, 4), (4, 3), (3, 10)] -> PASS\nred deletion in a multi-source state (former F3 class): [(3, 7), (6, 2), (2, 7), (7, 5), (2, 3), (5, 6)] -> PASS\nred deletion re-hang pulling the root's component: [(1, 8), (7, 9), (8, 9), (7, 1), (9, 7)] -> PASS\nirr former F3: deletion leaving a stale loop when target was a separate entry component: [(10, 4), (6, 4), (4, 6)] -> PASS\nirr former F3: stale header after deletion in a multi-source state: [(9, 7), (7, 5), (3, 9), (5, 3)] -> PASS\nmodel boundary corpus: all 16 cases PASS (the reachable-model boundary is gone)\nPASS I4: counts vs types                    -> rejected: I4: loopcounts inconsistent with looptypes\nPASS I4: records on non-IRREDUCIBLE header  -> rejected: I4: entries on non-IRREDUCIBLE header\nPASS I4: IRREDUCIBLE without records        -> rejected: I4: IRREDUCIBLE without entries\nPASS I3: empty entry dict retained          -> rejected: I3: empty entry dict retained\nPASS I3: empty entry pred set retained      -> rejected: I3: empty entry pred set retained\nPASS I3b: entry not a descendant            -> rejected: I3b: entry node not a descendant of header\nPASS I3: internal entry predecessor         -> rejected: I3: internal entry pred\nPASS I2a: header not an ancestor            -> rejected: I4: body node under non-loop header\nPASS I1: header reassigned (oracle catch)   -> oracle comparison diverges\nPASS I3 exactness: dropped record pred (oracle catch) -> oracle comparison diverges\nnegative checks: all corruptions detected\n"
+    },
+    {
+      "name": "wei_crosscheck_small",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-I",
+        "D:\\Source\\Repos\\dyngraph\\lnf\\audit\\check_wei_collapse.py",
+        "3",
+        "100"
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph",
+      "returncode": 0,
+      "expected": 0,
+      "passed": true,
+      "log_sha256": "986e252e25a1a6f4f2f4f88a7b6cfa218cd2dfa9e64ced19c0082b33c12ff736",
+      "output_tail": "n=1: 2 labeled digraphs, headers/types/re-entry records of Wei et al. = marking collapse\nn=2: 16 labeled digraphs, headers/types/re-entry records of Wei et al. = marking collapse\nn=3: 512 labeled digraphs, headers/types/re-entry records of Wei et al. = marking collapse\nn=4: 100 seeded random labeled digraphs, headers/types/re-entry records agree\nn=5: 100 seeded random labeled digraphs, headers/types/re-entry records agree\nn=6: 100 seeded random labeled digraphs, headers/types/re-entry records agree\nn=7: 100 seeded random labeled digraphs, headers/types/re-entry records agree\nn=8: 100 seeded random labeled digraphs, headers/types/re-entry records agree\nALL OK (1030 graphs)\n"
+    },
+    {
+      "name": "isolated_manifest_red",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-I",
+        "-c",
+        "import sys; from pathlib import Path; p=Path.cwd(); sys.path[:0]=[str(p),str(p/\"lnf\"),str(p/\"lnf/audit\")]; import lnf_verify; import exhaustive_small as e; e.main(2); "
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph\\tmp\\lnf_audit_20261113\\package_red",
+      "returncode": 0,
+      "expected": 0,
+      "passed": true,
+      "log_sha256": "dccbdfeb743e7666d436b797f706aab19a1fbb0bb4d39dea7c6ceed0d6e089cb",
+      "output_tail": "n=2: 16 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 46 replays oracle-checked per-op, 0 failures\n"
+    },
+    {
+      "name": "isolated_manifest_irred",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-I",
+        "-c",
+        "import sys; from pathlib import Path; p=Path.cwd(); sys.path[:0]=[str(p),str(p/\"lnf\"),str(p/\"lnf/audit\")]; import lnf_verify; import exhaustive_small as e; e.main(2); import lnf_views, lnf_bench; import negative_checks as n; n.main()"
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph\\tmp\\lnf_audit_20261113\\package_irred",
+      "returncode": 0,
+      "expected": 0,
+      "passed": true,
+      "log_sha256": "be4df5e34f662e524cc625758f31b7fc85f9fc4c1732a05e0cdac9aef224e0f4",
+      "output_tail": "n=2: 16 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 46 replays oracle-checked per-op, 0 failures\nPASS I4: counts vs types                    -> rejected: I4: loopcounts inconsistent with looptypes\nPASS I4: records on non-IRREDUCIBLE header  -> rejected: I4: entries on non-IRREDUCIBLE header\nPASS I4: IRREDUCIBLE without records        -> rejected: I4: IRREDUCIBLE without entries\nPASS I3: empty entry dict retained          -> rejected: I3: empty entry dict retained\nPASS I3: empty entry pred set retained      -> rejected: I3: empty entry pred set retained\nPASS I3b: entry not a descendant            -> rejected: I3b: entry node not a descendant of header\nPASS I3: internal entry predecessor         -> rejected: I3: internal entry pred\nPASS I2a: header not an ancestor            -> rejected: I4: body node under non-loop header\nPASS I1: header reassigned (oracle catch)   -> oracle comparison diverges\nPASS I3 exactness: dropped record pred (oracle catch) -> oracle comparison diverges\nnegative checks: all corruptions detected\n"
+    }
+  ]
+}

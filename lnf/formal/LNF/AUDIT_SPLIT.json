@@ -1,0 +1,95 @@
+{
+  "schema": "complete_axiom_audit_split_v1",
+  "original_path": "lnf/formal/LNF/Audit.lean",
+  "original_commit": "5a7d9454b39472de66b2b193d7b9caeaeef10aef",
+  "original_sha256": "745b9e179e5f871635d6695c977082e909280f622d3eec6e851c77e76bf685f7",
+  "original_lines": 12837,
+  "selector_count": 13641,
+  "ordered_selectors_sha256": "a6bf07f0879cba95ee05bd9057ef95aa7c1c3a8e98d2576dbd154a3a214bc871",
+  "aliases_count": 200,
+  "unchanged_aliases_sha256": "7f12a319dfb831fc6c8f42c9c30509de441afd4077cdbb6f2d5820cd60ba4ab1",
+  "compiled_after_split": true,
+  "parts": [
+    {
+      "path": "LNF/AuditPart01.lean",
+      "sha256": "dd4b3312810e9fb1467e8f8f7ad599c97224923d340e9d30cb8b0921f6a88389",
+      "lines": 6504
+    },
+    {
+      "path": "LNF/AuditPart02.lean",
+      "sha256": "859fb8e0b21e4fd6d265a41253593621d5edb3c0a781d9a8861b528c89032ca6",
+      "lines": 7145
+    }
+  ],
+  "alias_module": {
+    "path": "LNF/AuditAliases.lean",
+    "sha256": "2a8415a8089a4a31adc63183006d58eaee2bede7d3e31fbc1044333c277afa52"
+  },
+  "wrapper_sha256": "5fb2864e3ad9363563b1c2901290e4bbd05965630597ae117b5e99e585068e4c",
+  "header_repair": {
+    "date": "2026-11-09",
+    "reason": "Lean 4.35.0-rc3 rejects a `module` file importing the legacy non-module LNF library; the four split files now use legacy headers (temporary AGENTS.md exception) with all 12,340 ordered selectors and 200 aliases byte-identical",
+    "original_receipt": "LNF/AUDIT_SPLIT_ORIGINAL.json",
+    "changed_headers": [
+      "LNF/Audit.lean",
+      "LNF/AuditAliases.lean",
+      "LNF/AuditPart01.lean",
+      "LNF/AuditPart02.lean"
+    ],
+    "fresh_verification_attempts": [
+      {
+        "date": "2026-11-09",
+        "route": "python tools/memory_exec.py -- python tools/verify_serial.py --target LNF.AuditAliases (then tools/run_audit_parts.py)",
+        "result": "not completed: the root LNF module failed under the guarded runner",
+        "detail": "LNF.lean:1:0: failed to read file .lake/build/lib/lean/LNF/Reducible/SourceRebuildParentPostProgress.olean (file present and cached); guard peak_job_committed_bytes 1250037760 at commit_limit_bytes 1250000000 while importing 611 MB of LNF oleans",
+        "audit_parts_executed": false,
+        "next": "user-authorized run on .78/.111 or GitHub CI; local limits are not raised"
+      }
+    ]
+  },
+  "module_migration": {
+    "date": "2026-11-14",
+    "reason": "LNF module-system migration (MODULE_MIGRATION_PLAN.md M5): the four audit files get module headers; every one of the 13,641 ordered selectors and the 200 alias declarations is byte-identical",
+    "plan": "verify/reviews/migration/plan.json",
+    "receipt": "verify/reviews/migration/MIGRATION_RECEIPT.json",
+    "previous_receipt": "verify/reviews/migration/audit_split_before_migration.json",
+    "headers": {
+      "LNF/AuditAliases.lean": "module; public import LNF; public section (the abbrevs are exposed by default)",
+      "LNF/AuditPart01.lean": "module; import LNF.AuditAliases; no section (executed script)",
+      "LNF/AuditPart02.lean": "module; import LNF.AuditAliases; no section (executed script)",
+      "LNF/Audit.lean": "module; import LNF.AuditPart01; import LNF.AuditPart02 (wrapper, not compiled by the verifiers)"
+    },
+    "previous_sha256": {
+      "parts": {
+        "LNF/AuditPart01.lean": "541ac064266217d6cff47a5ea062a816a7a15ed8e1d0a78dc01e01a380a9f8f9",
+        "LNF/AuditPart02.lean": "01dd03126b9bd59e13487a32d65339f571b69c1896e6adbaaca16f003dff4986"
+      },
+      "alias_module": "ceaeba58e7b0fedc86daf88e8d5b9319a0fe7a56b32fcf687ace9c00c34eff12",
+      "wrapper": "503bba9d2cc5c4fceb0b83f7378c3b5ad7d7c116ace6d39f699b1fef07503a55"
+    }
+  },
+  "previous_full_verifications": [
+    {
+      "checked_at_utc": "2026-11-14T00:43:44.967042+00:00",
+      "toolchain": "leanprover/lean4:v4.35.0-rc3",
+      "report_path": "verify/reviews/migration/route_20261114/previous_verification_report_u3_20261114.json",
+      "report_sha256": "b94b431dbf7c56faf164079d69c9e72f9c9f98dbd9c5ed0df6b6c8f8946c3294",
+      "source_commit": "56f84426d6a58c782bfaa7dae4c0610f2b6535cf",
+      "evidence": "verify/reviews/u3_20261114/RESULT.json",
+      "prior_receipt": "verify/reviews/u3_20261114/audit_split_before_u3.json",
+      "covers": "the legacy sources of 56f84426d6; not the module-migrated hashes"
+    }
+  ],
+  "last_full_verification": {
+    "checked_at_utc": "2026-11-14T05:56:50.869685+00:00",
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "report_path": "verify/reports/verification_report.json",
+    "report_sha256": "526ca6277e84e2891468dd1651a06c6629a73529b0ccd3d1a11afee1b9b5c04e",
+    "source_commit": "f35f0eeac3d743e8f12428dfd81b2f74b6118a7d",
+    "evidence": "verify/reviews/migration/route_20261114/RESULT.json",
+    "input_snapshot": "verify/reviews/migration/route_20261114/INPUT_SNAPSHOT.json",
+    "retrieval": "verify/reviews/migration/route_20261114/RETRIEVAL.json",
+    "prior_receipt": "verify/reviews/migration/audit_split_before_migration.json",
+    "covers": "the module-migrated sources of f35f0eeac3 (1,955 sources, 13,641 selectors)"
+  }
+}

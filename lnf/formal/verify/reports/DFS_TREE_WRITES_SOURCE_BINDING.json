@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "full_method_templates": {
+    "add_edge": "\ndef add_edge(self, x, y, delay_redepth=False):\n  if self.pred[y] != self.virtual_root: raise ValueError\n  if x == self.virtual_root:\n    self.root_succ.append(y)\n    return\n  self.succ[self.virtual_root].remove(y)\n  self.succ[x].append(y); self.pred[y] = x\n  if self.use_depth and not delay_redepth: self.level[y] = self.level[x] + 1; self.redepthSubTree(y)\n  if self.check_validity: self.checkTreeValid()\n",
+    "remove_edge": "\ndef remove_edge(self, x, y, delay_redepth=False):\n  if not y in self.succ[x]: raise ValueError\n  if x == self.virtual_root:\n    if y in self.root_succ: self.root_succ.remove(y)\n  else:\n    self.succ[self.virtual_root].append(y); self.succ[x].remove(y); self.pred[y] = self.virtual_root\n  if self.use_depth and not delay_redepth: self.level[y] = self.level[self.virtual_root] + 1; self.redepthSubTree(y)\n  if self.check_validity: self.checkTreeValid()\n",
+    "redepthSubTree": "\ndef redepthSubTree(self, x):\n  redepth = [x]\n  while len(redepth) != 0:\n    x = redepth.pop()\n    for y in self.succ[x]:\n      self.level[y] = self.level[x] + 1\n      redepth.append(y)\n",
+    "checkTreeValid": "\ndef checkTreeValid(self):\n  for x in self.root_succ:\n    if not x in self.succ[self.virtual_root]: raise ValueError(\"Bad Virtual Root\", self.root_succ, self.succ[self.virtual_root])\n  visit = [self.virtual_root]\n  l = 0\n  while len(visit) != 0:\n    x = visit.pop(); l += 1\n    for y in self.succ[x]:\n      if self.pred[y] != x: raise ValueError(\"Bad Predecessor\", x, y)\n      if self.use_depth and self.level[y] != self.level[x] + 1: raise ValueError(\"Bad Level\", x, y)\n    visit.extend(self.succ[x])\n  if len(self.succ) != l: raise ValueError(\"Bad Successors\", self.succ, l)\n"
+  },
+  "method_ast_sha256": {
+    "add_edge": "26a77e358b57ac2b273a2a479fef72eb5bd7b2c2caefe55813c73d6a2b74c154",
+    "remove_edge": "c90fbd403ba9a30eafbd4a32e9415c8eb6b7bb2d753145079c832bbda43908eb",
+    "redepthSubTree": "adea0d2538080ed1138b57daf732fc93ed045bb9ff232b5408e9b7e456c6e5b2",
+    "checkTreeValid": "3687997d091e95815461aa0c5b5cabce922da644f31006c02b5930dc462fea60"
+  },
+  "self_dictionary_field_stores": {
+    "add_edge": [
+      {
+        "field": "pred",
+        "line": 268
+      },
+      {
+        "field": "level",
+        "line": 269
+      }
+    ],
+    "remove_edge": [
+      {
+        "field": "pred",
+        "line": 298
+      },
+      {
+        "field": "level",
+        "line": 299
+      }
+    ],
+    "redepthSubTree": [
+      {
+        "field": "level",
+        "line": 320
+      }
+    ],
+    "checkTreeValid": []
+  },
+  "actual_initial_remove_line": 113,
+  "actual_initial_add_line": 114,
+  "read_guards_preserved": [
+    "remove membership before writes",
+    "add parent equals virtual root",
+    "both virtual-root branches",
+    "optional use_depth and not delay_redepth",
+    "optional check_validity",
+    "all readonly validation guards"
+  ],
+  "source_semantics": "Builtin integer keys/labels and ordinary dictionary/list operations. append constructs the appended list; remove checks membership and erases the first equal value; dictionaries retain key order. Core read caching is justified by ordinary dictionary/Tree object types and no attribute writes.",
+  "optional_write_footprint": "Depth suffix writes only integers through the current Tree.level dictionary; fresh local worklist actions and checkTreeValid are readonly on backend fields. TreeLevelWriteRun is a stronger arbitrary-finite-write footprint, not an assumption of correct depth or validation output.",
+  "finite_kernel_result": "The SAME guarded remove/add core heaps and optional depth write footprints construct attachedSourceParent representation and the initial false hybrid parent-walk guard; no desired after-state is supplied.",
+  "residual_scope": "Complete mutable-stack and visited refinement, actual child-list ownership/snapshot representation, first-graph path extraction, later target/incoming-list preservation, whole D3 integration and total/exception caller correctness remain separate unproved clauses. No physical runtime or whole D3 completion is asserted."
+}

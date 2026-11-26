@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 65,
+  "checked_previous_graph_row_whole_call_binding_sha256": "c194417a236ea93c6c13c28320f4dc1f73085a8dba4d0d8e861f073927233599",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerGraphDomain": "179972048eb917814a4e581fe87deffa6125fa7a7c362a2fb3a7f871703b238d",
+    "SourceCallerGraphDomainEdge": "593094066ef941a883467e6415e6e5d23cc636d63c246fc62e6e27e1e1d0dd82",
+    "SourceCallerGraphDomainRegister": "81e70bfe52ae015119e0b607e4b72c6e203cfd848bd86971a7a01d2a55b169a6",
+    "SourceCallerGraphDomainCleanup": "fc2798806524027e62e2944bdf773e93811f94efe6165607edd86ab059a9360d",
+    "SourceCallerInsertionGraphDomain": "8ff13188a5cf44f07d15a2910768b5fefff9a216955c94529494fa2f66d4555f",
+    "SourceCallerGraphDomainHistory": "51f069b0e8c98d0416481c614c68053bfbfe00d9b5ab7a0b67caf5c952e7cfaa"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.SourceCallerGraphDomain",
+    "LNF.Reducible.DfsD3.graphCellRegistry_referenceData",
+    "LNF.Reducible.DfsD3.graphCellRegistry_keyReference",
+    "LNF.Reducible.DfsD3.sourceGraphKeyContains_false_read",
+    "LNF.Reducible.DfsD3.sourceCallerGraphReference_owned",
+    "LNF.Reducible.DfsD3.sourceNativeGraphSetRun_intUnique",
+    "LNF.Reducible.DfsD3.sourceCallerEdgeRun_intUnique",
+    "LNF.Reducible.DfsD3.graphPayloadFrame_callerGraphDomain",
+    "LNF.Reducible.DfsD3.sourceCallerEdgeRun_rowMembership",
+    "LNF.Reducible.DfsD3.sourceCallerEdgeRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterLoop_graphDomain",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupGuard_emptyRows",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupLoop_graphDomain",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRollbackRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_graphDomain",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionCallsHistory_graphDomain",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_insertionCalls_graphDomain"
+  ],
+  "finite_necessary_dependency": "Whole fresh/mixed original snapshot before-domains need integer graph rows and closed graph keys. Paired key/row uniqueness alone cannot exclude a remaining row linking to an isolated removed key. Derive complete ordinary integer/reciprocal/closed domain using actual native edits and CURRENT cleanup guard. Existing source set/dictionary/DFS/LNF frames reused; no runtime layer.",
+  "exact_property": "SourceCallerGraphDomain combines paired integer key membership, unique graph row reference addresses, every referenced row represented by a Nodup List Int, every member having an actual successor key reference, and reciprocal successor/predecessor membership for every pair of actual row reads. It is an ordinary BEFORE graph invariant; actual constructor/full calls derive it. No iteration order, finite dictionary order completeness, NoNil/reachability/Jungle/clock/LNF consistency or physical/native-cost theorem is implied.",
+  "actual_native_edges": "Actual paired native methods preserve canonical integer rows. Source-derived current receivers and row uniqueness exclude cross-receiver aliases. Whole native membership formula specializes to exact per-row add/remove/discard effects at actual source/target keys. Actual run plus paired keys derives both endpoint successor references; old closed keys plus exact changes retain closedness and reciprocity. Self and repeated endpoints included.",
+  "actual_registration": "CURRENT false successor key guard and old closed membership exclude all old links to new node. Actual fresh empty successor/predecessor objects, other-key reads and old-set frames derive full domain after complete registration. Source fresh/present loop choices/source order retained, not selected bodies assumed.",
+  "actual_cleanup": "Literal CURRENT true cleanup guard with actual dictionary/set reads derives BOTH current row references and empty set objects. BEFORE reciprocal membership excludes EVERY remaining row linking to selected node. Actual paired deletion, other-key reads and old-set frames retain all remaining rows/canonicality/reciprocity/closed key references. Source remove/skip loop guards retained; no empty-after or absent-after certificate.",
+  "whole_caller": "Full rejecting probe/restore/enabled mutable crosscheck produces graph frame before actual native withdrawal; then CURRENT cleanup composes. ALL modeled whole insertion outcomes: returnedTrue/False, SEPARATE accepted apply irreducible error and falsePositive diagnostic before withdrawal. Actual own capture/probe/restore/apply runs remain separate; no oracle/idempotence.",
+  "constructor_history": "Actual root1 singleton graph constructor derives empty canonical rows, paired keys/unique references/closedness/reciprocity. Finite COMPLETE insertion-call history derives current memory and full graph domain, without current/after graph relation/validity/key/owner/frame/closedness or arbitrary primitive history. Prior original root1 reference theorem still joins on SAME history. No run existence/termination or Python exception-catching continuation theorem.",
+  "boundary": "Ordinary graph domain for insertion-call history is closed, not every full insertion/deletion caller history, reachable/NoNil/Jungle/parent-child/clock/LNF-key/order/fresh field validity or all prior incoming/nonisolation/snapshot BEFORE premises. Accepted deletion dispatcher after actual repair/commit prefix remains. All original caller/symmetric rejection/optional-depth/native/physical/error/math/old-row/detached-alias/bitwise/native enumeration/UF scopes remain qualified.",
+  "whole_insertion_all_modeled_outcomes_complete_integer_reciprocal_closed_graph_domain_preserved": true,
+  "actual_constructor_complete_insertion_calls_derive_graph_domain_and_memory": true,
+  "current_isolation_guard_empty_rows_and_no_remaining_links_to_removed_key_derived": true,
+  "actual_after_graph_relation_validity_key_frame_owner_closedness_or_unchanged_state_assumed": false,
+  "unrestricted_primitive_history_used_for_graph_domain": false,
+  "full_insertion_deletion_reachable_NoNil_Jungle_clock_LNF_key_order_before_domain_closed": false,
+  "exception_catching_continuation_or_run_existence_termination_proved": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "CALLER_GRAPH_DOMAIN_REVIEW.md reviews WHOLE D3/snapshot/source/domain before further dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual whole accepted deletion dispatcher after existing SAME repair/commit prefix, current graph/DFS/LNF binding and original deletion/rejection/cleanup paths for full caller domain. Then remaining BEFORE Jungle/clock/reachable/NoNil/LNF-key/order/fresh absence, D1/D2/configuration/repair/caller correctness. Preserve all other scopes/proofs/inputs/checker/caps."
+}

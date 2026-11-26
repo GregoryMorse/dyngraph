@@ -1,0 +1,107 @@
+{
+  "revisions": [
+    {
+      "path": "lnf_paper/reducibleloopnestingforest.tex",
+      "original_sha256": "82da5c4837b4e8986c6d3bddb780cf0e5aa5ad99e478736dde9c7c5d6eaa6780",
+      "current_sha256": "5f85a7f6a3271e647635f171c24bec0331ae404f49a362e6934fdc6677f1c2c4",
+      "reason": "The original coarse clauses |K| <= n and raw seed-degree <= m are refuted by the preserved five-vertex TREE-deletion witness (six candidate occurrences and degree sum seven versus n=m=5). A repeated header has different chronological bodies, so body(h) is not a well-defined occurrence charge. The replacement bounds raw K by 2n, raw current-degree sum by 2m, and indexes canonical pre-query closure envelopes by executed occurrences Q, including rejection and seedless rows. The old/new maximum meanings of m and d make the update-wide parameters explicit. The cited roots prove the refutations and structural/first-rehang replacement bounds; the full Python/runtime proposition remains partial. The unchanged change-bounded-path proposition inherits the explicit maximum-depth convention and remains open after review. Uniqueness is explicitly restricted to nonempty-seed collector attempts: the raw query prefix can repeat a seedless header, as the preserved repeatedQueryBodyRows witness shows.",
+      "claim_ids": [
+        "red:inline:cost_model",
+        "red:prop:work",
+        "red:cor:worst",
+        "red:inline:cost_multiplicity",
+        "red:prop:cb"
+      ],
+      "proof_roots": [
+        "LNF.Reducible.CostWitness.candidateCountBoundFalse",
+        "LNF.Reducible.CostWitness.candidateDegreeBoundFalse",
+        "LNF.Reducible.repeatedQueryBodies_not_header_function",
+        "LNF.Reducible.repairCandidates_length_le_twice_vertices",
+        "LNF.Reducible.rehangCandidates_degree_le_twice_edges",
+        "LNF.Reducible.insertion_rehangAttemptTrace_attempt_count_le_vertices",
+        "LNF.Reducible.deletion_rehangAttemptTrace_heads_nodup",
+        "LNF.Reducible.insertion_rehangStructuralTrace_body_degree_le_depth_edges",
+        "LNF.Reducible.deletion_rehangStructuralTrace_body_degree_le_depth_edges",
+        "LNF.Reducible.sourceRehangPhysicalTraceRun_reference",
+        "LNF.Reducible.sourceRehangPhysicalTraceRun_seed_work",
+        "LNF.Reducible.maintained_rehang_preparation_old_work",
+        "LNF.Reducible.maintained_rehang_prepared_current_query_depth",
+        "LNF.Reducible.repeatedQueryBodyRows_value"
+      ]
+    },
+    {
+      "path": "lnf_paper/reducibleloopnestingforest.tex",
+      "original_sha256": "5f85a7f6a3271e647635f171c24bec0331ae404f49a362e6934fdc6677f1c2c4",
+      "current_sha256": "d885a17d3526b63d9f8e4b9dae80acc232c3ceb0460be5d8a9f8d4fd9085d7d2",
+      "reason": "Three refutations, authorized by the user 2026-10-26 ('write the proof details ... prove it'). (1) The decremental algorithm's back-cross shortcut (the second isBackCrossEdge guard) fired even when a tree-edge repair had already moved vertices, giving a wrong verdict on 16 of 1,024 old/current-reducible pairs of a fixed six-vertex DFS family (evidence/deletion_common_policy.json, already isolated in corrected/deletion_common_policy_v1/ since 2026-10-22); the guard now also requires moved=NONE, matching that corrected copy exactly and promoting it into the authoritative text. (2) lem:repair(b) claimed every CANDIDATE recovers its C'-loop exactly; the RepairStageReview five-vertex kernel witness refutes this (vertex a is a committed member of candidate h's loop after the raw repair, yet the true current oracle gives a no header at all --- candidate_exactness_fails, repair_not_forest_exact). (3) lem:affected(ii) assumed, as an induction hypothesis, that every earlier-processed candidate 'recovers its C'-loop exactly', which (2) shows is not generally true, and coupled affected(ii) to lem:repair through an unneeded 'simultaneous induction'. The replacement: lem:affected(ii) is restated and reproved unconditionally and non-inductively, by reading both the pre- and post-operation loop at a non-candidate header as real-edge local-body reachability inside its unchanged subtree (NaturalMembers/LocalBody) and comparing the two reachability predicates directly, since they differ only through the single updated edge; lem:repair(b) is restated with the same up-to-the-updated-edge bound applied uniformly to every header, candidate or not (dropping the false 'exactly' at candidates), proved by an ordinary (non-simultaneous) induction over the candidate sequence alone; lem:repair(a) is confirmed, not weakened, as the full abort-iff-irreducible statement for both insertion and deletion. The dependency figure and the overlay O3 proof's reference to Lemma affected(ii) are corrected to remove the now-unneeded coupling (O3 is purely structural, about which link findLoopHead returns, and never needed semantic agreement with C'). thm:inc/thm:dec restate the corresponding proof sentences with the same uniform hedge; their statements and D1-D3/R1-R3 conclusions are unchanged. The cited roots are the audited, fully kernel-checked proofs of both corrected lemma statements and both restated maintenance theorems at the D1-D3 backend contract; no sorry/axiom/native_decide, only propext/Classical.choice/Quot.sound.",
+      "claim_ids": [
+        "red:alg:removeedgelnf",
+        "red:lem:affected",
+        "red:lem:overlay",
+        "red:lem:repair",
+        "red:thm:inc",
+        "red:thm:dec",
+        "red:inline:deletion_dispatch",
+        "red:inline:python_refinement"
+      ],
+      "proof_roots": [
+        "LNF.Reducible.chooseDeletionHeaderRepairAware_no_repair",
+        "LNF.Reducible.chooseDeletionHeaderRepairAware_no_backcross",
+        "LNF.Reducible.chooseDeletionHeaderRepairAware_backcross",
+        "LNF.Reducible.nearestCommonHeader_backcross_proper",
+        "LNF.RepairStageReview.candidate_exactness_fails",
+        "LNF.RepairStageReview.repair_not_forest_exact",
+        "LNF.RepairStageReview.repair_r2_r3",
+        "LNF.RepairStageReview.extra_deleted_edge_certificate",
+        "LNF.Reducible.outside_candidates_back_guard",
+        "LNF.Reducible.outside_candidates_back_edges",
+        "LNF.Reducible.collapse_members_iff_natural",
+        "LNF.Reducible.collapse_members_return",
+        "LNF.Reducible.natural_members_captured",
+        "LNF.Reducible.entries_except_natural_lower",
+        "LNF.Reducible.entries_except_missing_new_edge_boundaries",
+        "LNF.Reducible.deletion_rehangRepair_member_old_return",
+        "LNF.Reducible.deletion_rehangRepair_extra_uses_deleted_edge",
+        "LNF.Reducible.insertion_repair_lemma",
+        "LNF.Reducible.deletion_repair_lemma",
+        "LNF.Reducible.insert_correct",
+        "LNF.Reducible.delete_correct",
+        "LNF.Reducible.rehangRepair_rejection_not_hu",
+        "LNF.Reducible.rehangRepair_hu_accepts",
+        "LNF.Reducible.deletion_rehangRepair_rejection_iff_not_hu",
+        "LNF.Reducible.deletion_rehangRepair_success_hu"
+      ]
+    }
+  ],
+  "prepared_revisions": [
+    {
+      "original_path": "lnf/lnf_inc_unionfind.py",
+      "original_sha256": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50",
+      "path": "lnf/formal/corrected/uf_rejection_v1/lnf_inc_unionfind.py",
+      "current_sha256": "9e7ce5cc5b0416ab1eb4c99b8be6f0a9db503a8daad0e7fd49e17927f9583a96",
+      "status": "prepared_unapplied",
+      "reason": "Frozen fallback rejection withdraws the edge and recomputes a different DFS instead of restoring the pre-call snapshot; the source-value kernel counterexample and preserved actual Python replays show parent2 4->1. Prepared replacement captures BEFORE registration, retains old DFS/row/UF references, captures UF item links/ranks and loop/scheduler values, restores candidate edge membership and removes only fresh graph keys, routes both direct and fallback rejection through the same restore. Original edition is unchanged; eight finite checks pass. General source/kernel restoration, physical semantics and cost review remain open; no corrected universal correctness claim or ledger promotion.",
+      "claim_ids": [
+        "red:inline:snapshot_binding"
+      ],
+      "proof_roots": [
+        "LNF.Reducible.UfRejection.prefix_parent_two",
+        "LNF.Reducible.UfRejection.rejected_parent_two",
+        "LNF.Reducible.UfRejection.actual_false_return",
+        "LNF.Reducible.UfRejection.restored_graph_values",
+        "LNF.Reducible.UfRejection.changed_intervals",
+        "LNF.Reducible.UfRejection.changed_reverse",
+        "LNF.Reducible.UfRejection.changed_children",
+        "LNF.Reducible.UfRejection.root_list_preserved",
+        "LNF.Reducible.UfRejection.prefix_graph",
+        "LNF.Reducible.UfRejection.candidate_sweep_rejects",
+        "LNF.Reducible.UfRejection.prefix_budget_below_threshold",
+        "LNF.Reducible.UfRejection.rejection_rollback_claim_false"
+      ],
+      "versioned_binding": "lnf/formal/UF_REJECTION_SOURCE_BINDING.json",
+      "patch": "lnf/formal/corrected/uf_rejection_v1/rollback.patch",
+      "general_restoration_proved": false,
+      "original_live_source_unchanged": true
+    }
+  ]
+}

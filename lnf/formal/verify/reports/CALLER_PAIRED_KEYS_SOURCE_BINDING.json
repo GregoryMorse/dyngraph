@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 63,
+  "checked_previous_root1_whole_call_binding_sha256": "aed76b56a021ec66f98f6d0618c972e3b67c1bcc68ccf04592d30d7a23828db1",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerPairedKeyFrames": "05faf04466790f4e07be785695dba7b5048d8f3035621160c4ffb2a5c7d26e76",
+    "SourceCallerInsertionPairedKeys": "4bf53152d1462e6ff1839d38bd6aef1632975da2290c8b4cb97946d3d4971fc8",
+    "SourceCallerPairedKeyHistory": "850e7035bfe9d1432fbf3cbd921fbe36e1e28f123446ae56513724de9cbe60e5"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.SourceCallerPairedKeys",
+    "LNF.Reducible.DfsD3.sourceGraphKeyContains_readFrame",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterRun_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterLoop_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupLoop_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceCallerEdgeRun_pairedKeys",
+    "LNF.Reducible.DfsD3.graphPayloadFrame_callerPairedKeys",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionRun_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceRedSeqInsertionCallsHistory_pairedKeys",
+    "LNF.Reducible.DfsD3.sourceRedSeqStateRun_insertionCalls_pairedKeys"
+  ],
+  "finite_necessary_dependency": "Earlier fresh/mixed snapshot before-domains require paired successor/predecessor absent keys. Actual root1 retention does not supply paired domains; metadata-only graph deleteKey histories can destroy them. Derive paired integer key observations from actual constructor and complete insertion calls. Source dictionary/native set/DFS/LNF frames reused; no runtime layer.",
+  "exact_property": "SourceCallerPairedKeys equals BOTH sourceGraphKeyContains observations at EVERY integer key. Produced SourceJointCallerMemory guarantees both dictionaries are typed, so observations are actual Boolean key membership. It is not equality of dictionary reference values/order, graph set contents or whole heap.",
+  "registration_cleanup": "Actual other-key read equality on typed current dictionaries gives key observation equality. Actual complete registration produces BOTH selected node reference reads, hence true membership. Actual complete cleanup deletes BOTH selected keys. Arbitrary source endpoint lists/repeated endpoints compose through actual loops with produced current metadata; no after key observation certificate.",
+  "whole_caller": "ALL modeled SourceRedSeqInsertionRun outcomes: actual register/paired add; rejected full rollback dictionary equality and CURRENT cleanup; accepted and applyError own snapshot/probe and SEPARATE apply callback outside graph frame; falsePositive own restore and enabled mutable crosscheck/diagnostic graph frame. Source-produced frames transport paired observations.",
+  "constructor_history": "Actual SourceRedSeqStateRun root1 produces BOTH singleton1 dictionaries with distinct allocated cells; it derives initial paired keys, dictionary address nonalias and current memory. Existing finite COMPLETE insertion-call history with ALL modeled outcomes derives final current memory and paired keys. No unrestricted primitive graph history or supplied current/after paired key/frame/owner/validity premise.",
+  "ordinary_before_domain": "Generic whole-call lemma has ordinary BEFORE SourceJointCallerMemory, distinct graph dictionary addresses and paired integer key observations. Constructor/history derives all entry facts. Conditional on modeled successful operation continuations/represented callback/control outcomes; no existence/termination or Python exception-catching continuation theorem.",
+  "boundary": "Paired keys and prior root1 references do not prove graph-row reference injectivity/cross-dictionary nonalias, integer-only closed members/reciprocal successor-predecessor edges, root set contents, full insertion/deletion reachable/NoNil/Jungle/clock/LNF/key/order legality or mathematical verdict correctness. All other caller/symmetric deletion/optional-depth/native/physical/error/old-row/detached-alias/bitwise/native enumeration/UF scopes remain qualified.",
+  "whole_insertion_all_modeled_outcomes_paired_integer_keys_preserved": true,
+  "actual_constructor_complete_insertion_calls_derive_paired_keys_and_memory": true,
+  "actual_after_key_frame_owner_validity_or_unchanged_state_assumed": false,
+  "unrestricted_primitive_history_used_for_paired_legality": false,
+  "graph_row_injectivity_reciprocal_closed_members_and_full_insertion_deletion_before_domain_closed": false,
+  "exception_catching_continuation_or_run_existence_termination_proved": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "CALLER_PAIRED_KEYS_REVIEW.md reviews WHOLE D3/snapshot/source/domain before further dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Graph-row reference injectivity and cross-dictionary nonalias from actual constructor/CURRENT fresh allocations/whole calls, needed for reciprocal and closed integer graph membership; then full insertion/deletion legal before-domain including accepted deletion dispatcher after actual repair/commit prefix where necessary. Preserve all other scopes and prior proofs/inputs/checker/caps."
+}

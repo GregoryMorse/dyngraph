@@ -1,0 +1,22 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfRebuildSweepSnapshot",
+    "LNF.Reducible.SourceUfRebuildCaptureDfs"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-sweep-snapshot-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 568
+    },
+    {
+      "log": "lnf-uf-rebuild-capture-dfs-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 569
+    }
+  ],
+  "notes": "Both changed targets passed first attempt: 1 compiled/568 cache hits and 1/569 under Lean4.35.0-rc3. Prior private allocation/role/core lemmas reused verbatim; inherited if_pos deprecation warning retained. Four roots close same native six-field DFS payload through actual sweep/counter/capture. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

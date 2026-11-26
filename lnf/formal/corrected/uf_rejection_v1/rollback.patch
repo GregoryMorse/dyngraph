@@ -1,0 +1,89 @@
+--- a/lnf/lnf_inc_unionfind.py
++++ b/lnf/lnf_inc_unionfind.py
+@@ -160,6 +160,41 @@
+   dfs_int.clear(); dfs_int.update({x: list(y) for x, y in ints.items()})
+   dfs_revint.clear(); dfs_revint.update(revints)
+ 
++def _snapshot_uf_insertion(h):
++  # Capture before auto-registration. Keep original objects and mutable row
++  # references as well as values: a failed rebuild replaces the live DFS refs,
++  # and a dry run can path-compress the OLD union-find through find().
++  tree, ints, rev = h.dfs_tree, h.dfs_int, h.dfs_revint
++  return (tree, ints, rev, _snapshot_dfs(tree, ints, rev),
++          dict(tree.succ), dict(ints), h.lp, dict(h.lp.djs_forest),
++          [(item, item.parent, item.rank) for item in h.lp.djs_forest.values()],
++          h.loopParent, dict(h.loopParent), h.looptype, dict(h.looptype),
++          h.loopcounts, list(h.loopcounts), h.work, h.last_size)
++
++def _restore_uf_insertion(h, saved):
++  (tree, ints, rev, snap, child_rows, interval_rows, lp, forest, links,
++   parents, parent_values, types, type_values, counts, count_values,
++   work, last_size) = saved
++  tsucc, tpred, roots, level, int_values, rev_values = snap
++  # Restore saved references before values; reuse original mutable rows.
++  h.dfs_tree, h.dfs_int, h.dfs_revint = tree, ints, rev
++  for n, row in child_rows.items(): row[:] = tsucc[n]
++  tree.succ.clear(); tree.succ.update(child_rows)
++  tree.pred.clear(); tree.pred.update(tpred)
++  tree.root_succ[:] = roots
++  if level is not None: tree.level.clear(); tree.level.update(level)
++  for n, row in interval_rows.items(): row[:] = int_values[n]
++  ints.clear(); ints.update(interval_rows)
++  rev.clear(); rev.update(rev_values)
++  h.lp = lp
++  lp.djs_forest.clear(); lp.djs_forest.update(forest)
++  for item, parent, rank in links: item.parent, item.rank = parent, rank
++  h.loopParent, h.looptype, h.loopcounts = parents, types, counts
++  parents.clear(); parents.update(parent_values)
++  types.clear(); types.update(type_values)
++  counts[:] = count_values
++  h.work, h.last_size = work, last_size
++
+ class UFHybridLNF:
+   """Fully dynamic reducible LNF: union-find fast path for the common insertion
+   case, full O(n+m) Tarjan/DisjointSet rebuild for everything else (re-hangs,
+@@ -260,17 +295,22 @@
+     leaves succ/pred/the DFS tree/loop state -- INCLUDING any vertex this same
+     call newly registered -- bit-for-bit back to its pre-call value.
+     """
+-    newly_added = [n for n in (x, y) if n not in self.succ]
++    saved = _snapshot_uf_insertion(self)
++    # Deduplicate x == y before registration; record original memberships.
++    newly_added = list(dict.fromkeys(n for n in (x, y) if n not in self.succ))
++    had_succ = x in self.succ and y in self.succ[x]
++    had_pred = y in self.pred and x in self.pred[y]
+     for n in newly_added: self.add_node(n)
+-    dfs_snap = _snapshot_dfs(self.dfs_tree, self.dfs_int, self.dfs_revint)
+     self.succ[x].add(y); self.pred[y].add(x)
+     dfs.do_inc_add_edge_dfs(self.succ, self.dfs_tree, self.dfs_int, self.dfs_revint, x, y)
+-    def undo_new_nodes():
+-      for n in reversed(newly_added): self.remove_node(n)
+     def reject():
+-      self.succ[x].discard(y); self.pred[y].discard(x)
+-      _restore_dfs(dfs_snap, self.dfs_tree, self.dfs_int, self.dfs_revint)
+-      undo_new_nodes()
++      if not had_succ: self.succ[x].discard(y)
++      if not had_pred: self.pred[y].discard(x)
++      # Registration introduced only these graph keys, now edge-isolated.
++      # Do not run remove_node on a snapshot captured before registration.
++      for n in reversed(newly_added):
++        del self.succ[n]; del self.pred[n]
++      _restore_uf_insertion(self, saved)
+       self.rejected_ops += 1
+       if not irreducible_is_error: return False
+       raise ValueError("Irreducible")
+@@ -284,13 +324,7 @@
+       try:
+         self._rebuild()
+       except ValueError:
+-        self.succ[x].discard(y); self.pred[y].discard(x)
+-        self._rebuild() #restore a CONSISTENT state (succ/pred without the edge);
+-        #this second rebuild's own cost is charged below like any other work
+-        undo_new_nodes()
+-        self.rejected_ops += 1
+-        if not irreducible_is_error: return False
+-        raise ValueError("Irreducible")
++        return reject()
+       self.work += cost
+       self._maybe_rebuild()
+       return True

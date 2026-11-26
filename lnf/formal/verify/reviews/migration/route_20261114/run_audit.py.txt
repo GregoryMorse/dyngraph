@@ -1,0 +1,144 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+import traceback
+from datetime import datetime, timezone
+
+BASE=Path(__file__).resolve().parent
+REPO=BASE/'repo'
+OLD=Path.home()/'codex-lnf-formal-20261006-source-repair-trace'
+BIN=OLD/'toolchain/lean-4.35.0-rc3-linux/bin'
+COMMIT='470d5ce1400764999581fd26d5d72b00d990b0f4'
+
+def dump(p,d):
+ p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+ t=p.with_name(p.name+'.tmp');t.write_text(json.dumps(d,indent=2)+'\n');t.replace(p)
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+
+state={'started_utc':now(),'stage':'initial_cap_check','ok':False}
+try:
+ group=Path('/sys/fs/cgroup')/next(s[3:] for s in Path('/proc/self/cgroup').read_text().splitlines() if s.startswith('0::')).lstrip('/')
+ limits={k:(group/k).read_text().strip() for k in ['memory.max','memory.swap.max','pids.max']}
+ assert limits['memory.max']!='max' and 0<int(limits['memory.max'])<=7500000000,limits
+ assert limits['memory.swap.max']=='0' and 0<int(limits['pids.max'])<=64,limits
+ cpu=group/'cpu.max'
+ limits['cpu.max']=cpu.read_text().strip() if cpu.is_file() else 'not delegated'
+ if cpu.is_file():
+  q,period=limits['cpu.max'].split();assert q!='max' and 0<int(q)<=8*int(period),limits
+ allowed=sorted(os.sched_getaffinity(0))[:8]
+ assert allowed
+ os.sched_setaffinity(0,allowed)
+ limits['cpu.affinity']=sorted(os.sched_getaffinity(0))
+ assert len(limits['cpu.affinity'])<=8
+ state.update(cgroup=str(group),limits=limits)
+ dump(BASE/'RESULT.json',state)
+ snapshot=json.loads((BASE/'INPUT_SNAPSHOT.json').read_text())
+ assert sha(BASE/snapshot['packet'])==snapshot['packet_sha256']
+ assert not REPO.exists(),'Refusing to overwrite an existing audit tree'
+ REPO.mkdir()
+ with tarfile.open(BASE/snapshot['packet'],'r:gz') as tf:
+  for m in tf:
+   p=Path(m.name)
+   assert not p.is_absolute() and '..' not in p.parts and not any(s in ['.git','.codex'] for s in p.parts),m.name
+   assert m.isfile(),m.name
+   target=REPO/p;target.parent.mkdir(parents=True,exist_ok=True)
+   with tf.extractfile(m) as src,target.open('wb') as dst:shutil.copyfileobj(src,dst)
+ for n,h in snapshot['files'].items():assert sha(REPO/n)==h,n
+ F=REPO/'lnf/formal';(F/'verify/reports').mkdir(exist_ok=True)
+ os.environ['PATH']=str(BIN)+os.pathsep+os.environ.get('PATH','')
+ os.environ['PYTHONDONTWRITEBYTECODE']='1'
+ os.environ['LEAN_NUM_THREADS']='4'
+ os.environ['LANG']='C.UTF-8';os.environ['LC_ALL']='C.UTF-8'
+ sys.path.insert(0,str(F/'verify'));sys.path.insert(0,str(F/'tools'))
+ import check,remote_memory
+ remote_memory.validate()
+ version=subprocess.check_output([str(BIN/'lean'),'--version'],text=True).strip()
+ assert '4.35.0-rc3' in version and COMMIT in version,version
+ state.update(stage='cache_preflight',version=version,input_files_verified=len(snapshot['files']))
+ dump(BASE/'RESULT.json',state)
+ print(json.dumps(state),flush=True)
+ # Copy only entire-DAG cache identities that the unchanged verifier will accept.
+ sources=check.dependency_sources();modules={}
+ for p,c in sources.items():
+  package=F if p.is_relative_to(F) else REPO/'rfg_enum/formal'
+  name='.'.join(p.relative_to(package).with_suffix('').parts)
+  imports=[n for line in re.findall(r'^(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(.+)$',check.lean_code(c),re.M) for n in line.split()]
+  modules[name]=(p,package,imports)
+ order=[];seen=set()
+ def visit(n):
+  if n in seen or n not in modules:return
+  seen.add(n)
+  for d in modules[n][2]:visit(d)
+  order.append(n)
+ for n in sorted(modules):visit(n)
+ candidates=[]
+ for p in [OLD/'merge-validation-20261022-a47c-sonnet/verify/lnf/formal/.lake/lean435_remote/compiled.json',
+           OLD/'verify/lnf/formal/.lake/lean435_remote/compiled.json',
+           OLD/'repo/lnf/formal/.lake/lean435_remote/compiled.json']:
+  if p.is_file():
+   d=json.loads(p.read_text())
+   if d.get('version')==version:candidates.append((p,d))
+ seeded={'version':version,'modules':{}};copied=[]
+ def replace(o,oldroot):
+  if isinstance(o,str):return o.replace(str(oldroot/'enum_paper/formal'),str(REPO/'rfg_enum/formal')).replace(str(oldroot),str(REPO))
+  if isinstance(o,dict):return {replace(k,oldroot):replace(v,oldroot) for k,v in o.items()}
+  if isinstance(o,list):return [replace(v,oldroot) for v in o]
+  return o
+ for name in order:
+  p,package,imports=modules[name]
+  if any(n in modules and n not in seeded['modules'] for n in imports):continue
+  rel=p.relative_to(package);olean=package/'.lake/build/lib/lean'/rel.with_suffix('.olean')
+  command=[str(BIN/'lean'),'-M','4096','-j4',str(rel),'-o',str(olean),'-i',str(olean.with_suffix('.ilean')),
+           '-c',str(package/'.lake/build/ir'/rel.with_suffix('.c'))]
+  expected={'source_sha256':sha(p),'dependencies':{n:seeded['modules'][n]['outputs'] for n in imports if n in modules},
+            'command':command,'compiler_commit':COMMIT}
+  for cache_path,data in candidates:
+   if name not in data['modules']:continue
+   oldroot=cache_path.parents[4];entry=data['modules'][name];mapped=replace(entry,oldroot)
+   if mapped['context']!=expected:continue
+   if any(not Path(n).is_file() or sha(n)!=h for n,h in entry['outputs'].items()):continue
+   for n,h in entry['outputs'].items():
+    dest=Path(replace(n,oldroot));assert dest.is_relative_to(REPO),dest
+    dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(n,dest);assert sha(dest)==h
+   seeded['modules'][name]=mapped
+   copied.append({'module':name,'cache':str(cache_path),'outputs_sha256':mapped['outputs']})
+   break
+ dump(F/'.lake/lean435_remote/compiled.json',seeded)
+ dump(BASE/'cache_reuse.json',{'unchanged_verifier_cache_rules':True,'reused_modules':len(copied),'details':copied})
+ for n in snapshot['files']:(REPO/n).chmod(0o444)
+ state.update(stage='full_audit',cache_modules_reused=len(copied),audit_started_utc=now())
+ dump(BASE/'RESULT.json',state)
+ print('MIGRATION FULL AUDIT: source hashes verified; exact cache reuse:',len(copied),flush=True)
+ command=[sys.executable,'tools/remote_memory.py','--stats',str(BASE/'memory.json'),'--',
+          sys.executable,'tools/verify_remote.py','--require-complete','all']
+ result=subprocess.run(command,cwd=F)
+ state.update(verifier_exit_code=result.returncode)
+ if result.returncode:raise RuntimeError('Full audit exited '+str(result.returncode))
+ report=json.loads((F/'verify/reports/verification_report.json').read_text())
+ assert report['source_sha256']==snapshot['source_sha256'],'Report does not match the committed source snapshot'
+ assert report['claims_sha256']==snapshot['claims_sha256']
+ assert report['papers_sha256']==snapshot['papers_sha256']
+ assert all(report['paper_fully_verified'].values()),report['paper_fully_verified']
+ assert len(report['audited_roots'])==snapshot['audit_selectors']
+ for n,h in snapshot['files'].items():assert sha(REPO/n)==h,('Input changed during audit',n)
+ state.update(ok=True,stage='passed',finished_utc=now(),sources=len(report['source_sha256']),
+              roots=len(report['audited_roots']),paper_fully_verified=report['paper_fully_verified'],counts=report['counts'],
+              report_sha256=sha(F/'verify/reports/verification_report.json'),all_input_hashes_unchanged=True)
+except Exception as e:
+ state.update(stage='failed',error=str(e),traceback=traceback.format_exc(),finished_utc=now())
+ print(state['traceback'],flush=True)
+dump(BASE/'RESULT.json',state)
+print(json.dumps(state,indent=2),flush=True)
+sys.exit(0 if state['ok'] else 1)

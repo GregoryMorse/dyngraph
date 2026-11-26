@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 59,
+  "checked_previous_two_body_clock_binding_sha256": "9def9359eb88747b62887f16f1c1459131f312363197b53021a7df1105d6570d",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceCallerPresentTreeCleanup": "1431fb8e73e58aea28775e3d5aa4624cdb990ffbb478ee08d7d95f34dd8e5311",
+    "SourceCallerTwoFreshTreeRecovery": "1fca6278345807c2c7362c9c4e2af4025c329470a1795cf124a66d3a954731b5",
+    "SourceTwoFreshDictionaryRecovery": "9fb5eef41370ea8028c54819274c0b6b752963cdea65512d7058ceb2c012b29b",
+    "SourceCallerTwoFreshLnfRecovery": "de531062ebe2215c7473621ada586e69cf24f3c9f44aea125a59103e9f6de6d9",
+    "SourceCallerTwoFreshGraphRecovery": "b0dfab4c889d19f588ae85c92f2dfd61735d7653a21aaf644d141ab8efffe309",
+    "SourceCallerTwoFreshSnapshotRecovery": "fe7186b0ea2956881d906e9e0c6f4172a174ff12e6dfcecba2ec60c26d312c27"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceVirtualTreeRemoveEdge_presentRootValues",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_presentTreeData",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_presentTreeData",
+    "LNF.Reducible.DfsD3.list_first_append_erase",
+    "LNF.Reducible.DfsD3.sourceCallerTwoFreshReject_treeData",
+    "LNF.Reducible.DfsD3.dictionaryTwoFreshKeys_recover",
+    "LNF.Reducible.DfsD3.sourceLnfTwoFreshNodes_fields",
+    "LNF.Reducible.DfsD3.sourceCallerTwoFreshReject_lnfFields",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterRun_graphObjects",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_graphObjects",
+    "LNF.Reducible.DfsD3.sourceCallerTwoFreshReject_graphKeys",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_twoFreshReject_originalSnapshot"
+  ],
+  "finite_necessary_dependency": "Two-body clocks omitted original Tree/LNF/graph data/order. First-node cleanup must remove the CURRENT root-list position before second-node cleanup; full original snapshot clause requires all six fields and surrounding source dictionaries. Existing source/owned primitives reused; no runtime layer.",
+  "Tree_recovery": "Actual present virtual root edge removal returns current list erase at ANY present position. Complete DFS range/reverse/interval tail and graph/LNF caller prefixes/tails derive Tree protection/effects. SAME a,b registration produces double child/parent/root_succ contents/order; own capture-before and same-heap dictionary/list uniqueness identify actual restore CURRENT rows. a then b cleanup derives original child logical rows/key order, parent dictionary contents/order, root_succ list and Tree attributes.",
+  "LNF_recovery": "Actual BOTH tuple operands precede each header/type write/delete. Ordered two fresh-key writes then first/second deletes cancel from original absent entries/order; generic intermediate-frame algebra is composed using actual register prefixes, actual reject/probe/restore/enabled mutable crosscheck/withdraw and actual cleanup prefixes. All five original LNF objects/owners recover; whole caller takes no supplied middle/after frame.",
+  "graph_recovery": "Actual fresh native graph set allocations/store, complete DFS and LNF tails derive exact successor/predecessor dictionaries. Actual rejecting path preserves dictionary objects through inserted/withdrawn edge mutations. Ordered a then b key deletes derive original BOTH dictionary contents/key order/references. Actual constructor derives successor/predecessor dictionary nonalias; no desired nonalias after interface.",
+  "combined_original_snapshot": "sourceJointCallerConstructor_twoFreshReject_originalSnapshot composes SAME actual init/supported history, complete a,b registration, paired edge add, full false probe/own capture/restore/enabled mutable crosscheck/withdraw and a,b cleanup. Previous two-body clock theorem plus new Tree/LNF/graph results recover all original six default DfsSnapshotReads: children/parents/root_succ/none-level/intervals/reverse, exact logical contents/key orders and original NODUP/complete key observations; Tree attributes/five LNF objects-owners/BOTH graph dictionary contents-order-references. Metadata is derived from actual constructor/history.",
+  "ordinary_before_domain": "Finite successful normal plainInt/default depth/check False, original.level=None. Distinct a,b; original Tree/LNF/graph/interval entries and key orders lack both; root children/root_succ lists lack both; root interval=[low,end], reverse[end]=root, end+1..end+4 reverse entries/order absent; low!=end+2/end+4. Original snapshot reads include child/interval NODUP and complete key orders. Ordinary BEFORE reads, not desired after recovery; full legal reachable root1/NoNil/Jungle/clock/paired graph-LNF-key/order validity still needs derivation.",
+  "boundary": "Entire TWO actual BODY original snapshot recovery, not outer CURRENT [a,b] selected endpoint/fresh/isolation/repeated-node/skip alternatives. Original graph-set membership remains. Snapshot logical contents/order do not recover old row addresses/detached aliases/bitwise/whole heap/native set order; fresh objects can remain. Whole accepted deletion dispatcher, optional-depth/check callbacks and native/physical/error/existence/termination/math acceptance remain.",
+  "SAME_two_body_original_six_default_DFS_snapshot_fields_proved": true,
+  "SAME_body_Tree_five_LNF_fields_and_both_graph_dictionary_inverse_combined": true,
+  "actual_present_root_list_position_and_a_then_b_contents_order_derived": true,
+  "constructor_history_derives_body_entry_metadata_and_graph_nonalias": true,
+  "middle_or_after_clock_frame_range_branch_guard_or_state_assumed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "TWO_FRESH_SNAPSHOT_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual outer CURRENT [a,b] fresh/isolation/repeated/two-node/skip guard selection and original paired graph-set membership/graph-LNF-key/root1/reachable/NoNil/Jungle/clock legal validity, then whole accepted deletion dispatch. Preserve all other caller/optional-depth/D1/D2/configuration/repair/cost/evidence/irreducible/refutation/correction/physical clauses."
+}

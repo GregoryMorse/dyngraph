@@ -1,0 +1,1 @@
+62c6e3b97ed428b9caac11af87e85eeadb0f9a38446b3536075b90626208cef0  validate-retained-d3.py.md

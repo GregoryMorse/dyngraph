@@ -1,0 +1,1 @@
+8b57ce2e8f1eb7bde03997322a95280f1da9f1dc480956c9566703930c4bd304  prepare-uf-reject-whole-register.py.md

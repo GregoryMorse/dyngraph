@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "ancestor_orientation": "Walk parents FROM x, searching FOR y. isAncestor(u,t) tests whether t is an ancestor of u.",
+  "terminal_none": "Python None is distinct from the integer virtual-root label 0.",
+  "helper_templates": {
+    "isAncestor": "\ndef isAncestor(self, x, y):\n  while not x is None:\n    if x == y: return True\n    x = self.pred[x]\n  return False\n",
+    "lca": "\ndef lca(self, x, y):\n  path = set()\n  while not y is None: path.add(y); y = self.pred[y]\n  while not x in path and x != self.virtual_root: x = self.pred[x]\n  return x\n"
+  },
+  "helper_ast_sha256": {
+    "isAncestor": "e2fc7f6136fe7c501eb0418bdda60a8660dfcf553c28adaabd18c80979094ae3",
+    "lca": "d61ec8645c11c785fd9c0c682c474cdf6996c664974d10520c05071c55e19c86"
+  },
+  "tree_method_ast_sha256": {
+    "add_edge": "26a77e358b57ac2b273a2a479fef72eb5bd7b2c2caefe55813c73d6a2b74c154",
+    "remove_edge": "c90fbd403ba9a30eafbd4a32e9415c8eb6b7bb2d753145079c832bbda43908eb",
+    "redepthSubTree": "adea0d2538080ed1138b57daf732fc93ed045bb9ff232b5408e9b7e456c6e5b2",
+    "checkTreeValid": "3687997d091e95815461aa0c5b5cabce922da644f31006c02b5930dc462fea60"
+  },
+  "insertion_function_ast_sha256": "04c772bbb3e4dc5da7cfa409bf466555e8e5bb1bbac5f36d3cd796f4e07b3ec6",
+  "hybrid_function_ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+  "checked_control_anchors": {
+    "mark_visited_before_guard": 86,
+    "graph_search_parent_walk": 89,
+    "clear_actual_mutable_children": 91,
+    "tree_children_snapshot": 94,
+    "graph_visited_guard": 102,
+    "tree_visited_guard": 108,
+    "actual_lca": 111,
+    "initial_remove_target": 113,
+    "initial_attach_target": 114,
+    "hybrid_target_argument": 116
+  },
+  "proved_finite_scope": "Normal source parent-read helper refinement, LCA seek ancestor fact, attached-parent strict old-event rank and false initial hybrid guard. Conditional active-path lemma derives first graph endpoint=y and earlier x from recorded false guards/child-parent reads.",
+  "residual_scope": "Derive actual attached heap and active path from the literal stack, current child snapshots and Tree operations; maintain target-parent/incoming-edge frame after first y visit using visited guards. Whole D3 remains partial; no arbitrary output certificate, suffix correctness or physical runtime claim is supplied."
+}

@@ -1,0 +1,263 @@
+{
+  "scope": "Python source execution, finite interval/parent/edge checks and independent offline oracle; pending Lean kernel witness and concrete DFS binding",
+  "names": {
+    "1": "outer h",
+    "2": "inner k",
+    "3": "deleted-tree-edge source a",
+    "4": "reattachment source z",
+    "5": "moved root y"
+  },
+  "deleted_edge": [
+    3,
+    5
+  ],
+  "moved": [
+    5
+  ],
+  "affected": [
+    2
+  ],
+  "candidates": [
+    5,
+    2,
+    4,
+    2,
+    1
+  ],
+  "old_pred": {
+    "1": [
+      2
+    ],
+    "2": [
+      1,
+      5
+    ],
+    "3": [
+      2
+    ],
+    "4": [
+      2
+    ],
+    "5": [
+      3,
+      4
+    ]
+  },
+  "new_pred": {
+    "1": [
+      2
+    ],
+    "2": [
+      1,
+      5
+    ],
+    "3": [
+      2
+    ],
+    "4": [
+      2
+    ],
+    "5": [
+      4
+    ]
+  },
+  "old_tree": {
+    "0": null,
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 3
+  },
+  "new_tree": {
+    "0": null,
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 4
+  },
+  "old_intervals": {
+    "0": [
+      0,
+      11
+    ],
+    "1": [
+      1,
+      10
+    ],
+    "2": [
+      2,
+      9
+    ],
+    "3": [
+      3,
+      6
+    ],
+    "4": [
+      7,
+      8
+    ],
+    "5": [
+      4,
+      5
+    ]
+  },
+  "new_intervals": {
+    "0": [
+      0,
+      11
+    ],
+    "1": [
+      1,
+      10
+    ],
+    "2": [
+      2,
+      9
+    ],
+    "3": [
+      3,
+      4
+    ],
+    "4": [
+      5,
+      8
+    ],
+    "5": [
+      6,
+      7
+    ]
+  },
+  "old_headers": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "0": 0
+  },
+  "old_types": {
+    "1": 1,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "0": 0
+  },
+  "repair_headers": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "0": 0
+  },
+  "repair_types": {
+    "1": 1,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "0": 0
+  },
+  "oracle_headers": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 2,
+    "5": 2,
+    "0": 0
+  },
+  "oracle_types": {
+    "1": 1,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "0": 0
+  },
+  "caller_headers": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 2,
+    "5": 2,
+    "0": 0
+  },
+  "caller_types": {
+    "1": 1,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "0": 0
+  },
+  "overlay_heads": {
+    "5": 2,
+    "3": 1,
+    "4": 2
+  },
+  "records": [
+    [
+      null,
+      [
+        5
+      ]
+    ],
+    [
+      null,
+      [
+        3
+      ]
+    ],
+    [
+      null,
+      [
+        4
+      ]
+    ],
+    [
+      2,
+      [
+        4,
+        5
+      ]
+    ]
+  ],
+  "demotes": [],
+  "queries": [
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "finding": "Repair-only candidate h=1 retains a=3. The current full oracle excludes a, and the deletion caller releases it. Review lem:repair(b)'s candidate-exactness scope; per-operation final-state checks cannot prove that intermediate claim.",
+  "source_sha256": {
+    "lnf/formal/evidence/repair_candidate_deletion.py": "3ae7b688bd447b53ad26e28aef9d8a6d11e9d0674248dcd87ec0a7a6d4f1f81c",
+    "lnf/lnf_red.py": "23176d5146f29e143b5b9e214bbd7cd498312e4f95977b88c9b4688019fd6f2f",
+    "lnf/lnf_offline.py": "b7c41f523d3f6a9e434a75985eaac5d95bfb2249a121afe4cf51c64574212c72",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c"
+  }
+}

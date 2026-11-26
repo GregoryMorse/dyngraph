@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "preceding_binding_sha256": "7eafb198fa74def710032d62c368098bc40c6bc53cedfc561df4e90c1c70dd21",
+  "original_source": "graph.py",
+  "original_source_sha256": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+  "uf_source_sha256": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50",
+  "uf_add_node_ast_sha256": "65d29c710ef53ba22e5ed15b358b21e742ad4cce5ca5539318567e6a827a89a6",
+  "dfs_source_sha256": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+  "add_node_dfs_ast_sha256": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+  "makeSet_ast_sha256": "ce72db966018395eed9b9163fb1a297453d5b784be6bb9ff5e01b88cf05f82e8",
+  "item_constructor_ast_sha256": "e69b43b5c6b8993fb1aa5b6e6e647c883d9579a890de65bdb3ec9f7fe41fe4d8",
+  "lean_modules": [
+    {
+      "lean_module": "SourceUfGraphRegistrationMemory",
+      "lean_module_sha256": "e991d9892205d28db0c8fb77d4f5db6897b1d1d52ccad79898e5f532a4aae2ef",
+      "proof_roots": [
+        "LNF.Reducible.DfsD3.ufInsertionSavedMemory_payloadFrame",
+        "LNF.Reducible.DfsD3.sourceUfGraphCellStore_snapshotFrame",
+        "LNF.Reducible.DfsD3.sourceUfGraphRegister_savedMemoryFrame",
+        "LNF.Reducible.DfsD3.sourceGraphCellStore_liveOwners",
+        "LNF.Reducible.DfsD3.sourceUfGraphRegister_twoStoresSavedMemory"
+      ]
+    }
+  ],
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.ufInsertionSavedMemory_payloadFrame",
+    "LNF.Reducible.DfsD3.sourceUfGraphCellStore_snapshotFrame",
+    "LNF.Reducible.DfsD3.sourceUfGraphRegister_savedMemoryFrame",
+    "LNF.Reducible.DfsD3.sourceGraphCellStore_liveOwners",
+    "LNF.Reducible.DfsD3.sourceUfGraphRegister_twoStoresSavedMemory"
+  ],
+  "closed_clause": "Actual fresh successor/predecessor graph-cell stores preserve captured UF/DFS snapshot objects, owners and registries. Reuses SnapshotPayloadFrame allocation/dictionary and saved-memory transport. Two-store theorem follows literal UF add_node source order.",
+  "domain": "Ordinary BEFORE StorageLive, graph dictionary owners with role5, captured UfInsertionSavedMemory and actual SourceGraphCellStoreRun allocation/write transitions. Intermediate live/owners derived from first store; no supplied AFTER frame. Full UF add_node, registration and rejection caller remain uncomposed.",
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "physical_native_refinement_complete": false,
+  "residual": "LoopParent/type/work native assignments then complete UF add_node composition; registration/DFS/sweep/rebuild/shared rejection, original item/self domain, graph cleanup, all17 legal reads, enabled callbacks, D1/D2/repair/totality/physical/cost remain open."
+}

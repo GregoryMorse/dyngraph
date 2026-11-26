@@ -1,0 +1,9 @@
+{
+  "round": "R01",
+  "state": "in_progress",
+  "turns_used": 291,
+  "closed": "sourceWholeRebuild_oldOwners, sourceUfRebuild_dfsOldOwners and sourceUfFallbackFailure_oldOwners derive every original owner through the actual native rebuild and interrupted UF sweep. sourceUfFallbackReject_restorePrefix_entryMemory derives the original tree field registry and every captured owner at helper prefix. sourceUfFallbackReject_restoreChild_entryMemory derives tree registry, saved memory, captured owners, private storage frame and protected interval reference/row arrays after the actual child block, normalizing native row values internally. sourceUfFallbackReject_restoreInterval_originalRows composes child restore, actual pred/root/level interleaving and interval restore: both original dictionaries and all their referenced original row arrays are restored at the interval-block endpoint; interval selections, key completeness and runtime type are derived. sourceUfFallbackReject_restoreHelper_twoRows binds these segments and exact restored observations to tuple decoding and receiver evaluation in the actual full helper.",
+  "remaining": "R01/D3/snapshot_binding partial. Next sourceUfFallbackReject_restoreRows_sequence: carry the bound two-row segment plus tree registry/saved inputs through reverse restoration; then compose forest/link/loop suffix, original UF item parent/rank and reject counter/return. Full helper final observations, dispatch/catch, chronological original membership flags/caller histories remain open. DSU semantics, D1/D2 repair/caller, totality/physical/library/cost and both papers open. Recursive source gate pending preserved256MiB failure; correction prepared/unapplied, general_restoration_proved=false."
+}
+Registered seven focused-pass Lean roots; recursive binding pending resource failure. Goal active.
+Controller boundary a67d45045640 1564 10114

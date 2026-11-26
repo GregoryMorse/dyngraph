@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-22
+
+Goal active/incomplete; R01 turn279; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: sourceUfInsertionCapture_lpBeforeType derives pre-capture receiver attributes from actual forest read, BEFORE liveness/ownership and existing capture frames; sweepReceiverDistinct derives caller/DSU separation from actual allocation freshness. registrationOperations_restoreForest composes rebuild-produced full payload, auxiliary owners, complete enumeration and item typing with actual registration/DSU/shallow-forest/link restore, restoring every populated forest item parent/rank. dryRestorePrefix_rowsDomain and rejectCleanupRestorePrefix_rowsDomain derive child/interval saved-row protection through actual registration, edge insertion, DFS, dry run and restore prefix, including rejection graph cleanup.
+
+Exact domain: Ordinary BEFORE caller graph storage, private receiver ownership/excluded role and DFS snapshot reads; SAME actual normal rebuild, prepared capture and explicitly stated caller phases. No full UF capture-boundary payload, auxiliary owner, receiver type/separation, desired AFTER read/contents/frame or SourceOuterMemory premise. Row original reads refer to rebuilt capture boundary; DFS payload is SAME pre-sweep data. Fixed-vertex edge updates.
+
+Acceptance met for rebuild-derived registration/DSU forest restoration and actual DFS/dry/rejection saved-row domains; full caller restore and realization open. Caller receiver/history binding and other rejection paths remain open; recursive binding pending resource failure. Lean4.35.0-rc3 passed: two new modules, all logs/SHA and exact cache counts retained. Five Lean roots registered; recursive source-binding validation pending the preserved 256 MiB failure, for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary b1ccd0d9dec0 verified 1543 sources/10066 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial. Next sourceUfRebuild_rejectCleanupRestorePrefix_childrenNormalized: compose existing rejection normalization with the now-derived rebuild/capture inputs, then bind interval/reverse/forest/loop restore and saved links through actual caller restore chronology. General registration-plus-DSU phase is proved; full DFS/dry/reject caller rollback, unrestricted adopting/tree-deleting histories, DFS-produced reads, DSU semantic invariants, D1/D2 repair/caller, physical/library/cost/totality and both papers open. Recursive source gate pending preserved256MiB failure; correction prepared/unapplied, general_restoration_proved=false.

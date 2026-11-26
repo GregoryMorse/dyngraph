@@ -1,0 +1,16 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfSweepHeader"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-sweep-header-3.log",
+      "compiled": 1,
+      "exact_cache_hits": 529
+    }
+  ],
+  "notes": "Focused pinned target passed: two public roots. First attempt needed explicit empty-set allocation object; source review found additional UF not-in-worklist guard, so second adds exact UF enqueue/scan/work-loop relations. Third supplies work argument to its guard. Both failed sources/logs retained. Reuses native find, seed, set and private-write lemmas; false path binds ValueError escape. No runtime/checker/guard/resource change or whole claim advance; recursive binding pending preserved256MiB failure. Prior textual nonexistent SourceUfSweepSeedDsuPrivateMemoryRun corrected to actual SourceUfSweepSeedDsuPrefixRun in live review metadata; preserved prior evidence unchanged.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

@@ -1,0 +1,31 @@
+{
+  "started_at_utc": "2026-10-22T21:05:31.454909+00:00",
+  "original_serial_verifier_sha256": "992eb2f133a3bb87ad4ae4cb80e086f9f74db460f9d366c0ea076e513cf8cc7b",
+  "original_checker_sha256": "e21e3afdb01a8d9971248d511e01ae58131c2b6c245c32a259901fad93b32f02",
+  "explicit_text_edits": [
+    [
+      "STATE = HERE / \".lake/lean435_serial\"",
+      "STATE = HERE / \".lake/lean435_remote\""
+    ],
+    [
+      "str(Path(lake).with_name(\"lean.exe\"))",
+      "str(Path(lake).with_name(\"lean\"))"
+    ],
+    [
+      "[lean, \"-M\", \"768\", \"-j1\",",
+      "[lean, \"-M\", \"4096\", \"-j1\","
+    ],
+    [
+      "[lean, \"-j1\", \"LNF/Audit.lean\"]",
+      "[lean, \"-M\", \"4096\", \"-j1\", \"LNF/Audit.lean\"]"
+    ]
+  ],
+  "resource_check_replacement": "remote_memory.validate: enforced cgroup v2 aggregate limits",
+  "enforced_limits": {
+    "memory.max": "7499997184",
+    "memory.swap.max": "0",
+    "pids.max": "64",
+    "cpu.max": "not delegated"
+  },
+  "all_original_checker_constraints_preserved": true
+}

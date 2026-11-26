@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_claim_id": "red:inline:snapshot_binding",
+  "preceding_binding_count": 79,
+  "checked_previous_lca_binding_sha256": "ab17d7a4d4b1f98117f249aa60bbe663dac983cdb77434d1d730aaa34b3dc73c",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_red.py": "23176d5146f29e143b5b9e214bbd7cd498312e4f95977b88c9b4688019fd6f2f",
+    "lnf/lnf_common.py": "8b4bc55d67b8b4599ff4395fb497c39974d113d9b39ede0708127ab524178f70",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "independent_template_commit": "7f21f75317f1c378065c8077dcc6d48a9f5d0077",
+  "lean_module_sha256": {
+    "SourceRootListNodeMemory": "1ce38e8103be8c6fe7e104eb636020b1b5b47c26890217eef4b5f68e7ca13726",
+    "SourceRootListTreeRemoval": "a3bc75940ca9b429ef47f37763887fe3e7ceadef8b2bde295dce97f63c574eba",
+    "SourceRootListTreeAddition": "99dd9bbded752d2aba456c33bcf703b1d34bad7f31bdb9d876dff00d7bcbec3e",
+    "SourceRootListOrderedAddition": "a026948d1f2bb13cf7a779113a5bb139709c007339ce9646cd2c09edb4269851",
+    "SourceRootListRestoreIteration": "929d58d88d82658159cd014de499176739de5988153231758b27b4530bd98534"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.RootListNodeMemory",
+    "LNF.Reducible.DfsD3.sourceTreeConstructor_rootNodeMemory",
+    "LNF.Reducible.DfsD3.rootListNodeMemory_decoded",
+    "LNF.Reducible.DfsD3.realNodeValues_erase",
+    "LNF.Reducible.DfsD3.realNodeValues_appendNode",
+    "LNF.Reducible.DfsD3.realNodeValues_insertNode",
+    "LNF.Reducible.DfsD3.rootListNodeMemory_foreignRole",
+    "LNF.Reducible.DfsD3.rootListNodeMemory_ownedTreeFrame",
+    "LNF.Reducible.DfsD3.rootArrayAppend_other",
+    "LNF.Reducible.DfsD3.rootArrayRemove_other",
+    "LNF.Reducible.DfsD3.treeRemoveCore_rootNodeMemory",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveEdge_rootNodeMemory",
+    "LNF.Reducible.DfsD3.treeAddCore_rootNodeMemory",
+    "LNF.Reducible.DfsD3.sourceTreeAddEdge_rootNodeMemory",
+    "LNF.Reducible.DfsD3.rootOrderedInsert_other",
+    "LNF.Reducible.DfsD3.sourceOrderedTreeAdd_rootNodeMemory",
+    "LNF.Reducible.DfsD3.sourceOrderedTreeAdd_rootNodeMemory_fromHierarchy",
+    "LNF.Reducible.DfsD3.dfsSnapshotReads_rootLabels",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_rootLabels",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_rootNodeMemory",
+    "LNF.Reducible.DfsD3.sourceDeletionSubtree_rootNodeMemory",
+    "LNF.Reducible.DfsD3.sourceDeletionIteratorSource_rootMemory",
+    "LNF.Reducible.DfsD3.sourceDeletionIteratorCreate_rootMemory",
+    "LNF.Reducible.DfsD3.sourceDeletionCreatedNext_rootMemory"
+  ],
+  "finite_necessary_dependency": "Current native iterator decoding needs source-generated root_succ node labels. Derive separate constructor allocation, actual Tree changes, saved root capture/full restore and current iterator/next join. No runtime layer.",
+  "construction": "Literal Tree constructor produces root_succ pointer, rootChildren owner and empty array. root_succ remains separate from succ[virtual_root], without pointer/payload identity assumption.",
+  "updates": "Actual virtual remove erases real-node values; virtual add appends decoded real target; BOTH ordered methods use actual index/take/insert/drop. Actual real child-row writes are separated by source-derived indexed roles; dictionary writes protect arrays. Method attribute frames preserve root_succ reference. Real target input is ordinary BEFORE data; ordered hierarchy guard derives it.",
+  "snapshot_restore": "Current root-list and actual snapshot reads derive real saved-root data; literal capture yields encoded saved list. Full six-field restore uses ordinary BEFORE saved contents/roles/native key completeness/uniqueness/depth mode and real root data to derive current root-list field/owner/contents; actual subtree preserves old root payload/role. No desired AFTER certificate or exact old-row identity.",
+  "iterator": "Current derived RootListNodeMemory supplies root field/array data to actual receiver selection, cursor allocation and actual next-yield semantic N. BEFORE child/graph/root and reverse all-key domain remain explicit; full interleaved cursor/domain transport remains.",
+  "desired_after_owner_field_root_frame_decoder_hierarchy_state_oracle_certificate_assumed": false,
+  "knownNext_or_future_label_certificate_assumed": false,
+  "root_succ_equals_succ_root_or_native_order_identity_assumed": false,
+  "selector_correctness_Jungle_root_region_or_termination_claimed": false,
+  "SourceOuterReads_previously_discharged": [
+    "childField",
+    "parentField",
+    "parentTyped",
+    "levelTyped",
+    "reverseTyped",
+    "rootRead"
+  ],
+  "SourceOuterReads_new_partial_contributions": [
+    "bindings: source-generated root_succ real labels through constructor/edge/ordered/capture/restore/subtree and iterator/next",
+    "bindings: actual distinct root_succ pointer/role/data from source effects, not desired AFTER memory; virtual_root rootRead is separate"
+  ],
+  "SourceOuterReads_residual": [
+    "node-add/remove initialization/update-history and interleaved root-list/receiver/cursor transport",
+    "current reverse all-key event labels",
+    "remaining entry/candidate/finish/body/while optional control and complete semantic child/parent/clock/Jungle correspondence",
+    "legal constructor/update/restore graph/hierarchy/source specialization and accepted caller normal/error/existence/termination/driver domains",
+    "nilOnlyRoot complete legal histories and concrete caller binding"
+  ],
+  "universal_legal_history_normal_BEFORE_Jungle_clock_DFS_LNF_domain_closed": false,
+  "whole_D3_closed": false,
+  "whole_snapshot_binding_closed": false,
+  "full_native_physical_interpreter_source_cost_refinement_complete": false,
+  "review": "ROOT_LIST_LABELS_REVIEW.md reviews whole D3/snapshot and all17 fields before further dependency. All187 scopes retained; promote only whole scope proved/reviewed. Both papers incomplete; Goal active/reducible first.",
+  "next_scope": "Complete root-list node-update and interleaved receiver/cursor transport, derive actual reverse event/all-key label coverage and remaining controls, then full semantic child/parent/clock/Jungle/legal caller composition. Reuse root constructor/Tree/capture/restore/iterator, LCA/pending, vc/predecessor/ordered/frame proofs. Whole D3 review before layers; snapshot next, D1/D2/configuration/repair/caller after.",
+  "preserved_residual": "Original selector/shortcut/repair/raw-bound refutations/corrections/retractions/proofs/checks/caps, wider initialization/nonvirtual/fresh/incoming/env/enumeration/implicit-error/existence/termination/driver domains, old-row/detached-alias/bitwise/native-order/UF/physical/cost/cache/math/evidence/irreducible scopes, supplementary prior successes/failures."
+}

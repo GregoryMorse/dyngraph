@@ -1,0 +1,21 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfRejectGraphCleanup",
+    "LNF.Reducible.SourceUfRejectCallerInputs"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-reject-cleanup-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 341
+    },
+    {
+      "log": "lnf-uf-reject-caller-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 342
+    }
+  ],
+  "notes": "Two changed modules passed with exact cache reuse. Five theorem roots; saved-input protection through literal reject cleanup and actual caller composition; complete restoration/rejection remains partial. No guard/limit changes.",
+  "whole_scopes_closed": false
+}

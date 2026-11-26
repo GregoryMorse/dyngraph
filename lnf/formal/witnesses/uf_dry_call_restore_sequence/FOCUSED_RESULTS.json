@@ -1,0 +1,21 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfDryCallRestoreSequence",
+    "LNF.Reducible.SourceUfDryCallDfsFields"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-row-sequence-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 319
+    },
+    {
+      "log": "lnf-uf-dry-dfs-fields-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 320
+    }
+  ],
+  "notes": "Two changed modules passed with exact cache reuse. Five theorem roots. Actual caller probe/prefix and child/interleaved/interval/reverse restore composed; no whole helper or caller correctness asserted. No guard/limit changes.",
+  "whole_scopes_closed": false
+}

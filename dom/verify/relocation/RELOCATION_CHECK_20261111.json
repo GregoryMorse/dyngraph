@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "date": "2026-11-11",
+  "relocation": {
+    "status": "PASS",
+    "moved": 200,
+    "changed": 50,
+    "protected": 2440,
+    "historical_receipts_unchanged": true,
+    "lean_sources_unchanged": true,
+    "full_lean_reverification": false
+  },
+  "parsed_moved_python": 65,
+  "historical_manifests": 32,
+  "historical_source_hashes": 497,
+  "artifact_inventory_members": 103,
+  "imported_modules": 6,
+  "commands": [
+    {
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-I",
+        "dom/tools/check.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "47 Lean files checked, 0 problems\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Python314\\python.exe",
+        "dom/dom_cached_failure.py",
+        "--check-artifacts"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"core_labels\": 53,\n  \"environment_events\": 324,\n  \"citations\": 11,\n  \"three_native_suites\": true,\n  \"legacy_counters_preserved\": true,\n  \"static_manifest_preserved\": true,\n  \"proofs_mechanically_certified\": false,\n  \"general_bound_closed\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Python314\\python.exe",
+        "-m",
+        "unittest",
+        "test_private_manuscripts"
+      ],
+      "cwd": "rfg_enum/formal",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Python314\\python.exe",
+        "dom/dom_family_query_gate_audit.py",
+        "--random",
+        "5",
+        "--output",
+        "tmp\\dom_relocation_20261111\\gate_results.json"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "{\"status\": \"PASS\", \"rows\": 33, \"totals\": {\"n\": 43, \"m\": 319, \"deletions\": 319, \"star_input\": 150, \"old_forward_queries\": 140, \"successful_queries\": 0, \"failed_queries\": 140, \"cut_walk_tasks\": 17987, \"weighted_relabels\": 10089, \"anchor_initial\": 169, \"anchor_incidence_refresh\": 552, \"funded_endpoints\": 68, \"packet_residual_P\": 0, \"search_residual_Q\": 0, \"packet_other_P\": 0, \"search_other_Q\": 0, \"packet_input_tokens\": 199, \"live_oracle_calls\": 0}, \"work\": {\"gate_forest_vertices\": 512, \"gate_forest_initial_mass\": 2040, \"gate_cut_adjacency_tests\": 1016, \"gate_completed_walks\": 202, \"gate_relabel_mass_tests\": 484, \"gate_relabel_vertices\": 484, \"gate_component_queries\": 51200, \"independent_cut_queries\": 51200, \"gate_walk_tasks\": 3324, \"gate_weight_relabels\": 1820, \"gate_weight_relabel_bound\": 18360, \"offline_trial_deletions\": 3098, \"independent_anchor_slots\": 553743, \"identical_checked_prefixes\": 1549}, \"general_bound_closed\": false, \"output\": \"tmp\\\\dom_relocation_20261111\\\\gate_results.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "lean_compiled": false,
+  "new_lean_proof_verification_claimed": false,
+  "general_decremental_bound_closed": false,
+  "scope": "Layout/import/provenance checks, unchanged formal sources, existing theorem status preserved",
+  "evidence_retained": {
+    "path": "dom/relocation_evidence/gate_results_20261111.json",
+    "sha256": "b72abedd066abe3d54f273f1b1bc73fc9e5bf0918b9613b5990bfeed4dca024b"
+  },
+  "resources": {
+    "guarded_runner": "lnf/formal/tools/memory_exec.py",
+    "runner_sha256": "1d0889361eeec9c6c6d10455d28f14008d409c536886a301cfeae55476e1271c",
+    "peak_committed_bytes": 235294720,
+    "peak_observed_working_set_bytes": 256618496,
+    "all_processes_capped": true
+  },
+  "check_sources": {
+    "dom/tools/check_relocation.py": "e706b74bb5e20f264879ab8358e54e3048fc2f6f6a6dfec059c7741546b8f732",
+    "dom/dom_layout.py": "03d659ac19be8457f6faa76844d34be7c5d97f809099c1c4182d0e202a0e140c",
+    "dom/tools/migrate_layout.py": "0487e9eeecdc7de9b7946842df68d90dff40c3c7bf705f83d8791b9c278ed8c5"
+  },
+  "temporary_evidence_note": "Command paths under tmp/ identify the original execution workspace. The full generated gate result is retained at evidence_retained.path; command output and resource summary are self-contained here."
+}

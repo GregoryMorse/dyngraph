@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_dependency": "red:inline:snapshot_binding",
+  "checked_predecessors_sha256": {
+    "REBUILD_SEMANTIC_SOURCES_SOURCE_BINDING.json": "01c5bb3997ec64ae8dc4b9419063d55608122697d1fb1681b99d892d17988dee"
+  },
+  "lean_modules_sha256": {
+    "SourceRebuildSemanticNext": "8d64a6639102c527adad054ded6e5421663d18733eef1e2e5abded94a7ddc1d4",
+    "SourceDfsHeapMutation": "a59edfaeb075d18ac213b80c91462f71626b8bc2647e5d011b5ee38907e078f7",
+    "SourceDfsClockTimestamps": "8254dc6f7d7c68db648bdcb47fe3a0e944ffe22efad0e6a41ea428bd9a3be90e",
+    "SourceRebuildSemanticSources": "ca11d5a7d5925c67536b865580d823090e576562ecabb99f903071fd4c15b047",
+    "SourceCallerSeedKeyOrder": "c55b63dba999fce1e1aaddfb71deb9dbb39e75ba07bcab24323155baa11d989c",
+    "SourceSelectorLabelPrimitives": "4fdf431529c6edb3cf95deb628369810582eaba7ba7402ff5573a696fba4124a",
+    "SourceDfsRebuildSetup": "9eca6a5bdc13acda58b5389ae18baf6b587f07a3e1fa46dcb71a67c48c9e770d",
+    "SourceDfsRebuildIterators": "6e3cd51473e118908d2f44b199ad5d87101d5971efb05f71670389ef8a10efa3",
+    "SourceDfsRebuildControl": "0ad09f3987f731699678025e84f825fd6338eec207e92413219cc1ee0c5ba63a",
+    "SourceDeletionIteratorDecoding": "9f6f67d3cc100c169de94a88ab48ef76672f2369ebce7fe2980f08b1acfd18e2"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.arrayMutation_semanticGraphReads",
+    "LNF.Reducible.DfsD3.sourceRebuildNativeNext_semanticGraphReads",
+    "LNF.Reducible.DfsD3.sourceRebuildNativeNext_semanticChild",
+    "LNF.Reducible.DfsD3.sourceRebuildNativeNext_cursorContents",
+    "LNF.Reducible.DfsD3.sourceRebuildScan_nativeSemanticChild"
+  ],
+  "domain": "Fixed-vertex edge-update semantic node scope; ordinary BEFORE GraphInputReads and native cursor array [reference to real node graph cell,integer index], actual order-none NextRun/ScanRun. No SourceOuterMemory, supplied address-separation or unchanged AFTER-state certificate. Cursor representation is logical, not a physical Python iterator claim. The scan theorem does not assert all successors were visited on exhaustion.",
+  "closed_clause": "Actual array mutation preserves semantic graph dictionary/reference/set reads by object types. Actual native next preserves those reads, decodes yielded integers to real semantic successors using the audited decoder and realChildren, and derives exact cursor source/index contents (index+1 on yield, unchanged on done). Induction over actual scan skips derives either exit time+1 or an actual descent into a real successor with an observed false visited guard; no desired AFTER premise.",
+  "residual": "Next sourceRebuildScan_nativeExhaustionCoverage: derive indexed consumed-prefix and exhausted-suffix coverage from actual native yields and visited guards, using exact cursor contents and graph frames; establish visited-set evolution through actual descent/clock/while before reachable Jungle correspondence. Root source-value semantic coverage and sorted traversal remain open. Bind complete chronological graph/caller/semantic address layout and review whole R01/D3/snapshot_binding; remaining12, UF correction/constructor/rebuild/rejection/cleanup, D1/D2/repair/caller/totality/native/physical/cost/both-paper gates remain open.",
+  "whole_D3_closed": false,
+  "whole_snapshot_binding_closed": false,
+  "physical_native_refinement_complete": false
+}

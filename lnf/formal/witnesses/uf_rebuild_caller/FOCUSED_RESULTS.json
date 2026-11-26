@@ -1,0 +1,22 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfRebuildRegistrationRestore",
+    "LNF.Reducible.SourceUfRebuildCallerRows"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-rebuild-registration-restore-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 581
+    },
+    {
+      "log": "lnf-uf-rebuild-caller-rows-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 582
+    }
+  ],
+  "notes": "Two new modules passed under Lean4.35.0-rc3. Reused sourceUfForest_readField to resolve receiver read elaboration without a new sweep layer or statement weakening. Five roots discharge rebuild-derived registration/restore and DFS/dry/reject row-domain inputs. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "preceding_binding_sha256": "51e09a53ae3ae939caa96ee61afed7434b66dbf4e0bf4de05dc0a9de9537c92c",
+  "original_source": "graph.py",
+  "original_source_sha256": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+  "makeSet_ast_sha256": "ce72db966018395eed9b9163fb1a297453d5b784be6bb9ff5e01b88cf05f82e8",
+  "item_constructor_ast_sha256": "e69b43b5c6b8993fb1aa5b6e6e647c883d9579a890de65bdb3ec9f7fe41fe4d8",
+  "lean_modules": [
+    {
+      "lean_module": "SourceUfMakeSetFrames",
+      "lean_module_sha256": "b553df3c86cf710a266ef11e57de555640086533d658f98125e00e74153e1dae",
+      "proof_roots": [
+        "LNF.Reducible.DfsD3.sourceOfflineDsuItemRun_existingFrame",
+        "LNF.Reducible.DfsD3.SourceUfMakeSetRun",
+        "LNF.Reducible.DfsD3.sourceUfMakeSetRun_existingFrame"
+      ]
+    }
+  ],
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceOfflineDsuItemRun_existingFrame",
+    "LNF.Reducible.DfsD3.SourceUfMakeSetRun",
+    "LNF.Reducible.DfsD3.sourceUfMakeSetRun_existingFrame"
+  ],
+  "closed_clause": "Fresh item allocation and actual constructor writes preserve every originally defined native object. Both makeSet branches are modeled; absent branch inserts only into the same forest. Existing non-forest objects are unchanged.",
+  "domain": "Finite normal source transitions; ordinary BEFORE native object typing and original forest-read/address separation. No desired AFTER equality. Allocation derives existing-object/new-item separation. Full registration/caller is not claimed.",
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "physical_native_refinement_complete": false,
+  "residual": "Derive saved-private/forest separation and owner preservation from capture and ordinary live storage; compose complete add_node and registration/DFS/sweep/rebuild/shared rejection. Original item/self constructor domain, graph cleanup, legal D3/all17 reads, D1/D2/repair/totality/physical/cost remain open."
+}

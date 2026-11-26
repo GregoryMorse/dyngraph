@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-17
+
+Goal active/incomplete; R01 turn242; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: Actual UF dry-run extension preserves every pre-existing native set and its owner through fresh body/work allocations, DSU compression, pop, predecessor scan and recursive loop. Actual insertion DFS plus dry extension preserves both graph dictionaries and every original referenced row, including aliases. Insertion-phase graph storage is derived from original storage through actual capture, registration and paired edge insertion.
+
+Exact domain: Prepared unapplied correction; fixed-vertex edge-update paper scope. Set frame has only BEFORE native-set typing and actual dry-extension run. DFS/dry graph frame has phase-BEFORE CallerGraphStorage and actual runs; separate insertedStorage theorem derives that phase storage from original maintained storage, predecessor registry, auxiliary ownership/exclusions, lp typing, forest ownership and actual capture/registration/edge. No desired AFTER memory/content or SourceOuterMemory premise.
+
+Lean acceptance met for dry-extension set/graph preservation and original-to-inserted storage derivation. Recursive binding check pending resource failure; chronological graph and concrete rejection remain open. Lean4.35.0-rc3 passed: one changed module, all logs/SHA and exact cache counts retained. Three Lean roots registered; recursive source-binding validation pending the preserved 256 MiB failure, for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary 4ae269f2a342 verified 1492 sources/9965 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial; recursive source-binding validation pending preserved 256MiB failure. Next sourceUfReject_pairedGraphRollback: compose native add, recorded-flag cleanup and new intervening graph frames for every row, treating successor/predecessor aliases explicitly; first bind the dry-call wrapper to the extension frame. Derive any required nonalias layout from chronological legal history, not desired AFTER premises. Bind self.succ/self.pred receivers and cleanup/helper/counter/return order; reuse complete helper observations. Original forest coverage/DSU role71, chronological Jungle/graph/read/self/operand/semantic-node layout, full rejection/fallback/rebuild, D1/D2, repair/caller, totality, physical/cost and both papers remain open. Witness/prior proofs retained; correction prepared/unapplied.

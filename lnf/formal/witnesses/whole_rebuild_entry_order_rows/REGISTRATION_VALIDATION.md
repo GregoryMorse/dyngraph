@@ -1,0 +1,1 @@
+Two registered roots; all recursive module/predecessor hashes, imports and Audit root declarations match. PROGRESS below 400 words. Git diff with index.threads=1 encountered threaded-lstat resource failure; git -c index.threads=1 -c core.preloadIndex=false diff --check passed. Proof checker/resource guards unchanged. Trusted capture/controller audit pending; whole scopes partial.

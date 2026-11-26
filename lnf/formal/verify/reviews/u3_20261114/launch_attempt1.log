@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/morse/lnf-u3-20261114-56f84426d6/run_audit.py", line 33, in <module>
+    limits={k:(group/k).read_text().strip() for k in ['memory.max','memory.swap.max','pids.max','cpu.max']}
+  File "/home/morse/lnf-u3-20261114-56f84426d6/run_audit.py", line 33, in <dictcomp>
+    limits={k:(group/k).read_text().strip() for k in ['memory.max','memory.swap.max','pids.max','cpu.max']}
+  File "/usr/lib64/python3.9/pathlib.py", line 1194, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/lnf-u3-20261114-56f84426d6.service/cpu.max'
+
+{
+  "started_utc": "2026-11-14T00:17:11.431613+00:00",
+  "stage": "failed",
+  "ok": false,
+  "error": "[Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/lnf-u3-20261114-56f84426d6.service/cpu.max'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/morse/lnf-u3-20261114-56f84426d6/run_audit.py\", line 33, in <module>\n    limits={k:(group/k).read_text().strip() for k in ['memory.max','memory.swap.max','pids.max','cpu.max']}\n  File \"/home/morse/lnf-u3-20261114-56f84426d6/run_audit.py\", line 33, in <dictcomp>\n    limits={k:(group/k).read_text().strip() for k in ['memory.max','memory.swap.max','pids.max','cpu.max']}\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1194, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1180, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1038, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/lnf-u3-20261114-56f84426d6.service/cpu.max'\n",
+  "finished_utc": "2026-11-14T00:17:11.432202+00:00"
+}

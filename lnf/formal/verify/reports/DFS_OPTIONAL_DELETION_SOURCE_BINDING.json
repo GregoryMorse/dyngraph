@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_previous_graph_probe_binding_sha256": "3ef8d8eaa2e7a1ca071d660098f45fb3ec0711c85d45dd2c30c1b529f1fb7c77",
+  "lean_module_sha256": {
+    "SourceDfsCallerClassifier": "49da3716b68d4f09521ce3c304af38ebf8512f36f267e8ee5a4ad1158f01f0d9",
+    "SourceDfsCallerMovedCapture": "94718ca1d55d0768cae289127f6654b9a642ef1b6cfb5d58d49d17e79142ce15",
+    "SourceDfsCallerOptionalRestore": "d3b53efe536f206d4bc0fa68cd74f7d83d18fc06f4b41d060ba2243beebf602f",
+    "SourceDfsCallerOptionalRollback": "1fd6712ead9526e53961511a8d5d74fb018d4814dc6a56f1b06e201e2a24ac90"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceCallerAncestor",
+    "LNF.Reducible.DfsD3.sourceCallerBackEdge",
+    "LNF.Reducible.DfsD3.sourceCallerForwardCross",
+    "LNF.Reducible.DfsD3.sourceCallerBackCross",
+    "LNF.Reducible.DfsD3.sourceCallerClassifySuffix",
+    "LNF.Reducible.DfsD3.sourceCallerClassifyEdge",
+    "LNF.Reducible.DfsD3.sourceCallerClassifySuffix_notTree",
+    "LNF.Reducible.DfsD3.sourceCallerClassifyEdge_tree_iff",
+    "LNF.Reducible.DfsD3.sourceDeletionWhole_classifierNonTree_frames",
+    "LNF.Reducible.DfsD3.callerArrayPop_addressFrame",
+    "LNF.Reducible.DfsD3.callerArrayExtend_addressFrame",
+    "LNF.Reducible.DfsD3.sourceCallerSubtreeLoop_addressFrame",
+    "LNF.Reducible.DfsD3.sourceCallerSubtree_existingFrame",
+    "LNF.Reducible.DfsD3.SourceCallerDeletionPrepareRun",
+    "LNF.Reducible.DfsD3.SourceCallerMaybeRestoreRun",
+    "LNF.Reducible.DfsD3.sourceCallerDeletionPrepare_optionalGate",
+    "LNF.Reducible.DfsD3.sourceCallerDeletionPrepare_parentGate",
+    "LNF.Reducible.DfsD3.sourceCallerOptionalDeletion_restoreData",
+    "LNF.Reducible.DfsD3.sourceCallerOptionalDeletionRollback_data"
+  ],
+  "literal_classifier_templates": "\ndef do_classify_edge(dfs_tree, dfs_int, x, y):\n    if dfs_tree.pred[y] == x: return TREE_EDGE\n    elif do_isBackEdge(dfs_tree, dfs_int, x, y): return BACK_EDGE\n    elif do_isAncestor(dfs_int, x, y): return FORWARD_EDGE\n    elif do_isForwardCrossEdge(dfs_int, x, y): return FORWARD_CROSS_EDGE\n    elif do_isBackCrossEdge(dfs_int, x, y): return BACK_CROSS_EDGE\ndef do_isBackEdge(dfs_tree, dfs_int, x, y):\n    return dfs_tree.pred[y] != x and do_isAncestor(dfs_int, y, x)\ndef do_isAncestor(dfs_int, x, y):\n    return range_subsetof(dfs_int[y], dfs_int[x])\ndef do_isForwardCrossEdge(dfs_int, x, y):\n    return dfs_int[x][1] < dfs_int[y][0]\ndef do_isBackCrossEdge(dfs_int, x, y):\n    return dfs_int[y][1] < dfs_int[x][0]\ndef range_subsetof(r1, r2):\n    return r1[0] >= r2[0] and r1[1] <= r2[1]\n",
+  "classifier_helpers": {
+    "do_classify_edge": {
+      "lines": [
+        241,
+        246
+      ],
+      "ast_sha256": "cd00e50d586d47827b5702e8009dbccae82923cf93e77019906bf38a96eea60b"
+    },
+    "do_isBackEdge": {
+      "lines": [
+        247,
+        247
+      ],
+      "ast_sha256": "492eef71038121443c0f08c278f52452092c9b821c049140a24bdb93bb4c2d7c"
+    },
+    "do_isAncestor": {
+      "lines": [
+        252,
+        252
+      ],
+      "ast_sha256": "40d3a61131cf5c7573a9386f2dce3d6d8305971065f64cd094018d695efb8734"
+    },
+    "do_isForwardCrossEdge": {
+      "lines": [
+        249,
+        249
+      ],
+      "ast_sha256": "3c96990d7c371fb1b0e3fc7f126a632d4205f57ef3e712fbe666e90123e84754"
+    },
+    "do_isBackCrossEdge": {
+      "lines": [
+        250,
+        250
+      ],
+      "ast_sha256": "749bd480e522beb94cfed219acc86eb26ed629bfb0557ad79da842613f66e7ce"
+    },
+    "range_subsetof": {
+      "lines": [
+        254,
+        254
+      ],
+      "ast_sha256": "e66a8d0d0bf39bc5cec9ce18eb6fe07cd32e81988679bc99d368511269d7d7a4"
+    }
+  },
+  "classifier_constants_ast_sha256": "f06e642fe48b4be060c5f235b87eb4f324cfaaf5f93c8576cb6e8489a768f553",
+  "literal_subtree_template": "\ndef subTree(self, x):\n    visit, subtree = [x], set()\n    while len(visit) != 0:\n        x = visit.pop(); subtree.add(x)\n        visit.extend(self.succ[x])\n    return subtree\n",
+  "subtree_ast_sha256": "5dcfb7c4252bc531970372d1cef3d96d9df9f4f75ea748aae147cb4605f03bbf",
+  "whole_optional_deletion_callee_ast_sha256": "0655829a03a330bfa7471cc732d243cafc96a87e71e5a8fd67e21e46ff48940b",
+  "source_callback_order_evidence_only": {
+    "source": "lnf/lnf_red.py",
+    "sha256": "23176d5146f29e143b5b9e214bbd7cd498312e4f95977b88c9b4688019fd6f2f",
+    "whole_ast_sha256": "1273638e708027296a0961c815a6af36c185513bd329ce0118f2591c6269b2ac",
+    "only_explicit_raise_line": 195,
+    "raise_ast_sha256": "8dc91e4f308940e26f2cea0c4cf0f9526765abc84acc6e1871a9b0a726181a7e",
+    "rejection_before_commit_ast_sha256": "ea0fd9d93ff5f6b30b37bb1bc0e6b4641cd4586a42c166587aaf982fc04c3b17",
+    "kernel_LNF_field_frame_proved": false
+  },
+  "classifier": "Entire exact readonly classifier uses actual integer constants0/1/2/3/4, repeated parent read, back/ancestor/forward-cross/back-cross order, native short-circuit range-subset and Python None fallthrough. sourceCallerClassifyEdge_tree_iff derives TREE exactly from literal original parent read==x, independently of desired jungle/output. A successful non-tree classification excludes the COMPLETE source deletion active branch from actual fresh-allocation/field/parent reads and frames EVERY old object.",
+  "moved_before_capture": "Actual BEFORE-deletion Tree.subTree starts fresh visit23 and set24 then literal pop/add/current succ read/extend. Every old object is preserved from fresh address exclusion and actual native receiver writes, without wanted returned subtree/region certificate. Optional preparation selects moved/snapshot only for actual TREE result, invokes actual subTree then actual all-six capture. Snapshot presence iff original parent read==x; no supplied need-snapshot or current/after certificate.",
+  "both_optional_paths": "SourceCallerOptionalDeletion_restoreData joins literal skipped None/no-restore and captured Some/full-restore. Non-tree classifier excludes mutating probe and derives all original DFS data/graph payloads/current BOTH registries. Tree path includes actual BEFORE moved construction and full capture/probe/restore, deriving same outputs. SourceCallerOptionalDeletionRollback_data consumes ordinary original storage/reads and actual graph remove\u2192classifier/moved/optional capture\u2192COMPLETE deletion\u2192optional restore\u2192reinsert; recovers six-field data/Tree/BOTH dictionary objects/order/pointers/ALL original graph-owned set memberships/current registries. Original edge presence/receiver IDs follow actual remove, no guard/frame/interface/after oracle premise.",
+  "callback_boundary": "Whole actual optional callee/rethrow and source deletion callback retained. Source AST inspection finds one explicit ValueError, under moved-is-not-None and demotes-is-None, BEFORE _commit_overlay. This is precise source-order evidence, NOT a kernel proof that all private overlay/repair writes frame maintained LNF fields or full callback/exception/rethrow/crosscheck execution. Those effects are not erased by the optional DFS/graph fragment theorem.",
+  "domain": "Finite successful normal logical native integer-key/container/default Tree/Boolean snapshot and ordinary BEFORE storage/read domain. Actual function fallthrough None preserved. Predecessor/caller constructor/operand/native acceptance, callback/global LNF alias frames, enabled-depth/check/NoNil, native exceptions/interpreter/termination remain required. Logical field data/graph membership is not full bytewise heap/alias/set-enumeration identity; old detached arrays keep probe values, restored cells/new private objects fresh.",
+  "entire_source_classifier_TREE_parent_equivalence_proved": true,
+  "classifier_non_tree_complete_deletion_old_object_frame_proved": true,
+  "actual_before_deletion_subtree_preserves_every_old_object": true,
+  "snapshot_presence_from_actual_classifier_parent_read_proved": true,
+  "both_optional_snapshot_restore_graph_DFS_fragment_data_proved": true,
+  "kernel_LNF_callback_private_repair_global_field_frame_proved": false,
+  "whole_callback_exception_rejection_crosscheck_rethrow_control_proved": false,
+  "actual_insertion_graph_edit_to_probe_input_domain_complete": false,
+  "whole_new_node_DFS_LNF_UF_rejection_rollback_proved": false,
+  "caller_constructor_full_predecessor_registry_domain_derived": false,
+  "UF_fallback_rebuild_exact_original_jungle_proved": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "DFS_OPTIONAL_DELETION_REVIEW.md reviews ENTIRE snapshot/D3 scope before further layers. Named full classifier/optional moved-capture/restore/data clauses closed; actual LNF callback rejection-frame dependency finite and documented. Entire status/review partial, both papers incomplete, full-paper Goal active, reducible first.",
+  "next_scope": "Actual deletion _make_overlay/_rehang_repair private-write frames for maintained loopcounts/loopheaders/looptypes and DFS/graph receivers, then rejection/precommit/exception/crosscheck/rethrow control. Actual insertion original graph-edit/probe domain and full new-node original-data rollback; every harness/dom/UF/LNF route and predecessor constructor/native domain. UF fallback exact original jungle proof or preserved kernel refutation/minimal correction. D1/D2 and repair/caller follow; preserve all old proofs/axioms/inputs/editions/counterexamples/corrections/retractions/checkers/caps/physical/cost/sort/native gaps, no low-level or after/oracle/idempotence shortcut."
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "complete_axiom_audit_split_v1",
+  "original_path": "lnf/formal/LNF/Audit.lean",
+  "original_commit": "5a7d9454b39472de66b2b193d7b9caeaeef10aef",
+  "original_sha256": "745b9e179e5f871635d6695c977082e909280f622d3eec6e851c77e76bf685f7",
+  "original_lines": 12837,
+  "selector_count": 13641,
+  "ordered_selectors_sha256": "a6bf07f0879cba95ee05bd9057ef95aa7c1c3a8e98d2576dbd154a3a214bc871",
+  "aliases_count": 200,
+  "unchanged_aliases_sha256": "7f12a319dfb831fc6c8f42c9c30509de441afd4077cdbb6f2d5820cd60ba4ab1",
+  "compiled_after_split": false,
+  "parts": [
+    {
+      "path": "LNF/AuditPart01.lean",
+      "sha256": "541ac064266217d6cff47a5ea062a816a7a15ed8e1d0a78dc01e01a380a9f8f9",
+      "lines": 6502
+    },
+    {
+      "path": "LNF/AuditPart02.lean",
+      "sha256": "01dd03126b9bd59e13487a32d65339f571b69c1896e6adbaaca16f003dff4986",
+      "lines": 7143
+    }
+  ],
+  "alias_module": {
+    "path": "LNF/AuditAliases.lean",
+    "sha256": "ceaeba58e7b0fedc86daf88e8d5b9319a0fe7a56b32fcf687ace9c00c34eff12"
+  },
+  "wrapper_sha256": "503bba9d2cc5c4fceb0b83f7378c3b5ad7d7c116ace6d39f699b1fef07503a55",
+  "header_repair": {
+    "date": "2026-11-09",
+    "reason": "Lean 4.35.0-rc3 rejects a `module` file importing the legacy non-module LNF library; the four split files now use legacy headers (temporary AGENTS.md exception) with all 12,340 ordered selectors and 200 aliases byte-identical",
+    "original_receipt": "LNF/AUDIT_SPLIT_ORIGINAL.json",
+    "changed_headers": [
+      "LNF/Audit.lean",
+      "LNF/AuditAliases.lean",
+      "LNF/AuditPart01.lean",
+      "LNF/AuditPart02.lean"
+    ],
+    "fresh_verification_attempts": [
+      {
+        "date": "2026-11-09",
+        "route": "python tools/memory_exec.py -- python tools/verify_serial.py --target LNF.AuditAliases (then tools/run_audit_parts.py)",
+        "result": "not completed: the root LNF module failed under the guarded runner",
+        "detail": "LNF.lean:1:0: failed to read file .lake/build/lib/lean/LNF/Reducible/SourceRebuildParentPostProgress.olean (file present and cached); guard peak_job_committed_bytes 1250037760 at commit_limit_bytes 1250000000 while importing 611 MB of LNF oleans",
+        "audit_parts_executed": false,
+        "next": "user-authorized run on .78/.111 or GitHub CI; local limits are not raised"
+      }
+    ]
+  }
+}

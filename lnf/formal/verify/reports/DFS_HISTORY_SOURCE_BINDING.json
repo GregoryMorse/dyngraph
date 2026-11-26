@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_complete_body_binding_sha256": "6c8373914f7889a1230c3c2e04a5abf7e9d1e22f06db18f684b462855dd35bd0",
+  "complete_tree_constructor_ast_sha256": "8ecadcfb9dfaec725befa9739002d2cad925bcf0e01bbe048dd495f1239ff9c9",
+  "source_anchors": {
+    "virtual_root_assignment": {
+      "lines": [
+        223,
+        223
+      ],
+      "ast_sha256": "3d6189cef4c76468fc81c0fb60409946bfa7c54a8d40700f9e375e1f0fdc83ea"
+    },
+    "successor_parent_tuple_rhs": {
+      "lines": [
+        223,
+        223
+      ],
+      "ast_sha256": "ae3983ecadce9ed82b86f0066d1c3eafc38e260acf508b010c97f031e04bf095"
+    },
+    "optional_level_dictionary": {
+      "lines": [
+        224,
+        224
+      ],
+      "ast_sha256": "b6b62dd443b54010c4dea20564357d72b09d1d8ead63f8c9c2f5c6058dadc975"
+    },
+    "check_flag": {
+      "lines": [
+        225,
+        225
+      ],
+      "ast_sha256": "2543c6ea2d3b7d0d6b3f33e228c69fc4bbc04119beaf90d2ed4b6009cd29a78b"
+    },
+    "depth_flag": {
+      "lines": [
+        225,
+        225
+      ],
+      "ast_sha256": "ffa63f33d1975221491497dbf4b2e1af7138e71b3779487aec3ba183fd4ef0b6"
+    },
+    "separate_root_list": {
+      "lines": [
+        226,
+        226
+      ],
+      "ast_sha256": "5cb48312aad50aed425153aa1718f25e35ffb89d1155848953164e787ccf85c5"
+    },
+    "optional_initializer_loops": {
+      "lines": [
+        227,
+        245
+      ],
+      "ast_sha256": "74f39f5cc439bd3f0788535b29a7ad3a48c5e3afaedcb7c20441640d827e5381"
+    },
+    "do_dfs_actual_constructor_and_empty_clock": {
+      "lines": [
+        259,
+        259
+      ],
+      "ast_sha256": "514435d2c45ec0cf371948003a88d6c06580f49768d17c711805172dffc5c444"
+    },
+    "init_dfs_constructor": {
+      "lines": [
+        42,
+        42
+      ],
+      "ast_sha256": "481700901e4ebf897283e6404b2db1d2dbbb0e968ae77728b28c2565982dc8c4"
+    },
+    "actual_snapshot": {
+      "lines": [
+        201,
+        205
+      ],
+      "ast_sha256": "119e263b0ef19e62782f738c0eaa0fbe89b562e10d43147555e33f3544f90181"
+    },
+    "actual_in_place_restore": {
+      "lines": [
+        206,
+        214
+      ],
+      "ast_sha256": "bc226c7321b05ab17e7a7d49d6f983e307cf77670f29cae35f5701bd46109983"
+    }
+  },
+  "lean_module_sha256": {
+    "SourceDfsGraphInputTags": "32797ec95cc83179389a2f5e28f23f46ee249ea6700537a8c805ac6dd8e0607f",
+    "SourceDfsTreeAttributes": "1c4288e242c800ce4498ed62af3543e2d7537bde3c7ac29c502de366cb5d5367",
+    "SourceDfsTreeFieldRegistry": "c504126f38f1a00c36eca786947800642215f322a62ff21c171e1035b60d552c",
+    "SourceDfsTreeConstructor": "b95131b52766796f893af72232961914f1ffd4d1fd31cc06b381dcf89eb251b6",
+    "SourceDfsTreeFieldHistory": "fec5c7cee371368955c08a0ec1919065cbcd43fcc0903399adaeb9d9cf7553cd"
+  },
+  "graph_input": "GraphInputReads has ordinary typed existing graph dictionary/set reads and graph label/children facts, no ownership input. graphInputOwners constructs a logical annotation on the SAME heap. Dictionary-versus-set object type excludes pointer collision; graphs with aliased successor sets remain allowed. graphInput_tags_constructed DERIVES live ownership and full GraphSourceMemory. This is an erased mathematical annotation, not executable allocator/ABI/GC/GIL/compiler state.",
+  "attribute_assignment": "treeAttributeAssign models ordinary Tree instance attribute writes, distinctly from private string-key dictionary operations despite the same attributes-map payload representation. ownedTreeAttributeAssign computes changed map/order and heap with unchanged logical owners; old unrelated objects, live storage and role frames are derived from actual writes. No descriptor/callback or physical read-count equality is newly asserted.",
+  "literal_constructor": "SourceTreeConstructorRun starts with fresh self/empty attributes, actual virtual_root assignment, fresh {root:[]} list/dictionary RHS and fresh {root:None} parent RHS BEFORE successor/parent field stores, optional fresh level {root:0}/field store, check/use_depth flags, then SEPARATE fresh root_succ list/field store. SourceTreeConstructorRun covers the empty constructor prefix used by do_dfs/init_dfs; later optional init/pred_init/dict_pred_init loops are not silently claimed fully embedded. treeOptionalLevel_registry covers disabled no-allocation/no-write and enabled fresh field without demanding a fake disabled reference. Explicit scalar/absence read results remain in the joint builder scope.",
+  "field_registry": "treeFieldRegistry_empty/allocate/assign/scalar/pointer construct typed Tree self and every succ/pred/level/root_succ FieldStorageOwner. Pointer ownership used at a store is from the actual preceding fresh RHS allocation; SourceTreeConstructorRun supplies no correct after-field or ownership certificate. sourceTreeConstructor_noOwnerCertificate starts from arbitrary unowned heap, and fromGraphInput starts from ordinary typed graph reads and its derived annotation. Full initial child/parent/clock content, Root scalar read and later interleaving remain separate.",
+  "field_history": "TreeFieldHistory records fresh allocations, ANY normal dictionary replacement/array/set mutation and private field writes on existing logically private objects. Data-type exclusion preserves Tree attribute object without address-separation input; successful primitive dictionaryWrite embeds in DictionaryMutation. Field reads/owners/live are derived for every finite such history. Dictionary replacement overapproximates normal clear/update/delete including actual in-place restore kinds, with no desirable resulting content/order premise. This is field-owner history only, not actual full snapshot/restore contents or every program-history embedding.",
+  "finite_necessity": "This directly removes the D3 current Tree field-owner and graph-input ownership certificate dependencies. It is required for SAME Tree/clock/private frames that classify active adoption and prove all-field non-adoption; it does not authorize any additional physical runtime layer.",
+  "residual_scope": "NEXT joint interleaved graph/Tree/child/clock storage builder and actual fresh-list/in-place-clear/update restore binding, deriving the complete current SourceOuterMemory from ordinary BEFORE content/Jungle reads plus actual source history. Preserve actual optional initializer loops/root scalar/level and parent typing scope until embedded; do not assume a current history or correct after configuration. Whole D3 remains partial until the complete domain and source scope are proved/reviewed. Then complete concrete caller snapshot/restore row, D1/D2 and repair/caller. Full configuration, total exceptions/termination, broader reverse/root and physical/cost gaps remain honest. All prior proofs/counterexamples/corrections/retractions/parked physical gaps/original sources/checkers/resource guards unchanged; both papers incomplete, Goal active, reducible first; statuses may advance only after complete reviewed scopes."
+}

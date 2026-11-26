@@ -1,0 +1,1 @@
+The retained original source generator predates final elaboration corrections. Final checked Lean source uses fieldFrames instead of reserved protected, specifies GraphCellRegistry deleted, and imports SourceDeletionPredecessorReads for graphInputReads_graphPayloadFrame. The versioned binding hashes the final checked source.

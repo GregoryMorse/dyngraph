@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_previous_data_binding_sha256": "1fa05bfbaf70d5ac19b9087a7c81c5b8e44189a50192d79990698826471e5e88",
+  "literal_restore_template": "def restore_dfs(snap, dfs_tree, dfs_int, dfs_revint):\n  tsucc, tpred, root_succ, level, ints, revints = snap\n  dfs_tree.succ.clear(); dfs_tree.succ.update({x: list(y) for x, y in tsucc.items()})\n  dfs_tree.pred.clear(); dfs_tree.pred.update(tpred)\n  dfs_tree.root_succ[:] = root_succ\n  if level is not None: dfs_tree.level.clear(); dfs_tree.level.update(level)\n  dfs_int.clear(); dfs_int.update({x: list(y) for x, y in ints.items()})\n  dfs_revint.clear(); dfs_revint.update(revints)\n",
+  "literal_restore_body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+  "caller_ast_review": {
+    "lnf/lnf_verify.py": {
+      "function_ast_sha256": "bc226c7321b05ab17e7a7d49d6f983e307cf77670f29cae35f5701bd46109983",
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "anchors": {
+        "tuple_unpack": {
+          "lines": [
+            208,
+            208
+          ],
+          "ast_sha256": "9d47ba692dc6899ec723a4484b333fa4c438aafd63f5f69d0be99950499c7fdb"
+        },
+        "child_clear": {
+          "lines": [
+            209,
+            209
+          ],
+          "ast_sha256": "1aab7bd96f193234fefc565349e6c6cb80e8c369dff75b2484221e3f7d0aa3ad"
+        },
+        "complete_child_comprehension_then_update": {
+          "lines": [
+            209,
+            209
+          ],
+          "ast_sha256": "47658b6a869dd0e01ae645d79c0da81f8e42a043e6c167a5d52850b1a133f8ef"
+        },
+        "parent_clear": {
+          "lines": [
+            210,
+            210
+          ],
+          "ast_sha256": "31fde20be2817e1d97d56c6efa49289ea6b62a1c5f2ee7b240e3eb173b46a90f"
+        },
+        "parent_update": {
+          "lines": [
+            210,
+            210
+          ],
+          "ast_sha256": "1c27ba177bd32e1650f77b9426808e9f8c094ce813847339be7ae578e2b5155b"
+        },
+        "root_slice": {
+          "lines": [
+            211,
+            211
+          ],
+          "ast_sha256": "5861a4e90996fd18186227fc934fe444c7242cc2b80b1f6f0865767ba4d5db30"
+        },
+        "optional_level_identity_guard_clear_update": {
+          "lines": [
+            212,
+            212
+          ],
+          "ast_sha256": "3f4aee98e6ef58592ef5a6475033f9576d00aacb463e1b64f07d227920ddaba1"
+        },
+        "interval_clear": {
+          "lines": [
+            213,
+            213
+          ],
+          "ast_sha256": "528142b340cce13bac7c567ffd743326324217ec491566aa316a037b14a96b2d"
+        },
+        "complete_interval_comprehension_then_update": {
+          "lines": [
+            213,
+            213
+          ],
+          "ast_sha256": "5bd2ccca29ab3b6edfd2d934fb92eaad19d70c1106479e7baf08cf8957da643e"
+        },
+        "reverse_clear": {
+          "lines": [
+            214,
+            214
+          ],
+          "ast_sha256": "89ae06add4bb5d32a8e9aed7fe1be39bc18246f423dd94fbdbf4c97fda883c57"
+        },
+        "reverse_update": {
+          "lines": [
+            214,
+            214
+          ],
+          "ast_sha256": "83b32ad04a542e2b8c15e7c16479dc0a738070fff63bef295c7d413a45e12cca"
+        }
+      }
+    },
+    "lnf/lnf_dom.py": {
+      "function_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654",
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "anchors": {
+        "tuple_unpack": {
+          "lines": [
+            165,
+            165
+          ],
+          "ast_sha256": "9d47ba692dc6899ec723a4484b333fa4c438aafd63f5f69d0be99950499c7fdb"
+        },
+        "child_clear": {
+          "lines": [
+            166,
+            166
+          ],
+          "ast_sha256": "1aab7bd96f193234fefc565349e6c6cb80e8c369dff75b2484221e3f7d0aa3ad"
+        },
+        "complete_child_comprehension_then_update": {
+          "lines": [
+            166,
+            166
+          ],
+          "ast_sha256": "47658b6a869dd0e01ae645d79c0da81f8e42a043e6c167a5d52850b1a133f8ef"
+        },
+        "parent_clear": {
+          "lines": [
+            167,
+            167
+          ],
+          "ast_sha256": "31fde20be2817e1d97d56c6efa49289ea6b62a1c5f2ee7b240e3eb173b46a90f"
+        },
+        "parent_update": {
+          "lines": [
+            167,
+            167
+          ],
+          "ast_sha256": "1c27ba177bd32e1650f77b9426808e9f8c094ce813847339be7ae578e2b5155b"
+        },
+        "root_slice": {
+          "lines": [
+            168,
+            168
+          ],
+          "ast_sha256": "5861a4e90996fd18186227fc934fe444c7242cc2b80b1f6f0865767ba4d5db30"
+        },
+        "optional_level_identity_guard_clear_update": {
+          "lines": [
+            169,
+            169
+          ],
+          "ast_sha256": "3f4aee98e6ef58592ef5a6475033f9576d00aacb463e1b64f07d227920ddaba1"
+        },
+        "interval_clear": {
+          "lines": [
+            170,
+            170
+          ],
+          "ast_sha256": "528142b340cce13bac7c567ffd743326324217ec491566aa316a037b14a96b2d"
+        },
+        "complete_interval_comprehension_then_update": {
+          "lines": [
+            170,
+            170
+          ],
+          "ast_sha256": "5bd2ccca29ab3b6edfd2d934fb92eaad19d70c1106479e7baf08cf8957da643e"
+        },
+        "reverse_clear": {
+          "lines": [
+            171,
+            171
+          ],
+          "ast_sha256": "89ae06add4bb5d32a8e9aed7fe1be39bc18246f423dd94fbdbf4c97fda883c57"
+        },
+        "reverse_update": {
+          "lines": [
+            171,
+            171
+          ],
+          "ast_sha256": "83b32ad04a542e2b8c15e7c16479dc0a738070fff63bef295c7d413a45e12cca"
+        }
+      }
+    },
+    "lnf/lnf_inc_unionfind.py": {
+      "function_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654",
+      "body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+      "anchors": {
+        "tuple_unpack": {
+          "lines": [
+            155,
+            155
+          ],
+          "ast_sha256": "9d47ba692dc6899ec723a4484b333fa4c438aafd63f5f69d0be99950499c7fdb"
+        },
+        "child_clear": {
+          "lines": [
+            156,
+            156
+          ],
+          "ast_sha256": "1aab7bd96f193234fefc565349e6c6cb80e8c369dff75b2484221e3f7d0aa3ad"
+        },
+        "complete_child_comprehension_then_update": {
+          "lines": [
+            156,
+            156
+          ],
+          "ast_sha256": "47658b6a869dd0e01ae645d79c0da81f8e42a043e6c167a5d52850b1a133f8ef"
+        },
+        "parent_clear": {
+          "lines": [
+            157,
+            157
+          ],
+          "ast_sha256": "31fde20be2817e1d97d56c6efa49289ea6b62a1c5f2ee7b240e3eb173b46a90f"
+        },
+        "parent_update": {
+          "lines": [
+            157,
+            157
+          ],
+          "ast_sha256": "1c27ba177bd32e1650f77b9426808e9f8c094ce813847339be7ae578e2b5155b"
+        },
+        "root_slice": {
+          "lines": [
+            158,
+            158
+          ],
+          "ast_sha256": "5861a4e90996fd18186227fc934fe444c7242cc2b80b1f6f0865767ba4d5db30"
+        },
+        "optional_level_identity_guard_clear_update": {
+          "lines": [
+            159,
+            159
+          ],
+          "ast_sha256": "3f4aee98e6ef58592ef5a6475033f9576d00aacb463e1b64f07d227920ddaba1"
+        },
+        "interval_clear": {
+          "lines": [
+            160,
+            160
+          ],
+          "ast_sha256": "528142b340cce13bac7c567ffd743326324217ec491566aa316a037b14a96b2d"
+        },
+        "complete_interval_comprehension_then_update": {
+          "lines": [
+            160,
+            160
+          ],
+          "ast_sha256": "5bd2ccca29ab3b6edfd2d934fb92eaad19d70c1106479e7baf08cf8957da643e"
+        },
+        "reverse_clear": {
+          "lines": [
+            161,
+            161
+          ],
+          "ast_sha256": "89ae06add4bb5d32a8e9aed7fe1be39bc18246f423dd94fbdbf4c97fda883c57"
+        },
+        "reverse_update": {
+          "lines": [
+            161,
+            161
+          ],
+          "ast_sha256": "83b32ad04a542e2b8c15e7c16479dc0a738070fff63bef295c7d413a45e12cca"
+        }
+      }
+    }
+  },
+  "lean_module_sha256": {
+    "SourceDfsDictionaryUpdate": "cef6f5c6e61375e57999a29d1ee72c18921daf625b073406a8e900341af8080e",
+    "SourceDfsRestoreComprehension": "4e4d46495c28040efd1740743dad77934ec3467b02d88ff8651ce2ace49ce30d",
+    "SourceDfsRestoreCopiedDictionary": "7c80d1307534f7f5d512d6d54be3d928696e2931c54359063e5df8c3fe941628",
+    "SourceDfsRestoreRemaining": "7df03585672e84a050124ecf5897a7bb51e41424486e927552560db7c8253a83",
+    "SourceDfsRestoreRun": "03410d7ac32c0f3ae4950cf732c59f885f6bee275914cfd52d51677a0fb25370",
+    "SourceDfsRestoreOuter": "81b683f6466618dedf747a740820575450d6fd6376c8a32d18ff5d4f79bf67a0"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.dictionaryOverlay",
+    "LNF.Reducible.DfsD3.dictionaryUpdate",
+    "LNF.Reducible.DfsD3.dictionaryUpdate_result",
+    "LNF.Reducible.DfsD3.dictionaryUpdate_dictionaryMutation",
+    "LNF.Reducible.DfsD3.dictionaryUpdate_empty",
+    "LNF.Reducible.DfsD3.dictionaryUpdate_roleFrame",
+    "LNF.Reducible.DfsD3.dictionaryUpdate_arrayFrame",
+    "LNF.Reducible.DfsD3.ArrayCellRegistry",
+    "LNF.Reducible.DfsD3.arrayCellRegistry_empty",
+    "LNF.Reducible.DfsD3.arrayCellRegistry_allocate",
+    "LNF.Reducible.DfsD3.arrayCellRegistry_store",
+    "LNF.Reducible.DfsD3.arrayCellRegistry_copyStore",
+    "LNF.Reducible.DfsD3.restoreTemporaryRole",
+    "LNF.Reducible.DfsD3.jointBackendStorage_temporaryWrite",
+    "LNF.Reducible.DfsD3.jointBackendStorage_temporaryCopy",
+    "LNF.Reducible.DfsD3.DictionaryListCopyLoop",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_projection",
+    "LNF.Reducible.DfsD3.SourceListComprehensionRun",
+    "LNF.Reducible.DfsD3.sourceListComprehension_projection",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceListComprehension_attributeFrame",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_dictionaryType",
+    "LNF.Reducible.DfsD3.sourceListComprehension_dictionaryType",
+    "LNF.Reducible.DfsD3.dictionaryWrite_addressFrame",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_sourceFrame",
+    "LNF.Reducible.DfsD3.sourceListComprehension_sourceFrame",
+    "LNF.Reducible.DfsD3.childRegistry_afterUpdate",
+    "LNF.Reducible.DfsD3.timestampStorage_afterUpdate",
+    "LNF.Reducible.DfsD3.jointBackendStorage_childUpdate",
+    "LNF.Reducible.DfsD3.jointBackendStorage_intervalUpdate",
+    "LNF.Reducible.DfsD3.SourceCopiedDictionaryRestoreRun",
+    "LNF.Reducible.DfsD3.sourceCopiedChildRestore_projection",
+    "LNF.Reducible.DfsD3.sourceCopiedIntervalRestore_projection",
+    "LNF.Reducible.DfsD3.sourceCopiedRestore_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceCopiedRestore_dictionaryType",
+    "LNF.Reducible.DfsD3.treeFieldRegistry_readOwner",
+    "LNF.Reducible.DfsD3.jointBackendStorage_auxiliaryClear",
+    "LNF.Reducible.DfsD3.jointBackendStorage_auxiliaryUpdate",
+    "LNF.Reducible.DfsD3.SourceShallowDictionaryRestoreRun",
+    "LNF.Reducible.DfsD3.sourceShallowRestore_projection",
+    "LNF.Reducible.DfsD3.sourceShallowRestore_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceShallowRestore_dictionaryType",
+    "LNF.Reducible.DfsD3.arraySliceAssign",
+    "LNF.Reducible.DfsD3.arraySliceAssign_mutation",
+    "LNF.Reducible.DfsD3.SourceOptionalLevelRestoreRun",
+    "LNF.Reducible.DfsD3.sourceOptionalLevelRestore_projection",
+    "LNF.Reducible.DfsD3.sourceOptionalLevelRestore_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceOptionalLevelRestore_dictionaryType",
+    "LNF.Reducible.DfsD3.DfsRestoreInputs",
+    "LNF.Reducible.DfsD3.SourceDfsRestoreRun",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_projection",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceDfsRestore_dictionaryType",
+    "LNF.Reducible.DfsD3.sourceHistoryRestore_projection",
+    "LNF.Reducible.DfsD3.sourceHistoryRestore_attributes",
+    "LNF.Reducible.DfsD3.sourceHistoryRestore_attributeRead",
+    "LNF.Reducible.DfsD3.sourceHistoryRestore_dictionaryTypes",
+    "LNF.Reducible.DfsD3.sourceHistoryRestore_defaultOuterMemory"
+  ],
+  "dictionary_update": "dictionaryUpdate reads BOTH actual target/source dictionary objects on the SAME heap. Source values overwrite, with genuinely new keys appended in actual source order; dictionaryUpdate_empty derives exact empty-target replacement contents/order. This is ordinary logical plain native integer-key dictionary semantics with the actual finite unique dictionary key order, not a compiler/ABI/callback or physical cost theorem. Malformed map/order objects outside the ordinary native representation are not used to claim whole source coverage.",
+  "actual_comprehension": "SourceListComprehensionRun reads source.items dictionary/key order, creates a fresh empty temporary dictionary and executes DictionaryListCopyLoop through EVERY captured key until []. Each actual item read supplies an existing array reference; each actual list read supplies copied values; allocation and temporary-pointer stores construct ArrayCellRegistry. No target backend dictionary is populated during this comprehension. Source dictionary equality/order is derived through the entire comprehension from fresh temporary separation and actual operations. No desirable copied contents or after registry is supplied.",
+  "role_annotation": "restoreTemporaryRole is an erased logical role privateStorage7, not a physical object tag, new allocator or runtime layer. It is assigned by successful fresh temporary allocation; each child/interval copied list role is assigned by its fresh source allocation. All current tags/live/frames follow along the SAME heap. Current temporary typing/role used by the proof is the output of preceding allocation/loop, not an after-certificate input.",
+  "copied_target_restore": "SourceCopiedDictionaryRestoreRun preserves exact clear -> WHOLE temporary comprehension -> bulk update order. sourceCopiedChildRestore_projection and sourceCopiedIntervalRestore_projection derive JointBackendStorage using the PROVED temporary registry. Target lookup roles/type derive from actual source overlays and original target cells; dictionary update frames list payloads by actual dictionary/array type exclusion. This closes the earlier immediate-target-copy versus actual whole-comprehension timing mismatch.",
+  "remaining_fields": "SourceShallowDictionaryRestoreRun has actual clear then source dictionary update for pred/level/reverse. Parent/level receiver ownership is derived from actual current Tree field reads and constructed TreeFieldRegistry; reverse ownership from the constructed clock. arraySliceAssign reads actual target/source arrays and replaces target payload in place. SourceOptionalLevelRestoreRun retains actual source identity None branch or reference branch with actual Tree.level read and shallow restore.",
+  "complete_literal_run": "DfsRestoreInputs names the six ordinary unpacked snapshot references/optional value, in the AST-checked exact order; it is NOT a correct snapshot-data certificate. SourceDfsRestoreRun sequences child field/restore, parent field/restore, root field/slice, optional level, interval restore and reverse restore on SAME produced heaps. sourceDfsRestore_projection derives all joint storage clauses for both depth choices; attributeFrame derives unchanged entire Tree attribute object/order/pointers/flags/absence; dictionaryType derives every pre-existing dictionary stays a dictionary. Mutable restored contents may change.",
+  "constructor_restore_outer_bridge": "sourceHistoryRestore_projection/attributes/read/dictionaryTypes compose actual constructor+supported history then THAT full restore, not a chosen correct restore output. sourceHistoryRestore_defaultOuterMemory DERIVES complete SourceOuterMemory before the NEXT backend call from ordinary current child/parent/clock/environment reads and Jungle properties. No current source interface/owner/live/root/pointer/type or desired old snapshot/after configuration is an input. Current reads refer to the state before that NEXT call; equality with pre-probe data is not assumed or claimed.",
+  "whole_D3_review": "DFS_RESTORE_REVIEW.md assesses exact D3 guards, non-adoption, every field/alias, full constructor/restore bridge scope and remaining whole domain. Constructor data and complete literal restore storage provenance are now derived in the documented domain. Whole D3 remains partial pending the remaining actual initializer/maintained history domain acceptance; all statuses may advance when ENTIRE scopes pass.",
+  "residual_scope": "NEXT ONLY exact whole-D3 acceptance and its necessary remaining initializer/reachable history clauses: init_dfs nonempty clock RHS (not the empty do_dfs seed), any required optional initializer/source node/key deletions and graph payload/domain updates, actual backend-history annotation embedding, enabled level NoNil through actual integer/restore data. Current joint history keeps graph payload readonly; full maintained histories are not asserted. Ordinary valid BEFORE Jungle/payload conditions are not full D1 correctness. Full snapshot content/copy correspondence, alias/identity/restored equality on EVERY rejection, graph changes/new-node rollback and caller correctness remain snapshot_binding next; no probe/apply idempotence premise. No physical CPython allocator/ABI/GC/GIL/compiler expansion, checker/resource change, removed proof/counterexample/correction/retraction or softened cost/exception/termination scope. Both papers incomplete; Goal active, reducible first."
+}

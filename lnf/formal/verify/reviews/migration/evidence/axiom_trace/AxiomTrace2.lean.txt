@@ -1,0 +1,20 @@
+import Lean
+import LNF
+
+/-! Diagnostic: the direct constants of two affected proofs and of the unfolded definition, per build. -/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  for r in [`LNF.Irreducible.step_ent_self, `LNF.Irreducible.Havlak.step_typ_h] do
+    let some ci := env.find? r | IO.println s!"{r} missing"
+    let some v := ci.value? (allowOpaque := true) | IO.println s!"{r} no value"
+    let ds := (v.getUsedConstants.map toString).qsort (· < ·)
+    IO.println s!"{r} direct: {ds.toList}"
+  for n in [`LNF.Irreducible.step] do
+    let some ci := env.find? n | IO.println s!"{n} missing"
+    IO.println s!"{n} module: {(env.getModuleIdxFor? n).map (env.header.moduleNames[·]!)}"
+    if let some v := ci.value? (allowOpaque := true) then
+      let ds := (v.getUsedConstants.map toString).qsort (· < ·)
+      IO.println s!"{n} body: {ds.toList}"

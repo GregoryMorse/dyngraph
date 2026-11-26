@@ -1,0 +1,22 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfDryRejectPrefix",
+    "LNF.Reducible.SourceUfDryRejectRows",
+    "LNF.Reducible.SourceUfDryRejectChildEntry"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-dry-reject-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 343
+    },
+    {
+      "log": "lnf-uf-dry-reject-child-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 345
+    }
+  ],
+  "notes": "Three changed modules passed in two focused target checks with exact cache reuse. Seven theorem roots; actual cleanup/prefix/child/interleave protection and derived interval normalization; whole helper/rejection remains partial. No guard/limit changes.",
+  "whole_scopes_closed": false
+}

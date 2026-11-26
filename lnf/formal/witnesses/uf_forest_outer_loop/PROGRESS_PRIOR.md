@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-09
+
+Goal active: both papers, reducible first; both completion flags false. snapshot_binding and whole D3 partial; correction prepared/unapplied.
+
+Closed finite clause: sourceUfInsertionRestore_forestLinks_dfsFrames retains established pred/root/enabled-level contents, ordered reverse dictionary, both original child/interval dictionaries and every original referenced row through literal h.lp assignment, original forest clear/update and arbitrary saved-value parent/rank loop. Current forest/DFS separation derives from ordinary BEFORE forest private72 role plus maintained DFS roles transported through actual capture/UF/prefix/row/interleave/reverse operations. Actual outer unpack and original forest field bind the receiver. Array/container and named pointer frames follow literal writes. No desired AFTER, unchanged receiver/contents or AFTER separation premise. Existing forestLinks supplies complementary forest/order/item-parent-rank and lp rollback. Forest private72 is an ordinary constructor representation premise; full constructor-to-actual-caller binding remains open.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed first: SourceUfForestDfsFrames 1 compiled/249 exact cache hits. Five roots/imports registered; unused simp warnings and raw log retained in witnesses/uf_forest_dfs_frames. UF_FOREST_DFS_FRAMES_SOURCE_BINDING.json preserves predecessor bindings and binds unchanged seventeen-field capture/helper through link loop. Metadata cap unchanged256MiB.
+
+WIP pending controller audit; queue refreshed from matching immutable audited ledger. No whole status promoted. Stop captures sources; controller owns full audits.
+
+Next exact lemma: sourceUfInsertionRestore_forestOuterMemory. Acceptance: saved parent/type/count copies and outer seventeen-tuple remain original captured contents through actual UF/DFS/forest/link. Tactic: reuse sourceUfInsertionCapture_savedValues and derived entry/private frames for DFS tail, then ordinary original forest private72 versus saved private30 roles for dictionary copies; sourceUfForestSuffix_arrayFrame for count copy/tuple. Derive current owners from actual capture/history and scalar/container transitions. No protected saved-input oracle.
+
+Residual: final loop dictionaries/counts/work/last_size/helper17, whole UF item objects; constructor-to-actual-caller, depth-mode/disabled-level, actual caller/registration/DFS/rebuild/graph/fresh keys and exact wholeD3/domain review. D1/D2, accepted repair/caller, totality/native/physical/cost and both completion gates remain open. Reuse audited SourceUfRejectionWitness.

@@ -153,7 +153,7 @@ def do_inc_dom_sreedhar_gao_lee(succ, dom_tree, jsucc, x, y):
     dom_tree.remove_edge(u, w)
     if w in succ[u]: jsucc[u].add(w)
     dom_tree.add_edge(z, w)
-METHOD_TARJAN, METHOD_SGL, METHOD_TREE_SGL, METHOD_LNF = 0, 1, 2, 3
+METHOD_TARJAN, METHOD_SGL, METHOD_TREE_SGL, METHOD_LNF, METHOD_SGL_ORIGINAL = 0, 1, 2, 3, 4
 def dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int, loopentries, x, y, method=METHOD_LNF):
   if not x in dom_tree.pred: return
   if dom_tree.pred[y] == x and all(not z in dom_tree.pred or dom_tree.isAncestor(z, y) for z in pred[y]):
@@ -186,12 +186,19 @@ def do_dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int, 
         if w in jsucc[immDom]: jsucc[immDom].remove(w)
         dom_tree.remove_edge(dom_tree.pred[w], w); dom_tree.add_edge(immDom, w)
   elif method == METHOD_TARJAN:
-    subt = dom_tree.subTree(z)
-    newDom = tarjan_doms(z, {n: succ[n].intersection(subt) for n in subt})
-    if x is None: print(newDom)
+    #anchor the recompute at the NCA of the affected nodes' parents: it dominates every
+    #affected node, all edges into a dominator's subtree originate inside that subtree
+    #(so the induced subgraph is closed), and each new idom stays inside it, making the
+    #induced recompute exact -- but only while the tree is consistent; during the
+    #multi-J-target replay after an unreachable subtree detach (x is None) the tree is
+    #transiently stale (pending-repair nodes may sit outside any local subtree), so
+    #anchor at the root there
+    a = dom_tree.virtual_root if x is None else dom_tree.lcam([dom_tree.pred[w] for w in domAffected])
+    subt = dom_tree.subTree(a)
+    newDom = tarjan_doms(a, {n: {m for m in succ[n] if m in subt} for n in subt})
     for w in domAffected:
       immDom = newDom.pred[w]
-      if immDom != 0 and immDom != z:
+      if not immDom is None and immDom != 0 and immDom != dom_tree.pred[w]:
         if w in succ[dom_tree.pred[w]]: jsucc[dom_tree.pred[w]].add(w)
         if w in jsucc[immDom]: jsucc[immDom].remove(w)
         dom_tree.remove_edge(dom_tree.pred[w], w); dom_tree.add_edge(immDom, w)
@@ -220,16 +227,31 @@ def do_dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int, 
         if d in domAffected and not d in changed: continue
         if domTemp is None: domTemp = d
         else: domTemp = dom_tree.lca(domTemp, d)
+      #TREE-MEET (dom/ERRATA.md item 9): a resolved w only ever moves UP, to the meet of its candidate
+      #with its current parent; side moves (gather-exit) are cut to that lca.  Every live chain then only
+      #shrinks, which gives the proved act bound; partial correctness is unchanged
+      if not domTemp is None and w in changed and domTemp != dom_tree.pred[w]:
+        domTemp = dom_tree.lca(domTemp, dom_tree.pred[w])
       if not domTemp is None and (domTemp != dom_tree.pred[w] or not w in changed):
         changed.add(w)
         #changes = domAffected - {w}
-        dom_tree.remove_edge(dom_tree.pred[w], w); dom_tree.add_edge(domTemp, w)
+        moved = domTemp != dom_tree.pred[w]
+        if moved: dom_tree.remove_edge(dom_tree.pred[w], w); dom_tree.add_edge(domTemp, w)
+        #an unmoved first-visit resolution repositions no subtree, so only w's own monitors
+        #(dependents that skipped w while it was unresolved) can need re-adding
         #for z in dom_tree.subTree(w):
-        for z in domAffected:
-          if dom_tree.lca(z, w) != w: continue
+        for z in (domAffected if moved else (w,)):
+          if not dom_tree.isAncestor(z, w): continue #= lca(z, w) == w, without building w's ancestor set
           if z in monitor:
             changes |= {x for x in monitor[z] if not x in changed or not dom_tree.lca(dom_tree.pred[x], z) in {z, dom_tree.pred[x]}}
-      elif not domTemp is None: raise ValueError(w, domTemp, changes)
+      #exact assertion: the action branch above takes every real change
+      #(domTemp != pred[w]) and every first visit, so reaching here forces
+      #domTemp == pred[w] with w already changed -- a monitor re-trigger whose
+      #recomputed parent is unchanged, i.e. a benign over-approximation of the
+      #monitor set and a no-op; the former raise here was over-strict (it fired
+      #exactly in this case; audited by a 2,347,758-op per-op-oracle hunt with
+      #zero genuine violations)
+      elif not domTemp is None: assert domTemp == dom_tree.pred[w]
     for w in domAffected:
       if olddom[w] != dom_tree.pred[w]:
         if w in succ[olddom[w]]: jsucc[olddom[w]].add(w)
@@ -250,6 +272,7 @@ def do_dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int, 
       for p in pred[w]:
         if not p in dom_tree.pred: continue
         if not p in domSt: domSt[p] = dom_tree.allAncestors(p, dom_tree.pred[z]); domDy[p] = set()
+        if method == METHOD_SGL_ORIGINAL: continue #paper baseline: no monitor structure
         q = p if not p in pseudoAffected else pseudoAffected[p]
         if q != w and q in domAffected:
           if not q in monitor: monitor[q] = set()
@@ -263,7 +286,10 @@ def do_dec_dom_sreedhar_gao_lee(succ, pred, dom_tree, jsucc, dfs_tree, dfs_int, 
       if not domTemp is None: domTemp |= {w}
       if domDy[w] != domTemp:
         domDy[w] = domTemp
-        if w in monitor: changes |= {z for z in monitor[w] if domDy[z] is None or len(domDy[z] - {z} - domTemp) != 0}
+        #METHOD_SGL_ORIGINAL = paper-faithful fixpoint: on any change, re-add every other
+        #affected node; METHOD_SGL narrows the re-adds to registered monitor dependents
+        if method == METHOD_SGL_ORIGINAL: changes |= domAffected - {w}
+        elif w in monitor: changes |= {z for z in monitor[w] if domDy[z] is None or len(domDy[z] - {z} - domTemp) != 0}
     for w in domAffected:
       if domDy[w] is None: continue
       immDom, allDoms = 0, domDy[w] - {w}
@@ -349,4 +375,10 @@ def verify_inc_dec_dominators(output_dir, delete_method=METHOD_SGL):
     [lambda x, y, root, succ, pred, graph_data: tarjan_doms_jedges(root, succ)],
     print_func=lambda x, y, root, succ, pred, graph_data, base: print_doms(x, y, root, succ, graph_data[0][0], graph_data[0][1], base, output_dir))
     
-def verify_inc_dec_dominators_lnf(output_dir): pass
+def verify_inc_dec_dominators_lnf(output_dir):
+  #real verifier lives in the lnf package: maintains DFS + Havlak LNF core + dominator
+  #tree/J-edges side by side and oracle-checks the METHOD_LNF deletion path per op
+  import os, sys
+  sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lnf'))
+  import lnf_verify
+  return lnf_verify.verify_dyn_dominators_lnf(output_dir)

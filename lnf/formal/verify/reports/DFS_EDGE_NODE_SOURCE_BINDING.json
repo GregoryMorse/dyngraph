@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_previous_node_binding_sha256": "aabf115c174c4a365a1af8648d15e6a98800a820ece83c7a17a6f3f58039ace4",
+  "literal_templates": {
+    "Tree.add_edge": "def add_edge(self, x, y, delay_redepth=False):\n  if self.pred[y] != self.virtual_root: raise ValueError\n  if x == self.virtual_root:\n    self.root_succ.append(y)\n    return\n  self.succ[self.virtual_root].remove(y)\n  self.succ[x].append(y); self.pred[y] = x\n  if self.use_depth and not delay_redepth: self.level[y] = self.level[x] + 1; self.redepthSubTree(y)\n  if self.check_validity: self.checkTreeValid()\n",
+    "Tree.remove_edge": "def remove_edge(self, x, y, delay_redepth=False):\n  if not y in self.succ[x]: raise ValueError\n  if x == self.virtual_root:\n    if y in self.root_succ: self.root_succ.remove(y)\n  else: self.succ[self.virtual_root].append(y); self.succ[x].remove(y); self.pred[y] = self.virtual_root\n  if self.use_depth and not delay_redepth: self.level[y] = self.level[self.virtual_root] + 1; self.redepthSubTree(y)\n  if self.check_validity: self.checkTreeValid()\n",
+    "dfs.add_node_dfs": "def add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n  dfs_tree.add_node(n)\n  dfs_tree.add_edge(dfs_tree.virtual_root, n)\n  l = dfs_int[dfs_tree.virtual_root][1]\n  dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n  dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+    "dfs.remove_node_dfs": "def remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n  dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n  dfs_tree.remove_node(n)\n  for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n    if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n    else: dfs_int[dfs_revint[i]][1] -= 2\n    dfs_revint[i-2] = dfs_revint[i]\n  del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n  del dfs_int[n]\n"
+  },
+  "actual_function_bindings": {
+    "Tree.add_edge": {
+      "lines": [
+        262,
+        270
+      ],
+      "function_ast_sha256": "26a77e358b57ac2b273a2a479fef72eb5bd7b2c2caefe55813c73d6a2b74c154",
+      "body_ast_sha256": "bb720739bf9114922a29dc0ad1cd0b20845a353572b4d49adbb893433ce5275b",
+      "statement_ast_sha256": [
+        "bb64e36315368bbd8c006e63d5fb00a9dcfe98deb67c1c120077ca8272043f1f",
+        "1c6cb2d47dd25620667b678011e096c77724fc670e0a1fcc0958377bfc215d0c",
+        "f1f67a5497cdbeb4ea0d57c24885c538a346cc9cefb0cac5235ab4d90da5a921",
+        "a826ce4916fbff937c9555e82ca718bfcb35b3868b5a2edfae5d95872ebd2adc",
+        "7df2475ae5b3bb367786db19d6a2a8fecc88825eeb1c33a1138687bb962db472",
+        "ea53e009205b76d3a4dbd1a736f8bbae9545b804ad01058cc677ebc2d3818953",
+        "1c08495993bb62f428a17bb924723780d92723ffc82abe54afcdcbf88153fbe3"
+      ]
+    },
+    "Tree.remove_edge": {
+      "lines": [
+        293,
+        300
+      ],
+      "function_ast_sha256": "c90fbd403ba9a30eafbd4a32e9415c8eb6b7bb2d753145079c832bbda43908eb",
+      "body_ast_sha256": "291ec5843b0b27c274dce2777fe8e387f1641106381ed549579af74996c01873",
+      "statement_ast_sha256": [
+        "15957900fcd9c463e9ddf56a0a3ae9b61744f5208ee162c76a2b57f837c3daf9",
+        "c65321df5e4cd0e99f165c1372c9c2e658077478fc5422e52d582ccda2e843cf",
+        "7276386046edb5da96177139b06c8b46244099866c40250ace845eabac51992e",
+        "1c08495993bb62f428a17bb924723780d92723ffc82abe54afcdcbf88153fbe3"
+      ]
+    },
+    "dfs.add_node_dfs": {
+      "lines": [
+        43,
+        48
+      ],
+      "function_ast_sha256": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "body_ast_sha256": "3256606253f30ba9dc8613b024d1b93b7bd2126cb8114d13ab5fea88857bd0e7",
+      "statement_ast_sha256": [
+        "8a21b5f79782e3962c794975d77fbcf5c53896b8c0e9072720e3bc48bb63230a",
+        "66852f07e6ae1df714db5073c4f818f5be393e8d63c528a155841720109e32a9",
+        "c451b125b48882a1c96aa798ac3ba477b308317938866687b78c883110c4bde6",
+        "ea9727ada775a7597a58a7d36d0b19a146b877765b3a181267e57459cb6e9d68",
+        "e59bf0f895d7ce11ec84db2fa9b585324864fee00b42c21409cfb5d705f9b2ce",
+        "6e4566436461602e8d3ca5e2302cac6b7ee921eb86bea357373da410a0468ac3",
+        "2048a75600da58d823be50f83d0abd74307aa3b45f4ef3bfb305d926c38a19d2"
+      ]
+    },
+    "dfs.remove_node_dfs": {
+      "lines": [
+        49,
+        57
+      ],
+      "function_ast_sha256": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0",
+      "body_ast_sha256": "d69bd917e637d64c8ebe8ca2a18edcd67c0ed85594785183fab4a559d1951355",
+      "statement_ast_sha256": [
+        "c5c2837c1eac9d4ba0f4a72b3f7f46e2477939765bc615fb0cb9a50e0b257f55",
+        "17a9e4d279dbf08ec80b0baa32eddcdd55995f07508a037ff1c039a470898041",
+        "55596ee3c9b6b2d4f8fa17bb6efcd70eb92193e87809f0cab68a1d048f024ad7",
+        "6ffd89a5a66d47cc4ef80867c5c27a2179bb49f3a19443a4b6ab5e003cef8ad2",
+        "d8e62ce511c6e1cd55fbb3e92247f87e6e66ebfe8c6c4ee11ba66d54bd9f789f",
+        "f484001841334aa0fbca0260c39d816aed5118032c56952e1c776e0cf4c43f9a"
+      ]
+    }
+  },
+  "add_reverse_chain_ast_sha256": "e59bf0f895d7ce11ec84db2fa9b585324864fee00b42c21409cfb5d705f9b2ce",
+  "remove_range_ast_sha256": "8d82ebdb08d9eec05a7064318eff369b1f86e16cbe8615f7788da516e7b8a480",
+  "remove_range_body_ast_sha256": "55596ee3c9b6b2d4f8fa17bb6efcd70eb92193e87809f0cab68a1d048f024ad7",
+  "lean_module_sha256": {
+    "SourceDfsTreeEdgeHistory": "dd32d11d437485aaec8dbc75ea6515366af9b19e44ebd532e19f10cdc267c9de",
+    "SourceDfsAddNodeRun": "f7cfbd2bc29148cda8ddccb643352f02d605ea321405ec72b31916d594471754",
+    "SourceDfsRemoveNodeLoop": "6173cae8c2875df1a07dd2b53c97d5bb1720caea098c0b41d1be139ba88b3c93",
+    "SourceDfsRemoveNodeRun": "861dcb740757d6449074a79827624e5b083831d03e70f757f33a4b7c9f3f35b5",
+    "SourceDfsBackendMethodHistory": "e6a465522ae78fa04eaf376dcbe0d200ea7ba435919d9fda32e19490bdc2f049",
+    "SourceDfsBackendMethodOuter": "fbf98384b57d472283db5811918aeb4a35b5c36eff0497840e216c4dae8819e8"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.treeAddCore_maintainedHistory",
+    "LNF.Reducible.DfsD3.treeRemoveCore_maintainedHistory",
+    "LNF.Reducible.DfsD3.SourceDefaultTreeAddEdgeRun",
+    "LNF.Reducible.DfsD3.SourceDefaultTreeRemoveEdgeRun",
+    "LNF.Reducible.DfsD3.sourceTreeAddEdge_history",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveEdge_history",
+    "LNF.Reducible.DfsD3.sourceTreeAddEdge_maintained",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveEdge_maintained",
+    "LNF.Reducible.DfsD3.maintainedBackendHistory_trans",
+    "LNF.Reducible.DfsD3.sourceReverseWrite_history",
+    "LNF.Reducible.DfsD3.SourceAddNodeDfsRun",
+    "LNF.Reducible.DfsD3.sourceAddNodeDfs_history",
+    "LNF.Reducible.DfsD3.sourceAddNodeDfs_maintained",
+    "LNF.Reducible.DfsD3.sourceAddNodeDfs_attributeFrame",
+    "LNF.Reducible.DfsD3.SourceRemoveNodeClockStep",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeClockStep_history",
+    "LNF.Reducible.DfsD3.SourceRemoveNodeRangeLoop",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeRangeLoop_history",
+    "LNF.Reducible.DfsD3.sourceReverseDelete_history",
+    "LNF.Reducible.DfsD3.SourceRemoveNodeDfsRun",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_history",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_maintained",
+    "LNF.Reducible.DfsD3.sourceBackendTransactions_trans",
+    "LNF.Reducible.DfsD3.SourceBackendMethodHistory",
+    "LNF.Reducible.DfsD3.sourceBackendMethodHistory_transactions",
+    "LNF.Reducible.DfsD3.sourceBackendMethodHistory_projection",
+    "LNF.Reducible.DfsD3.sourceInitBackendMethods_outerMemory",
+    "LNF.Reducible.DfsD3.sourceEmptySeedBackendMethods_outerMemory"
+  ],
+  "Tree_edges": "treeAddCore_maintainedHistory/treeRemoveCore_maintainedHistory derive every guarded core branch: virtual add root_succ append, real root child remove/source child append/parent store; virtual remove membership skip/erase, real root append/source erase/parent store. SourceDefaultTreeAddEdgeRun retains VIRTUAL EARLY RETURN before depth/check suffix; real branch reads actual default false guards. SourceDefaultTreeRemoveEdgeRun retains default guards after BOTH virtual/real core paths. delay_redepth is not read when actual use_depth=False short-circuits. Parent receiver owner follows from actual current field registry, type from successful actual write. No precompiled history/owner/type/after certificate.",
+  "add_node_dfs": "SourceAddNodeDfsRun has actual Tree.add_node and virtual Tree.add_edge calls, then current root interval slot1 read supplying l. It creates fresh [l,l+1] and stores interval pointer, then chains reverse[l]=n followed by reverse[l+1]=n. +=2 re-reads actual current root interval and slot before storing oldEnd+2. Final reverse assignment evaluates actual root RHS before LHS current root lookup/slot read and writes at THAT produced final stamp. No fabricated expected clock or correct-after slot/payload is an input. sourceAddNodeDfs_history derives the whole chronological primitive history and receiver/clock roles from source operations.",
+  "remove_range": "SourceRemoveNodeClockStep retains actual reverse[i]/interval/preorder read and equality guard. Both +=/\u2212= style augmented LHS re-read current reverse/interval/slot; selected slot stores actual old stamp\u22122. Reverse[i\u22122] gets the actual RHS value read AFTER slot mutation. SourceRemoveNodeRangeLoop captures actual range stop, increments i by1 and exits only at i>=limit, including initially empty ranges. Every finite normal loop derives SAME-heap provenance; no desired shifted-clock/output certificate.",
+  "remove_node_dfs": "SourceRemoveNodeDfsRun sequences actual virtual Tree.remove_edge, default Tree.remove_node, then captures start from actual removed-node interval post+1 and stop from actual root post+1. It executes the WHOLE captured range loop. BOTH final reverse deletes re-read current root/interval/post separately and remove current post+1 and post+2 respectively, then deletes the interval node key. Actual dictionary presence/types follow successful operations; owner roles derive from preceding core. Normal slot/key failures and total exception semantics are not silently called successful runs.",
+  "current_interfaces": "SourceBackendMethodHistory alternates actual Tree node/edge and DFS add/remove-node traces, whole restores and remaining primitive chunks. sourceBackendMethodHistory_transactions derives chronological transaction/provenance. Both actual source seeds construct COMPLETE next-call SourceOuterMemory from this method history and ordinary CURRENT BEFORE-call graph/payload/Jungle/env reads; no compiled method history/current metadata/interface/owner/live/type or desirable AFTER configuration is supplied. Current graph N/payload is chosen at next call, not fixed initially.",
+  "ordinary_domain": "Normal plain native integer-labelled nodes/keys, integer child/root lists and clock scalars, integer/None parents and actual Boolean default flags. Structural equality/membership matches this domain; mixed Bool/int data, custom callbacks/foreign classes and broader enabled/check/optional constructor scopes remain review residuals, not discarded. Whole logical native source semantics are distinct from physical CPython/ABI/GC/GIL/compiler/cost claims. No new physical layer.",
+  "whole_D3_review": "DFS_EDGE_NODE_REVIEW.md reviews ENTIRE D3 statement/domain before more layers. Named default Tree edge and complete DFS add/remove-node source clock/range-to-provenance gaps are closed. D3 remains PARTIAL pending actual do_dfs rebuild, graph membership and remaining backend/caller source trace/domain acceptance. Primitive chunks are not exhaustion evidence; ordinary valid BEFORE Jungle/data is not full D1 correctness. Whole reviewed statuses remain eligible to advance.",
+  "residual_scope": "NEXT necessary actual do_dfs rebuild and graph .add/.discard/.remove/node registration source annotation and exact backend/caller chronological domain exhaustion; review required optional/enabled initializer relevance before adding data/NoNil layers. snapshot_binding NEXT after D3 for full content/iteration/identities/aliases/every rejection/graph/new-node rollback, without probe/apply idempotence; then D1/D2 and repair/caller. Preserve all prior proofs/axioms/counterexamples/corrections/retractions/inputs/paper editions/checkers/resources and honest physical/cost/exception/termination scopes. Both papers incomplete; full Goal active, reducible first."
+}

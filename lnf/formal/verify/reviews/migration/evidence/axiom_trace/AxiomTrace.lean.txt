@@ -1,0 +1,62 @@
+import Lean
+import LNF
+
+/-!
+Independent axiom traversal (diagnostic for the module migration).  This legacy driver imports
+the whole library with all module data (a non-`module` importer reads private bodies too) and
+walks every constant reachable from a root through types and values, without the module
+system's precomputed per-module axiom data.  For each root it prints the axioms reached and,
+when `Classical.choice` is reached, one shortest dependency path to it.
+-/
+
+open Lean Meta Elab Command
+
+def roots : List Name := [
+  `LNF.Irreducible.collapse_typ_irreducible_iff_ent, `LNF.Irreducible.entEdge_collapse,
+  `LNF.Irreducible.entEdge_step, `LNF.Irreducible.foldl_typ_ent_iff,
+  `LNF.Irreducible.step_ent_self, `LNF.Irreducible.step_typ_header_iff,
+  `LNF.Irreducible.step_typ_irreducible_iff, `LNF.Irreducible.Havlak.step_ent_eq,
+  `LNF.Irreducible.Havlak.step_typ_h, `LNF.Irreducible.ent_nodup_foldl,
+  -- controls: roots whose legacy and migrated audit lines agree
+  `LNF.Irreducible.anc_cmp, `LNF.DeletionReleaseReview.actualDispatch]
+
+def deps (ci : ConstantInfo) : Array Name :=
+  let vs := match ci with
+    | .defnInfo v => #[v.value] | .thmInfo v => #[v.value] | .opaqueInfo v => #[v.value]
+    | _ => #[]
+  let ctorsRec : Array Name := match ci with
+    | .inductInfo v => (v.ctors.toArray ++ v.all.toArray)
+    | .ctorInfo v => #[v.induct] | .recInfo v => v.all.toArray
+    | _ => #[]
+  (vs.push ci.type).foldl (fun acc e => acc ++ e.getUsedConstants) ctorsRec
+
+run_cmd do
+  let env ← getEnv
+  for r in roots do
+    -- breadth-first search from r with parent pointers
+    let mut parent : Std.HashMap Name Name := {}
+    let mut seen : Std.HashSet Name := {r}
+    let mut queue : Array Name := #[r]
+    let mut i := 0
+    let mut axs : Array Name := #[]
+    while i < queue.size do
+      let n := queue[i]!
+      i := i + 1
+      let some ci := env.find? n | continue
+      if let .axiomInfo _ := ci then axs := axs.push n
+      for d in deps ci do
+        unless seen.contains d do
+          seen := seen.insert d
+          parent := parent.insert d n
+          queue := queue.push d
+    let mut path : List Name := []
+    if seen.contains ``Classical.choice then
+      let mut cur := ``Classical.choice
+      path := [cur]
+      while cur != r do
+        cur := parent[cur]!
+        path := cur :: path
+    let sorted := (axs.map toString).qsort (· < ·)
+    IO.println s!"{r} | reached {seen.size} constants | axioms {sorted.toList}"
+    unless path.isEmpty do
+      IO.println s!"  path: {path}"

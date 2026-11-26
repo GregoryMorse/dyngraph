@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_previous_transaction_binding_sha256": "fc90912769aea7e6fa01e8fba580eed73a07cdad63a6d2ac6a02b39dec9d6f1b",
+  "literal_Tree_node_templates": {
+    "add_node": "def add_node(self, n):\n  self.succ[n], self.pred[n] = [], self.virtual_root\n  if self.use_depth: self.level[n] = self.level[self.virtual_root] + 1\n  self.succ[self.virtual_root].append(n)\n  if self.check_validity: self.checkTreeValid()\n",
+    "remove_node": "def remove_node(self, n):\n  if len(self.succ[n]) == 0 and self.pred[n] == self.virtual_root and not n in self.root_succ:\n    del self.succ[n]; del self.pred[n]; self.succ[self.virtual_root].remove(n)\n    if self.use_depth: del self.level[n]\n  else: raise ValueError\n  if self.check_validity: self.checkTreeValid()\n"
+  },
+  "node_function_ast_sha256": {
+    "add_node": "b4097985b1720268cc390614d23c52cd0fbd9fe4de15c991885931e1e8c03034",
+    "remove_node": "a9d54f66ca05c2f4cc9588c51a7d5524ec3a85cde4d3515297c325fc710c2c1d"
+  },
+  "node_body_ast_sha256": {
+    "add_node": "4be48b2122d576c95a28657433098efb15291337da773789efea52e515e563d9",
+    "remove_node": "4c2c0d8f97bae1781a029de0bcc3ea3f3b2c089b478cbe615220c2f04c155162"
+  },
+  "actual_source_anchors": {
+    "add_node": {
+      "empty_list_then_root_rhs_successor_then_parent_lhs": {
+        "lines": [
+          251,
+          251
+        ],
+        "ast_sha256": "df643d33e9d2b71441ff8e40038055a70a011bbb3403a2e681e32d63c76af580"
+      },
+      "optional_depth_guard": {
+        "lines": [
+          252,
+          252
+        ],
+        "ast_sha256": "125a951f6ea817550946320c96e39313a139a0b38ee79a213e74b07e21e5018c"
+      },
+      "root_successor_append": {
+        "lines": [
+          253,
+          253
+        ],
+        "ast_sha256": "2b7b3982e31ee495721a4ce57e11fce2298a30250383ac2fb5e9a72e0f9fac94"
+      },
+      "optional_validity_guard": {
+        "lines": [
+          254,
+          254
+        ],
+        "ast_sha256": "1c08495993bb62f428a17bb924723780d92723ffc82abe54afcdcbf88153fbe3"
+      }
+    },
+    "remove_node": {
+      "short_circuit_empty_parent_root_not_root_member_guard": {
+        "lines": [
+          257,
+          257
+        ],
+        "ast_sha256": "472bebb5252c8b91fe149e453cc8364226a647f0e3ed1513b366e404db6bf75b"
+      },
+      "successor_delete": {
+        "lines": [
+          258,
+          258
+        ],
+        "ast_sha256": "58c72e7c955f0912d33a88725e49dce1cffec6120175130ae61b63805b0af224"
+      },
+      "parent_delete": {
+        "lines": [
+          258,
+          258
+        ],
+        "ast_sha256": "3a767732dd5e640e8d18c915633738827187b74ef9f8b10d9c84efdf5b073e01"
+      },
+      "root_successor_remove": {
+        "lines": [
+          258,
+          258
+        ],
+        "ast_sha256": "f63d0886e0f46cfabb884ac5d8afff9b4a60ef82b11a83dcda8c1a6e84ecf3f0"
+      },
+      "optional_level_delete_guard": {
+        "lines": [
+          259,
+          259
+        ],
+        "ast_sha256": "867f3d9e20c63c073038b6aee2de6e4c3fa7f7740fdec3be388b9b23a7144692"
+      },
+      "raise_ValueError": {
+        "lines": [
+          260,
+          260
+        ],
+        "ast_sha256": "2a6b452af36ec54370732a7f1a66116d28bb78f5558a1ca2cc8fa9965b11e5e9"
+      },
+      "optional_validity_guard": {
+        "lines": [
+          261,
+          261
+        ],
+        "ast_sha256": "1c08495993bb62f428a17bb924723780d92723ffc82abe54afcdcbf88153fbe3"
+      }
+    }
+  },
+  "lean_module_sha256": {
+    "SourceDfsTreeNodeRuns": "bc3b32d992b1cbd59b8e775a4098bb2ffb6c556ec7447f65927f4e87cf4002da",
+    "SourceDfsTreeNodeHistory": "3f4f0b71d7b5f76e317e3257d9ffb25b400bcdc364d8d779584ce47552ec1264",
+    "SourceDfsTreeNodeOuter": "beca16773fddfa10d51d3b79fae03a89354f63920a506b24a146cac533136ef9"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.dictionaryWrite_beforeType",
+    "LNF.Reducible.DfsD3.dictionaryDelete_beforeType",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNodeGuard",
+    "LNF.Reducible.DfsD3.SourceDefaultTreeAddNodeRun",
+    "LNF.Reducible.DfsD3.SourceDefaultTreeRemoveNodeRun",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_guardFalse_noNormalRun",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_guard_shortCircuit",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_guard_nonRootParent",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_guard_rootMember",
+    "LNF.Reducible.DfsD3.sourceTreeAddNode_history",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_history",
+    "LNF.Reducible.DfsD3.sourceTreeAddNode_maintained",
+    "LNF.Reducible.DfsD3.sourceTreeRemoveNode_maintained",
+    "LNF.Reducible.DfsD3.SourceDefaultTreeNodeHistory",
+    "LNF.Reducible.DfsD3.sourceTreeNodeHistory_transactions",
+    "LNF.Reducible.DfsD3.sourceTreeNodeHistory_projection",
+    "LNF.Reducible.DfsD3.sourceInitTreeNodes_outerMemory",
+    "LNF.Reducible.DfsD3.sourceEmptySeedTreeNodes_outerMemory",
+    "LNF.Reducible.DfsD3.sourceInitTreeNodes_defaultFlags",
+    "LNF.Reducible.DfsD3.sourceInitTreeNodes_nonAdopting_allFields",
+    "LNF.Reducible.DfsD3.sourceInitTreeNodes_nonTree_allFields"
+  ],
+  "literal_add": "SourceDefaultTreeAddNodeRun evaluates fresh [] RHS first, then virtual_root on THAT allocated heap, then actual successor field/store and parent field/store of captured root. It reads actual use_depth=False, successor/root/root-list then performs arrayAppend, then actual check_validity=False. Reads are on actual intermediate heaps; root RHS is not fabricated from a desired final parent. The normal default branches match the whole frozen method body and retain both optional guard positions.",
+  "literal_remove": "sourceTreeRemoveNodeGuard reads succ[n], its actual native length and short-circuits before parent if nonempty; then actual pred[n] and virtual_root equality, short-circuit before root_succ if unequal; then actual root_succ membership and negation. Kernel roots prove every branch direction. SourceDefaultTreeRemoveNodeRun requires THIS computed true guard then actual successor key delete, parent field/key delete, current root child lookup and first-equal list removal, use_depth=False and check_validity=False. False guard cannot have this normal run; actual else raises ValueError before body. Total exception allocation/runtime/callback semantics are not newly claimed.",
+  "ordinary_domain": "Normal native integer-key dictionaries and integer-labelled Tree nodes, child/root lists of encoded native integer nodes, integer/None parent data, and native Boolean default flags. Value equality/membership is structural in this logical model and matches this data domain; arbitrary mixed Bool/int parent/list payloads, custom equality/key callbacks and mutable foreign instances are NOT silently claimed. Actual init_dfs/do_dfs constructor sites/defaults and invariant metadata are checked in preceding binding/proved roots. General enabled/check callbacks and optional initializer/caller domain acceptance remain explicit whole-row review gates.",
+  "derived_method_history": "sourceTreeAddNode_history and sourceTreeRemoveNode_history DERIVE the primitive history from literal source statements; the caller does not supply that history. The newly allocated list role is produced by source allocation. Parent ownership derives from the actual current Tree.pred read and preceding constructed core; parent dictionary type derives from SUCCESSFUL actual write/delete, not a current type/after certificate. The same produced heaps feed childStore/childDelete, actual auxiliary parent write/delete and actual array mutation.",
+  "source_node_history": "SourceDefaultTreeNodeHistory alternates actual default add/remove node methods, WHOLE literal restores and the remaining supported primitive chunks. sourceTreeNodeHistory_transactions constructs their transaction trace and maintained storage. Primitive chunks for unembedded methods remain an explicit residual; this relation is not yet proved exhaustive for whole callers/rebuild/DFS node operations.",
+  "current_interface_and_D3": "sourceInitTreeNodes_outerMemory and sourceEmptySeedTreeNodes_outerMemory use literal source seeds and this source node/restore history, derive node primitive histories internally, and construct current SourceOuterMemory from ordinary CURRENT BEFORE-call graph/payload/Jungle/env reads. No node-method history/current owner/live/interface/scalar/pointer/type or desirable AFTER configuration certificate is supplied. defaultFlags derives actual flags/absence through the same history. The actual non-adopting insertion (FINAL pred[y]!=x, never unchanged-after) and non-tree deletion (actual guard excludes arbitrary suffix) wrappers preserve EVERY old object/field/subscript/interval/reverse/key/absence/alias.",
+  "whole_D3_review": "DFS_NODE_REVIEW.md performs exact whole-D3 statement/domain review before further layers. The named default native Tree node-method ordering/guard-to-provenance gap is closed in its explicit source/data domain. Whole D3 stays PARTIAL until ALL required actual source traces and the entire caller/domain scope are proved/reviewed. Complete scopes are eligible to advance; no permanent status freeze.",
+  "residual_scope": "NEXT necessary actual Tree edge methods and DFS add_node_dfs/remove_node_dfs clock/range operations, do_dfs rebuild and graph .add/.discard/.remove membership/source annotation, exact caller construction/domain exhaustion and required enabled/custom initializer relevance/NoNil. Review source relevance before expanding layers. Ordinary BEFORE payload/Jungle conditions are not full D1 correctness. snapshot_binding NEXT after D3 for full content/copy iteration/identities/aliases/every rejecting path/graph-new-node rollback; no probe/apply idempotence assumption, then D1/D2 and repair/caller. Preserve all original sources/editions/checkers/resources/proofs/counterexamples/corrections/retractions and honest physical/cost/exception/termination gaps. No added allocator/ABI/GC/GIL/compiler layer; both papers incomplete, full Goal active, reducible first."
+}

@@ -1,0 +1,35 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfFallbackLoopState",
+    "LNF.Reducible.SourceUfFallbackLoopPointer",
+    "LNF.Reducible.SourceUfFallbackLoopDfs",
+    "LNF.Reducible.SourceUfFallbackLoopForest",
+    "LNF.Reducible.SourceUfFallbackHelperLoopObservations"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-fallback-loop-state-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 584
+    },
+    {
+      "log": "lnf-fallback-loop-dfs-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 585
+    },
+    {
+      "log": "lnf-fallback-helper-loop-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 587
+    },
+    {
+      "log": "lnf-fallback-helper-loop-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 588
+    }
+  ],
+  "notes": "Five modules passed under Lean4.35.0-rc3. Five roots derive actual final loop state, tree pointer preservation, DFS/forest/item observations through loop and combined full-helper FINAL observations. Caller DFS references and reject counter/return remain open. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

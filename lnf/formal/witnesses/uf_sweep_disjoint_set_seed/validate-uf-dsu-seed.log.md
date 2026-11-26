@@ -1,0 +1,1 @@
+PASS: actual DSU constructor receiver/forest and retained prior rows; two roots registered; finite source scope and evidence hashes checked. Per-key DSU rows, chronological composition, recursive binding and whole D3 remain open. Goal active.

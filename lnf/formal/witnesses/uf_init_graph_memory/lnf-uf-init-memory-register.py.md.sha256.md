@@ -1,0 +1,1 @@
+2139122591c32f9fc1707366772b9410dd5fae3fd5bf2cd85eb1dae3e4a6072b  lnf-uf-init-memory-register.py.md

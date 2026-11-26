@@ -1,0 +1,46 @@
+{
+  "repairs": [
+    {
+      "path": "lnf/formal/LNF/JungleWhitePath.lean",
+      "before_sha256": "e28f283bb598d75f553b387a963374d924eb7215e53317bca23cdbf3646d9014",
+      "after_sha256": "03ee9eaa12e58f73106c5b8518e9c95a6cd4e7a8093e9755fcb609aefd1c4910",
+      "only_identifier_substitutions": true,
+      "original_archived": "lnf/formal/witnesses/merge_20261022/local_before_name_repairs/JungleWhitePath.lean.md"
+    },
+    {
+      "path": "lnf/formal/LNF/Reducible/SourceUfRejectHelperGraphFrame.lean",
+      "before_sha256": "431c28acc6e5958a7e0af40f459febd06afd0e15d89cdd4a666802bbd654b7c5",
+      "after_sha256": "064a54574dfeb7ce400d520cb0ad6bbd6ab750d91df4530551055751734ef3ef",
+      "only_identifier_substitutions": true,
+      "original_archived": "lnf/formal/witnesses/merge_20261022/local_before_name_repairs/SourceUfRejectHelperGraphFrame.lean.md"
+    },
+    {
+      "path": "lnf/formal/LNF/Reducible/SourceUfRejectPreambleGraphFrame.lean",
+      "before_sha256": "08798351344e3c5beca461ec3cb52549c9e59a254d0f1b360b7ca317194e6848",
+      "after_sha256": "8290ec2ba8700016c6afb131be80925d0e0fc3024a401b455052d0bb518151fb",
+      "only_identifier_substitutions": true,
+      "original_archived": "lnf/formal/witnesses/merge_20261022/local_before_name_repairs/SourceUfRejectPreambleGraphFrame.lean.md"
+    }
+  ],
+  "root_additions": [
+    {
+      "claim_id": "red:inline:snapshot_binding",
+      "old_root_retained": "LNF.Reducible.DfsD3.sourceUfReject_restoreHelper_graphFrame",
+      "distinct_local_root_added": "LNF.Reducible.DfsD3.sourceUfReject_restoreHelper_graphFrame_registered"
+    },
+    {
+      "claim_id": "irred:lem:whitepath",
+      "old_root_retained": "LNF.jungle_white_path",
+      "distinct_local_root_added": "LNF.jungle_white_path_reach"
+    },
+    {
+      "claim_id": "irred:inline:whitepath_scc",
+      "old_root_retained": "LNF.jungle_white_path",
+      "distinct_local_root_added": "LNF.jungle_white_path_reach"
+    }
+  ],
+  "both_proofs_preserved": true,
+  "explanation": "Resolve cross-branch public declaration collisions solely by identifier substitution in local additions and their local callers. The previously audited names retain their original meanings; both local results receive distinct audited roots.",
+  "theorem_types_changed": false,
+  "proof_steps_changed_except_identifier_references": false
+}

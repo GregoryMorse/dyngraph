@@ -1,0 +1,8 @@
+    if ACT[0]:
+      top = ACT[0][-1]
+      geo('reloc2_total')
+      if top['u'] == p: geo('reloc2_p_is_top')
+      elif any(fr['u'] == p for fr in ACT[0]): geo('reloc2_p_deeper_in_stack')
+      else: geo('reloc2_p_not_active')
+      if v == top['u']: geo('reloc2_v_is_top')
+      if v == trigger: geo('reloc2_v_is_old_trigger')

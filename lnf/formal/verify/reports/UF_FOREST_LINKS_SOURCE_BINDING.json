@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "preceding_binding_sha256": "037aef0baa6d78ea6b0eb3a57c0430887aa81ace121ffdb2d22d5730f5d72456",
+  "prepared_source_sha256": "9e7ce5cc5b0416ab1eb4c99b8be6f0a9db503a8daad0e7fd49e17927f9583a96",
+  "lean_modules": [
+    {
+      "lean_module": "SourceUfNamedFields",
+      "lean_module_sha256": "1a5f6e38d18205ba76ebc3886dd3d50b78eff59ee0dc4859fc5a9f8b57289db8",
+      "proof_roots": [
+        "LNF.Reducible.DfsD3.ufAttributeAssign_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfCompression_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfFindInternal_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfFind_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfOrderedLink_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfOrderedUnion_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfOperations_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfPrefix_namedFieldFrame"
+      ]
+    },
+    {
+      "lean_module": "SourceUfForestReceiver",
+      "lean_module_sha256": "457142219f0df0c46f9d97f7239e3c528c2dc3cc42e31b0f7dbf5943cd07595b",
+      "proof_roots": [
+        "LNF.Reducible.DfsD3.sourceUfForest_readField",
+        "LNF.Reducible.DfsD3.ufReadAttribute_beforeType",
+        "LNF.Reducible.DfsD3.sourceUfInsertionCapture_forestField",
+        "LNF.Reducible.DfsD3.sourceUfSavedRowsRestoreLoop_attributeFrame",
+        "LNF.Reducible.DfsD3.sourceUfOldRowsRestore_attributeFrame",
+        "LNF.Reducible.DfsD3.sourceUfOptionalLevel_attributeFrame",
+        "LNF.Reducible.DfsD3.sourceUfInterleave_attributeFrame",
+        "LNF.Reducible.DfsD3.sourceUfInsertionRestore_forestReceiver"
+      ]
+    },
+    {
+      "lean_module": "SourceUfForestLinks",
+      "lean_module_sha256": "014038c3e544fb11dae9dec0edd49784200ccd2279b449b92526920fda7d1d7a",
+      "proof_roots": [
+        "LNF.Reducible.DfsD3.SourceUfForestRestoreRun",
+        "LNF.Reducible.DfsD3.sourceUfInsertionCapture_forestSeparate",
+        "LNF.Reducible.DfsD3.sourceUfRestoreValuesLoop_dictionaryFrame",
+        "LNF.Reducible.DfsD3.sourceUfRestoreValuesLoop_namedFieldFrame",
+        "LNF.Reducible.DfsD3.sourceUfInsertionRestore_forestLinks"
+      ]
+    }
+  ],
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.ufAttributeAssign_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfCompression_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfFindInternal_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfFind_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfOrderedLink_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfOrderedUnion_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfOperations_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfPrefix_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfForest_readField",
+    "LNF.Reducible.DfsD3.ufReadAttribute_beforeType",
+    "LNF.Reducible.DfsD3.sourceUfInsertionCapture_forestField",
+    "LNF.Reducible.DfsD3.sourceUfSavedRowsRestoreLoop_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceUfOldRowsRestore_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceUfOptionalLevel_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceUfInterleave_attributeFrame",
+    "LNF.Reducible.DfsD3.sourceUfInsertionRestore_forestReceiver",
+    "LNF.Reducible.DfsD3.SourceUfForestRestoreRun",
+    "LNF.Reducible.DfsD3.sourceUfInsertionCapture_forestSeparate",
+    "LNF.Reducible.DfsD3.sourceUfRestoreValuesLoop_dictionaryFrame",
+    "LNF.Reducible.DfsD3.sourceUfRestoreValuesLoop_namedFieldFrame",
+    "LNF.Reducible.DfsD3.sourceUfInsertionRestore_forestLinks"
+  ],
+  "forest_links_sequence_ast_sha256": "f07ef9a4d1f6e5273515cddf5d1accb267eb519ccb9738b7c81e2ee9dd39e77b",
+  "outer_capture_ast_sha256": "86912b8dc13116de3a89a5e3b97df255c3759860ce70ed4e1ae02dd68c213f1f",
+  "closed_clause": "sourceUfOperations_namedFieldFrame derives preservation of fields distinct from parent/rank even under receiver aliasing. sourceUfInsertionRestore_forestReceiver derives original lp.djs_forest and actual outer locals6/7/8 through capture, UF/prefix and complete DFS restore. sourceUfInsertionRestore_forestLinks composes literal h.lp assignment, original forest clear/update and actual saved-value restore loop: final forest dictionary equals BEFORE exactly including native order/item references, h.lp equals old lp reference, and every original forest item parent/rank equals BEFORE. Actual loop reads bind arbitrary restore values to captured tuples. No unchanged AFTER, protected receiver, desired outcome or prelabelled original-values restore premise.",
+  "domain": "Finite normal capture and exact source runs; ordinary BEFORE maintained DFS storage/payload and old lp attribute typing; every original forest item exists; native forest key completeness, row selections and child/interval key completeness. Original forest-copy nonalias follows actual fresh allocation. No execution existence/termination theorem; whole UF item object equality and DFS retention through forest suffix are not certified.",
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "physical_native_refinement_complete": false,
+  "residual": "Next prove sourceUfInsertionRestore_forestLinks_dfsFrames: retain established DFS observations/old dictionaries/all rows through forest and link suffix using ordinary original forest receiver role, actual owner transport, container and named-field frames. Then loop dictionaries/counts/work/last_size, remaining full17 helper/caller/depth-mode/disabled-level/wholeD3/domain/registration/DFS/rebuild/graph/fresh keys/D1/D2/repair/totality/native/physical/cost."
+}

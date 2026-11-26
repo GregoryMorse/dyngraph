@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "caller_source_sha256": {
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094",
+    "lnf/lnf_dom.py": "e9c73da2447fc71633b12286797c235797fbb185b4e017557557e94ef21c48e9",
+    "lnf/lnf_inc_unionfind.py": "6ecfa080b262dcc29ca050844768f8354a5ffd6f7a69c9b959bcda59a5689d50"
+  },
+  "checked_previous_deletion_loop_binding_sha256": "3782176ac905d5ea5af355acb4d3c3706562ffb4cc29e1023e505a02173f21e0",
+  "literal_snapshot_template": "\ndef snapshot_dfs(dfs_tree, dfs_int, dfs_revint):\n    return ({x: list(y) for x, y in dfs_tree.succ.items()}, dict(dfs_tree.pred),\n            list(dfs_tree.root_succ), dict(dfs_tree.level) if dfs_tree.use_depth else None,\n            {x: list(y) for x, y in dfs_int.items()}, dict(dfs_revint))\n",
+  "literal_snapshot_body_ast_sha256": "f7a71d0f5c3042761e9a2b1d60a1e397a0a73b4338b6d6128826ada03f086456",
+  "retained_literal_restore_body_ast_sha256": "7d2cba9e59cb847cdbf3524b3b3059dedc5d1630437d79d42d2d717ef311b09d",
+  "actual_all_three_helper_bindings": {
+    "lnf/lnf_verify.py": {
+      "snapshot_lines": [
+        201,
+        205
+      ],
+      "snapshot_ast_sha256": "119e263b0ef19e62782f738c0eaa0fbe89b562e10d43147555e33f3544f90181",
+      "restore_lines": [
+        206,
+        214
+      ],
+      "restore_ast_sha256": "bc226c7321b05ab17e7a7d49d6f983e307cf77670f29cae35f5701bd46109983",
+      "field_ast_sha256": {
+        "children_list_comprehension": "4ece852d7e677b41dc60511a9f943572fc84715edc53d4371b6ba6602041464c",
+        "parent_shallow_dict": "e10be2a6a42dfdcd3a98b88701389dba96ef5b8f658b379661dd4b2f76c9eb03",
+        "root_list_copy": "1be135d41eff97b60bbd212cbf52d4517836e61efb53a790192d15b6e4c4e273",
+        "depth_boolean_conditional_shallow_level": "f9fdd6807f277141a6ba8e97e1f76574958ae9376f5c35401d8f8a19fd1a4a04",
+        "interval_list_comprehension": "d9cf42ce4b00ffda42eb5da3508aebc650e20e132bca622faae32a83142532c9",
+        "reverse_shallow_dict": "72df825ac2bead5d8b1045a2c1d9285b82b6f6fdde0e35ae0a17ce4abb81cfca"
+      }
+    },
+    "lnf/lnf_dom.py": {
+      "snapshot_lines": [
+        160,
+        163
+      ],
+      "snapshot_ast_sha256": "6a0a3241cdc2f034d7942ea2b0644ad86af6d81ea2794f5789ef4f6c71df1622",
+      "restore_lines": [
+        164,
+        171
+      ],
+      "restore_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654",
+      "field_ast_sha256": {
+        "children_list_comprehension": "4ece852d7e677b41dc60511a9f943572fc84715edc53d4371b6ba6602041464c",
+        "parent_shallow_dict": "e10be2a6a42dfdcd3a98b88701389dba96ef5b8f658b379661dd4b2f76c9eb03",
+        "root_list_copy": "1be135d41eff97b60bbd212cbf52d4517836e61efb53a790192d15b6e4c4e273",
+        "depth_boolean_conditional_shallow_level": "f9fdd6807f277141a6ba8e97e1f76574958ae9376f5c35401d8f8a19fd1a4a04",
+        "interval_list_comprehension": "d9cf42ce4b00ffda42eb5da3508aebc650e20e132bca622faae32a83142532c9",
+        "reverse_shallow_dict": "72df825ac2bead5d8b1045a2c1d9285b82b6f6fdde0e35ae0a17ce4abb81cfca"
+      }
+    },
+    "lnf/lnf_inc_unionfind.py": {
+      "snapshot_lines": [
+        150,
+        153
+      ],
+      "snapshot_ast_sha256": "6a0a3241cdc2f034d7942ea2b0644ad86af6d81ea2794f5789ef4f6c71df1622",
+      "restore_lines": [
+        154,
+        161
+      ],
+      "restore_ast_sha256": "0488997cbbf640a68b5e7e5b3793017a137437e3e6088ed3ed9301cb698c6654",
+      "field_ast_sha256": {
+        "children_list_comprehension": "4ece852d7e677b41dc60511a9f943572fc84715edc53d4371b6ba6602041464c",
+        "parent_shallow_dict": "e10be2a6a42dfdcd3a98b88701389dba96ef5b8f658b379661dd4b2f76c9eb03",
+        "root_list_copy": "1be135d41eff97b60bbd212cbf52d4517836e61efb53a790192d15b6e4c4e273",
+        "depth_boolean_conditional_shallow_level": "f9fdd6807f277141a6ba8e97e1f76574958ae9376f5c35401d8f8a19fd1a4a04",
+        "interval_list_comprehension": "d9cf42ce4b00ffda42eb5da3508aebc650e20e132bca622faae32a83142532c9",
+        "reverse_shallow_dict": "72df825ac2bead5d8b1045a2c1d9285b82b6f6fdde0e35ae0a17ce4abb81cfca"
+      }
+    }
+  },
+  "reviewed_but_unproved_caller_routes": {
+    "lnf/lnf_verify.py": {
+      "inc_is_reducible": {
+        "lines": [
+          242,
+          251
+        ],
+        "ast_sha256": "be97028c9fa2e0f27b3be9d7ba0fec872ec3062133f8cdc33ac01a5faf2b9c56",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "dec_is_reducible": {
+        "lines": [
+          252,
+          255
+        ],
+        "ast_sha256": "8eaaaab36f5b16ed39863fbcf4cc90c339c9ba897b6a41fc64d5b48636c5ba73",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "check_is_reducible": {
+        "lines": [
+          256,
+          269
+        ],
+        "ast_sha256": "d0a0919086c7abc1dfae22f169fad182288e9ef304c89d49b0074970c948ac0a",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "bind_dec_dfs_reducible_lnf": {
+        "lines": [
+          215,
+          227
+        ],
+        "ast_sha256": "0655829a03a330bfa7471cc732d243cafc96a87e71e5a8fd67e21e46ff48940b",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      }
+    },
+    "lnf/lnf_dom.py": {
+      "inc_dom_lnf": {
+        "lines": [
+          281,
+          372
+        ],
+        "ast_sha256": "f9595370e8e5ae5a2652f06f8b5fff88dd89cdec66b941139d38f5c371938ee3",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "dec_dom_lnf": {
+        "lines": [
+          415,
+          486
+        ],
+        "ast_sha256": "ff2b9d8b88dae3b84120063ee5212265b7d56d385f0184b467baca3fe04823b0",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "_snapshot_dom": {
+        "lines": [
+          149,
+          152
+        ],
+        "ast_sha256": "6f29796a10232fff23c62322df82a61ac9d4b2b809cb2916578c65932b3f5c7a",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "_restore_dom": {
+        "lines": [
+          153,
+          159
+        ],
+        "ast_sha256": "dfef6a1e837dc325592b620ed7d660f7f4ef1d56e7bfc7ee93d12a2f047e0266",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      }
+    },
+    "lnf/lnf_inc_unionfind.py": {
+      "insert_edge": {
+        "lines": [
+          255,
+          346
+        ],
+        "ast_sha256": "b3bb0c325f127905cc486f00056d5e396de200cf8bd54964648a69469b3e737b",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "delete_edge": {
+        "lines": [
+          348,
+          359
+        ],
+        "ast_sha256": "e390a41ee5ab492529f0763adfe0ebc24e263dd45fc8b79244e03463c602db96",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "_rebuild": {
+        "lines": [
+          195,
+          203
+        ],
+        "ast_sha256": "76d38fab211b014db7ce22f23f26f98116b9b490b0ffda41b542a7f3c4eea434",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "add_node": {
+        "lines": [
+          208,
+          213
+        ],
+        "ast_sha256": "65d29c710ef53ba22e5ed15b358b21e742ad4cce5ca5539318567e6a827a89a6",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      },
+      "remove_node": {
+        "lines": [
+          215,
+          222
+        ],
+        "ast_sha256": "448751a2e6582b513afc1c1f785dc90c6560fd13eca78fa8d4d021ae05508234",
+        "coverage": "Frozen source reviewed; full caller/probe/rejection theorem NOT claimed by this capture/data batch"
+      }
+    }
+  },
+  "lean_module_sha256": {
+    "SourceDfsSnapshotFrames": "9c6778ab0d4d2926297bdc1dd0e570de22c91b1026d73c74a4f79ad42cc9afcb",
+    "SourceDfsSnapshotListData": "8263a9012b458943df1d32afd9a98a289bbe646070457fc8e29d330111a654fd",
+    "SourceDfsSnapshotRun": "8612512433b73e55910e00e4ad3c0415dae3098236484d652b60c80008638544",
+    "SourceDfsSnapshotRestoreData": "5056677dbcabc4453804615a32f878bb83c21ac160416989989422cbea883b53",
+    "SourceDfsSnapshotHistory": "7956802e5c55e2df1010a7f63c5f642bef19ae2617e7dca07fcde61fe56fa29e"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.existingObjects_trans",
+    "LNF.Reducible.DfsD3.ownedArrayCopyStore_addressFrame",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_addressFrame",
+    "LNF.Reducible.DfsD3.sourceListComprehension_existingFrame",
+    "LNF.Reducible.DfsD3.SourceSnapshotShallowDictionaryRun",
+    "LNF.Reducible.DfsD3.sourceSnapshotShallowDictionary_existingFrame",
+    "LNF.Reducible.DfsD3.sourceSnapshotShallowDictionary_contents",
+    "LNF.Reducible.DfsD3.SourceSnapshotListRun",
+    "LNF.Reducible.DfsD3.sourceSnapshotList_existingFrame",
+    "LNF.Reducible.DfsD3.sourceSnapshotList_contents",
+    "LNF.Reducible.DfsD3.snapshotStoredEntries",
+    "LNF.Reducible.DfsD3.SnapshotDictionaryLists",
+    "LNF.Reducible.DfsD3.SnapshotDictionaryLists.entries",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_ofRaw",
+    "LNF.Reducible.DfsD3.snapshotListDataSet",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_existingFrame",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_store",
+    "LNF.Reducible.DfsD3.snapshotCopyStore_sourceData",
+    "LNF.Reducible.DfsD3.snapshotCopyStore_targetData",
+    "LNF.Reducible.DfsD3.dictionaryListCopyLoop_data",
+    "LNF.Reducible.DfsD3.sourceListComprehension_data",
+    "LNF.Reducible.DfsD3.DfsSnapshotPayload",
+    "LNF.Reducible.DfsD3.SnapshotLevelReads",
+    "LNF.Reducible.DfsD3.SnapshotLevelContents",
+    "LNF.Reducible.DfsD3.SourceSnapshotLevelRun",
+    "LNF.Reducible.DfsD3.sourceSnapshotLevel_existingFrame",
+    "LNF.Reducible.DfsD3.snapshotLevelReads_frame",
+    "LNF.Reducible.DfsD3.snapshotLevelContents_frame",
+    "LNF.Reducible.DfsD3.sourceSnapshotLevel_contents",
+    "LNF.Reducible.DfsD3.DfsSnapshotReads",
+    "LNF.Reducible.DfsD3.DfsSnapshotContents",
+    "LNF.Reducible.DfsD3.snapshotTupleValues",
+    "LNF.Reducible.DfsD3.SourceDfsSnapshotRun",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_existingFrame",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_tupleContents",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_contents",
+    "LNF.Reducible.DfsD3.snapshotDictionaryMutation_arrayFrame",
+    "LNF.Reducible.DfsD3.snapshotDictionaryClear_beforeType",
+    "LNF.Reducible.DfsD3.snapshotDictionaryLists_afterDictionaryReplace",
+    "LNF.Reducible.DfsD3.sourceCopiedRestore_data",
+    "LNF.Reducible.DfsD3.sourceShallowRestore_data",
+    "LNF.Reducible.DfsD3.snapshotRootSlice_data",
+    "LNF.Reducible.DfsD3.sourceCopiedRestore_oldArrayAliases",
+    "LNF.Reducible.DfsD3.sourceCopiedRestore_aliasContents",
+    "LNF.Reducible.DfsD3.ownedArrayCopyStore_freshCell",
+    "LNF.Reducible.DfsD3.snapshotListCopyLoop_history",
+    "LNF.Reducible.DfsD3.snapshotComprehension_history",
+    "LNF.Reducible.DfsD3.snapshotShallow_history",
+    "LNF.Reducible.DfsD3.snapshotList_history",
+    "LNF.Reducible.DfsD3.snapshotLevel_history",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_history",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_sourceHistory",
+    "LNF.Reducible.DfsD3.sourceDfsSnapshot_maintained"
+  ],
+  "capture_frame": "Complete fresh list-copy comprehensions write ONLY their newly allocated temporary dictionary and arrays; EVERY existing before object/alias is framed by actual source allocation/write separation, including prior snapshot fields. Parent/level/reverse shallow dict and root-list copies are fresh actual allocations. No correct snapshot/output owner/type/interface certificate.",
+  "native_list_dictionary_contents": "SnapshotDictionaryLists describes ordinary BEFORE native data. Actual entry/cell/list reads and fresh allocation/store derive ALL payloads/absent keys/order through complete comprehension, with native finite key-order completeness/Nodup as explicit input-domain facts. Final data/order is output; no copied-value/final-map certificate. Stored entries are computed from heap, not extracted data from a Prop witness.",
+  "complete_six_capture": "Actual source order succ comprehension, pred shallow dict, root list, BOOLEAN use_depth conditional level dict-or-None, interval comprehension, reverse shallow dict, immutable tuple erasure. Ordinary BEFORE DfsSnapshotReads supplies input payload/native dictionary domain; sourceDfsSnapshot_contents derives exact all-six captured payload/absence/key-order/None from SAME produced heaps. Tuple slot bindings derive actual returned six-field order; True/False depth branches covered. No before-correct-snapshot premise.",
+  "restore_data": "sourceCopiedRestore_data derives exact target payload/absent keys/order from actual clear, WHOLE source-read/fresh-list comprehension, empty-target bulk update. Source/target distinctness is explicit current input alias-domain condition, still to derive on each actual caller path. sourceShallowRestore_data and snapshotRootSlice_data derive shallow dict/order and in-place root-list values. Snapshot data here is read BEFORE restore; protection from original capture through actual probes is NOT yet assumed proved.",
+  "identity_and_alias": "Outer targets update in place and whole Tree attributes/pointers remain covered by retained literal restore proofs. Fresh copied inner arrays install new references. sourceCopiedRestore_oldArrayAliases proves EVERY array already present BEFORE restore stays as it was, including an external alias to a probe-mutated old child/interval list. sourceCopiedRestore_aliasContents combines exact restored dictionary values with retained old-alias values. This is precise logical identity/alias behavior, not complete bytewise heap restoration. No fresh allocation equality, deep nested-value clone or physical layout claim.",
+  "snapshot_history": "Actual complete snapshot operations derive maintained primitive/source histories and storage as OUTPUT. Current temporary type from successful write; temporary owner from source allocation and preceding live storage/owner transport. Both existing seed families can compose these produced histories; generic supported history is not caller exhaustion.",
+  "complete_literal_six_snapshot_capture_contents_in_native_domain_proved": true,
+  "copied_shallow_root_restore_payload_and_order_in_current_domain_proved": true,
+  "restore_rewinds_external_old_inner_array_aliases": false,
+  "full_snapshot_content_and_rejection_correspondence_complete": false,
+  "actual_full_restore_binding_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "whole_scope_review": "DFS_SNAPSHOT_REVIEW.md reviews the WHOLE claim before further layers. Capture/ordinary restore-data/alias/source-history finite gap closed; snapshot_binding advances open\u2192partial only. Missing actual snapshot protection through every probe, full six-field restored BEFORE correspondence, required identities/aliases/domain acceptance, all harness insertion/deletion/offline-check paths, dom/jsucc/auxiliary/node rollback, UF direct reject/fallback/rebuild/new-node routes, graph withdrawals/reinsertions and LNF precommit preservation. Whole scopes not frozen and not falsely closed from AST hashes.",
+  "next_scope": "Continue actual caller probe protection and all-six restore correspondence, then each rejection direction and graph-new-node rollback. UF fallback uses rebuild after edge withdrawal, not its saved DFS snapshot; exact pre-jungle restoration on this route remains unproved and requires source/kernel review. No probe/apply idempotence premise. Preserve every prior proof/counterexample/correction/retraction/source/edition/checker/cap and physical/interpreter/cost/sort/exception/termination/D1-D2 gap. No new allocator/ABI/GC/GIL/compiler layer; both papers incomplete; Goal active, reducible first."
+}

@@ -1,0 +1,38 @@
+{
+  "resolved": true,
+  "scope": "Proof elaboration error resolved with explicit actual intermediate heap; checker/source/resource caps unchanged",
+  "logs": [
+    {
+      "path": "/tmp/lnf-dfs-transaction-focus-1.log",
+      "sha256": "1620f1421644b3b14966f2e9cff06104762fb53cfff168bc54d1874767549c48",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/tmp/lnf-dfs-transaction-focus-2.log",
+      "sha256": "92f1f086a51b48e3e75543c1476ea04935a7e1ba2e4e1ef4afc8c5dba013837e",
+      "passed": false,
+      "errors": [
+        "LNF/Reducible/SourceDfsTransactionHistory.lean:70:33: error: don't know how to synthesize placeholder for argument `heap`"
+      ]
+    },
+    {
+      "path": "/tmp/lnf-dfs-transaction-focus-3.log",
+      "sha256": "eb32120b10cbad921ef838263382037f6d2ee440c4af85a05edffbb6c343b5b7",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/tmp/lnf-dfs-transaction-focus-4.log",
+      "sha256": "b42e26cd2704b11b3b7b7c8361d0b2b61e25d1017e81a9f43575809b321b4f41",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "read_only_search_pressure": {
+    "exit_code": 134,
+    "operation": "parallel rg file search during active Lean",
+    "observed": "failed to spawn thread: Os { code: 11, kind: WouldBlock, message: Resource temporarily unavailable }",
+    "resolution": "Observed Lean terminal pass, then sequential rg --threads 1 search passed; same cgroup/task/memory caps retained, no daemon/checker change"
+  }
+}

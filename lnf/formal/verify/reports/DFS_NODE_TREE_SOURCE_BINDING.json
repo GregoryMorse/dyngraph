@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 54,
+  "checked_previous_Tree_content_binding_sha256": "46417dfbc313028255199164cb7ffd6b0b1b94c8e5b8602db7c68e22cdcf9ba3",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c"
+  },
+  "whole_DFS_node_templates": {
+    "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+    "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+  },
+  "whole_DFS_node_ast_sha256": {
+    "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+    "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+  },
+  "lean_module_sha256": {
+    "SourceNodeClockTreeFrames": "0b772a0ec9e0c92c105a2ef77da764a41b123d1a26265344a79f63a385a8c582",
+    "SourceDfsNodeTreeData": "be6679f4a2496f2885a89e58c26f0a12214b46d7bec99592e1272b7f0d72c730",
+    "SourceFreshDfsTreeRestoreRecovery": "7ff33b377737b98025bdd72fe57fe62041e64b29ac5dc2d665bdef720085b7ef"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.nodeClock_ownedTreeFrame_trans",
+    "LNF.Reducible.DfsD3.nodeClock_childrenData_frame",
+    "LNF.Reducible.DfsD3.nodeClock_intervalStore_treeFrame",
+    "LNF.Reducible.DfsD3.nodeClock_reverseWrite_treeFrame",
+    "LNF.Reducible.DfsD3.nodeClock_removeStep_treeFrame",
+    "LNF.Reducible.DfsD3.nodeClock_removeRange_treeFrame",
+    "LNF.Reducible.DfsD3.nodeClock_delete_treeFrame",
+    "LNF.Reducible.DfsD3.nodeClock_virtualAdd_nonrootFrame",
+    "LNF.Reducible.DfsD3.nodeClock_virtualRemove_nonrootFrame",
+    "LNF.Reducible.DfsD3.sourceAddNodeDfs_treeData",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_treeData",
+    "LNF.Reducible.DfsD3.nodeTree_dictionaryLists_unique",
+    "LNF.Reducible.DfsD3.sourceFreshDfsReject_treeData",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_freshDfsReject_treeData"
+  ],
+  "finite_necessary_dependency": "Saved DFS data includes fresh registered nodes. Actual complete DFS node Tree effects and source reject/restore/cleanup composition are necessary to recover original pre-DFS-add Tree contents. Existing OwnedTreeFrame and source primitives reused; no runtime layer.",
+  "complete_node_effects": "Actual default node add/virtual edge/interval fresh store/chained reverse writes/root-end +=2/final RHS-before-LHS reverse write derive child and parent data/key order, root_succ appended contents and unchanged Tree attributes. Actual virtual remove/normal node guard/deletes/root-child first-remove/full current range/preorder-postorder branch/reverse current-end deletes/final interval delete derive corresponding Tree payloads. Every clock tail protects ALL old Tree roles/owners; current row addresses and roles derive from SAME operations.",
+  "restore_fragment": "SourceFreshDfsReject_treeData composes actual complete DFS add, paired caller edge insertion, SAME full rejecting probe/restore/enabled mutable offline crosscheck/withdraw, then actual complete DFS remove. Capture-before data is extracted from actual rollback run; same-heap view uniqueness identifies actual added Tree contents; restored CURRENT child row references derive from SAME six-field source reads. Output original logical child contents/key order, parent dictionary object/contents/key order, root_succ array object and all Tree attributes plus current joint metadata. No fixed old child row references, read-only oracle, probe/apply idempotence or supplied middle/after contents/frame/guard/ownership/interface/history/unchanged-state/accepted verdict certificate.",
+  "constructor_history_binding": "Actual joint constructor plus supported whole insertion history derives fragment-entry memory. Ordinary entry field/reference/root/absence/order observations remain inputs; generic shape metadata does not establish every legal reachable Jungle/root1/NoNil/clock domain.",
+  "boundary": "DFS/reject/DFS FRAGMENT begins immediately before DFS node add and ends immediately after DFS node remove. Surrounding graph/LNF registration/cleanup prefixes/tails and current [a,b] fresh/isolation guards, repeated/two-node selection are not included. Actual caller AST/control/snapshot/restore enabled crosscheck binding retained recursively, but this fragment is not full original caller recovery. Interval/reverse CONTENT inverse remains open. Restored child rows can be new allocations; no whole heap/bitwise/detached-alias/native set-enumeration equality.",
+  "domain": "Finite successful normal logical plain integer values/default use_depth/check_validity False. Ordinary BEFORE fresh child/parent entry and order-key absence and node absent in root-child/root_succ lists; actual before source reads and actual successful normal remove guards. Arbitrary malformed/bool-int/custom/unowned aliases/concurrent/implicit failure, enabled depth/callbacks, native interpreter/existence/termination/math verdict correspondence remain. No successful-run existence inferred from metadata alone.",
+  "complete_default_DFS_node_Tree_payload_effects_proved": true,
+  "actual_DFS_reject_restore_DFS_fragment_Tree_content_inverse_proved": true,
+  "constructor_history_derives_fragment_entry_metadata": true,
+  "whole_block_after_guard_or_frame_assumed": false,
+  "whole_original_caller_Tree_clock_recovery_closed": false,
+  "clock_content_inverse_closed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "DFS_NODE_TREE_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial, advance only entire proof/review. Both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Actual surrounding graph/LNF registration/cleanup prefix/tail Tree payload transport and whole single BODY Tree recovery; actual interval/reverse CONTENT inverse. Then outer current [a,b] guards/repeated/two-node composition and original paired graph/LNF/key/order/root1/reachable/NoNil/Jungle/clock domain; accepted deletion dispatcher after repair/commit prefix. All other caller/bitwise/old-alias/native set-order/UF/native/physical/error/existence/termination/math acceptance/D1/D2/configuration/repair/cost/refutation/correction clauses retained."
+}

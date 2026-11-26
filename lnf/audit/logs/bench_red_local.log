@@ -1,0 +1,29 @@
+environment: Windows-11-10.0.26200-SP0 | Python 3.14.5 | Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+n=100, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic      22.6 +-     6.5 us/op | recompute     248.7 +-    10.2 us/op | ratio     11.0x
+  back-middle (body 8)   dynamic      23.5 +-     5.8 us/op | recompute     248.7 +-    10.2 us/op | ratio     10.6x
+  back-end (body 8)      dynamic      29.7 +-    58.6 us/op | recompute     248.7 +-    10.2 us/op | ratio      8.4x
+  back-random (body 8)   dynamic      24.3 +-     9.1 us/op | recompute     248.7 +-    10.2 us/op | ratio     10.2x
+  back-outer (body n)    dynamic      34.8 +-     8.5 us/op | recompute     248.7 +-    10.2 us/op | ratio      7.1x
+  tree-restructure       dynamic     351.8 +-    16.1 us/op | recompute     248.7 +-    10.2 us/op | ratio      0.7x
+n=400, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic      45.0 +-    14.7 us/op | recompute    1058.2 +-   316.3 us/op | ratio     23.5x
+  back-middle (body 8)   dynamic      49.2 +-    11.7 us/op | recompute    1058.2 +-   316.3 us/op | ratio     21.5x
+  back-end (body 8)      dynamic      52.0 +-     8.4 us/op | recompute    1058.2 +-   316.3 us/op | ratio     20.4x
+  back-random (body 8)   dynamic      51.0 +-    10.8 us/op | recompute    1058.2 +-   316.3 us/op | ratio     20.7x
+  back-outer (body n)    dynamic     129.2 +-    70.7 us/op | recompute    1058.2 +-   316.3 us/op | ratio      8.2x
+  tree-restructure       dynamic    1642.3 +-    68.6 us/op | recompute    1058.2 +-   316.3 us/op | ratio      0.6x
+n=1600, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic     168.4 +-    82.6 us/op | recompute    4688.9 +-   584.8 us/op | ratio     27.8x
+  back-middle (body 8)   dynamic     194.7 +-   138.3 us/op | recompute    4688.9 +-   584.8 us/op | ratio     24.1x
+  back-end (body 8)      dynamic     198.6 +-    45.9 us/op | recompute    4688.9 +-   584.8 us/op | ratio     23.6x
+  back-random (body 8)   dynamic     214.3 +-   191.4 us/op | recompute    4688.9 +-   584.8 us/op | ratio     21.9x
+  back-outer (body n)    dynamic     533.4 +-   195.0 us/op | recompute    4688.9 +-   584.8 us/op | ratio      8.8x
+  tree-restructure       dynamic    9784.7 +-   510.2 us/op | recompute    4688.9 +-   584.8 us/op | ratio      0.5x
+n=6400, 100 repetitions per edit (one repetition = delete + re-insert):
+  back-start (body 8)    dynamic     751.3 +-   316.2 us/op | recompute   20213.4 +-  2219.3 us/op | ratio     26.9x
+  back-middle (body 8)   dynamic     838.0 +-   355.4 us/op | recompute   20213.4 +-  2219.3 us/op | ratio     24.1x
+  back-end (body 8)      dynamic     912.1 +-   397.9 us/op | recompute   20213.4 +-  2219.3 us/op | ratio     22.2x
+  back-random (body 8)   dynamic     850.7 +-   404.1 us/op | recompute   20213.4 +-  2219.3 us/op | ratio     23.8x
+  back-outer (body n)    dynamic    2135.3 +-   329.2 us/op | recompute   20213.4 +-  2219.3 us/op | ratio      9.5x
+  tree-restructure       dynamic   86605.1 +-  1897.0 us/op | recompute   20213.4 +-  2219.3 us/op | ratio      0.2x

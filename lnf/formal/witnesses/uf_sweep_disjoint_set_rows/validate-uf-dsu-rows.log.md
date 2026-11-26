@@ -1,0 +1,1 @@
+PASS: general DSU initialization content domain and value/self-parent/rank-zero invariant; root registered; finite binding/evidence hashes checked. Chronological composition, recursive gate and whole D3 remain open. Goal active.

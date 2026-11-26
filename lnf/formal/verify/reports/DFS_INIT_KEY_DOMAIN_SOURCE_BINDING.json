@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_dependency": "red:inline:snapshot_binding",
+  "checked_predecessors_sha256": {
+    "DFS_INIT_SOURCE_BINDING.json": "45e061199a4c314df6734cf96ef5008c0fff3b9492b275497141ada9a2a2bef4",
+    "UF_REGISTRATION_KEY_COVERAGE_SOURCE_BINDING.json": "acf168e32ed751ffa8a250d910b37494d17d99d8694b6eb5ad2347430ce085d6"
+  },
+  "lean_modules_sha256": {
+    "SourceDfsInitRowKeyDomain": "0ec4c3e1a0eaf8ca97023cd75ef310f70b70ce9b3e11ca2649be24d17a6c3a03",
+    "SourceDfsEmptyGraphKeyCoverage": "ab570f5fd10e748bd543b2e340ec79a0b61eff97f70458d1d074fce80541382e"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.sourceInitDfs_rowKeyDomain",
+    "LNF.Reducible.DfsD3.sourceInitDfs_emptyGraphs_keyCoverage"
+  ],
+  "domain": "Actual SourceInitDfsRun in default literal Tree(0) domain; second theorem then allocates two fresh empty graph dictionaries in explicit successor/predecessor order. No BEFORE coverage/live/current row certificate.",
+  "closed_clause": "Initializer child/interval key presence iff key=0; following native empty graph allocations establishes graph successor/predecessor domain equality and DFS domains equal graph domain union virtual0. Constructor and clock payloads plus existing-object allocation frames derive all reads.",
+  "residual": "Exact caller initialization ordering (some callers allocate graph dictionaries before init_dfs), subsequent actual legal-history registration/deletion/restore domains and distinct UF do_dfs constructor/rebuild path; all17 Jungle/clock/root/bindings, enabled APIs and snapshot/D1/D2/repair/totality/physical/cost scopes remain partial. Correction prepared/unapplied.",
+  "whole_D3_closed": false,
+  "whole_snapshot_binding_closed": false,
+  "physical_native_refinement_complete": false
+}

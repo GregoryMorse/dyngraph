@@ -1,0 +1,52 @@
+{
+  "resolved": true,
+  "scope": "Explicit existential list types; removed redundant deprecated simp steps rather than disabling linter; explicit finite history parameters resolved inference. Original checker/resource/axiom/source guards unchanged.",
+  "logs": [
+    {
+      "path": "/tmp/lnf-dfs-graph-method-focus-1.log",
+      "sha256": "9391da0c414e0398f9e2bc3e67f1cd0fd075a7f8509c68edf1fd1fe098a89757",
+      "passed": false,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/tmp/lnf-dfs-graph-method-focus-2.log",
+      "sha256": "56d31e032c8384c87a01c5a5e743411556ed3a352db186dda8be757ae83d714f",
+      "passed": false,
+      "errors": [
+        "LNF/Reducible/SourceDfsNativeGraphSets.lean:88:4: error: `simp` made no progress"
+      ],
+      "warnings": [
+        "LNF/Reducible/SourceDfsNativeGraphSets.lean:73:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead",
+        "LNF/Reducible/SourceDfsNativeGraphSets.lean:88:49: warning: `if_false` has been deprecated: Use `ite_false` instead",
+        "LNF/Reducible/SourceDfsNativeGraphSets.lean:73:15: warning: This simp argument is unused:"
+      ]
+    },
+    {
+      "path": "/tmp/lnf-dfs-graph-method-focus-3.log",
+      "sha256": "045afeb8c8cf3f7961af82acc58b9768a5809e3e0183e7b1104e9e2f0b173a7e",
+      "passed": false,
+      "errors": [
+        "LNF/Reducible/SourceDfsGraphSourceMethods.lean:78:20: error: don't know how to synthesize implicit argument `reverse`",
+        "LNF/Reducible/SourceDfsGraphSourceMethods.lean:78:20: error: don't know how to synthesize implicit argument `intervals`",
+        "LNF/Reducible/SourceDfsGraphSourceMethods.lean:78:20: error: don't know how to synthesize implicit argument `children`",
+        "LNF/Reducible/SourceDfsGraphSourceMethods.lean:78:20: error: don't know how to synthesize implicit argument `tree`",
+        "LNF/Reducible/SourceDfsGraphSourceMethods.lean:78:9: error: failed to infer `have` declaration type"
+      ],
+      "warnings": []
+    },
+    {
+      "path": "/tmp/lnf-dfs-graph-method-focus-4.log",
+      "sha256": "227d177da7623e9930f09c22654d7f21bdda335e454782b5ae8a74cfb9254011",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "resolved_full_audit": {
+    "path": "/tmp/lnf-dfs-graph-method-full.log",
+    "sha256": "96417628a8a30b9a92b040fdb96944be0c4525955f8ff175c89fb733b62aa7f6",
+    "exit_code": 0,
+    "checked_at_utc": "2026-10-08T13:06:56.165781+00:00"
+  }
+}

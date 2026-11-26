@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "checked_complete_ast_bindings": {
+    "DFS_LCA_HEAP_SOURCE_BINDING.json": "f09fa6c0e589542ccb206fae14c7a265ed240778a97aa42e930b5e38230069db",
+    "DFS_HYBRID_PREFIX_SOURCE_BINDING.json": "af1e3efb74ea552620b151ea2623960bdf6add4cc7775210b69bfdf413683964"
+  },
+  "complete_hybrid_ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+  "source_anchors": {
+    "entry": {
+      "lines": [
+        85,
+        94
+      ],
+      "ast_sha256": "e6465f4c9af3dfa99ead5f0481c5062b8aa2788704ce175dcb5f5cedf2bd449f"
+    },
+    "finish": {
+      "lines": [
+        95,
+        99
+      ],
+      "ast_sha256": "9788270e31297559811fb61d18f65c0545bee02d637c3e0f16b2089bf96f0ce2"
+    },
+    "select_old_index": {
+      "lines": [
+        100,
+        100
+      ],
+      "ast_sha256": "8525e1b745512831a5161fd4cc8700152f12dff9be2a62721687db2c1609d56c"
+    },
+    "increment_same_frame": {
+      "lines": [
+        100,
+        100
+      ],
+      "ast_sha256": "cdcb898eb331c9b385cca12ff1bce9277f6795d584f49a3c6c17783e89b705d1"
+    },
+    "mutable_clear": {
+      "lines": [
+        91,
+        91
+      ],
+      "ast_sha256": "bc430dd9ddba7b72793e4622899f287d96dc83f75e6344ec64e39816477d4cf0"
+    },
+    "graph_candidate": {
+      "lines": [
+        102,
+        106
+      ],
+      "ast_sha256": "6d2d2f29c9c926ab1850995a3e2f15e9c714a6993edbafa6ebecf80c85c7fa9e"
+    },
+    "tree_candidate": {
+      "lines": [
+        108,
+        109
+      ],
+      "ast_sha256": "46a17b3fb99c819a35d4bfdf4f132724790c5814e6c5185c63c5c020cd02aa37"
+    }
+  },
+  "literal_control": {
+    "enter": "Pending None is distinct from initialized empty. Source visit is added, entry clock effect retained, cached graph flag and chosen snapshot assigned.",
+    "finish": "Initialized length exhaustion, conditional exit/reverse/ts effect, pop and continue.",
+    "candidate": "Read OLD idx, advance SAME frame, retain overlap/not-visited in both modes and not-subset in graph mode; graph push widens ci[1] by max and creates a pending child.",
+    "protected_source": "Derived earlier x/y visits persist. Every retained x frame was already initialized in tree mode, and the visited guard prevents pushing x again. Therefore no pending x or graph-mode x can occur."
+  },
+  "actual_tree_footprint": {
+    "dynamic_hierarchy": "Current parent dictionary and decoded ordered children, duplicate-free/consistent lists, nil-only-root anchor, typed optional level and current field-owner roles. Actual normal remove/add constructs new parent/child maps and current representations on the SAME produced heap.",
+    "mutable_clear": "Capture Tree.succ[u] reference ONCE. Cursor starts at zero, reads the CURRENT heap array at idx, advances idx before calling remove(u,v), then reads the mutated array at idx+1. Current length exhaustion ends the loop. Shrinkage can skip children: no all-children-cleared premise or conclusion.",
+    "remove_exclusion": "Literal Tree membership header and current child-parent consistency derive pred[v]=u. If pred[y]=x and u differs from x, v differs from y. FIRST erase/append of that other v preserves y incoming membership at every node and pred[y].",
+    "adopt_exclusion": "The derived visited y plus actual graph filter exclude candidate y. Actual pred[v] read derives old parent, then SAME remove and add derive computed reparented hierarchy. They preserve pred[y] and its incoming membership, including virtual branches and optional integer level writes.",
+    "run": "GuardedGraphTreeStep retains actual heap clear/adopt calls and injectively decodes the actual copied-array OLD-index read. Step/run induction constructs hierarchy, liveness, protected control, target parent/incoming membership and all owned non-Tree object frames. Actual target parent read on the produced heap follows as an output."
+  },
+  "exact_scope": "GraphContinuationStep and GuardedGraphTreeStep are conservative literal record-control / normal Tree-write FOOTPRINT relations. Arbitrary graph snapshots and stuttering control transitions are permitted. Complete actual Python/private heap execution into these relations is NOT yet proved. This stronger footprint safety theorem does not assume a correct final result, but does not itself close source refinement. TargetEdgeFrame preserves target parent and each incoming membership; it does not assert all ordered child arrays are identical. Whole clock/visited/private frame/buffer field projection and actual graph snapshot construction remain explicit.",
+  "ordinary_inputs": "Current represented hierarchy and source roles/types, duplicate-free consistent lists, current target parent from initial attachment, source-derived protected control from the reachable first-graph prefix, normal primitive/method read/write traces. No after-hierarchy, final adoption, accepted after jungle, unchanged whole after-state, all-children-cleared or path-family certificate.",
+  "residual_scope": "NEXT finite D3 bridge: initialize and preserve the literal private stack frame/visited/buffer references and complete current pre/post/reverse/ts/ci projection; bind graph successor/root-entry snapshot construction and interleaved timestamp/copy/private operations into the protected footprint. Bind current instance attributes/owners and enclosing construction/restore history. Then normal suffix adoption/non-adoption classification and full early-return integration. D3 remains partial. Next whole claim snapshot_binding, then D1/D2 and repair/caller. No new physical allocator/ABI/GC/GIL/compiler or cost layer; no complete suffix termination, exceptions, final configuration or paper/Goal completion."
+}

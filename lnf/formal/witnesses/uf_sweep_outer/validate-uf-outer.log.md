@@ -1,0 +1,1 @@
+PASS: actual UF outer traversal/parent writes/ordered unions and chronological prefix composition; two roots registered, finite binding/evidence hashes checked. Return/rebuild, recursive gate and whole D3 remain open. Goal active.

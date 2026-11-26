@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "shared_dependency": "red:inline:snapshot_binding",
+  "checked_predecessors_sha256": {
+    "DFS_REGISTRY_DICTIONARY_FRAME_SOURCE_BINDING.json": "0966b6b6f882cffe2cb0ee5ece7553f4ccaab1fab3538d16f38048d1c6df3990"
+  },
+  "lean_modules_sha256": {
+    "SourceDfsEntryDictionaryFrame": "80d9bf6be5450ee7165d2682ca0ce0ee9f48a3ef3b6272f39d38c6f0bbcead6c",
+    "SourceDfsPendingTreeEntry": "6406fec3102dc0474df284df39d6925882aece1058e9b134acb152f9be7cad5d",
+    "SourceDfsLoopClockBranches": "acb9e8bab7ed61b8c5deb87f7514edab0fac3a6228868b03893c6abc9eed15c3",
+    "SourceSelectorPrivateDataFrames": "0a77340fb386ab8f716c7b9ce3a8c9652f8155dbddf469047b0f737a3657df0b"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.optionalTimestamp_registryDictionaryFrame",
+    "LNF.Reducible.DfsD3.sourceEntryStart_registryDictionaryFrame",
+    "LNF.Reducible.DfsD3.sourcePendingEntry_registryDictionaryFrame"
+  ],
+  "domain": "Actual OptionalTimestampRun protects a BEFORE typed owned dictionary with role != reverseDictionary. Actual SourceEntryStartRun additionally uses current SourceLoopMemory and actual frame/node reads at a nonempty projected prefix. Actual SourcePendingEntryRun uses current maintained backend storage and loop memory, dictionary role distinct from reverse/parent/level dictionaries. These step invariants are derived in the existing literal-prefix projection; no AFTER reads, SourceOuterMemory or inverse native-label coverage supplied. Fixed-vertex edge-update scope.",
+  "closed_clause": "Optional actual timestamp writes preserve arbitrary protected native dictionary objects through interval-array and reverse-dictionary writes. Actual entry startup composes visited-set, optional timestamp and mode-attribute effects. Actual pending-entry tree and graph branches preserve every protected dictionary object, including absent keys, through entry startup, mutable child clearing, fresh child/graph copies and children-attribute storage. In particular the child and interval dictionaries have the required distinct roles.",
+  "residual": "Actual literal tail/initialized effect/Reach body frames, accepted/probe chronological caller key coverage, semantic-node address layout and reachable cleanup incidence remain necessary for whole R01 first-five reads. All17 reads, whole D3/snapshot_binding, UF constructor/rebuild/rejection/cleanup, D1/D2/repair/caller/totality/native/physical/cost/both-paper gates remain open or partial. Correction prepared/unapplied.",
+  "whole_D3_closed": false,
+  "whole_snapshot_binding_closed": false,
+  "physical_native_refinement_complete": false
+}

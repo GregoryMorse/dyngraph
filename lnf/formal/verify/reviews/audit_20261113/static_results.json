@@ -1,0 +1,35 @@
+{
+  "completed_utc": "2026-11-13T21:09:09.895360+00:00",
+  "mode": "static",
+  "results": [
+    {
+      "name": "inventory_complete",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "verify/inventory.py",
+        "--check",
+        "--require-complete",
+        "all"
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph\\lnf\\formal",
+      "returncode": 0,
+      "expected": 0,
+      "passed": true,
+      "log_sha256": "26611b8454a8082d98ac567fab164a39e3830b8d3d7c60451f9bbf4f60b9ac14",
+      "output_tail": "red: 32 source declarations/algorithms, 44 unboxed obligations; {'verified': 66, 'out_of_scope': 3, 'evidence_checked': 7}\nirred: 54 source declarations/algorithms, 56 unboxed obligations; {'verified': 100, 'evidence_checked': 8, 'out_of_scope': 2}\nInventory and ledgers agree. This is not a paper-completion verdict.\n"
+    },
+    {
+      "name": "audit_layout_tests",
+      "command": [
+        "C:\\Python314\\python.exe",
+        "tools/test_audit_layout.py"
+      ],
+      "cwd": "D:\\Source\\Repos\\dyngraph\\lnf\\formal",
+      "returncode": 1,
+      "expected": 0,
+      "passed": false,
+      "log_sha256": "99906e68d4ff5e8b28145ccf83a213416d524126723fcfd3e61e4c6ff408bf44",
+      "output_tail": "..F....\n======================================================================\nFAIL: test_complete_audit (__main__.AuditLayoutTests.test_complete_audit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\Source\\Repos\\dyngraph\\lnf\\formal\\tools\\test_audit_layout.py\", line 18, in test_complete_audit\n    self.assertEqual(len(roots),12340)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 13092 != 12340\n\n----------------------------------------------------------------------\nRan 7 tests in 0.048s\n\nFAILED (failures=1)\n"
+    }
+  ]
+}

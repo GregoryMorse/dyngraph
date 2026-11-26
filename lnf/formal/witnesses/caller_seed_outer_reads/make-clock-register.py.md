@@ -1,0 +1,32 @@
+import resource
+resource.setrlimit(resource.RLIMIT_AS,(256*1024**2,)*2)
+from pathlib import Path
+p=Path('/tmp/lnf-child-register.py').read_text()
+p=p.replace("modules=['SourceCallerRegistrationChildValues','SourceCallerSeedChildReads']","modules=['SourceCallerRegistrationClockShape','SourceCallerSeedClockReads','SourceCallerSeedOuterReads']")
+closed='Actual constructor and guarded registration derive natural-number interval pairs and integer reverse entries naming only the virtual root or registered real vertices. Exact scope decodes semantic interval/reverse observations. Same-state composition derives all17 SourceOuterReads and SourceOuterMemory from actual caller storage, graph reads and literal tuple/environment, without assumed AFTER reads or SourceOuterMemory.'
+domain='Live BEFORE storage, nonzero constructor root and processed labels, actual constructor and guarded registrations including repeats. Semantic branch: root1, injective Option-V labels with virtual0/root1, exact real-vertex coverage/scope, chronological paired seed graph-add stages, actual caller tuple/environment. Startup time/window numbers and future local addresses are parameters; their execution semantics are not asserted. Registration star is not claimed a DFS Jungle for arbitrary seed edges.'
+residual='Next sourceRedSeqStateRegistration_seedNonAdopting_allFields: compose the derived actual seed outer memory with sourceOuter_literalCall_adopts/sourceInsertionLiteral_nonAdopting_allFields, retaining the actual source non-adoption guard and same-state graph/caller layout. Review whole D3 statement/domain before any new layer. All17 current observations close for the constructed/registered/paired-seeded branch only; accepted mixed legal histories remain. Snapshot_binding stays next, then D1/D2 and repair/caller correctness; totality, physical/cost, sorted rebuild, unapplied UF correction and both papers remain open.'
+lines=p.splitlines()
+for i,line in enumerate(lines):
+    if line.startswith('closed='):lines[i]='closed='+repr(closed)
+    if line.startswith('domain='):lines[i]='domain='+repr(domain)
+    if line.startswith('residual='):lines[i]='residual='+repr(residual)
+p='\n'.join(lines)+'\n'
+p=p.replace("reader=(f/'source_caller_registration_parent_root_binding.py').read_text()","reader=(f/'source_caller_registration_child_values_binding.py').read_text()")
+p=p.replace("reader=reader.replace('import source_caller_registration_consistency_binding as preceding','import source_caller_registration_parent_root_binding as preceding')","reader=reader.replace('import source_caller_registration_parent_root_binding as preceding','import source_caller_registration_child_values_binding as preceding')")
+p=p.replace("reader=reader.replace(\"name = 'CALLER_REGISTRATION_CONSISTENCY_SOURCE_BINDING.json'\",\"name = 'CALLER_REGISTRATION_PARENT_ROOT_SOURCE_BINDING.json'\")","reader=reader.replace(\"name = 'CALLER_REGISTRATION_PARENT_ROOT_SOURCE_BINDING.json'\",\"name = 'CALLER_REGISTRATION_CHILD_VALUES_SOURCE_BINDING.json'\")")
+p=p.replace("reader=reader.replace(\"path=FORMAL/'CALLER_REGISTRATION_PARENT_ROOT_SOURCE_BINDING.json'\",\"path=FORMAL/'CALLER_REGISTRATION_CHILD_VALUES_SOURCE_BINDING.json'\")","reader=reader.replace(\"path=FORMAL/'CALLER_REGISTRATION_CHILD_VALUES_SOURCE_BINDING.json'\",\"path=FORMAL/'CALLER_SEED_OUTER_READS_SOURCE_BINDING.json'\")")
+p=p.replace("reader=reader.replace('Versioned binding for actual registration parent/root reads and semantic seed parent values.','Versioned binding for actual child-value range and ordered semantic seed child rows.')","reader=reader.replace('Versioned binding for actual child-value range and ordered semantic seed child rows.','Versioned binding for actual registration clocks and constructed seed all17 outer reads/memory.')")
+p=p.replace("(f/'source_caller_registration_child_values_binding.py').write_text(reader)","(f/'source_caller_seed_outer_reads_binding.py').write_text(reader)")
+p=p.replace("str(f/'source_caller_registration_child_values_binding.py')","str(f/'source_caller_seed_outer_reads_binding.py')")
+p=p.replace("a=f/'witnesses/caller_registration_child_values'","a=f/'witnesses/caller_seed_outer_reads'")
+p=p.replace('witnesses/caller_registration_parent_root/CONTROLLER_AUDIT_BOUNDARY.json','witnesses/caller_registration_child_values/CONTROLLER_AUDIT_BOUNDARY.json')
+p=p.replace("logs=[('lnf-registration-child-values-2.log',1,446),('lnf-seed-child-reads-2.log',1,447)]","logs=[('lnf-registration-clock-shape-2.log',1,448),('lnf-seed-clock-reads-2.log',1,449),('lnf-seed-outer-reads-2.log',1,450)]")
+p=p.replace('Both changed targets passed after concrete tactic fixes. Initial failures retained; exact registration data and snapshot/frame lemmas reused; no guard or limit changes.','Three changed targets passed; native/semantic clock tactic fixes and initial failure logs retained. All17 and actual outer-memory bridge passed; existing storage and source semantics reused, no guard/limit changes.')
+p=p.replace('turn201','turn202').replace('actual child-value range and ordered semantic seed rows','actual clock shape and constructed seed all17 reads/memory')
+p=p.replace('Acceptance met for derived native child-value range, ordered semantic rows and parent consistency/uniqueness on the same actual seeded heap. Two changed targets passed','Acceptance met for native clock shape, semantic clock reads, all17 current reads and derived outer memory on the same actual seeded heap. Three changed targets passed')
+p=p.replace('Acceptance met for native child-value range, ordered semantic rows and parent consistency/uniqueness on the same actual seeded layout. Lean4.35.0-rc3 passed: two changed targets','Acceptance met for native/semantic clocks, all17 current reads and outer memory on the same actual seeded layout. Lean4.35.0-rc3 passed: three changed targets')
+p=p.replace('Derive native child-value range, ordered semantic rows and parent consistency/uniqueness on the same actual seeded caller layout','Derive native/semantic clocks, all17 current reads and outer memory on the same actual seeded caller layout')
+p=p.replace("'sourceRedSeqStateRegistration_clockShape'","'sourceRedSeqStateRegistration_seedNonAdopting_allFields'")
+p=p.replace('Registered twelve native child-value and ordered semantic seed row roots; Goal active.','Registered twelve clock and constructed seed all17/outer-memory roots; Goal active.')
+Path('/tmp/lnf-clock-register.py').write_text(p)

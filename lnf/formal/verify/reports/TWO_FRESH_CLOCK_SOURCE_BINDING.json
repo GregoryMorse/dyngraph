@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:snapshot_binding",
+  "dependency_for": "red:inline:dfs_d3",
+  "preceding_binding_count": 58,
+  "checked_previous_single_body_binding_sha256": "5b0f510629f6ee242dfdeeb03c93974a8dd6e35259dee3d52102e2a7cc58be4c",
+  "frozen_sources": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "lnf/lnf_verify.py": "1bf2a30c04db4af315e9c05901ccf92c7c2f2f7c29ddaebc96556cdc3cd3a094"
+  },
+  "whole_source_templates": {
+    "dfs.py": {
+      "add_node_dfs": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.add_node(n)\n    dfs_tree.add_edge(dfs_tree.virtual_root, n)\n    l = dfs_int[dfs_tree.virtual_root][1]\n    dfs_int[n] = [l, l + 1]; dfs_revint[l] = dfs_revint[l + 1] = n\n    dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "remove_node_dfs": "\ndef remove_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n    dfs_tree.remove_edge(dfs_tree.virtual_root, n)\n    dfs_tree.remove_node(n)\n    for i in range(dfs_int[n][1]+1, dfs_int[dfs_tree.virtual_root][1]+1):\n        if dfs_int[dfs_revint[i]][0] == i: dfs_int[dfs_revint[i]][0] -= 2\n        else: dfs_int[dfs_revint[i]][1] -= 2\n        dfs_revint[i-2] = dfs_revint[i]\n    del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+1]; del dfs_revint[dfs_int[dfs_tree.virtual_root][1]+2]\n    del dfs_int[n]\n"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "\ndef _red_seq_add(succ, pred, d, l, a, b):\n    for n in (a, b):\n        if not n in succ:\n            succ[n] = set(); pred[n] = set()\n            dfs.add_node_dfs(d[0], d[1], d[2], n)\n            add_node_lnf(n, l[1], l[2])\n    succ[a].add(b); pred[b].add(a)\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    if not do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2], False):\n        restore_dfs(snap, d[0], d[1], d[2])\n        if REJECTION_CROSSCHECK: _crosscheck_rejected_add(succ, pred, d, a, b)\n        succ[a].remove(b); pred[b].remove(a)\n        for n in (a, b):\n            if n != 1 and n in succ and len(pred[n]) == 0 and len(succ[n]) == 0:\n                del succ[n]; del pred[n]\n                dfs.remove_node_dfs(d[0], d[1], d[2], n)\n                remove_node_lnf(n, l[1], l[2])\n        return False\n    do_inc_reducible_tarjan_lnf(a, b, pred, d[0], d[1], l[0], l[1], l[2])\n    return True\n",
+      "_crosscheck_rejected_add": "\ndef _crosscheck_rejected_add(succ, pred, d, a, b):\n    snap = snapshot_dfs(d[0], d[1], d[2])\n    dfs.do_inc_add_edge_dfs(succ, d[0], d[1], d[2], a, b)\n    verdict = do_tarjan_is_reducible(pred, d[0], d[1], d[2])\n    restore_dfs(snap, d[0], d[1], d[2])\n    if verdict:\n        raise ValueError(\"insertion rejection FALSE POSITIVE\", a, b,\n                         {x: sorted(y) for x, y in succ.items()})\n"
+    }
+  },
+  "whole_source_ast_sha256": {
+    "dfs.py": {
+      "add_node_dfs": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "remove_node_dfs": "438c7e5a4cd84ede87b3dcd0be3212c3030a7ffec8ae3732e8558b56ff20d3f0"
+    },
+    "lnf/lnf_verify.py": {
+      "_red_seq_add": "7ec4d1ac604a9901a333155eb07884b862087e9c56adc07aa5186ad94522bd49",
+      "_crosscheck_rejected_add": "2c1ef4e5af8dfd7d437118639d78aca063a2aea2b0217721d33bcdd11fdb748c"
+    }
+  },
+  "actual_enabled_REJECTION_CROSSCHECK": true,
+  "lean_module_sha256": {
+    "SourceNodeClockThreeRangeData": "7a53ac2f5079252ec20e5da51b60a35ad00de1c36fd0142bf10782d9954fe3f4",
+    "SourceNodeClockFirstOfTwo": "e7202d046836b13412ce309e4036c8512ce5de4fe1c0f73f0aeb34807bdec50f",
+    "SourceCallerTwoNodeClockEffects": "ab9618d503d0271580a8c0a35008541d64f39ab56d53e300485ad44c781b4bd2",
+    "SourceCallerTwoFreshClockRecovery": "5f95662f77157f1bf3c5724511d987607992af1df2cd1a0f243cba510932f675"
+  },
+  "proof_roots": [
+    "LNF.Reducible.DfsD3.nodeClock_removePre_data",
+    "LNF.Reducible.DfsD3.nodeClock_threeRange_data",
+    "LNF.Reducible.DfsD3.freshNodeClockData",
+    "LNF.Reducible.DfsD3.freshNodeReverseData",
+    "LNF.Reducible.DfsD3.nodeClock_firstOrder_erase",
+    "LNF.Reducible.DfsD3.sourceRemoveNodeDfs_firstOfTwoClockData",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionRegisterTwoRuns_clockData",
+    "LNF.Reducible.DfsD3.sourceCallerInsertionCleanupRun_firstOfTwoClockData",
+    "LNF.Reducible.DfsD3.sourceCallerTwoFreshReject_clockData",
+    "LNF.Reducible.DfsD3.sourceJointCallerConstructor_twoFreshReject_clockData"
+  ],
+  "finite_necessary_dependency": "Actual [a,b] cleanup removes first-added node before second. One-step last-fresh inverse cannot cover three-event shifting; this exact clock dependency is necessary for original caller snapshot scope. Existing storage/source frames reused; no runtime layer.",
+  "registration": "SAME complete actual register a then b bodies derive nested interval updates, b=[end+2,end+3], root=[low,end+4], reverse end/end+1=a,end+2/end+3=b,end+4=root and appended key orders. Source graph allocations and both LNF tuple operands-before-writes retained. Second current absence/root/reverse facts derive from first effects.",
+  "first_cleanup": "Actual complete remove a body derives range start=end+2 and limit=end+5. Actual run forces exactly three steps: b preorder-=2; CURRENT b preorder is end, so b postorder-=2; root postorder-=2 from ordinary low!=end+4. Each current row/read/reverse RHS/store and target presence derives through preceding effects. Both independent CURRENT root-end reads give reverse delete keys end+3/end+4; deleting interval a derives exactly single fresh b contents/order. No range/branch/after-state certificate.",
+  "same_two_body_recovery": "Complete actual a,b registration, paired edge add, full rejecting DFS/LNF probe, own capture/restore, enabled mutable offline crosscheck/withdraw, a then b complete cleanup. Same-heap interval view/raw reverse dictionary uniqueness binds OWN capture to produced double registration clocks. Restore current possibly fresh rows, first three-event cleanup, then second last-fresh cleanup derive ORIGINAL full logical interval contents/key order and complete reverse dictionary contents/key order, Tree attribute object and current metadata. Constructor/history corollary derives entry memory from actual origin/init/updates.",
+  "ordinary_before_domain": "Distinct a,b; original interval data and order lack both; original root=[low,end], reverse[end]=root, end+1..end+4 entries and order keys absent, low!=end+2/end+4. Finite successful normal plainInt/default depth/check False source runs. These are BEFORE data, not desired outputs, and are not yet all legal reachable root1/NoNil/Jungle/clock/graph-LNF-key/order validity derived from supported history.",
+  "boundary": "TWO actual BODY CLOCK recovery; outer CURRENT [a,b] fresh/isolation/node=endpoint/repeated-node selection and two-node original six-field Tree/LNF/graph content/order composition remain. Original paired graph-set membership and legal-domain validity remain. Interval contents/order do not recover old row addresses/detached aliases/bitwise/whole heap/native set order; fresh objects may remain. Whole accepted deletion dispatch, optional-depth/check callbacks and native/physical/error/existence/termination/math acceptance remain.",
+  "whole_two_actual_caller_body_clock_content_order_inverse_proved": true,
+  "actual_three_event_range_preorder_postorder_current_end_and_key_order_derived": true,
+  "constructor_history_derives_body_entry_metadata": true,
+  "middle_or_after_clock_frame_range_branch_guard_or_state_assumed": false,
+  "two_node_original_six_field_snapshot_composition_closed": false,
+  "outer_guard_selection_two_endpoint_composition_closed": false,
+  "original_preregistration_graph_membership_and_legal_domain_closed": false,
+  "probe_apply_idempotence_assumed": false,
+  "mathematical_acceptance_oracle_correctness_proved": false,
+  "full_native_physical_interpreter_sort_exception_source_refinement_complete": false,
+  "whole_snapshot_binding_closed": false,
+  "whole_D3_closed": false,
+  "review": "TWO_FRESH_CLOCK_REVIEW.md reviews WHOLE D3/snapshot/source/domain before another dependency. Whole statuses/reviews partial and advance only entire scope/proof/review; both papers incomplete, Goal active/reducible first.",
+  "next_scope": "Two-node original Tree/LNF/graph data/order composition and original six-field snapshot, then actual outer CURRENT [a,b] fresh/isolation/repeated/two-node guards and original graph-set membership/paired graph-LNF-key/root1/reachable/NoNil/Jungle/clock validity; whole accepted deletion dispatch. Preserve all other D1/D2/configuration/repair/cost/evidence/irreducible/refutation/correction/physical clauses."
+}

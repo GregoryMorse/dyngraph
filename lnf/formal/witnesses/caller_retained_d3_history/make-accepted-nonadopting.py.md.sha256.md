@@ -1,0 +1,1 @@
+40b26cf6c0ace682cfdcfb687499e01e2c362b99c23ffe51966699f47596a474  make-accepted-nonadopting.py.md

@@ -1,0 +1,1 @@
+da3347b0e929c97630fe3dc07e9394da2fe6bf09cf3795d4bc47a5caf9d668bc  lnf-accepted-nonadopting-2.log.md

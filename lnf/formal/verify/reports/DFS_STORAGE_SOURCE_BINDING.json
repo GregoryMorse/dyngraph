@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "claim_id": "red:inline:dfs_d3",
+  "source_sha256": {
+    "dfs.py": "46d6bb1f3fef0bac00701691f464bab92729156d3c08ca32b91e1d498f5c2f4c",
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd"
+  },
+  "bound_functions": {
+    "Tree.__init__": {
+      "ast_sha256": "8ecadcfb9dfaec725befa9739002d2cad925bcf0e01bbe048dd495f1239ff9c9",
+      "lines": [
+        222,
+        245
+      ],
+      "complete_template": "\ndef __init__(self, root=1, init=None, pred_init=None, dict_pred_init=None, check_validity=False, use_depth=False):\n  self.virtual_root = root; self.succ, self.pred = {root: []}, {root: None}\n  if use_depth: self.level = {root: 0}\n  self.check_validity = check_validity; self.use_depth = use_depth\n  self.root_succ = []\n  if not init is None:\n    for x in range(1, len(init)+1):\n      if x != root: self.add_node(x)\n    for i, x in enumerate(init):\n      for y in x: self.add_edge(i+1, y)\n  elif not pred_init is None:\n    for i, x in enumerate(pred_init):\n      if i+1 == self.virtual_root: continue\n      self.add_node(i+1)\n    for i, x in enumerate(pred_init):\n      if i+1 == self.virtual_root: continue\n      self.add_edge(x, i+1)\n  elif not dict_pred_init is None:\n    for x in dict_pred_init:\n      if x == self.virtual_root: continue\n      self.add_node(x)\n    for x in dict_pred_init:\n      if x == self.virtual_root: continue\n      self.add_edge(dict_pred_init[x], x)\n",
+      "fresh_container_sites": [
+        {
+          "line": 223,
+          "column": 53,
+          "kind": "Dict",
+          "source": "{root: []}"
+        },
+        {
+          "line": 223,
+          "column": 60,
+          "kind": "List",
+          "source": "[]"
+        },
+        {
+          "line": 223,
+          "column": 65,
+          "kind": "Dict",
+          "source": "{root: None}"
+        },
+        {
+          "line": 224,
+          "column": 31,
+          "kind": "Dict",
+          "source": "{root: 0}"
+        },
+        {
+          "line": 226,
+          "column": 21,
+          "kind": "List",
+          "source": "[]"
+        }
+      ]
+    },
+    "Tree.add_node": {
+      "ast_sha256": "b4097985b1720268cc390614d23c52cd0fbd9fe4de15c991885931e1e8c03034",
+      "lines": [
+        250,
+        254
+      ],
+      "complete_template": "\ndef add_node(self, n):\n  self.succ[n], self.pred[n] = [], self.virtual_root\n  if self.use_depth: self.level[n] = self.level[self.virtual_root]+1\n  self.succ[self.virtual_root].append(n)\n  if self.check_validity: self.checkTreeValid()\n",
+      "fresh_container_sites": [
+        {
+          "line": 251,
+          "column": 33,
+          "kind": "List",
+          "source": "[]"
+        }
+      ]
+    },
+    "init_dfs": {
+      "ast_sha256": "481700901e4ebf897283e6404b2db1d2dbbb0e968ae77728b28c2565982dc8c4",
+      "lines": [
+        42,
+        42
+      ],
+      "complete_template": "\ndef init_dfs(): root = 0; return graph.Tree(root), {root: [1,2]}, {1: root, 2: root}\n",
+      "fresh_container_sites": [
+        {
+          "line": 42,
+          "column": 51,
+          "kind": "Dict",
+          "source": "{root: [1, 2]}"
+        },
+        {
+          "line": 42,
+          "column": 58,
+          "kind": "List",
+          "source": "[1, 2]"
+        },
+        {
+          "line": 42,
+          "column": 67,
+          "kind": "Dict",
+          "source": "{1: root, 2: root}"
+        }
+      ]
+    },
+    "add_node_dfs": {
+      "ast_sha256": "20303a03cae4651153cac78f3e5714b999d165775dba0bc9ac3a9d9a7501053d",
+      "lines": [
+        43,
+        48
+      ],
+      "complete_template": "\ndef add_node_dfs(dfs_tree, dfs_int, dfs_revint, n):\n  dfs_tree.add_node(n)\n  dfs_tree.add_edge(dfs_tree.virtual_root, n)\n  l = dfs_int[dfs_tree.virtual_root][1]\n  dfs_int[n] = [l,l+1]; dfs_revint[l] = dfs_revint[l+1] = n\n  dfs_int[dfs_tree.virtual_root][1] += 2; dfs_revint[dfs_int[dfs_tree.virtual_root][1]] = dfs_tree.virtual_root\n",
+      "fresh_container_sites": [
+        {
+          "line": 47,
+          "column": 15,
+          "kind": "List",
+          "source": "[l, l + 1]"
+        }
+      ]
+    },
+    "do_dfs": {
+      "ast_sha256": "556218b5aaaeaf8724ad8517e6753573b4f1387f5df3440b0b7dbc4a75b3dcef",
+      "lines": [
+        255,
+        276
+      ],
+      "complete_template": "\ndef do_dfs(sources, succ, test_order=None):\n  virtual_root = 0\n  allsources = sources + list(filter(lambda x: not x in sources, succ))\n  stack, t, visited = [(virtual_root, None)], 1, set()\n  dfs_tree, dfs_int, dfs_revint = graph.Tree(virtual_root), {}, {}\n  while len(stack) != 0:\n    x, pre = stack.pop()\n    if pre is None:\n      visited.add(x)\n      dfs_int[x] = [t, None]\n      dfs_revint[t] = x\n      t += 1\n      pre = iter(succ[x] if x != virtual_root else allsources) if test_order is None else sorted(succ[x] if x != virtual_root else allsources, key=lambda y: test_order[y][0])\n    for y in pre:\n      if not y in visited:\n        dfs_tree.add_node(y); dfs_tree.add_edge(x,y)\n        stack.append((x,pre)); stack.append((y,None)); break\n    else:\n      dfs_int[x][1] = t\n      dfs_revint[t] = x\n      t += 1\n  return dfs_tree, dfs_int, dfs_revint\n",
+      "fresh_container_sites": [
+        {
+          "line": 257,
+          "column": 25,
+          "kind": "Call",
+          "source": "list(filter(lambda x: not x in sources, succ))"
+        },
+        {
+          "line": 258,
+          "column": 22,
+          "kind": "List",
+          "source": "[(virtual_root, None)]"
+        },
+        {
+          "line": 259,
+          "column": 60,
+          "kind": "Dict",
+          "source": "{}"
+        },
+        {
+          "line": 259,
+          "column": 64,
+          "kind": "Dict",
+          "source": "{}"
+        },
+        {
+          "line": 264,
+          "column": 19,
+          "kind": "List",
+          "source": "[t, None]"
+        }
+      ]
+    },
+    "insHybridDFS": {
+      "ast_sha256": "972c29bdeb00d90fd0ffe3dfe04edee96de1abd07e96f512883de2b52773c510",
+      "lines": [
+        80,
+        109
+      ],
+      "complete_template": "\ndef insHybridDFS(u, t, ts):\n  stack = [{\"u\": u, \"children\": None, \"idx\": 0, \"in_graph_search\": False}]\n  while len(stack) != 0:\n    f = stack[-1]\n    u = f[\"u\"]\n    if f[\"children\"] is None:\n      visited.add(u)\n      if dfs_int[u][0] >= dfs_int[t][0]:\n        dfs_int[u][0] = ts; dfs_revint[ts] = u; ts += 1\n      f[\"in_graph_search\"] = dfs_tree.isAncestor(u, t)\n      if f[\"in_graph_search\"]:\n        for x in dfs_tree.succ[u]: dfs_tree.remove_edge(u, x)\n        f[\"children\"] = list(succ[u]) if u != dfs_tree.virtual_root else [dfs_revint[w] for w in dfs_revint if w == dfs_int[dfs_revint[w]][0]]\n      else:\n        f[\"children\"] = list(dfs_tree.succ[u])\n    if f[\"idx\"] >= len(f[\"children\"]):\n      if dfs_int[u][1] <= ci[1]:\n        dfs_int[u][1] = ts; dfs_revint[ts] = u; ts += 1\n      stack.pop()\n      continue\n    v = f[\"children\"][f[\"idx\"]]; f[\"idx\"] += 1\n    if f[\"in_graph_search\"]:\n      if range_overlap(dfs_int[v], ci) and not range_subsetof(ci, dfs_int[v]) and not v in visited:\n        dfs_tree.remove_edge(dfs_tree.pred[v], v)\n        dfs_tree.add_edge(u, v)\n        ci[1] = max(ci[1], dfs_int[v][1])\n        stack.append({\"u\": v, \"children\": None, \"idx\": 0, \"in_graph_search\": False})\n    else:\n      if range_overlap(dfs_int[v], ci) and not v in visited:\n        stack.append({\"u\": v, \"children\": None, \"idx\": 0, \"in_graph_search\": False})\n",
+      "fresh_container_sites": [
+        {
+          "line": 81,
+          "column": 12,
+          "kind": "List",
+          "source": "[{'u': u, 'children': None, 'idx': 0, 'in_graph_search': False}]"
+        },
+        {
+          "line": 81,
+          "column": 13,
+          "kind": "Dict",
+          "source": "{'u': u, 'children': None, 'idx': 0, 'in_graph_search': False}"
+        },
+        {
+          "line": 92,
+          "column": 26,
+          "kind": "Call",
+          "source": "list(succ[u])"
+        },
+        {
+          "line": 92,
+          "column": 75,
+          "kind": "ListComp",
+          "source": "[dfs_revint[w] for w in dfs_revint if w == dfs_int[dfs_revint[w]][0]]"
+        },
+        {
+          "line": 94,
+          "column": 26,
+          "kind": "Call",
+          "source": "list(dfs_tree.succ[u])"
+        },
+        {
+          "line": 106,
+          "column": 23,
+          "kind": "Dict",
+          "source": "{'u': v, 'children': None, 'idx': 0, 'in_graph_search': False}"
+        },
+        {
+          "line": 109,
+          "column": 23,
+          "kind": "Dict",
+          "source": "{'u': v, 'children': None, 'idx': 0, 'in_graph_search': False}"
+        }
+      ]
+    }
+  },
+  "fresh_window": {
+    "line": 112,
+    "source": "ci = [dfs_int[x][1], dfs_int[y][1]]"
+  },
+  "role_sites": {
+    "treeAttributes": "fresh Tree instance attributes; full object initialization still to be coupled",
+    "childDictionary": "Tree.__init__ self.succ={root:[]}",
+    "parentDictionary": "Tree.__init__ self.pred={root:None}",
+    "levelDictionary": "Tree.__init__ optional self.level={root:0}",
+    "childList(node)": "Tree.__init__ root [] and Tree.add_node self.succ[n]=[]",
+    "rootChildren": "Tree.__init__ self.root_succ=[]",
+    "intervalDictionary": "do_dfs {}, init_dfs {root:[1,2]}",
+    "intervalList(node)": "do_dfs [t,None], add_node_dfs [l,l+1], init_dfs root [1,2]",
+    "reverseDictionary": "do_dfs {}, init_dfs {1:root,2:root}",
+    "privateStorage(token)": "fresh hybrid frames/stack, list(Tree.succ[u]), graph list/comprehension, and ci copy; full private write decoder remains"
+  },
+  "allocation_semantics": "Normal plain Python new list/dict/Tree storage has a fresh identity relative to all currently live objects. allocateOwned requires heap[address]=None and constructs both object and role, with all earlier owned objects framed. This is ordinary sequential source semantics, not allocator/ABI/GC/cost verification.",
+  "kernel_results": [
+    "StorageLive derived from an unowned starting heap through actual fresh allocations, list mutations and dictionary writes; all role separation derives from the SAME ownership function.",
+    "Fresh list plus dictionary reference store derives stored pointer, role and exact list contents; no after-storage premise.",
+    "Two fresh empty do_dfs dictionaries plus finite fresh interval list/reference stores construct TimestampStorage without an initial clock ownership certificate.",
+    "Literal timestamp slot then reverse-dictionary assignment constructs produced heaps, carries TimestampStorage, and frames ALL current Tree-owned objects through arbitrary finite sequences.",
+    "Parent read memory and ordered child pointer/list memory are constructed on the SAME produced timestamp heap from ordinary current owned representation."
+  ],
+  "residual_scope": "Complete Tree initialization/child-dictionary ownership and child-parent consistency through initial reparent writes; interleaved full do_dfs/add_node_dfs/restore histories; clock data-role and private frame decoding; actual LCA heap seek; graph clear/adopt target invariance and whole D3 normal suffix/non-adoption classification. No full D3, termination, physical allocation, cost or caller snapshot proof."
+}

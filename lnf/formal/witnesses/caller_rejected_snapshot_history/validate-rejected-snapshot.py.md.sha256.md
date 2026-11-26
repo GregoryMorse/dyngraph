@@ -1,0 +1,1 @@
+524c70c9587ae45da5ad9dca615e9ecb3e7286a3508353b2e5ae497d60fdc9da  validate-rejected-snapshot.py.md

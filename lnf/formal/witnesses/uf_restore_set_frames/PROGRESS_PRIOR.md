@@ -1,0 +1,13 @@
+# Current proof state — 2026-10-17
+
+Goal active/incomplete; R01 turn243; manual pauses only; reducible first. D3/snapshot_binding partial; audited UF witness retained; correction prepared/unapplied.
+
+Closed: Actual complete dry call preserves every pre-existing native set/dictionary and its owner, including dispatch and fresh singleton seed allocation. Actual paired add, insertion DFS, complete dry call and independently conditional successor/predecessor cleanup restore both original graph dictionaries and EVERY originally referenced graph row read and integer membership. Aliased endpoint rows, x=y and either original membership are covered by general native membership cancellation.
+
+Exact domain: Prepared unapplied correction; fixed-vertex edge-update scope. BEFORE CallerGraphStorage, original succ[x]/pred[y] references, and recorded-flag iff original memberships; actual paired add, insertion DFS, complete SourceUfDryCallRun and SourceUfRejectGraphCleanupRun. No row separation, desired AFTER storage/content/frame or SourceOuterMemory premise. Existing guardBinding derives flags through the actual preamble; original-to-phase storage derivation is reusable. Normal executions only; concrete rejection dispatch/order and helper suffix composition remain open.
+
+Lean acceptance met for complete dry-call frames and paired native graph rollback. Recursive binding check pending resource failure; helper suffix/chronological caller composition and concrete rejection remain open. Lean4.35.0-rc3 passed: one changed module, all logs/SHA and exact cache counts retained. Four Lean roots registered; recursive source-binding validation pending the preserved 256 MiB failure, for trusted capture/controller audit; no whole row promotion.
+
+Controller boundary b54e89bca2f2 verified 1493 sources/9968 roots. Queue refreshed from its hash-matching audited ledger.
+
+Residual and exact next lemma/tactic: R01/D3/snapshot_binding partial; recursive source-binding validation pending preserved 256MiB failure. Next sourceUfReject_restoreHelper_graphFrame: derive graph preservation through the complete actual helper, then compose with pairedGraphRollback and complete helper observations. Bind the actual preamble/flag roots and self.succ/self.pred receivers to this phase domain; bind reject dispatch, cleanup/helper/counter/return order. Original forest coverage/DSU role71 and chronological Jungle/graph/read/self/operand/semantic-node layout remain open. Full rejection/fallback/rebuild, D1/D2, repair/caller, totality, physical/cost and both papers remain open. Witness/prior proofs retained; correction prepared/unapplied.

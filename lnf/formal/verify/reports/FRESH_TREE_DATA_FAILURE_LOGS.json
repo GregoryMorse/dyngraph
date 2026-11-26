@@ -1,0 +1,118 @@
+{
+  "all_focused_attempts_retained": true,
+  "attempts": [
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-node-payload-1.log",
+      "original_path": "/tmp/lnf-node-payload-1.log",
+      "sha256": "07033e0c74d93cd0ffce7f0e789af16ae1591c87386e540dc1ad3b9cf04adfe9",
+      "terminal_exit": 1,
+      "passed": false,
+      "diagnostics": [
+        "LNF/Reducible/SourceNodePayloadPrimitives.lean:23:19: error: Type mismatch: After simplification, term",
+        "LNF/Reducible/SourceNodePayloadPrimitives.lean:49:4: error: unsolved goals",
+        "LNF/Reducible/SourceNodePayloadPrimitives.lean:50:12: warning: This simp argument is unused:",
+        "LNF/Reducible/SourceNodePayloadPrimitives.lean:133:61: error: Type mismatch: After simplification, term"
+      ]
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-node-payload-2.log",
+      "original_path": "/tmp/lnf-node-payload-2.log",
+      "sha256": "c06a37fffcfb9e3619c41e9ba3abdd8a1925b6cba8ee25d862a66b5fc626723b",
+      "terminal_exit": 0,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-tree-add-data-1.log",
+      "original_path": "/tmp/lnf-tree-add-data-1.log",
+      "sha256": "8f31305bbba9412560c1fd38e8844fd5cee3c343715033ee27b504976deb9b44",
+      "terminal_exit": 1,
+      "passed": false,
+      "diagnostics": [
+        "LNF/Reducible/SourceTreeNodeAddData.lean:76:136: error: Expected type must not contain free variables"
+      ]
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-tree-add-data-2.log",
+      "original_path": "/tmp/lnf-tree-add-data-2.log",
+      "sha256": "0d9df4a89b7d93a42755975dae529293a85c42cdbb690d3b8c9015a5d50151cc",
+      "terminal_exit": 0,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-tree-remove-data-1.log",
+      "original_path": "/tmp/lnf-tree-remove-data-1.log",
+      "sha256": "d924fd64ff742ccf43a6833c14cd9873f2dd7624f75c03b0b82b7c8163387c74",
+      "terminal_exit": 0,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-data-1.log",
+      "original_path": "/tmp/lnf-fresh-tree-data-1.log",
+      "sha256": "57db21448b810f8dfe69be047392426f3b63740c23bb647bb476619b3821d57b",
+      "terminal_exit": 1,
+      "passed": false,
+      "diagnostics": [
+        "LNF/Reducible/SourceFreshTreeNodeRecovery.lean:47:4: error: unsolved goals",
+        "LNF/Reducible/SourceFreshTreeNodeRecovery.lean:60:4: error: Type mismatch: After simplification, term",
+        "LNF/Reducible/SourceFreshTreeNodeRecovery.lean:63:92: error: Application type mismatch: The argument",
+        "LNF/Reducible/SourceFreshTreeNodeRecovery.lean:48:32: warning: This simp argument is unused:"
+      ]
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-data-2.log",
+      "original_path": "/tmp/lnf-fresh-tree-data-2.log",
+      "sha256": "515f920037706eedb502b4736bfa094c08b1641cdc9a4b3d23f20458f0af0f14",
+      "terminal_exit": 0,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-data-3.log",
+      "original_path": "/tmp/lnf-fresh-tree-data-3.log",
+      "sha256": "515f920037706eedb502b4736bfa094c08b1641cdc9a4b3d23f20458f0af0f14",
+      "terminal_exit": 0,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/audit-dcd198e54e1c.log",
+      "sha256": "42aac098e09e836def6a90bb3b38e6d2a19fce9e82ffda2622d46ad12dc9b9c3",
+      "passed": false,
+      "kind": "periodic immutable WIP audit",
+      "diagnostics": [
+        "    raise ValueError(f'Unaudited local theorem declarations: {sorted(own_theorems-observed.keys())}')",
+        "ValueError: Unaudited local theorem declarations: ['LNF.Reducible.DfsD3.snapshotChildLists_append', 'LNF.Reducible.DfsD3.snapshotChildLists_remove', 'LNF.Reducible.DfsD3.snapshotDictionaryLists_dataRead', 'LNF.Reducible.DfsD3.snapshotDictionaryLists_delete', 'LNF.Reducible.DfsD3.snapshotDictionaryLists_otherWrite', 'LNF.Reducible.DfsD3.snapshotDictionaryLists_replaceRow', 'LNF.Reducible.DfsD3.sourceTreeAddNode_data']"
+      ]
+    }
+  ],
+  "checker_or_limit_change": false,
+  "last_focused_modules": 260,
+  "prior_failed_bwrap_json_sha256": "b407480a22884088eb0c58ad4d58383f717c9eadcfdf50dfe225b79543e0b7a4",
+  "preservation_first_attempt": {
+    "terminal_exit": 1,
+    "observed_diagnostic": "AssertionError: lnf/formal/LNF/Audit.lean",
+    "reason": "Text read/write normalized prior CRLF bytes in import/Audit files. Exact baseline bytes restored; new imports/roots appended as bytes.",
+    "diagnostic_provenance": "Observed tool output; initial command was not redirected.",
+    "fixed": true
+  },
+  "full_audit_attempts": [
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-full.log",
+      "sha256": "b4d424fe718038d9ef2f8603b103ab4c51d2bb3a451aa1203ad8554debd3a079",
+      "terminal_exit": 0
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-full-2.log",
+      "sha256": "b4d424fe718038d9ef2f8603b103ab4c51d2bb3a451aa1203ad8554debd3a079",
+      "terminal_exit": 0
+    },
+    {
+      "path": "lnf/formal/.lake/fresh_tree_data_logs/lnf-fresh-tree-preservation-2.log",
+      "sha256": "7a97cf6c9b020ecb953a83fb29d67703d671c25a0d6f1c63ce2820e33acc5279",
+      "terminal_exit": 0
+    }
+  ]
+}

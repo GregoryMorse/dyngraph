@@ -1,0 +1,272 @@
+
+========================================================================
+Correctness suites (paper Table 1): Havlak core with re-entry records
+========================================================================
+arbitrary-order deletions: green (1000 graphs, seed 0; 2.2s)
+interleaved updates: green (100 seeds x 300 steps; 1.6s)
+
+========================================================================
+Exhaustive small-n suite (paper Table 1): EVERY labeled digraph, n<=4
+========================================================================
+n=2: 16 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 46 replays oracle-checked per-op, 0 failures
+n=3: 512 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 1952 replays oracle-checked per-op, 0 failures
+n=4: 65536 labeled digraphs (all on fixed V, incl. multi-source and the empty graph), 261560 replays oracle-checked per-op, 0 failures
+
+========================================================================
+Exhaustive CFG-class suite (paper Table 1 + enumeration section)
+========================================================================
+t1t2 oracle cross-validated on 38912 labeled entry-connected digraphs (n=4)
+n=2: 8 CFG classes (8 reducible), 24 replays oracle-checked per-op, 0 failures (0s)
+n=3: 136 CFG classes (116 reducible), 530 replays oracle-checked per-op, 0 failures (0s)
+n=4: 6752 CFG classes (3896 reducible), 26986 replays oracle-checked per-op, 0 failures (18s)
+  ... 50000 classes, 199996 replays (346s)
+  ... 100000 classes, 399996 replays (555s)
+  ... 150000 classes, 599994 replays (765s)
+  ... 200000 classes, 799994 replays (972s)
+  ... 250000 classes, 999994 replays (1190s)
+  ... 300000 classes, 1199994 replays (1406s)
+  ... 350000 classes, 1399994 replays (1631s)
+  ... 400000 classes, 1599994 replays (1841s)
+  ... 450000 classes, 1799994 replays (2048s)
+  ... 500000 classes, 1999994 replays (2264s)
+  ... 550000 classes, 2199994 replays (2484s)
+  ... 600000 classes, 2399994 replays (2694s)
+  ... 650000 classes, 2599992 replays (2907s)
+  ... 700000 classes, 2799992 replays (3124s)
+  ... 750000 classes, 2999992 replays (3583s)
+  ... 800000 classes, 3199992 replays (3805s)
+  ... 850000 classes, 3399992 replays (4050s)
+  ... 900000 classes, 3599992 replays (4282s)
+  ... 950000 classes, 3799992 replays (4519s)
+  ... 1000000 classes, 3999992 replays (4782s)
+n=5: 1014416 CFG classes (275878 reducible), 4057656 replays oracle-checked per-op, 0 failures (4863s)
+
+========================================================================
+Negative tests: seeded corruptions each checker must reject
+========================================================================
+PASS I4: counts vs types                    -> rejected: I4: loopcounts inconsistent with looptypes
+PASS I4: records on non-IRREDUCIBLE header  -> rejected: I4: entries on non-IRREDUCIBLE header
+PASS I4: IRREDUCIBLE without records        -> rejected: I4: IRREDUCIBLE without entries
+PASS I3: empty entry dict retained          -> rejected: I3: empty entry dict retained
+PASS I3: empty entry pred set retained      -> rejected: I3: empty entry pred set retained
+PASS I3b: entry not a descendant            -> rejected: I3b: entry node not a descendant of header
+PASS I3: internal entry predecessor         -> rejected: I3: internal entry pred
+PASS I2a: header not an ancestor            -> rejected: I4: body node under non-loop header
+PASS I1: header reassigned (oracle catch)   -> oracle comparison diverges
+PASS I3 exactness: dropped record pred (oracle catch) -> oracle comparison diverges
+negative checks: all corruptions detected
+
+========================================================================
+Closed-form machine checks (paper body identity + insertion/deletion localization)
+========================================================================
+re-examination witness: inner record (5,4) at header 3, source 5 inside T(2); enclosing collapse absorbs 5 (H[5]=2) -- absorb branch verified
+body identity: n=2, 4 labeled digraphs, every header exact
+body identity: n=3, 64 labeled digraphs, every header exact
+body identity: n=4, 4096 labeled digraphs, every header exact
+insertion localization: n=3 complete, 99 (graph, insertion) pairs exact
+insertion localization: n=4 seeded sample, 4600 (graph, insertion) pairs exact
+deletion localization: n=3 complete, 102 (graph, deletion) pairs exact (back 56, forward 8, back-cross 38, evicted 16, freed 45, rerooted 6)
+deletion localization: n=4 seeded sample, 4175 (graph, deletion) pairs exact (back 2424, forward 632, back-cross 1119, evicted 1454, freed 1294, rerooted 531)
+deletion localization: n=5 seeded sample, 2542 (graph, deletion) pairs exact (back 1472, forward 541, back-cross 529, evicted 1308, freed 457, rerooted 437)
+probe_body_identity: ALL OK
+
+========================================================================
+Repair-pass closed forms (set-only locality, localization both sides, D5/D6, candidate completeness, per-phase R3-R5, candidate-interval, sink theorem, stale witness classes)
+========================================================================
+repair-pass insertion: n=3 complete, 16 adopting ops exact (6 with |M|>1; 47 delegated to the reducible path; R3/R4 forms 0/0 exact; B-fire/candidate-interval 0/0 exact; D5 leaver-locality 6 outside shrink events clean; new-seed trichotomy 0 cases, 0 chain-sink; 0 stale pointers normalized; climb fires 0 read-through/0 bare, all construction-exact; final pointers oracle-equal)
+repair-pass insertion: n=4 seeded sample, 1196 adopting ops exact (373 with |M|>1; 991 delegated to the reducible path; R3/R4 forms 191/191 exact; B-fire/candidate-interval 92/137 exact; D5 leaver-locality 218 outside shrink events clean; new-seed trichotomy 1 cases, 1 chain-sink; 0 stale pointers normalized; climb fires 0 read-through/0 bare, all construction-exact; final pointers oracle-equal)
+repair-pass insertion: n=5 seeded sample, 1151 adopting ops exact (300 with |M|>1; 204 delegated to the reducible path; R3/R4 forms 416/400 exact; B-fire/candidate-interval 197/309 exact; D5 leaver-locality 111 outside shrink events clean; new-seed trichotomy 8 cases, 8 chain-sink; 0 stale pointers normalized; climb fires 0 read-through/5 bare, all construction-exact; final pointers oracle-equal)
+repair-pass deletion: n=3 complete, 20 tree deletions exact (70 delegated to the reducible path; R3/R4 forms 44/28 exact, B-fire/candidate-interval 20/30 exact, 0 stale pointers lifted in-cone, 0 in witness classes; new-seed sink theorem 0 cases, 0 chain-sink; climb fires 0 read-through/0 bare, all construction-exact; final pointers oracle-equal)
+repair-pass deletion: n=4 seeded sample, 1650 tree deletions exact (1331 delegated to the reducible path; R3/R4 forms 3667/2446 exact, B-fire/candidate-interval 1655/2735 exact, 33 stale pointers lifted in-cone, 33 in witness classes; new-seed sink theorem 4 cases, 4 chain-sink; climb fires 0 read-through/25 bare, all construction-exact; final pointers oracle-equal)
+repair-pass deletion: n=5 seeded sample, 1536 tree deletions exact (287 delegated to the reducible path; R3/R4 forms 3721/2650 exact, B-fire/candidate-interval 1676/3177 exact, 33 stale pointers lifted in-cone, 33 in witness classes; new-seed sink theorem 17 cases, 17 chain-sink; climb fires 0 read-through/39 bare, all construction-exact; final pointers oracle-equal)
+probe_repair_pass: ALL OK
+
+========================================================================
+Identification-clause corner (thm:r4): k*-switch census, pointer canonicity, claim-target exactness
+========================================================================
+kstar probe: 187560 deletions replayed (0 skipped builds), 512196 innermost switches, 114803 into value-unchanged stages
+  handled by claimed-ph3 (stage itself a rebuild candidate): 772
+  handled by lifted-ph4 (stage NOT a rebuild candidate): 101067
+  handled by no-reparent (stage NOT a rebuild candidate): 12964
+identification-clause corner: ALL OK
+
+========================================================================
+Certified recomputation fallback (paper thm:fallback): both variants per-op oracle-checked + state-equal
+========================================================================
+fallback driver: 11600 ops replayed through BOTH variants, every state oracle-checked per operation, variants state-equal throughout; 6529 restructuring ops recomputed by the fallback (0.092s) vs 6529 by the optimized repair (0.282s)
+probe_fallback: ALL OK
+
+========================================================================
+Cost-analysis families (paper Section 5): record churn + propagate rescan
+========================================================================
+   k      n        m   R before  R after     update  recompute
+  10     31      141      1,000       20      0.6ms      0.1ms
+  20     61      481      8,000       40      2.7ms      0.2ms
+  30     91     1021     27,000       60      8.0ms      0.4ms
+  40    121     1761     64,000       80     18.1ms      0.8ms
+  60    181     3841    216,000      120     70.5ms      1.6ms
+ALL-OK (post-update states match the offline oracle)
+  p=q      n      m   R bef   R aft  examinations      ~p*q     update
+   20     45     86      20      40           400       400     0.12ms
+   40     85    166      40      80         1,600     1,600     0.29ms
+   80    165    326      80     160         6,400     6,400     0.87ms
+  160    325    646     160     320        25,600    25,600     3.14ms
+  320    645   1286     320     640       102,400   102,400    11.31ms
+ALL-OK (post-update states match the offline oracle)
+
+========================================================================
+CFG counting formulas (paper enumeration section): machine checks
+========================================================================
+verify_graph_enum: all checks passed
+
+========================================================================
+Views + canonicity (paper Sections 6, 6.4): five forests per state
+========================================================================
+lnf views verified over 24910 states (15447 containing an irreducible header); reduced-Havlak canonical family DFS-dependent in 8457 (33.95% of all states, 54.75% of irreducible-bearing states)
+
+========================================================================
+LNF-driven dynamic dominators (paper Section 7)
+========================================================================
+dominator verification: 4811 insertions + 3823 deletions oracle-checked, green
+
+========================================================================
+Multi-source regression corpus (paper Section 2.3)
+========================================================================
+red insertion across entry components; old tree-edge precheck wrongly rejected: [(2, 1), (1, 2)] -> PASS
+red 3-cycle across entry components; multi-ancestor discovery: [(3, 12), (7, 3), (12, 7)] -> PASS
+red insertion into a multi-source component re-roots its loop (header migrates): [(5, 3), (3, 5), (1, 3)] -> PASS
+red probe must judge reducibility relative to the maintained jungle: [(10, 4), (6, 4), (4, 6)] -> PASS
+red re-hang dissolves a loop whose member ancestry survives (stale membership): [(6, 7), (7, 9), (9, 5), (10, 4), (5, 10), (4, 6), (1, 9)] -> PASS
+red re-hang re-roots a loop; dissolved header's members re-headed by recomputation: [(5, 9), (10, 5), (9, 4), (4, 3), (3, 10), (1, 7), (7, 3)] -> PASS
+red nested loop discovered inside re-hung subtree; dissolved-chain seeds: [(6, 7), (7, 9), (9, 5), (10, 4), (6, 4), (5, 10), (4, 6), (1, 9)] -> PASS
+red pulled-closure re-hang reverses two back edges at once: [(4, 8), (8, 10), (10, 5), (1, 6), (4, 5), (5, 4), (6, 10)] -> PASS
+red loop SHRINKS (loses one of several back edges); body recomputation evicts: [(6, 7), (9, 8), (8, 6), (7, 9), (6, 4), (4, 6), (1, 9)] -> PASS
+red deletion-side repair after re-attachment (dec mirror of the re-hang repair): [(3, 1), (1, 4), (6, 1), (4, 6), (1, 7), (7, 3)] -> PASS
+red deletion re-hang with multi-component interaction: [(2, 6), (3, 5), (1, 3), (8, 9), (6, 5), (9, 2), (6, 1), (5, 8)] -> PASS
+red deletion whose oracle state is irreducibility-adjacent (rejection semantics): [(10, 3), (1, 5), (5, 9), (10, 5), (9, 4), (4, 3), (3, 10)] -> PASS
+red deletion in a multi-source state (former F3 class): [(3, 7), (6, 2), (2, 7), (7, 5), (2, 3), (5, 6)] -> PASS
+red deletion re-hang pulling the root's component: [(1, 8), (7, 9), (8, 9), (7, 1), (9, 7)] -> PASS
+irr former F3: deletion leaving a stale loop when target was a separate entry component: [(10, 4), (6, 4), (4, 6)] -> PASS
+irr former F3: stale header after deletion in a multi-source state: [(9, 7), (7, 5), (3, 9), (5, 3)] -> PASS
+model boundary corpus: all 16 cases PASS (the reachable-model boundary is gone)
+
+========================================================================
+Wide multi-source fuzz battery (paper Table 1: 32/32 at n=20)
+========================================================================
+battery kind=irr conn=0: 8/8 PASS
+battery kind=irr conn=1: 8/8 PASS
+battery kind=red conn=0: 8/8 PASS
+battery kind=red conn=1: 8/8 PASS
+wide battery: 32/32 suites PASS
+
+========================================================================
+Candidate-scan ablation (paper Section 5): same implementation, hints off/on
+========================================================================
+leaf-removal n=  400: dec LNF no-hints    305.7 us (max    775.7, n=  200) | hints     23.1 us (max    431.4, n=  200)
+leaf-removal n= 1600: dec LNF no-hints   1263.5 us (max   4166.7, n=  200) | hints     21.0 us (max    636.2, n=  200)
+leaf-removal n= 6400: dec LNF no-hints   4871.4 us (max  14600.3, n=  200) | hints     34.1 us (max   2030.7, n=  200)
+leaf-removal n=25600: dec LNF no-hints  22750.9 us (max  45264.5, n=  200) | hints     19.1 us (max    361.5, n=  200)
+
+========================================================================
+Adversarial quadratic family (paper Section 8)
+========================================================================
+ramalingam k= 100 (n=  302): dynamic insert total   0.400 s, mean    466.0 us (max   6637.6, n=  501)
+ramalingam k= 200 (n=  602): dynamic insert total   2.929 s, mean   1757.4 us (max  23264.7, n= 1001)
+ramalingam k= 400 (n= 1202): dynamic insert total  25.706 s, mean   7523.7 us (max 116852.1, n= 2001)
+ramalingam k= 800 (n= 2402): dynamic insert total 205.286 s, mean  29136.9 us (max 470785.0, n= 4001)
+
+========================================================================
+Refined-Havlak paper examples incl. the DFS-dependent trigger (paper Section 6.3)
+========================================================================
+refined-Havlak split examples reproduced; second orientation triggers no split, as documented
+
+========================================================================
+Real CFGs (paper Section 8): frozen-sample replay + back-edge toggles
+========================================================================
+frozen sample: 80 CFGs from D:\Source\Repos\dyngraph\lnf_audit\samples\irred_realcfg_sample.tsv
+cfg 0 (kernel32.dll_sanitized/func_IsThisAVolumeName.gdl) n=24 irr=0 done
+cfg 1 (explorer.exe_sanitized/func_StopActivity@WpnTileNotificationActivity@TileBadgeProviderTelemetry@2@MAEXXZ.gdl) n=21 irr=0 done
+cfg 2 (explorer.exe_sanitized/func__SdbpInitializeSearchDBContext@4.gdl) n=31 irr=0 done
+cfg 3 (explorer.exe_sanitized/func_GetGuid@CTrayItemIdentity@@QBEAU_GUID@@XZ.gdl) n=81 irr=0 done
+cfg 4 (user32.dll_sanitized/func_MicrosoftTelemetryAssertTriggeredWorker.gdl) n=33 irr=0 done
+cfg 5 (user32.dll_sanitized/func_GetWindowWorker@@YAPEAUtagWND@@PEAU1@IH@Z.gdl) n=56 irr=0 done
+cfg 6 (user32.dll_sanitized/func_sub_18003F01E.gdl) n=207 irr=0 done
+cfg 7 (user32.dll_sanitized/func_DrawBox@@YAHPEAUHDC__@@PEAUtagRECT@@I@Z.gdl) n=40 irr=0 done
+cfg 8 (explorer.exe_sanitized/func_LaunchNotificationCenter@CNotificationCenterButton@@AAEJW4InputType@NotificationCenterUITelemetry@@W4InvokeMethod@3@@Z.gdl) n=26 irr=0 done
+cfg 9 (explorer.exe_sanitized/func__ProcessOrderTab@CTaskBand@@IAEJPAUHWND__@@0@Z.gdl) n=25 irr=0 done
+cfg 10 (kernel32.dll_sanitized/func_AslpFileGetPeExportNameExeWrapper.gdl) n=26 irr=0 done
+cfg 11 (explorer.exe_sanitized/func_AddString@CSimpleEnumString@@QAEJPBG@Z.gdl) n=22 irr=0 done
+cfg 12 (kernel32.dll_sanitized/func_GlobalFlags.gdl) n=23 irr=0 done
+cfg 13 (kernel32.dll_sanitized/func_SkipUnsortable.gdl) n=86 irr=0 done
+cfg 14 (kernel32.dll_sanitized/func_AslStringXmlSanitize.gdl) n=20 irr=0 done
+cfg 15 (explorer.exe_sanitized/func__UpdateHotkey@CTray@@IAEJPAUHWND__@@PBU_ITEMIDLIST_ABSOLUTE@@1@Z.gdl) n=25 irr=0 done
+cfg 16 (explorer.exe_sanitized/func_StuckAppChange@CTray@@UAGXPAUHWND__@@PBUtagRECT@@1H@Z.gdl) n=30 irr=0 done
+cfg 17 (sendmail/func_sub_93690.gdl) n=47 irr=0 done
+cfg 18 (explorer.exe_sanitized/func__OnAppBarCallback@CSecondaryTray@@AAEXIJ@Z.gdl) n=30 irr=0 done
+cfg 19 (explorer.exe_sanitized/func_R_lambda_9ef884c82e53637f0bfb8c98b07276c0_@@QBEXXZ.gdl) n=43 irr=1 done
+cfg 20 (explorer.exe_sanitized/func__HandleDesktopVisibilityChanged@CTray@@IAEJHPAX@Z.gdl) n=33 irr=0 done
+cfg 21 (explorer.exe_sanitized/func_GetThumbBarRectFromIndex@CTaskListThumbnailWnd@@UBGHHPAUtagRECT@@@Z.gdl) n=17 irr=0 done
+cfg 22 (explorer.exe_sanitized/func_RecalculateEnabledState@CTrayButton@@QAEXXZ.gdl) n=24 irr=0 done
+cfg 23 (sendmail/func_sub_96240.gdl) n=55 irr=0 done
+cfg 24 (explorer.exe_sanitized/func_ScaleByDPI@TrayDPIHelpers@@YGXPAUtagSIZE@@IW4ScaleModifier@1@@Z.gdl) n=22 irr=0 done
+cfg 25 (explorer.exe_sanitized/func__SdbpGetNextTagId@8.gdl) n=52 irr=0 done
+cfg 26 (kernel32.dll_sanitized/func_WerpPathTail@@YAPEBGPEBG@Z.gdl) n=21 irr=0 done
+cfg 27 (explorer.exe_sanitized/func_1TrayUI@@UAE@XZ.gdl) n=26 irr=0 done
+cfg 28 (explorer.exe_sanitized/func_CreateObject@CTaskBar@@UAGJABU_GUID@@PAUIUnknown@@0PAPAX@Z.gdl) n=18 irr=0 done
+cfg 29 (user32.dll_sanitized/func_SendMessageW.gdl) n=135 irr=0 done
+cfg 30 (explorer.exe_sanitized/func__RegisterAppInLockScreenSlot@@YGJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PBGABV$ComPtr@UILockScreenApplicationManager@@@WRL@Microsoft@@I@Z.gdl) n=17 irr=0 done
+cfg 31 (explorer.exe_sanitized/func_InvalidateDirtyItems@CTaskBtnGroup@@UAGXPAUtagPOINT@@@Z.gdl) n=45 irr=0 done
+cfg 32 (kernel32.dll_sanitized/func_SdbGetFirstChild.gdl) n=19 irr=0 done
+cfg 33 (explorer.exe_sanitized/func_NotifyFailure@$ActivityBase@VTrayNotificationAreaLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@UAE_NABUFailureInfo@2@@Z.gdl) n=18 irr=0 done
+cfg 34 (explorer.exe_sanitized/func__HasRunStuffBeenDone@0.gdl) n=17 irr=0 done
+cfg 35 (explorer.exe_sanitized/func_StartActivity@DesktopLivePreviewTriggered@TrayTelemetry@@QAEXW4InvocationType@2@@Z.gdl) n=16 irr=0 done
+cfg 36 (explorer.exe_sanitized/func_MakeIconicThumbnailSource@@YGJPAUIImmersiveApplication@@PAPAUHWND__@@@Z.gdl) n=58 irr=0 done
+cfg 37 (explorer.exe_sanitized/func_StopActivity@CoCreateInstanceAsSystem@CoCreateInstanceAsSystemTelemetry@@MAEXXZ.gdl) n=23 irr=0 done
+cfg 38 (explorer.exe_sanitized/func_Create@CShowDesktopButton@@SGPAUHWND__@@PAU2@IPAUHINSTANCE__@@PAUITrayComponentHost@@@Z.gdl) n=21 irr=0 done
+cfg 39 (explorer.exe_sanitized/func_Evaluate@OOBEScenarioEvents@details@Health@OOBE@@AAEJXZ.gdl) n=39 irr=0 done
+cfg 40 (user32.dll_sanitized/func_ParseDpiAwarenessElement@@YAAW4DPI_MANIFEST_VALUE@@XZ.gdl) n=29 irr=0 done
+cfg 41 (explorer.exe_sanitized/func_AutoPilotGetOobeSettingsOverride@AutoPilotUtils@@YGEW4AutoPilotOobeSetting@AutoPilot@Service@EnterpriseDeviceManagement@@@Z.gdl) n=20 irr=0 done
+cfg 42 (sendmail/func_sub_1CAA0.gdl) n=74 irr=0 done
+cfg 43 (explorer.exe_sanitized/func_IsUserEligibleForScoobeSession@ScoobeEligibility@@YG_NP6GHXZP6G_N_NP6G_NXZ2222002@Z@Z.gdl) n=43 irr=0 done
+cfg 44 (kernel32.dll_sanitized/func_GetShortPathNameA.gdl) n=34 irr=0 done
+cfg 45 (explorer.exe_sanitized/func_s_WndProcBase@$CWRLImpWndProc@VCPearl@@@@KGJPAUHWND__@@IIJ@Z.gdl) n=77 irr=0 done
+cfg 46 (user32.dll_sanitized/func_CreateDesktopExA.gdl) n=21 irr=0 done
+cfg 47 (explorer.exe_sanitized/func__EnsureCount@$NativeString@V$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AAEXXZ.gdl) n=45 irr=0 done
+cfg 48 (explorer.exe_sanitized/func__AddGhostPinnedItem@CTaskListWnd@@IAEJPAUIDataObject@@PAPAUITaskGroup@@@Z.gdl) n=20 irr=0 done
+cfg 49 (vsftpd/func_sub_118B0.gdl) n=18 irr=0 done
+cfg 50 (kernel32.dll_sanitized/func_ShimExceptionHandler.gdl) n=41 irr=0 done
+cfg 51 (explorer.exe_sanitized/func_RtlStringVPrintfWorkerW.gdl) n=18 irr=0 done
+cfg 52 (sendmail/func_sub_204D0.gdl) n=53 irr=0 done
+cfg 53 (kernel32.dll_sanitized/func_BaseDllFindIniFileNameMapping.gdl) n=52 irr=0 done
+cfg 54 (explorer.exe_sanitized/func_$MakeAndInitialize@VBadgeVisualFactory@@UIBadgeVisualFactory@@AAI@Details@WRL@Microsoft@@YGJPAPAUIBadgeVisualFactory@@AAI@Z.gdl) n=24 irr=0 done
+cfg 55 (explorer.exe_sanitized/func_RecordCachedSRUMUsageUnderLock@FeatureStateManager@details@wil@@AAEXXZ.gdl) n=24 irr=0 done
+cfg 56 (explorer.exe_sanitized/func_WilApi_RecordFeatureUsage@details@wil@@YGXIIIPBD@Z.gdl) n=22 irr=0 done
+cfg 57 (explorer.exe_sanitized/func__lambda_cbdc2e914d3691d78f31e20e912ed36e_operator().gdl) n=24 irr=0 done
+cfg 58 (explorer.exe_sanitized/func__OnAppBarMessage@CTray@@IAEJPAUtagCOPYDATASTRUCT@@@Z.gdl) n=23 irr=0 done
+cfg 59 (explorer.exe_sanitized/func_s_MonitorEnumProc@CTaskListWndMulti@@KGHPAUHMONITOR__@@PAUHDC__@@PAUtagRECT@@J@Z.gdl) n=17 irr=0 done
+cfg 60 (user32.dll_sanitized/func_LoadIcoCur@@YAPEAUHICON__@@PEAUHINSTANCE__@@PEBGPEAGKKI@Z.gdl) n=30 irr=0 done
+cfg 61 (user32.dll_sanitized/func_SetSysColorsTemp.gdl) n=24 irr=0 done
+cfg 62 (explorer.exe_sanitized/func_TileRequestNotificationCompleted@TileBadgeProvider@@UAGJPBU__MIDL___MIDL_itf_wpnplatform_0000_0015_0003@@K@Z.gdl) n=22 irr=0 done
+cfg 63 (vsftpd/func_sub_164F0.gdl) n=20 irr=0 done
+cfg 64 (explorer.exe_sanitized/func_Invoke@CTrayToastInfoTip@@UAGJPAUIToastNotification@Notifications@UI@Windows@@PAUIToastFailedEventArgs@345@@Z.gdl) n=23 irr=0 done
+cfg 65 (explorer.exe_sanitized/func__OnCDNotify@CTrayNotify@@IAEJPAUHWND__@@PAU_NMTBCUSTOMDRAW@@@Z.gdl) n=46 irr=0 done
+cfg 66 (explorer.exe_sanitized/func__RunDlgThreadProc@CTray@@IAEKPAUtagRECT@@@Z.gdl) n=46 irr=0 done
+cfg 67 (user32.dll_sanitized/func_ReuseDDElParam.gdl) n=42 irr=0 done
+cfg 68 (user32.dll_sanitized/func_RtlCaptureLargeAnsiString@@YAHPEAU_LARGE_IN_STRING@@PEBDH@Z.gdl) n=32 irr=0 done
+cfg 69 (kernel32.dll_sanitized/func_StringCbCopyW.gdl) n=22 irr=0 done
+cfg 70 (vsftpd/func_sub_14FF0.gdl) n=41 irr=0 done
+cfg 71 (kernel32.dll_sanitized/func_WerpReportFault.gdl) n=80 irr=0 done
+cfg 72 (explorer.exe_sanitized/func_s_AppReadinessInboxGroupStartMethod@CLogonTaskFramework@@CGJPAV1@PAVLogonTask@LogonFrameworkTelemetry@@@Z.gdl) n=24 irr=0 done
+cfg 73 (sendmail/func_sub_3CBD0.gdl) n=156 irr=0 done
+cfg 74 (explorer.exe_sanitized/func_StringCchCopyNW@@YGJPAGIPBGI@Z.gdl) n=19 irr=0 done
+cfg 75 (user32.dll_sanitized/func_TabbedTextOutW.gdl) n=14 irr=0 done
+cfg 76 (sendmail/func_sub_52810.gdl) n=45 irr=0 done
+cfg 77 (explorer.exe_sanitized/func_QueueBackgroundSRUMUsageReporting@FeatureStateManager@details@wil@@QAEXIGI@Z.gdl) n=16 irr=0 done
+cfg 78 (explorer.exe_sanitized/func__MD5Final_DUP@4.gdl) n=16 irr=0 done
+cfg 79 (explorer.exe_sanitized/func_BandSite_FindBand@@YGJPAUIBandSite@@ABU_GUID@@1PAPAXPAHPAK@Z.gdl) n=57 irr=0 done
+replayed 80 CFGs (1 containing irreducible loops): 4196 insertions, 0 unreachable-skipped; 1685 ops oracle-checked per-op
+bucket n<50: 21 CFGs, mean n=30 | dynamic 14.3 us/op | recompute 82.6 us/op | ratio 5.8x
+bucket n50-200: 10 CFGs, mean n=79 | dynamic 11.5 us/op | recompute 205.9 us/op | ratio 17.9x
+bucket n>200: 1 CFGs, mean n=207 | dynamic 23.5 us/op | recompute 593.2 us/op | ratio 25.3x
+
+All irreducible-artifact reproductions completed.

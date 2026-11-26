@@ -1,0 +1,25 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfFallbackHelperReferences",
+    "LNF.Reducible.SourceUfFallbackHelperObservations",
+    "LNF.Reducible.SourceUfFallbackReturnObservations",
+    "LNF.Reducible.SourceUfFallbackCounterFrame",
+    "LNF.Reducible.SourceUfFallbackRejectCounter"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-fallback-helper-observations-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 589
+    },
+    {
+      "log": "lnf-fallback-reject-counter-4.log",
+      "compiled": 2,
+      "exact_cache_hits": 577
+    }
+  ],
+  "notes": "Five modules successfully compiled under Lean4.35.0-rc3, six roots. Helper reference/observation command passed; return-observation module successfully compiled before the following counter-frame target failed from a heap placeholder; an attempted congrArg fix also failed, then explicit actual returned-state binding fixed the frame and counter-frame/counter command passed. Failed commands/logs retained; final module inventory excludes an accidentally public local injectivity helper removed before final composition. Paired graph rollback and original pre-call counter binding open. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

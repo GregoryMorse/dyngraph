@@ -1,0 +1,1 @@
+Nine registered roots, all recursive module/predecessor hashes, imports and Audit root declarations checked. PROGRESS below 400 words. Default git diff --check encountered threaded-lstat resource failure; git -c index.threads=1 diff --check passed. Lean checker and proof/resource guards unchanged. Trusted Stop capture/controller audit pending; whole scopes remain partial.

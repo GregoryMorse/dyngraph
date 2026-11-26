@@ -1,0 +1,58 @@
+{
+  "scope": "eight finite checks of prepared version; general source/kernel restoration and totality remain open",
+  "python": "3.9.25 (main, Jul 13 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "cgroup": "0::/user.slice/user-1005.slice/user@1005.service/app.slice/lnf-grind-20261006.scope",
+  "corrected_source_sha256": "9e7ce5cc5b0416ab1eb4c99b8be6f0a9db503a8daad0e7fd49e17927f9583a96",
+  "cases": [
+    {
+      "case": "five-vertex fallback rejection",
+      "error_mode": false,
+      "return": false,
+      "complete_observation_restored": true
+    },
+    {
+      "case": "five-vertex fallback rejection",
+      "error_mode": true,
+      "return": "ValueError(Irreducible)",
+      "complete_observation_restored": true
+    },
+    {
+      "case": "direct rejection",
+      "fresh_source": false,
+      "error_mode": false,
+      "complete_observation_restored": true
+    },
+    {
+      "case": "direct rejection",
+      "fresh_source": false,
+      "error_mode": true,
+      "complete_observation_restored": true
+    },
+    {
+      "case": "direct rejection",
+      "fresh_source": true,
+      "error_mode": false,
+      "complete_observation_restored": true
+    },
+    {
+      "case": "direct rejection",
+      "fresh_source": true,
+      "error_mode": true,
+      "complete_observation_restored": true
+    },
+    {
+      "case": "helper restores path-compressed old links, ranks and replaced DFS/UF refs",
+      "complete_observation_restored": true
+    },
+    {
+      "case": "fresh self insertion registers once",
+      "passed": true
+    }
+  ],
+  "diagnostic_counters_excluded_from_semantic_snapshot": [
+    "rebuilds",
+    "fast_path_ops",
+    "fallback_ops",
+    "rejected_ops"
+  ]
+}

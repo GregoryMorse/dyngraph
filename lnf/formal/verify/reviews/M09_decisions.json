@@ -1,0 +1,16 @@
+{
+  "irred:inline:scan_ablation": {
+    "remaining_append": "M09 2026-11-13: the ablation table now quotes the committed transcript (lnf/audit/logs/run_irred_artifact_big.log lines 164-167; means over 200 rounds: 305.7/23.1, 1263.5/21.0, 4871.4/34.1, 22750.9/19.1 microseconds, ratios 13, 60, 143, 1191); the earlier table (454x) had no committed source. LNF.Evidence.ablation_ratio_column checks the rounded ratio column from the transcript means; timings remain machine-dependent measurements."
+  },
+  "irred:inline:cost_family_evidence": {
+    "status": "evidence_checked",
+    "statement_review": "exact",
+    "remaining_append": "M09 2026-11-13: CLOSED as evidence. The deterministic columns (n, m, R before/after, examinations = p*q) are Lean-checked closed forms; the paper's timing columns of both families and the ablation table now equal the committed transcript (run_irred_artifact_big.log lines 102-116 and 164-167) and the claims the text draws from them are checked on those numbers (ablation_ratio_column, churn_update_slower, churn_gap_grows, rescan_examinations_pq, rescan_time_increasing). Wall-clock values are single-machine measurements, not Lean theorems; regenerating them (python lnf/run_irred_artifact.py) changes only the timing digits."
+  },
+  "irred:inline:real_random_evidence": {
+    "remaining_append": "M09 2026-11-13: the ablation figure quoted here is now 1191x (committed transcript, see irred:inline:scan_ablation)."
+  },
+  "irred:inline:completion": {
+    "remaining_append": "M09 2026-11-13: contribution list now says 'three orders of magnitude' for the ablation (committed transcript, 1191x at n=25,600)."
+  }
+}

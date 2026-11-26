@@ -1,0 +1,34 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfFallbackAttributeFrame",
+    "LNF.Reducible.SourceUfFallbackForestReceiver",
+    "LNF.Reducible.SourceUfFallbackForestLinks",
+    "LNF.Reducible.SourceUfFallbackHelperForest"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-fallback-attribute-frame-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 576
+    },
+    {
+      "log": "lnf-fallback-forest-receiver-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 577
+    },
+    {
+      "log": "lnf-fallback-forest-links-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 578
+    },
+    {
+      "log": "lnf-fallback-helper-forest-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 579
+    }
+  ],
+  "notes": "Four modules passed under Lean4.35.0-rc3. Five roots derive existing attribute preservation, original lp/forest receiver, original forest dictionary and item parent/rank restoration through actual full-helper forest/link endpoint. Later loop effects and DFS preservation through forest remain open. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

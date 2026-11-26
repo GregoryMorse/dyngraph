@@ -1,0 +1,124 @@
+{
+  "scope": "Only current new Lean sources fixed; no resource/compiler/checker guards changed. Initial failures were Lean metavariable, dependent rewrite, reserved name, indexed case binders, and Prop-to-Type elimination errors. All fixed, final focused check passed.",
+  "focused_runs": [
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTimestampHeapFrame",
+      "terminal_exit_code": 1,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/15] Cached Graph\n[2/15] Cached LNF.Reachability\n[3/15] Cached LNF.Jungle\n[4/15] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/15] Cached LNF.Reducible.SourceDfsD3Program\n[6/15] Cached LNF.Reducible.SourceDfsD3Guards\n[7/15] Cached LNF.JungleFacts\n[8/15] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/15] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/15] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/15] Compile LNF.Reducible.SourceDfsStorageOwnership\nLNF/Reducible/SourceDfsStorageOwnership.lean:127:14: error: unsolved goals\nstate : OwnedHeap\nkey : Int\nvalue : Value\nlive : StorageLive state\naddress : Nat\nentries : Int \u2192 Option Value\norder : List Int\nread : state.heap address = some (Object.dictionary entries order)\nlocation : Nat\nrole : StorageRole\nowned :\n  {\n          heap :=\n            replaceObject state.heap address\n              (Object.dictionary (fun index => if index = key then some value else entries index)\n                (if entries key = none then order ++ [key] else order)),\n          owners := state.owners }.owners\n      location =\n    some role\nsame : location = address\n\u22a2 Object.dictionary (fun index => if index = key then some value else entries index)\n      (if entries key = none then order ++ [key] else order) =\n    ?m.251\n\nTraceback (most recent call last):\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/control/verify_low_threads.py\", line 24, in <module>\n    namespace['main']()\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_remote.py [explicit lower threading only]\", line 52, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 185, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 168, in compile_all\nRuntimeError: Lean compilation failed (1) for LNF.Reducible.SourceDfsStorageOwnership; see /home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/.lake/lean435_remote/LNF.Reducible.SourceDfsStorageOwnership.log\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-1.log"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTimestampHeapFrame",
+      "terminal_exit_code": 1,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/15] Cached Graph\n[2/15] Cached LNF.Reachability\n[3/15] Cached LNF.Jungle\n[4/15] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/15] Cached LNF.Reducible.SourceDfsD3Program\n[6/15] Cached LNF.Reducible.SourceDfsD3Guards\n[7/15] Cached LNF.JungleFacts\n[8/15] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/15] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/15] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/15] Compile LNF.Reducible.SourceDfsStorageOwnership\n[12/15] Cached LNF.Reducible.SourceDfsTreeCore\n[13/15] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/15] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/15] Compile LNF.Reducible.SourceDfsTimestampHeapFrame\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:117:96: error: Application type mismatch: The argument\n  reverseWrite\nhas type\n  dictionaryWrite middle\u271d reverse time (Value.integer node) = some after\nbut is expected to have type\n  dictionaryWrite state.heap ?m.47 ?m.48 ?m.49 = some after\nin the application\n  dictionaryWrite_storageLive (arrayMutation_storageLive live (arraySet_mutation ?m.57)) reverseWrite\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:117:89: error: Application type mismatch: The argument\n  slot\nhas type\n  arraySet state.heap cell\u271d index (Value.integer time) = some middle\u271d\nbut is expected to have type\n  arraySet state.heap ?m.54 ?m.55 ?m.56 = some state.heap\nin the application\n  arraySet_mutation slot\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:186:8: error: Tactic `rewrite` failed: motive is not type correct:\n  fun _a => readAttribute after _a \"succ\" = some memory.dictionary\nError: Application type mismatch: The argument\n  memory\nhas type\n  TreeChildrenMemory heap tree children\nbut is expected to have type\n  TreeChildrenMemory heap _a children\nin the application\n  memory.dictionary\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nN : Type u\nowners : StorageOwners\nheap after : Heap\ntree : Value\nchildren : N \u2192 List Value\nmemory : TreeChildrenMemory heap tree children\nownership : TreeChildrenOwnership owners memory\nframe : TreeStorageFrame owners heap after\n\u22a2 readAttribute after tree \"succ\" = some memory.dictionary\n\nTraceback (most recent call last):\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/control/verify_low_threads.py\", line 24, in <module>\n    namespace['main']()\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_remote.py [explicit lower threading only]\", line 52, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 185, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 168, in compile_all\nRuntimeError: Lean compilation failed (1) for LNF.Reducible.SourceDfsTimestampHeapFrame; see /home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/.lake/lean435_remote/LNF.Reducible.SourceDfsTimestampHeapFrame.log\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-2.log"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTimestampHeapFrame",
+      "terminal_exit_code": 1,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/15] Cached Graph\n[2/15] Cached LNF.Reachability\n[3/15] Cached LNF.Jungle\n[4/15] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/15] Cached LNF.Reducible.SourceDfsD3Program\n[6/15] Cached LNF.Reducible.SourceDfsD3Guards\n[7/15] Cached LNF.JungleFacts\n[8/15] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/15] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/15] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/15] Compile LNF.Reducible.SourceDfsStorageOwnership\n[12/15] Cached LNF.Reducible.SourceDfsTreeCore\n[13/15] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/15] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/15] Compile LNF.Reducible.SourceDfsTimestampHeapFrame\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:122:2: error: Too many variable names provided at alternative `write`: 7 provided, but 6 expected\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:123:35: error(lean.unknownIdentifier): Unknown identifier `middle`\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:210:42: error: unexpected token 'protected'; expected '_' or identifier\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:210:51: error: unexpected token ':'; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:219:72: error: unexpected identifier; expected 'abbrev', 'axiom', 'builtin_initialize', 'class', 'coinductive', 'def', 'example', 'inductive', 'initialize', 'instance', 'opaque', 'structure' or 'theorem'\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:226:2: error: Type mismatch when assigning motive\n  fun a t => after = a \u2192 run \u224d t \u2192 TimestampStorage owners after intervals reverse\nhas type\n  (a : Heap) \u2192 TimestampHeapRun intervals reverse node index time heap a \u2192 Type\nof sort `Type 1` but is expected to have type\n  (a : Heap) \u2192 TimestampHeapRun intervals reverse node index time heap a \u2192 Prop\nof sort `Type`\n\nTraceback (most recent call last):\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/control/verify_low_threads.py\", line 24, in <module>\n    namespace['main']()\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_remote.py [explicit lower threading only]\", line 52, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 185, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 168, in compile_all\nRuntimeError: Lean compilation failed (1) for LNF.Reducible.SourceDfsTimestampHeapFrame; see /home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/.lake/lean435_remote/LNF.Reducible.SourceDfsTimestampHeapFrame.log\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-3.log"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTimestampHeapFrame",
+      "terminal_exit_code": 1,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/15] Cached Graph\n[2/15] Cached LNF.Reachability\n[3/15] Cached LNF.Jungle\n[4/15] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/15] Cached LNF.Reducible.SourceDfsD3Program\n[6/15] Cached LNF.Reducible.SourceDfsD3Guards\n[7/15] Cached LNF.JungleFacts\n[8/15] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/15] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/15] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/15] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/15] Cached LNF.Reducible.SourceDfsTreeCore\n[13/15] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/15] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/15] Compile LNF.Reducible.SourceDfsTimestampHeapFrame\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:227:2: error: Too many variable names provided at alternative `write`: 7 provided, but 6 expected\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:228:22: error(lean.unknownIdentifier): Unknown identifier `middle`\nLNF/Reducible/SourceDfsTimestampHeapFrame.lean:229:54: error: Application type mismatch: The argument\n  slot\nhas type\n  dictionaryWrite heap reverse time (Value.integer node) = some after\u271d\nbut is expected to have type\n  arraySet ?m.62 ?m.64 ?m.65 ?m.66 = some ?m.63\nin the application\n  arraySet_mutation slot\n\nTraceback (most recent call last):\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/control/verify_low_threads.py\", line 24, in <module>\n    namespace['main']()\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_remote.py [explicit lower threading only]\", line 52, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 185, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 168, in compile_all\nRuntimeError: Lean compilation failed (1) for LNF.Reducible.SourceDfsTimestampHeapFrame; see /home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/.lake/lean435_remote/LNF.Reducible.SourceDfsTimestampHeapFrame.log\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-4.log"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTimestampHeapFrame",
+      "terminal_exit_code": 0,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/15] Cached Graph\n[2/15] Cached LNF.Reachability\n[3/15] Cached LNF.Jungle\n[4/15] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/15] Cached LNF.Reducible.SourceDfsD3Program\n[6/15] Cached LNF.Reducible.SourceDfsD3Guards\n[7/15] Cached LNF.JungleFacts\n[8/15] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/15] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/15] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/15] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/15] Cached LNF.Reducible.SourceDfsTreeCore\n[13/15] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/15] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/15] Compile LNF.Reducible.SourceDfsTimestampHeapFrame\nSequential build passed for 15 local modules.\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-5.log"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsClockConstruction",
+      "terminal_exit_code": 0,
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/16] Cached Graph\n[2/16] Cached LNF.Reachability\n[3/16] Cached LNF.Jungle\n[4/16] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/16] Cached LNF.Reducible.SourceDfsD3Program\n[6/16] Cached LNF.Reducible.SourceDfsD3Guards\n[7/16] Cached LNF.JungleFacts\n[8/16] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/16] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/16] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/16] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/16] Cached LNF.Reducible.SourceDfsTreeCore\n[13/16] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/16] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/16] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/16] Compile LNF.Reducible.SourceDfsClockConstruction\nSequential build passed for 16 local modules.\n",
+      "local_log": "/tmp/lnf-dfs-storage-focus-6.log"
+    }
+  ],
+  "full_audit": {
+    "command": "python3 lnf/formal/server_grind/verify.py",
+    "observed_terminal_exit_code": 0,
+    "local_log": "/tmp/lnf-dfs-storage-full.log",
+    "checked_at_utc": "2026-10-08T00:26:57.470943+00:00",
+    "sources": 686,
+    "audited_roots": 5909,
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "claims_sha256": "c8d51a224031d2c8351ab3457b8358e6df532c52d75f7966f2a20445ea4fda76",
+    "paper_fully_verified": {
+      "red": false,
+      "irred": false
+    },
+    "preservation": {
+      "comparison_commit": "1d5cc8d646f6b17fb0bb2dd0000399455598fb51",
+      "checked_at_utc": "2026-10-08T00:26:57.470943+00:00",
+      "sources": 686,
+      "roots": 5909,
+      "new_roots": 63,
+      "prior_axioms_unchanged": true,
+      "prior_lean_bytes_preserved": true,
+      "only_progress_row_changed": [
+        "red:inline:dfs_d3"
+      ],
+      "D3_status": "partial",
+      "whole_D3_closed": false,
+      "protected_inputs_unchanged": 37,
+      "previous_source_flag_retractions_preserved": [
+        "native_integer_add_dummy_reuse_counts_and_four_event_byte_packet_proved",
+        "native_integer_add_last_dummy_across_partial_outer_rounds_proved",
+        "native_integer_add_nonmatching_extra_sentinel_read_payload_proved",
+        "native_integer_add_terminating_probe_and_selected_target_derived"
+      ],
+      "current_hashes_match": true,
+      "original_checker_and_hard_quotas_passed": true,
+      "paper_fully_verified": {
+        "red": false,
+        "irred": false
+      }
+    }
+  },
+  "immutable_checkpoint_observed_after_request_exit_zero": {
+    "checkpoint": "20261008T002806Z-22fc081c5ff9",
+    "commit": "22fc081c5ff947b4143dfb266817d6d69bdf7374",
+    "checked_at_utc": "2026-10-08T00:28:15.221792+00:00",
+    "verified": true,
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "sources": 686,
+    "audited_roots": 5909,
+    "paper_fully_verified": {
+      "red": false,
+      "irred": false
+    },
+    "counts": {
+      "red": {
+        "verified": 21,
+        "partial": 30,
+        "review": 8,
+        "open": 17,
+        "evidence_checked": 0
+      },
+      "irred": {
+        "verified": 1,
+        "partial": 1,
+        "review": 2,
+        "open": 107,
+        "evidence_checked": 0
+      }
+    },
+    "claims_sha256": "c8d51a224031d2c8351ab3457b8358e6df532c52d75f7966f2a20445ea4fda76",
+    "bundle": "20261008T002806Z-22fc081c5ff9.bundle",
+    "bundle_sha256": "0167161c7da76510e13e309910264ac7000928e205aa2d342e952b0d7e4b59cf",
+    "bundle_bytes": 6515723,
+    "artifacts": "20261008T002806Z-22fc081c5ff9.artifacts.tar.gz",
+    "artifacts_sha256": "7bb978640962efc690cb9c9cce29675cac18ad601c82de6bd5b30081056b86c6",
+    "artifacts_bytes": 83456803,
+    "corrected_original_inputs": [
+      "lnf_paper/reducibleloopnestingforest.tex"
+    ],
+    "baseline_commit": "fb3ea06ec2bf3661ae4e2657a0a82d4b671cfae6",
+    "source_committed_atomically": true,
+    "full_original_checker_constraints_passed": true
+  }
+}

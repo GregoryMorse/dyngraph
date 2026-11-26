@@ -1,0 +1,11 @@
+# Current proof state — 2026-10-10
+
+Goal active: both papers, reducible first; completion flags false. Whole D3/snapshot_binding partial; UF correction prepared/unapplied; audited rejection witness reused.
+
+Closed finite clause: sourceTreeAddNode_rowKey derives the fresh child-list reference after complete Tree.add_node. sourceAddNodeDfs_rowKeys derives exact fresh child/interval references after complete add_node_dfs, including virtual edge, allocation/store, chained reverse writes, root-end slot update and final reverse write. BEFORE MaintainedBackendStorage (constructor/history-derived by existing roots) and actual default source runs. Native receiver roles, types and freshness derive every frame. No desired AFTER key/read/frame or SourceOuterMemory premise.
+
+Focused Lean4.35.0-rc3 commit470d5ce passed first attempt: 1 compiled/261 exact cache hits. Byte-exact log/SHA archived witnesses/dfs_registered_row_keys. Two public roots/import/axiom prints registered; DFS_REGISTERED_ROW_KEYS_SOURCE_BINDING.json passed unchanged row-registry and node-method/tree predecessors. Queue refreshed from matching pre-edit audited ledger and controller boundary archived. New batch WIP pending controller audit; no whole row promoted.
+
+Next lemma sourceAddNodeDfs_oldRowKeys: for each key different from registered node, child/interval lookup after actual SourceAddNodeDfsRun equals its BEFORE lookup. Tactic: reuse exact dictionary-write different-key semantics; Tree parent writes and virtual edge frame dictionaries; allocation freshness and native reverse/array frames already used here transport all remaining reads. Then compose legal caller registration/key-domain history, binding evolving row layout and snapshot restoration. Existing sourceTreeAddNode_rowKey/sourceAddNodeDfs_rowKeys handle the new key; reuse them.
+
+Residual: whole all17 legal key-domain/Jungle/clock/root/current-bindings and complete caller embedding/enabled callbacks. Snapshot capture-registration wrapper/loop, DFS/sweep/rebuild/shared rejection/cleanup and item/self ownership next; D1/D2/repair/caller/totality/native/physical/cost and both final gates separate. Row reference equality alone does not prove interval clock contents.

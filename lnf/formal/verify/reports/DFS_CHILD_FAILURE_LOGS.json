@@ -1,0 +1,146 @@
+{
+  "scope": "Only current new Lean/provenance files fixed. A focused consistency proof initially lacked explicit erase-value/type arguments; fixed using actual source target. New JSON manifest writer had one bracket typo, fixed in the new script. No source prototype, earlier Lean bytes, original checker, resource guard or adapter changed.",
+  "focused_runs": [
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsChildMemory",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-1.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/16] Cached Graph\n[2/16] Cached LNF.Reachability\n[3/16] Cached LNF.Jungle\n[4/16] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/16] Cached LNF.Reducible.SourceDfsD3Program\n[6/16] Cached LNF.Reducible.SourceDfsD3Guards\n[7/16] Cached LNF.JungleFacts\n[8/16] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/16] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/16] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/16] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/16] Cached LNF.Reducible.SourceDfsTreeCore\n[13/16] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/16] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/16] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/16] Compile LNF.Reducible.SourceDfsChildMemory\nSequential build passed for 16 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsReparentChildren",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-2.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/17] Cached Graph\n[2/17] Cached LNF.Reachability\n[3/17] Cached LNF.Jungle\n[4/17] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/17] Cached LNF.Reducible.SourceDfsD3Program\n[6/17] Cached LNF.Reducible.SourceDfsD3Guards\n[7/17] Cached LNF.JungleFacts\n[8/17] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/17] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/17] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/17] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/17] Cached LNF.Reducible.SourceDfsTreeCore\n[13/17] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/17] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/17] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/17] Cached LNF.Reducible.SourceDfsChildMemory\n[17/17] Compile LNF.Reducible.SourceDfsReparentChildren\nSequential build passed for 17 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsReparentConsistency",
+      "observed_terminal_exit_code": 1,
+      "local_log": "/tmp/lnf-dfs-child-focus-3.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/18] Cached Graph\n[2/18] Cached LNF.Reachability\n[3/18] Cached LNF.Jungle\n[4/18] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/18] Cached LNF.Reducible.SourceDfsD3Program\n[6/18] Cached LNF.Reducible.SourceDfsD3Guards\n[7/18] Cached LNF.JungleFacts\n[8/18] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/18] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/18] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/18] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/18] Cached LNF.Reducible.SourceDfsTreeCore\n[13/18] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/18] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/18] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/18] Cached LNF.Reducible.SourceDfsChildMemory\n[17/18] Cached LNF.Reducible.SourceDfsReparentChildren\n[18/18] Compile LNF.Reducible.SourceDfsReparentConsistency\nLNF/Reducible/SourceDfsReparentConsistency.lean:51:73: error: don't know how to synthesize placeholder for argument `a`\ncontext:\nN : Type u\ninst\u271d : DecidableEq N\nlayout : ChildLayout N\nparent : N \u2192 Option N\nchildren : N \u2192 List Value\nconsistent : EncodedChildConsistency layout parent children\nunique : UniqueChildLists children\nroot source target : N\noldParent : parent target = some source\nsame : \u00acsource = root\nabsent : \u00acValue.integer (layout.label target) \u2208 children root\nfirst : UniqueChildLists (changedChildren children root (children root ++ [Value.integer (layout.label target)]))\n\u22a2 Value\nLNF/Reducible/SourceDfsReparentConsistency.lean:51:53: error: don't know how to synthesize placeholder for argument `values`\ncontext:\nN : Type u\ninst\u271d : DecidableEq N\nlayout : ChildLayout N\nparent : N \u2192 Option N\nchildren : N \u2192 List Value\nconsistent : EncodedChildConsistency layout parent children\nunique : UniqueChildLists children\nroot source target : N\noldParent : parent target = some source\nsame : \u00acsource = root\nabsent : \u00acValue.integer (layout.label target) \u2208 children root\nfirst : UniqueChildLists (changedChildren children root (children root ++ [Value.integer (layout.label target)]))\n\u22a2 List Value\nLNF/Reducible/SourceDfsReparentConsistency.lean:51:9: error: failed to infer `have` declaration type\nLNF/Reducible/SourceDfsReparentConsistency.lean:66:51: error: invalid 'by' tactic, expected type has not been provided\nLNF/Reducible/SourceDfsReparentConsistency.lean:152:73: error: don't know how to synthesize placeholder for argument `a`\ncontext:\nN : Type u\ninst\u271d : DecidableEq N\nlayout : ChildLayout N\nparent : N \u2192 Option N\nchildren : N \u2192 List Value\nconsistent : EncodedChildConsistency layout parent children\nunique : UniqueChildLists children\nroot source target : N\nunparented : parent target = some root\nsame : \u00acsource = root\nabsent : \u00acValue.integer (layout.label target) \u2208 children source\n\u22a2 Value\nLNF/Reducible/SourceDfsReparentConsistency.lean:152:53: error: don't know how to synthesize placeholder for argument `values`\ncontext:\nN : Type u\ninst\u271d : DecidableEq N\nlayout : ChildLayout N\nparent : N \u2192 Option N\nchildren : N \u2192 List Value\nconsistent : EncodedChildConsistency layout parent children\nunique : UniqueChildLists children\nroot source target : N\nunparented : parent target = some root\nsame : \u00acsource = root\nabsent : \u00acValue.integer (layout.label target) \u2208 children source\n\u22a2 List Value\nLNF/Reducible/SourceDfsReparentConsistency.lean:152:9: error: failed to infer `have` declaration type\n\nTraceback (most recent call last):\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/control/verify_low_threads.py\", line 24, in <module>\n    namespace['main']()\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_remote.py [explicit lower threading only]\", line 52, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 185, in main\n  File \"/home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/tools/verify_serial.py [explicit remote adapter]\", line 168, in compile_all\nRuntimeError: Lean compilation failed (1) for LNF.Reducible.SourceDfsReparentConsistency; see /home/morse/codex-lnf-formal-20261006-source-repair-trace/repo/lnf/formal/.lake/lean435_remote/LNF.Reducible.SourceDfsReparentConsistency.log\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsReparentConsistency",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-4.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/18] Cached Graph\n[2/18] Cached LNF.Reachability\n[3/18] Cached LNF.Jungle\n[4/18] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/18] Cached LNF.Reducible.SourceDfsD3Program\n[6/18] Cached LNF.Reducible.SourceDfsD3Guards\n[7/18] Cached LNF.JungleFacts\n[8/18] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/18] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/18] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/18] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/18] Cached LNF.Reducible.SourceDfsTreeCore\n[13/18] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/18] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/18] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/18] Cached LNF.Reducible.SourceDfsChildMemory\n[17/18] Cached LNF.Reducible.SourceDfsReparentChildren\n[18/18] Compile LNF.Reducible.SourceDfsReparentConsistency\nSequential build passed for 18 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTreeClockFrame",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-5.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/19] Cached Graph\n[2/19] Cached LNF.Reachability\n[3/19] Cached LNF.Jungle\n[4/19] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/19] Cached LNF.Reducible.SourceDfsD3Program\n[6/19] Cached LNF.Reducible.SourceDfsD3Guards\n[7/19] Cached LNF.JungleFacts\n[8/19] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/19] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/19] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/19] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/19] Cached LNF.Reducible.SourceDfsTreeCore\n[13/19] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/19] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/19] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/19] Cached LNF.Reducible.SourceDfsChildMemory\n[17/19] Cached LNF.Reducible.SourceDfsReparentChildren\n[18/19] Cached LNF.Reducible.SourceDfsReparentConsistency\n[19/19] Compile LNF.Reducible.SourceDfsTreeClockFrame\nSequential build passed for 19 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsChildConstruction",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-6.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/17] Cached Graph\n[2/17] Cached LNF.Reachability\n[3/17] Cached LNF.Jungle\n[4/17] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/17] Cached LNF.Reducible.SourceDfsD3Program\n[6/17] Cached LNF.Reducible.SourceDfsD3Guards\n[7/17] Cached LNF.JungleFacts\n[8/17] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/17] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/17] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/17] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/17] Cached LNF.Reducible.SourceDfsTreeCore\n[13/17] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/17] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/17] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/17] Cached LNF.Reducible.SourceDfsChildMemory\n[17/17] Compile LNF.Reducible.SourceDfsChildConstruction\nSequential build passed for 17 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsTreeClockFrame --target LNF.Reducible.SourceDfsChildConstruction",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-7.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/20] Cached Graph\n[2/20] Cached LNF.Reachability\n[3/20] Cached LNF.Jungle\n[4/20] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/20] Cached LNF.Reducible.SourceDfsD3Program\n[6/20] Cached LNF.Reducible.SourceDfsD3Guards\n[7/20] Cached LNF.JungleFacts\n[8/20] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/20] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/20] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/20] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/20] Cached LNF.Reducible.SourceDfsTreeCore\n[13/20] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/20] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/20] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/20] Compile LNF.Reducible.SourceDfsChildMemory\n[17/20] Compile LNF.Reducible.SourceDfsReparentChildren\n[18/20] Cached LNF.Reducible.SourceDfsReparentConsistency\n[19/20] Cached LNF.Reducible.SourceDfsTreeClockFrame\n[20/20] Compile LNF.Reducible.SourceDfsChildConstruction\nSequential build passed for 20 local modules.\n"
+    },
+    {
+      "command": "python3 lnf/formal/server_grind/verify.py --target LNF.Reducible.SourceDfsChildConstruction",
+      "observed_terminal_exit_code": 0,
+      "local_log": "/tmp/lnf-dfs-child-focus-8.log",
+      "log": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)\n[1/17] Cached Graph\n[2/17] Cached LNF.Reachability\n[3/17] Cached LNF.Jungle\n[4/17] Cached LNF.Reducible.SourceDfsD3Semantics\n[5/17] Cached LNF.Reducible.SourceDfsD3Program\n[6/17] Cached LNF.Reducible.SourceDfsD3Guards\n[7/17] Cached LNF.JungleFacts\n[8/17] Cached LNF.Reducible.SourceDfsTreeWalk\n[9/17] Cached LNF.Reducible.SourceDfsTreeHeapWalk\n[10/17] Cached LNF.Reducible.SourceDfsHeapMutation\n[11/17] Cached LNF.Reducible.SourceDfsStorageOwnership\n[12/17] Cached LNF.Reducible.SourceDfsTreeCore\n[13/17] Cached LNF.Reducible.SourceDfsTreeLevelFrame\n[14/17] Cached LNF.Reducible.SourceDfsTreeWrites\n[15/17] Cached LNF.Reducible.SourceDfsTimestampHeapFrame\n[16/17] Cached LNF.Reducible.SourceDfsChildMemory\n[17/17] Compile LNF.Reducible.SourceDfsChildConstruction\nSequential build passed for 17 local modules.\n"
+    }
+  ],
+  "binding_writer_first_run": {
+    "command": "python3 lnf/formal/source_dfs_child_binding.py --write",
+    "observed_terminal_exit_code": 1,
+    "observed_output": "  File \"lnf/formal/source_dfs_child_binding.py\", line 43\nSyntaxError: closing parenthesis '}' does not match opening parenthesis '[' on line 37\n"
+  },
+  "binding_final_check": {
+    "command": "python3 lnf/formal/source_dfs_child_binding.py --check",
+    "observed_terminal_exit_code": 0,
+    "log": "DFS constructor RHS, guarded Tree write and literal timestamp complete AST binding passed\n"
+  },
+  "full_audit": {
+    "command": "python3 lnf/formal/server_grind/verify.py",
+    "observed_terminal_exit_code": 0,
+    "local_log": "/tmp/lnf-dfs-child-full.log",
+    "checked_at_utc": "2026-10-08T01:03:13.771394+00:00",
+    "sources": 691,
+    "audited_roots": 5985,
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "claims_sha256": "64205f0bc8fa9bda60616a198130b80725623f09f8e13439d81c3d0609539f94",
+    "paper_fully_verified": {
+      "red": false,
+      "irred": false
+    },
+    "preservation": {
+      "comparison_commit": "f2923371b95dc61b0b7bf60d34a3ab6d92e247a1",
+      "checked_at_utc": "2026-10-08T01:03:13.771394+00:00",
+      "sources": 691,
+      "roots": 5985,
+      "new_roots": 76,
+      "prior_axioms_unchanged": true,
+      "prior_lean_bytes_preserved": true,
+      "only_progress_row_changed": [
+        "red:inline:dfs_d3"
+      ],
+      "D3_status": "partial",
+      "whole_D3_closed": false,
+      "protected_inputs_unchanged": 39,
+      "previous_source_flag_retractions_preserved": [
+        "native_integer_add_dummy_reuse_counts_and_four_event_byte_packet_proved",
+        "native_integer_add_last_dummy_across_partial_outer_rounds_proved",
+        "native_integer_add_nonmatching_extra_sentinel_read_payload_proved",
+        "native_integer_add_terminating_probe_and_selected_target_derived"
+      ],
+      "current_hashes_match": true,
+      "original_checker_and_hard_quotas_passed": true,
+      "paper_fully_verified": {
+        "red": false,
+        "irred": false
+      }
+    }
+  },
+  "immutable_checkpoint_observed_after_request_exit_zero": {
+    "checkpoint": "20261008T010837Z-924c5d2988d5",
+    "commit": "924c5d2988d5b351c924a2287ec11e22527fc8f9",
+    "checked_at_utc": "2026-10-08T01:08:46.069837+00:00",
+    "verified": true,
+    "toolchain": "leanprover/lean4:v4.35.0-rc3",
+    "sources": 691,
+    "audited_roots": 5985,
+    "paper_fully_verified": {
+      "red": false,
+      "irred": false
+    },
+    "counts": {
+      "red": {
+        "verified": 21,
+        "partial": 30,
+        "review": 8,
+        "open": 17,
+        "evidence_checked": 0
+      },
+      "irred": {
+        "verified": 1,
+        "partial": 1,
+        "review": 2,
+        "open": 107,
+        "evidence_checked": 0
+      }
+    },
+    "claims_sha256": "64205f0bc8fa9bda60616a198130b80725623f09f8e13439d81c3d0609539f94",
+    "bundle": "20261008T010837Z-924c5d2988d5.bundle",
+    "bundle_sha256": "a2d0072557c6d275a2c4da5201a60683f1e85c4d78a576e4642185d5fe6114db",
+    "bundle_bytes": 6554325,
+    "artifacts": "20261008T010837Z-924c5d2988d5.artifacts.tar.gz",
+    "artifacts_sha256": "5fa613c31c7469bdf93a00a3c702749024494c11137bdbbb300698c9adb7177b",
+    "artifacts_bytes": 84078412,
+    "corrected_original_inputs": [
+      "lnf_paper/reducibleloopnestingforest.tex"
+    ],
+    "baseline_commit": "fb3ea06ec2bf3661ae4e2657a0a82d4b671cfae6",
+    "source_committed_atomically": true,
+    "full_original_checker_constraints_passed": true
+  }
+}

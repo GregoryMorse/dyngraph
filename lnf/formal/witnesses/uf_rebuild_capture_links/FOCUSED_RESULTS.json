@@ -1,0 +1,28 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfSweepForestFrame",
+    "LNF.Reducible.SourceUfSweepForestItems",
+    "LNF.Reducible.SourceUfRebuildCaptureLinks"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-uf-sweep-forest-frame-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 532
+    },
+    {
+      "log": "lnf-uf-sweep-forest-items-2.log",
+      "compiled": 1,
+      "exact_cache_hits": 534
+    },
+    {
+      "log": "lnf-uf-rebuild-capture-links-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 575
+    }
+  ],
+  "notes": "Three changed targets passed under Lean4.35.0-rc3. Constructor composition initially needed explicit naming of its prefixed heap; fixed without statement weakening. Nine roots derive actual forest/table separation, preserved item values/typing and complete prepared capture link observations. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}

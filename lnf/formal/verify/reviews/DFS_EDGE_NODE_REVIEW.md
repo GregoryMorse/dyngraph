@@ -1,0 +1,57 @@
+# Exact whole-D3 review after Tree edges and DFS node clocks
+
+Exact claim **red:inline:dfs_d3**: actual non-tree deletion/non-adopting insertion leave the jungle and **all timestamps** unchanged, every Tree/child/interval/reverse field/key/order/absence/alias and actual source guards included. Whole status/review remain **partial**; snapshot_binding NEXT after D3; full-paper Goal active, reducible first.
+
+Previous turn: **progress**, literal default native Tree node-method projection audited773 sources /6,731 roots. Baseline008daf8c2b6607cecf6b0e759d4ce29a5779c144 has these audited counts; trusted Stop6d8077719b71 also passed773/6,731.
+
+## Named finite gap and acceptance
+
+The current source provenance still required supplied primitive chunks for actual Tree edge methods and DFS node clock operations. Acceptance: retain actual guards, early-return/suffix ordering, every current clock read/store/range bound and produced heap; DERIVE primitive history/receiver owner/type for complete default native Tree edges and DFS node add/remove; connect the next-call interface from both actual seeds; review ENTIRE D3 before adding another layer; pass unchanged full audit/preservation/immutable checkpoint and refresh all187 queue rows.
+
+**Closed:** default native `Tree.add_edge`/`remove_edge` and complete `add_node_dfs`/`remove_node_dfs` source-to-provenance, including the deletion range loop and final key deletes. This is storage/source ordering, not full D1/D2 configuration/change-summary or snapshot/caller correctness.
+
+## Exact source phases
+
+| Actual source phase | Derived kernel result |
+| --- | --- |
+| Tree insertion guard/virtual branch | Literal TreeAddHeader parent==root, root comparison and actual root_succ append. Virtual insertion RETURNS before optional depth/check guards. |
+| Real Tree insertion | Actual root child remove, source child append and parent write; current field/read produces parent owner and successful write produces dictionary type. Then actual default false guards; no desired parent/after certificate. |
+| Tree deletion branches | Initial source child membership guard retained. Virtual branch has actual root_succ membership skip/erase; real branch has root append/source erase/parent write. Default false guards follow both branches, matching source. |
+| add_node_dfs Tree calls | Actual Tree.add_node and current root argument then virtual Tree.add_edge on SAME produced heap. |
+| New clock interval | Read current root interval slot1, use that actual l, create fresh [l,l+1], store pointer; list role/type derives from allocation. |
+| Chained reverse stores | Actual `reverse[l]=n` THEN `reverse[l+1]=n`, not swapped or coalesced. Clock receiver role from preceding core; type from actual successful write. |
+| Root `+=2` | Current root/interval/slot re-read supplies oldEnd; actual slot assignment stores oldEnd+2. No expected after post is supplied. |
+| Final reverse assignment | Actual root RHS evaluated before LHS current root/interval/post read; store uses THAT produced stamp and RHS value. |
+| remove_node_dfs Tree calls | Actual virtual Tree.remove_edge followed by default Tree.remove_node; source guards/order retained. |
+| Range capture | Actual removed-node interval post+1 first; current root interval post+1 second; captured stop fixed during loop. Initially empty ranges included. |
+| Range body | Read actual reverse[i], interval/pre and equality; selected augmented LHS re-reads current reverse/interval/slot and stores actual stamp−2. Reverse[i−2] RHS read AFTER slot update. Step increments i by1; completion requires i>=captured stop. |
+| Final deletes | Re-read CURRENT root/interval/post before first reverse delete post+1; re-read again before second post+2; finally interval node key delete. No desired shifted-clock/presence result assumed. Successful normal operations establish actual types/presence. |
+
+Each method derives `MaintainedBackendHistory`; the caller supplies its actual source execution, not a compiled history. `SourceBackendMethodHistory` alternates actual Tree/DFS methods, complete literal restores and remaining primitive chunks. Transaction/core/ALL-key graph provenance follows. Both literal source seeds construct current SourceOuterMemory with only ordinary CURRENT BEFORE-call graph/payload/Jungle/env reads, graph domain chosen only at that call, no current metadata/interface/owner/live/type or desired AFTER certificate.
+
+## Whole-D3 statement/domain review before further layers
+
+| Whole requirement | Current evidence | Remaining acceptance |
+| --- | --- | --- |
+| Actual non-adopting/non-tree guard result | Literal startup/header/pending/tail/exit derives active final pred[y]=x; actual final pred[y]!=x forces return. Deletion actual guard excludes arbitrary suffix. | Completed normal current source model proved; complete actual trace/control acceptance remains. |
+| Every field/timestamp/reverse/alias | ExistingObjectFrame covers every old object/field/subscript, all keys/order/absence/aliases, with interface derived through constructors/methods/restores. | Entire required source/domain coverage, without desirable current/after certificates. |
+| Tree methods | Actual default native node AND edge source phases now produce histories; virtual insertion early return and removal suffix ordering exact. | Named finite default method gap CLOSED. Enabled/check/other Tree ordering variants retained as relevance/domain residuals. |
+| DFS node operations | Whole actual addition plus deletion range/slot/reverse/key operations derive provenance from actual reads/produced heaps. | Named finite node-clock/range gap CLOSED. Full configuration/data correctness is D1/D2, not assumed. |
+| Constructor/rebuild | Exact literal init and empty do_dfs seed plus whole Tree metadata/flags/absence/type projection retained. | Actual do_dfs source rebuild loops and every required initialization path. |
+| Graph and backend/caller chronology | ALL-key graph registry supports dynamic domain/sets; actual method chunks now included. | Actual graph membership/node source annotations, remaining mutating backend call-history embedding and ALL chronological caller/domain paths. Primitive chunks are not exhaustiveness. |
+| Native data/enabled domain | Explicit plain native integer keys/nodes/child/root lists/clock scalars, integer/None parents and default Boolean flags. Mixed Bool/int/custom callbacks/foreign classes not claimed. | Actual creation/data domain exhaustion and required enabled/custom initializer relevance; no silent whole-row narrowing. |
+| Snapshot/caller | Complete six-field restore and repeated core/ALL-key history transport proved. | Full copied contents/iteration, identities/aliases, every rejection and graph/new-node rollback/caller correctness remain snapshot_binding NEXT. |
+
+**Whole-D3 verdict: PARTIAL.** Ordinary valid BEFORE data/Jungle inputs remain distinct from full D1; no unchanged-after or probe/apply idempotence premise. Whole exact scopes may advance only after proof/review, not on root count and not under a permanent freeze.
+
+Next finite target ONLY necessary actual do_dfs rebuild and graph membership/node source operations plus remaining backend/caller chronological domain acceptance. Review source relevance before optional/enabled or physical expansion. Then snapshot_binding, D1/D2 and repair/caller. Preserve all old proofs/axioms/counterexamples/corrections/retractions/inputs/original editions/checkers/resource limits and honest physical/cost/exception/termination gaps. No allocator/ABI/GC/GIL/compiler layer added; both papers incomplete, full Goal active, reducible first.
+
+## Verification
+
+Six modules / **28 roots**. Focused `LNF.Reducible.SourceDfsBackendMethodOuter` terminal exit0, **114 modules**, exact Lean4.35.0-rc3 through original capped wrapper. Resolved elaboration log preserved; no warning/guard/limit disabled. New binding matches WHOLE four actual function bodies, arguments/defaults, virtual return, chained reverse order, augmented branches and range capture,23 previous bindings and exact new scope/module hashes. Expected full audit **779 sources /6,759 roots**, D3 1,085 roots. Unchanged full audit, strict preservation, all187 queue refresh and immutable checkpoint follow after observation.
+
+Observed unchanged full verification terminal exit0 at 2026-10-08T12:48:36.205329+00:00: **779 sources /6,759 roots**, exact Lean4.35.0-rc3 and original compiler commit. ClaimsSHA256 f149c8a7f48e70874b98c3525a1b2eee933e83b47a89664351b093edde009853. Strict preservation against008daf8c2b6607cecf6b0e759d4ce29a5779c144 passed: every prior Lean byte/axiom and **78 protected inputs** unchanged; aggregator prior bytes exact and additions append-only; exactly six modules/28 new roots; only D3 proof_roots/remaining advanced, whole status/review partial. Source binding terminal exit0 checks23 previous bindings and complete four method templates/ordering/default native domain. Failed elaboration, automatic unregistered WIP and line-ending preservation logs retained and resolved without checker/limit/linter changes. All187 queue rows refreshed from audited ledger; red55/irred110 unfinished, both paper flags false. Supplementary immutable7f21 all17 bindings passed under SAME cgroup/256MiB cap with read-only files and before/after source hashes; prior bwrap failure JSON preserved. Whole D3 review retains actual rebuild/graph/source-caller/domain gaps; snapshot_binding next; Goal active. Independent immutable checkpoint follows.
+
+Independent immutable checkpoint observed after request terminal exit0 and actual .lnf-grind/result.json read: **20261008T124958Z-ed953a8bb74d**, commit ed953a8bb74d68aed7f15f22afb4bd28ed0b2215, checked 2026-10-08T12:50:08.842446+00:00; **779 sources /6,759 roots**, exact Lean4.35.0-rc3. Atomic capture and every original checker constraint passed. ClaimsSHA256 f149c8a7f48e70874b98c3525a1b2eee933e83b47a89664351b093edde009853; bundleSHA256 28e99affe066a5a72139d7a4dc9c126eb4d711f051285445c4ec54bad863b736; artifactsSHA256 86ad0877914db6ab53bf11177601998ca0d4180a8e83d085bac16ca1b1ba57f1.
+
+Finite default Tree edge and complete DFS node-clock/range guard/order-to-provenance gap discharged; exact WHOLE D3 review performed before further layers and remains PARTIAL. Current source method traces derive primitive histories/current interface without desired after-state or compiled method history premises. NEXT finite necessary actual do_dfs rebuild and graph membership/node source annotation plus remaining chronological caller/domain acceptance. Acceptance is actual guards/current reads/produced heaps yielding provenance from both seeds through all required calls, source semantics/domain binding, then repeat whole-D3 proof/review and unchanged audit. Residual enabled/check/custom initializer/domain relevance, full D1/D2, source trace exhaustion, full snapshot contents/iteration/identities/aliases/every rejection/graph-new-node rollback/caller correctness and physical/cost/exception/termination gaps remain explicit. Snapshot_binding next after D3, then D1/D2 and repair/caller. Prior proofs/axioms/78 protected inputs preserved, aggregators append-only. Queue refreshed from all187 audited ledger obligations/checkpoint; no ledger promotion beyond whole proved/reviewed scopes. Both papers incomplete; full Goal active, reducible first. Trusted Stop captures final documentation.

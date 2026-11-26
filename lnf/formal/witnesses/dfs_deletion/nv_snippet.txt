@@ -1,0 +1,27 @@
+    geo('nv_call')
+    for _w in dfs_int:
+      if _w == dfs_tree.virtual_root or _w in vc: continue
+      for _k in (0,1):
+        geo('nv_checked_k%d'%_k)
+        if dfs_revint.get(dfs_int[_w][_k]) != _w: geo('NV_VIOL_k%d'%_k)
+    if ACT[0]:
+      top = ACT[0][-1]
+      geo('r3_total')
+      tg = dfs_int[y if _ot is None else _ot][0]
+      def lv(q):
+        return max(dfs_int[q][0] + 1, max((dfs_int[w][1] for w in (dfs_tree.succ[q] if q != dfs_tree.virtual_root else dfs_tree.root_succ) if dfs_int[w][0] <= tg), default=dfs_int[q][0])+1)
+      geo('r3_depth_%d'%min(len(ACT[0]),4))
+      if any(top['u'] in pred[w] for w in vc): geo('r3_top_edge_to_vc')
+      for fr in ACT[0][:-1]:
+        geo('r4_nontop_frames')
+        if fr['in_vc']: geo('r4_nontop_graphframe')
+        if fr['in_vc'] and any(w in vc for w in succ[fr['u']]): geo('r4_nontop_graph_with_vc_succ')
+        f = fr['u']
+        if f == p: geo('r3_p_nontop_active')
+        if any(f in pred[w] for w in vc):
+          l = lv(f)
+          geo('r3_cand_active_nontop')
+          if l > ev: geo('r3_lev_gt_ev')
+          elif l == ev: geo('r3_lev_eq_ev')
+          else: geo('r3_lev_lt_ev')
+          if f in vc: geo('r3_f_in_vc')

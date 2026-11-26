@@ -1,0 +1,1 @@
+PASS: actual complete normal UF rebuild storage/six result refs; two roots registered, finite binding/evidence hashes checked. Initializer/history/domain, library realization, recursive gate and whole D3 remain open. Goal active.

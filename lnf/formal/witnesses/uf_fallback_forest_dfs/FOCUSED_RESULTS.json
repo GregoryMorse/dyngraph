@@ -1,0 +1,29 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "passed_targets": [
+    "LNF.Reducible.SourceUfFallbackDfsFields",
+    "LNF.Reducible.SourceUfFallbackForestDfs",
+    "LNF.Reducible.SourceUfFallbackHelperForestObservations",
+    "LNF.Reducible.SourceUfFallbackLoopInputs"
+  ],
+  "focused_builds": [
+    {
+      "log": "lnf-fallback-dfs-fields-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 580
+    },
+    {
+      "log": "lnf-fallback-forest-dfs-1.log",
+      "compiled": 1,
+      "exact_cache_hits": 581
+    },
+    {
+      "log": "lnf-fallback-loop-inputs-1.log",
+      "compiled": 2,
+      "exact_cache_hits": 582
+    }
+  ],
+  "notes": "Four modules passed under Lean4.35.0-rc3. Four roots derive auxiliary DFS restoration, exact original reverse/row preservation through actual forest/link restoration, combined actual full-helper forest observations and native loop inputs. Final loop effects remain open. No source/checker/resource changes or whole row promotion; recursive source gate remains pending preserved256MiB failure.",
+  "whole_scopes_closed": false,
+  "recursive_source_binding_validation": "pending_resource_failure"
+}
