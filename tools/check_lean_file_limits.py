@@ -7,6 +7,7 @@ Git mode works in sparse checkouts and checks the immutable commit's blobs.
 from __future__ import annotations
 import argparse
 import json
+import os
 from pathlib import Path, PurePosixPath
 import subprocess
 
@@ -24,7 +25,11 @@ def main():
     parser.add_argument('--ref',default='HEAD')
     parser.add_argument('--worktree',action='store_true')
     parser.add_argument('--report',type=Path)
+    parser.add_argument('--prefetch-from',metavar='REMOTE',
+                        help='Fetch the required Lean blobs in one batch in a partial clone')
     args=parser.parse_args()
+    if args.worktree and args.prefetch_from:
+        parser.error('--prefetch-from requires commit mode')
     rows=[]
     checked=0
     if args.worktree:
@@ -53,8 +58,18 @@ def main():
                     rows.append(dict(path=name,error='Non-regular Lean source'))
                 else:
                     objects.append((oid,name))
+        batch_env = os.environ.copy()
+        if args.prefetch_from and objects:
+            oids = dict.fromkeys(oid for oid, _ in objects)
+            subprocess.run(['git', '-c', f'safe.directory={ROOT.as_posix()}',
+                '-c', 'fetch.negotiationAlgorithm=noop', '-C', str(ROOT), 'fetch',
+                '--no-tags', '--no-write-fetch-head', '--recurse-submodules=no',
+                '--filter=blob:none', '--stdin', '--', args.prefetch_from],
+                input=('\n'.join(oids) + '\n').encode('ascii'), check=True)
+            batch_env['GIT_NO_LAZY_FETCH'] = '1'
         with subprocess.Popen(['git','-c',f'safe.directory={ROOT.as_posix()}',
-                '-C',str(ROOT),'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE) as batch:
+                '-C',str(ROOT),'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                env=batch_env) as batch:
             try:
                 for oid,name in objects:
                     batch.stdin.write((oid+'\n').encode()); batch.stdin.flush()

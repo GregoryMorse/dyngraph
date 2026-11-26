@@ -17,4 +17,4 @@ jobs:
           persist-credentials: false
           sparse-checkout: tools
       - name: Inspect all committed Lean blobs, not only the sparse working tree
-        run: python3 -B tools/check_lean_file_limits.py
+        run: python3 -B tools/check_lean_file_limits.py --prefetch-from origin
