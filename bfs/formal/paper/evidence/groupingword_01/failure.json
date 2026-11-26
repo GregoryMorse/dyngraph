@@ -1,0 +1,16 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperGroupingArena",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperGroupingArena"
+  ],
+  "skipped_dependent_modules": [
+    "PaperGroupingWordModel",
+    "PaperGroupingWordProgram",
+    "PaperGroupingWord",
+    "PaperGroupingCollect",
+    "PaperRefineWord"
+  ],
+  "diagnostics": "compile_PaperGroupingArena:\nPaperGroupingArena.lean:61:37: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 1\n  a - c \u2264 0\nwhere\n a := \u2191bound\u271d\n b := \u2191i\u271d\n c := \u2191?m.45\nPaperGroupingArena.lean:61:4: error: Type mismatch: After simplification, term\n  entry\n has type\n  heap i\u271d = some (v\u271d, tail\u271d)\nbut is expected to have type\n  (if i\u271d = fresh then some node else heap i\u271d) = some (v\u271d, tail\u271d)\nPaperGroupingArena.lean:66:18: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 0\nwhere\n a := \u2191arena.next\n b := \u2191(pushed arena v cell head).next\nPaperGroupingArena.lean:103:26: error: don't know how to synthesize placeholder for argument `head`\ncontext:\nheap : Heap\nbound : Nat\nhead : Option Nat\nxs : List Nat\nbound\u271d i\u271d v\u271d : Nat\ntail\u271d : Option Nat\nvs\u271d : List Nat\nhi : i\u271d < bound\u271d\nnode : heap i\u271d = some (v\u271d, tail\u271d)\nrest : Chain heap i\u271d tail\u271d vs\u271d\nih :\n  \u2200 (fuel : Nat) (acc : List Nat),\n    i\u271d \u2264 fuel \u2192\n      (walk heap fuel tail\u271d acc).value = vs\u271d.reverse ++ acc \u2227\n        (walk heap fuel tail\u271d acc).words = 64 * (vs\u271d.length + 1) \u2227 (walk heap fuel tail\u271d acc).requests = 0\nacc : List Nat\nfuel : Nat\nhf : bound\u271d \u2264 fuel + 1\n\u22a2 Nat\nPaperGroupingArena.lean:103:11: error: failed to infer `have` declaration type\nPaperGroupingArena.lean:119:73: error: No goals to be solved\n"
+}

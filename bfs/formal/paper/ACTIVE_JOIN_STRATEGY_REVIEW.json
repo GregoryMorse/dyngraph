@@ -1,0 +1,99 @@
+{
+  "card": "activejoin",
+  "after_submission": 6,
+  "next_approach_submissions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counter_reset": false,
+  "targets_weakened": false,
+  "resource_caps_unchanged": true,
+  "original_driver_sha256": "23a8a4de999ee21a6ff9c25e37b0a803167b48b22c5efbd08141f8207405e41a",
+  "frozen_targets_sha256": "a0f14b03304fbb16967e3f2a0dd4ea78a64c53e09dc6d76ee4ddce8eec35078e",
+  "terminal_failures": [
+    {
+      "attempt": 1,
+      "failed_modules": [
+        "compile_PaperLiveEnumeration"
+      ],
+      "failure_sha256": "cc2c7585d414e8a6ef192f442d2245925561902ca75b2f9ba4bcc8dc3c998f13",
+      "input_sha256": "49779186e567d1f25810341e30b7b5b179c77363fd47dcced8f3dc74ba81a9cd",
+      "source_manifest_sha256": "6076c6c5ef0cdd828402e2db0f4815ab4a2c71f012e982d4f8751abb56befc60"
+    },
+    {
+      "attempt": 2,
+      "failed_modules": [
+        "compile_PaperActiveGatherMean"
+      ],
+      "failure_sha256": "0b670cca60266687ed5f2f2f414b9e4b96ba78ccc664df99e636d456a896e26f",
+      "input_sha256": "daa08380dc84ae9d12aac4d7ef248db61bb2b52fc2191aa88ac9963c24f4be5c",
+      "source_manifest_sha256": "ae50e98fe1673cdd2c0e20998ab63a02e5944f1e6656a787b33eaee9f4a2c1da"
+    },
+    {
+      "attempt": 3,
+      "failed_modules": [
+        "compile_PaperActiveJoinHead"
+      ],
+      "failure_sha256": "aaf87331d33a52e1f3b75fa8f5b0488c9904c87b7af21f79017504bc27d0068b",
+      "input_sha256": "d1c24f4dbf414ccc30a0a9f89262fd85c2f4b62f91e631ac898d29a853b45d9a",
+      "source_manifest_sha256": "8099b95db3518295c3f4086d5af1279f4e0cfb85afcb52e03c872a8acdc6fe0f"
+    },
+    {
+      "attempt": 4,
+      "failed_modules": [
+        "compile_PaperActiveJoinSource"
+      ],
+      "failure_sha256": "acbf6bbe398376f1ed8ff5703ae74dae99463c7036c348f80d76727cbb0e176d",
+      "input_sha256": "cf191b44a0172c70954918385d233ead908588695d6153274ed1470e8eea6cea",
+      "source_manifest_sha256": "b7e399544a81f5690121ea1bf7fd0c09a202b8df2fba5ba666ee971b494123ac"
+    },
+    {
+      "attempt": 5,
+      "failed_modules": [
+        "compile_PaperActiveJoinMean"
+      ],
+      "failure_sha256": "8483413b3a12e28b12c15bfe88b52729c6d50b7235304a537880f75479542f70",
+      "input_sha256": "a00f5955c0120c8a144f6ff949051cf68fd246170e8f613c59647c222ec8bc1d",
+      "source_manifest_sha256": "3cb572fbc532367e729800dff365cc7336107222375ce73e84e76b0324c52248"
+    },
+    {
+      "attempt": 6,
+      "failed_modules": [
+        "compile_PaperActiveJoinMean"
+      ],
+      "failure_sha256": "9a35e407cd2183702a4a3a7cfe11fc1642c3a4d8d3ae758bb058d40329b61f44",
+      "input_sha256": "a31e7b5576c744c087d15f3b808296a7e51bf3a231ac6f5797490a83a57b2b40",
+      "source_manifest_sha256": "35b2c9371e9042dc3770afc031b19bb32a7cf964fc9338834ded5290a39fa5b0"
+    }
+  ],
+  "new_strategy_id": "separate_returned_state_and_scalar_expectation_interfaces",
+  "strategy_sources_path": "bfs/formal/paper/ACTIVE_JOIN_STRATEGY_SOURCES.json",
+  "strategy_sources_sha256": "2d7bddb84c3121404e41871ec86b0abee58142b423ed844eb01cab1773857f42",
+  "all_original_statement_and_algorithm_bytes_preserved": true,
+  "max_rec_depth_unchanged": 2048,
+  "heartbeat_limits_unchanged": {
+    "PaperActiveJoinHead": 1000000,
+    "PaperActiveJoinMean": 1000000,
+    "PaperActiveJoinSource": 200000
+  },
+  "paper_claim_ids": [
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:lem:fringe",
+    "LEX:lem:aux",
+    "LEX:lem:events"
+  ],
+  "review": [
+    "Scope: primary D2 mathematical pseudocode composition under existing justified dictionary and RAM pointer laws. This is a dependency of the named correctness/complexity claims; it is not a new encoding or host-runtime task.",
+    "All six submissions are terminal and pinned. Submissions 1-5 established all five supporting modules: actual linked enumeration, paid gathering, both graph edits/head correction, source equality and derived budget. Submission 6 reached the final caller. No algorithm definition or target changed.",
+    "The remaining submission-6 errors are an application-parenthesis error, rewriting below a beta-redex, a deep rewrite through the entire executed probe and a raw-versus-local scalar budget mismatch. No mathematical counterexample or unproved scan multiplicity was found.",
+    "New strategy: establish a typed final Frame directly from phase outputs before substituting the full caller. Separately prove the small logical probe allowance, then combine scalar means through finite-sum linearity. Normalize coreBudget explicitly at its phase boundary. Avoid rewriting a logical view inside the full reply-driven probe execution.",
+    "The saved strategy sources implement this separation. Keep the SAME reply-selected phase sequence, old-state premises, exact emitted suffix and certificate, all returned memories, logical growth and joint retained-seed expectation. Do not assume a next invariant, desired output, visitation bound, termination or expected total.",
+    "The major D2 exit still includes later cleanup, stale positions, boundaries and cache. D3 histories and D4 finite domains/simultaneous model space remain existing obligations. No Python/interpreter/ABI/compiler/allocation completion gate. Keep all frozen statements, algorithms, source caps, recursion/heartbeat/resource limits and original audit driver unchanged. Continue at submission 7 without resetting the counter."
+  ]
+}

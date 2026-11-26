@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-25",
+  "scope": "isolated NanoDa current-master Rust regression and formatting comparison; no Lean proof source or protected Palomar check changed",
+  "upstream_repo": "https://github.com/ammkrn/nanoda_lib",
+  "base_commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "original_guard_patch_sha256": "f656ecc4a466d432b8e9a006a08ed8a4afb81c30e37ea8d3a6d66af3a6dd3606",
+  "formatted_guard_patch_sha256": "3b3300a3d048ea203de6cc4170d1c5e49dd11f49b9f2ef5bcfc564d7ac030839",
+  "formatted_source_tc_rs_sha256": "e138e2f97b7282a7ebba0d289d604fde892de2bc92accdacf79de81bb509543e",
+  "toolchain": {
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "cargo_test_command": "cargo test --locked --jobs 2",
+    "cargo_test_exit_original_guard": 0,
+    "cargo_test_exit_formatted_guard": 0,
+    "unit_tests_passed_each": 54,
+    "unit_tests_failed_each": 0,
+    "doc_tests_ignored_each": 8,
+    "git_diff_check_exit_formatted_guard": 0
+  },
+  "formatting": {
+    "command": "cargo fmt --check",
+    "unmodified_master_exit": 1,
+    "formatted_guard_exit": 1,
+    "diff_chunks_each": 342,
+    "comparison": "Both logs are identical after normalizing checkout paths and line numbers; the guard adds no rustfmt discrepancy to upstream master. The unmodified upstream tree already fails this repository-wide format check."
+  },
+  "resource_guard": {
+    "server": "157.181.172.111",
+    "memory_max_bytes": 8000000000,
+    "swap_max_bytes": 0,
+    "tasks_max": 64,
+    "cpu_quota": "200%",
+    "original_guard_test_peak_bytes": 944541696,
+    "formatted_guard_test_peak_bytes": 598777856,
+    "oom_events_each": 0
+  },
+  "retrieval": {
+    "ignored_local_archive": "tmp/bfs-nanoda-upstream-test-20261125/evidence.tar.gz",
+    "archive_sha256": "547bc87f3ef4a6f1918d5eb9938c8ac6b5e6a7eea7af9c0d8399a941ec69d994",
+    "manifest_files_hash_verified": 16,
+    "isolated_server_folder_removed": true
+  },
+  "limits": "The exact one-line guard has a separate full-export checker receipt (nanoda-succ-guard-195.json); the Rust-formatted variant was regression-tested here but was not separately checked on the full export. Neither is a protected Palomar acceptance or a compiler soundness proof."
+}

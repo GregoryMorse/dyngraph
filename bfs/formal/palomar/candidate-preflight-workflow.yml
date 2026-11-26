@@ -1,0 +1,30 @@
+name: Palomar mechanical check
+
+# Copy this file to .github/workflows/palomar.yml in a source-only candidate.
+# It has no push trigger. A full run checks the proof; preflight checks intake.
+on:
+  workflow_dispatch:
+    inputs:
+      verification_mode:
+        description: Full proof verification or intake preflight
+        required: true
+        type: choice
+        options:
+          - full
+          - preflight
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-check:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+      request_id: bfsproof0001
+      mode: ${{ inputs.verification_mode }}
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

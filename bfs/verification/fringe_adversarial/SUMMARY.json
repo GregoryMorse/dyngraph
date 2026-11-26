@@ -1,0 +1,162 @@
+{
+  "status": "complete",
+  "n": 2000,
+  "rounds": 40,
+  "relabelings": 10,
+  "identity_calls": 40,
+  "new_relabelled_calls": 400,
+  "total_calls": 440,
+  "all_states_validated": true,
+  "identity_reproduces_all_baseline_counters": true,
+  "all_relabelled_counter_vectors_match_identity": true,
+  "all_visit_bounds_passed": true,
+  "all_primitive_bounds_passed": true,
+  "source_sha256": {
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+    "bfs/bfs_tree.py": "c97f574c13d3f1842b368a583ad19ce5819498d197f56348f315c9d501ec39da",
+    "bfs/lex_cert.py": "65d220738a3c8518127880370af7a1da10015bc30c33218919a2b06a85ead64f",
+    "bfs/bfs_inc.py": "bd8db403551fb01748b51f5e326a179b7679d9f04eeacf96f5d8565c6428cd7d",
+    "bfs/bfs_dec.py": "f11d1940bd721698c4a6379c2071dafdce07bc04faa0859dfbb63bb5f3b366ed",
+    "bfs/bfs_lex.py": "1c88e921dc5da981287fedce377976ea620bad2e1a2fcff6ec50b319198252b3",
+    "bfs/bench_paper.py": "ced3904df714035d7e2eb15e736b235fe302030e595ce770809ef731659ce3ae",
+    "bfs/check_fringe_scale.py": "a4914c41cfeef05c7e291c6a1f1537f74800d7f7e29a0bc311c0f5d36a3369c6",
+    "bfs/check_fringe_adversarial.py": "8f3be3612018844b4cc8fe5ee7633f96a8d16fedbd0c8170d4123dc37057e5c3"
+  },
+  "counter_sites": {
+    "leaf_lookup": "node = cert.leaf[v]",
+    "time_test": "while node.time > T:",
+    "memo_contains": "if k in memo:",
+    "memo_read": "node = memo[k]",
+    "path_append": "path.append(node)",
+    "parent_read": "node = node.parent",
+    "memo_write": "memo[id(p)] = node",
+    "group_lookup": "i = gidx.get(id(c))",
+    "group_write": "gidx[id(c)] = len(groups)",
+    "new_group_append": "groups.append([c, [v]])",
+    "member_append": "groups[i][1].append(v)",
+    "order_lookup": "add(bfs_revint[t])"
+  },
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "baseline_sha256": {
+    "bfs/verification/fringe_scale/adversarial-path-n2000.json.gz": "a1931509fae270f7bb27179edf73558842f00bf6abc23cbf33c77f1130739ee7"
+  },
+  "data_sha256": {
+    "COUNTS.json.gz": "5915da09fcb3ad4dcb46232dc31f2518c83d044574297d7c093700947183baf5",
+    "LABELINGS.json": "56e84654c30081114374143db699fe01eb1884e5918365dad4a6adba9dafc111",
+    "RATIOS.csv": "299c55946bea8428d9d02ab726a88bf3842b47bd9591ac6012fd2bdad626de21"
+  },
+  "protocol": "Root 1 fixed; Python Random(seed) shuffles labels 2..n. Vertex dictionary is in numerical order. The structural shortcut from the second to the last path vertex alternates add/delete. Each run starts fresh.",
+  "interpretation": "Selected Python primitives only; allocations are separately reported and excluded. No latency measurement or asymptotic proof. Relabelings are isomorphic representations of one deterministic graph family, not independent graph samples. The 40 identity calls repeat existing evidence; only the relabelled calls are additional.",
+  "configurations": [
+    {
+      "variant": "identity",
+      "seed": null,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-0",
+      "seed": 0,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-1",
+      "seed": 1,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-2",
+      "seed": 2,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-3",
+      "seed": 3,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-4",
+      "seed": 4,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-5",
+      "seed": 5,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-6",
+      "seed": 6,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-7",
+      "seed": 7,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-8",
+      "seed": 8,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    },
+    {
+      "variant": "relabel-seed-9",
+      "seed": 9,
+      "calls": 40,
+      "minimum": 0.7913190388786918,
+      "median": 0.7913398965459704,
+      "maximum": 0.7913607542132488,
+      "min_moved_positions": 1997,
+      "max_moved_positions": 1997
+    }
+  ]
+}

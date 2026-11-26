@@ -1,0 +1,14 @@
+module
+public import PaperWholeSpaceActiveCall
+public import PaperWholeSpaceActiveHead
+public import PaperWholeSpaceInitialInstall
+
+@[expose] public section
+
+set_option format.width 160
+#check @DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns
+#check @DynamicLexBFS.PaperWholeSpaceActiveCall.begin_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveCall.begin_returns
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.install_index_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.install_index_returns

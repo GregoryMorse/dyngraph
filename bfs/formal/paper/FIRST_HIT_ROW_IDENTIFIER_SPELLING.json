@@ -1,0 +1,28 @@
+{
+  "kind": "quoted_reserved_identifier",
+  "identifier": "prefix",
+  "spelling": "\u00abprefix\u00bb",
+  "module": "PaperFirstHitFlagsWord",
+  "source_card": "firsthitrow",
+  "first_input_sha256": "e087e2517d156b3869aea8238b4aef2b8bfbdee113cf11bec14ba1a6a82f4388",
+  "failed_audit": "bfs/formal/paper/evidence/firsthitrow_02/failure.json",
+  "failed_audit_sha256": "3795256aed78c9c843bdf5d0b5688e491f2ce024eedf09ec5125bc48a82c1d2c",
+  "changes": [
+    {
+      "declaration": "prefix",
+      "before_definition": "def prefix (T : Nat) (position : Option Nat) : Bool := match position with\n  | none => false | some i => decide (i\u2264T)",
+      "after_definition": "def \u00abprefix\u00bb (T : Nat) (position : Option Nat) : Bool := match position with\n  | none => false | some i => decide (i\u2264T)",
+      "before_sha256": "be4b71257de7583d027160905326c75baf3094df94a244c6339d7adf303be5ac",
+      "after_sha256": "238bf850174e539cda3c21daebf9003257e61e2d2f95c75724e3e4610a65d3fd"
+    },
+    {
+      "declaration": "guard",
+      "before_definition": "def guard {width : Nat} (bits T v : Nat) (seed : PaperAffineHash.Seed width) (old : State) :\n    PaperVerifierMeter.Result (Bool\u00d7State) :=\n  let out := queries (guardClient width bits v) (PaperPrefixScanWord.read width bits v) seed old\n  let flags := out.value.1.1\n  \u27e8((if flags.1.isSome then true else prefix T out.value.1.2) || flags.2.isSome,out.value.2),\n    PaperVerifierMeter.units out+64,0\u27e9",
+      "after_definition": "def guard {width : Nat} (bits T v : Nat) (seed : PaperAffineHash.Seed width) (old : State) :\n    PaperVerifierMeter.Result (Bool\u00d7State) :=\n  let out := queries (guardClient width bits v) (PaperPrefixScanWord.read width bits v) seed old\n  let flags := out.value.1.1\n  \u27e8((if flags.1.isSome then true else \u00abprefix\u00bb T out.value.1.2) || flags.2.isSome,out.value.2),\n    PaperVerifierMeter.units out+64,0\u27e9",
+      "before_sha256": "f30a63f77cf5b3ce7486f1b1ba85468f34e4b69c7c62241a22a001ccffabb05d",
+      "after_sha256": "017922c3b8fe8bc6bbd644cf48efaaddbbf49a0021be57cb61ce65ed7e3e9749"
+    }
+  ],
+  "fresh_final_type_axiom_kernel_audit_required": true,
+  "scope": "Only Lean identifier quoting; exact bodies and all theorem statements preserved. Original failed inputs/diagnostics remain frozen, not relabelled as passes."
+}

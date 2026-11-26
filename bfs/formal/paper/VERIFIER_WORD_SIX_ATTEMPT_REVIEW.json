@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-14",
+  "submissions": 6,
+  "exit_achieved": false,
+  "next_card": "verifierjoin",
+  "maximum_join_submissions": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "failure_sha256": "264575ce388386fc7eda9186ef27832ff18a5eefe8d835b1c7d4da99e6ee0eea",
+      "sources_sha256": "d5bc9e3a16613bcd3ce97be02d288bbff85bb0d9b7226a02c6ad6a1c3d2d3d70",
+      "compiled_modules": 0,
+      "failure": {
+        "error": "AssertionError('PaperVerifierWordTable')"
+      }
+    },
+    {
+      "attempt": 2,
+      "failure_sha256": "264575ce388386fc7eda9186ef27832ff18a5eefe8d835b1c7d4da99e6ee0eea",
+      "sources_sha256": "fa4a6e63af58836279626826c4bb3f7f3f2842268038fe4300aed78ed43d1140",
+      "compiled_modules": 0,
+      "failure": {
+        "error": "AssertionError('PaperVerifierWordTable')"
+      }
+    },
+    {
+      "attempt": 3,
+      "failure_sha256": "0ec7a705175ff61b8b88d0a50b42352f1c3259625ac958de80a7e2df615adbb1",
+      "sources_sha256": "dafc9764cd0a8020a6351caf42bdcc85513e6de08740be7e49947a8f777869f3",
+      "compiled_modules": 531,
+      "failure": {
+        "stage": "compile",
+        "module": "compile_PaperVerifierWordTable",
+        "exit_code": 1,
+        "failed_modules": [
+          "compile_PaperVerifierWordTable"
+        ],
+        "skipped_dependent_modules": [
+          "PaperVerifierWordReset",
+          "PaperVerifierWordBuild",
+          "PaperVerifierWordConsume",
+          "PaperVerifierWordBag",
+          "PaperVerifierWordCompare"
+        ],
+        "diagnostics": "compile_PaperVerifierWordTable:\nPaperVerifierWordTable.lean:32:105: error: unsolved goals\nwidth bits tag owner v : Nat\nrecords : List Entry\nc : Cursor\nhw : 2 * bits + 3 \u2264 width\nht : tag < 8\nho : owner < 2 ^ bits\nhv : v < 2 ^ bits\n\u22a2 { answer := lookup records (pack bits tag owner v),\n      records := after records (Action.get (PaperWordKeys.key width bits tag owner v)),\n      cursor :=\n        PaperLinearPolicy.choose c (after records (Action.get (PaperWordKeys.key width bits tag owner v))).length,\n      words := 0 + 64, calls := 0 + 1 } =\n    { answer := lookup records (pack bits tag owner v), records := records,\n      cursor := PaperLinearPolicy.choose c records.length, words := 64, calls := 1 }\n"
+      }
+    },
+    {
+      "attempt": 4,
+      "failure_sha256": "2c2743ccf8b71455a1e562995525a26bba1247cf6d70d22323c3d5ac4aa0276e",
+      "sources_sha256": "1970cf8b434f1a4d5b7280817cfca569ba15273300407f73086d22c445c646f7",
+      "compiled_modules": 532,
+      "failure": {
+        "stage": "compile",
+        "module": "compile_PaperVerifierWordReset",
+        "exit_code": 1,
+        "failed_modules": [
+          "compile_PaperVerifierWordReset"
+        ],
+        "skipped_dependent_modules": [
+          "PaperVerifierWordBuild",
+          "PaperVerifierWordConsume",
+          "PaperVerifierWordBag",
+          "PaperVerifierWordCompare"
+        ],
+        "diagnostics": "compile_PaperVerifierWordReset:\nPaperVerifierWordReset.lean:36:4: error: unsolved goals\ncase pos\nwidth bits tag owner : Nat\nhw : 2 * bits + 3 \u2264 width\nht : tag < 8\nho : owner < 2 ^ bits\nv : Nat\nvs : List Nat\nih :\n  \u2200 (records : List Entry) (c : Cursor),\n    (\u2200 (v : Nat), v \u2208 vs \u2192 v < 2 ^ bits) \u2192\n      let view := meaning (reset width bits tag owner vs) c records;\n      (view.words = 64 * (vs.length + 1) \u2227 view.calls = vs.length) \u2227\n        \u2200 (q : Nat),\n          q < 2 ^ bits \u2192\n            lookup view.records (pack bits tag owner q) =\n              if q \u2208 vs then some 0 else lookup records (pack bits tag owner q)\nrecords : List Entry\nc : Cursor\nhb : \u2200 (v_1 : Nat), v_1 \u2208 v :: vs \u2192 v_1 < 2 ^ bits\nnext : List Entry := after records (action width bits tag owner v (some 0))\ncursor : Cursor := PaperLinearPolicy.choose c next.length\nhtail :\n  let view := meaning (reset width bits tag owner vs) cursor next;\n  (view.words = 64 * (vs.length + 1) \u2227 view.calls = vs.length) \u2227\n    \u2200 (q : Nat),\n      q < 2 ^ bits \u2192\n        lookup view.records (pack bits tag owner q) = if q \u2208 vs then some 0 else lookup next (pack bits tag owner q)\nq : Nat\nhq : q < 2 ^ bits\nhm : q \u2208 vs\nhe : q = v\n\u22a2 (if v \u2208 vs then some 0 else some 0) = if True \u2228 v \u2208 vs then some 0 else lookup records (pack bits tag owner v)\n\ncase pos\nwidth bits tag owner : Nat\nhw : 2 * bits + 3 \u2264 width\nht : tag < 8\nho : owner < 2 ^ bits\nv : Nat\nvs : List Nat\nih :\n  \u2200 (records : List Entry) (c : Cursor),\n    (\u2200 (v : Nat), v \u2208 vs \u2192 v < 2 ^ bits) \u2192\n      let view := meaning (reset width bits tag owner vs) c records;\n      (view.words = 64 * (vs.length + 1) \u2227 view.calls = vs.length) \u2227\n        \u2200 (q : Nat),\n          q < 2 ^ bits \u2192\n            lookup view.records (pack bits tag owner q) =\n              if q \u2208 vs then some 0 else lookup records (pack bits tag owner q)\nrecords : List Entry\nc : Cursor\nhb : \u2200 (v_1 : Nat), v_1 \u2208 v :: vs \u2192 v_1 < 2 ^ bits\nnext : List Entry := after records (action width bits tag owner v (some 0))\ncursor : Cursor := PaperLinearPolicy.choose c next.length\nhtail :\n  let view := meaning (reset width bits tag owner vs) cursor next;\n  (view.words = 64 * (vs.length + 1) \u2227 view.calls = vs.length) \u2227\n    \u2200 (q : Nat),\n      q < 2 ^ bits \u2192\n        lookup view.records (pack bits tag owner q) = if q \u2208 vs then some 0 else lookup next (pack bits tag owner q)\nq : Nat\nhq : q < 2 ^ bits\nhm : \u00acq \u2208 vs\nhe : q = v\n\u22a2 (if v \u2208 vs then some 0 else some 0) = if True \u2228 v \u2208 vs then some 0 else lookup records (pack bits tag owner v)\n"
+      }
+    },
+    {
+      "attempt": 5,
+      "failure_sha256": "544eeca78f0b031ce05279bec7f6f8167c70ed65dd36c8816a3e481abe4ad28e",
+      "sources_sha256": "1f8da3405bd741ccdd936da41afea75b582ca2a029eeec915f6d9a22502fb4e0",
+      "compiled_modules": 533,
+      "failure": {
+        "stage": "compile",
+        "module": "compile_PaperVerifierWordBuild",
+        "exit_code": 1,
+        "failed_modules": [
+          "compile_PaperVerifierWordBuild",
+          "compile_PaperVerifierWordConsume"
+        ],
+        "skipped_dependent_modules": [
+          "PaperVerifierWordBag",
+          "PaperVerifierWordCompare"
+        ],
+        "diagnostics": "compile_PaperVerifierWordBuild:\nPaperVerifierWordBuild.lean:57:15: error: Application type mismatch: The argument\n  hm\nhas type\n  Counts bits tag owner domain (after first.records (action width bits tag owner v (some (counts v + 1))))\n    (TreeBagCompare.put counts v (counts v + 1))\nbut is expected to have type\n  Counts bits tag owner domain\n    (meaning\n        (PaperVerifierWordTable.write width bits tag owner v\n          (some\n            ((meaning (PaperVerifierWordTable.read width bits tag owner v)\n                      (meaning (build width bits tag owner vs) c records).cursor\n                      (meaning (build width bits tag owner vs) c records).records).answer.getD\n                0 +\n              1)))\n        (meaning (PaperVerifierWordTable.read width bits tag owner v)\n            (meaning (build width bits tag owner vs) c records).cursor\n            (meaning (build width bits tag owner vs) c records).records).cursor\n        (meaning (PaperVerifierWordTable.read width bits tag owner v)\n            (meaning (build width bits tag owner vs) c records).cursor\n            (meaning (build width bits tag owner vs) c records).records).records).records\n    (PaperVerifierCompare.build (v :: vs)).value.count\nin the application\n  And.intro hm\nPaperVerifierWordBuild.lean:56:40: error: This simp argument is unused:\n  hr\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [build, meaning_bind, ht'.1, Option.getD_some, hw', meaning]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPaperVerifierWordBuild.lean:56:43: error: This simp argument is unused:\n  Option.getD_some\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [build, meaning_bind, ht'.1, hr, hw', meaning]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPaperVerifierWordBuild.lean:56:60: error: This simp argument is unused:\n  hw'\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [build, meaning_bind, ht'.1, hr, Option.getD_some, meaning]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n\ncompile_PaperVerifierWordConsume:\nPaperVerifierWordConsume.lean:54:8: error: Type mismatch: After simplification, term\n  htail.left\n has type\n  @Eq Bool (meaning (consume width bits tag owner (TreeBagCompare.remove bag v).mass vs) nextCursor next).answer\n    (PaperVerifierCompare.consume (TreeBagCompare.remove bag v) vs).value\nbut is expected to have type\n  @Eq Bool\n    (meaning (consume width bits tag owner (bag.mass - 1) vs)\n        (meaning (PaperVerifierWordTable.write width bits tag owner v (some (bag.count v - 1)))\n            (PaperLinearPolicy.choose c records.length) records).cursor\n        (meaning (PaperVerifierWordTable.write width bits tag owner v (some (bag.count v - 1)))\n            (PaperLinearPolicy.choose c records.length) records).records).answer\n    (PaperVerifierCompare.consume (TreeBagCompare.remove bag v) vs).value\nPaperVerifierWordConsume.lean:52:74: error: This simp argument is unused:\n  hw'\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [consume, meaning_bind, hr, Option.getD_some, ite_eq_right hz, meaning_charge]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+      }
+    },
+    {
+      "attempt": 6,
+      "failure_sha256": "aba3b21de03f8ef4b79d4e6360b80d9c0abc8eb80c182f139361227b97081a63",
+      "sources_sha256": "86505c07f267a881d1e71cb85d155b327fa32f96e8ebe347c46bcb633ac2cbad",
+      "compiled_modules": 534,
+      "failure": {
+        "stage": "compile",
+        "module": "compile_PaperVerifierWordConsume",
+        "exit_code": 1,
+        "failed_modules": [
+          "compile_PaperVerifierWordConsume"
+        ],
+        "skipped_dependent_modules": [
+          "PaperVerifierWordBag",
+          "PaperVerifierWordCompare"
+        ],
+        "diagnostics": "compile_PaperVerifierWordConsume:\nPaperVerifierWordConsume.lean:55:8: error: Type mismatch: After simplification, term\n  htail.left\n has type\n  @Eq Bool (meaning (consume width bits tag owner (TreeBagCompare.remove bag v).mass vs) nextCursor next).answer\n    (PaperVerifierCompare.consume (TreeBagCompare.remove bag v) vs).value\nbut is expected to have type\n  @Eq Bool\n    (meaning (consume width bits tag owner (bag.mass - 1) vs)\n        (PaperLinearPolicy.choose (PaperLinearPolicy.choose c records.length)\n          (after records (action width bits tag owner v (some (bag.count v - 1)))).length)\n        (after records (action width bits tag owner v (some (bag.count v - 1))))).answer\n    (PaperVerifierCompare.consume (TreeBagCompare.remove bag v) vs).value\n"
+      }
+    }
+  ],
+  "endpoint": "Table/reset/build compile; consume recursive-answer transport remains; bag/tree dependents not yet compiled.",
+  "causes": [
+    "Attempts 1-2: unchanged lexical admission rejects the word partial in a comment; the first manifest also contained a duplicate root registration, corrected in attempt 2. No Lean compilation or proof credit in those launches.",
+    "Attempt 3: read result needs explicit reduction of the unchanged get record/cursor fields.",
+    "Attempt 4: reset membership cases need explicit equality/case simplification.",
+    "Attempt 5: build/consume view rewrites needed explicit local-view reductions; direct imports exposed independent diagnostics.",
+    "Attempt 6: only consume answer transport remains, with removed mass versus explicit decremented mass and source-result equation."
+  ],
+  "old_strategy": "Repeated direct unfolding and broad simplification of recursive source/result definitions.",
+  "new_strategy": "Expose public mathematical transition/result equations, rewrite the recursive state through the removed-mass equality, and compose exact source equations for consume/bag/tree outputs. Explicitly transport typed recursive answers; do not repeat the unchanged unfolding approach.",
+  "original_client_declarations": 18,
+  "new_public_source_equations": 14,
+  "algorithm_definitions_changed": false,
+  "original_theorem_statements_weakened": false,
+  "checker_or_resource_limits_relaxed": false,
+  "scope": "Necessary proof-interface dependency of the existing LEX:prop:verify / S04 expectation exit; no major completion obligation added."
+}

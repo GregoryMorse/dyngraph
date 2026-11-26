@@ -1,0 +1,31 @@
+module
+public import PaperWholeSpaceActiveCall
+public import PaperWholeSpaceActiveFinish
+public import PaperWholeSpaceActiveHead
+public import PaperWholeSpaceActivePublish
+public import PaperWholeSpaceEntryInvariant
+public import PaperWholeSpaceInitialIndex
+public import PaperWholeSpaceInitialInstall
+public import PaperWholeSpaceRowFrame
+
+@[expose] public section
+
+set_option format.width 160
+#check @DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns
+#check @DynamicLexBFS.PaperWholeSpaceActiveFinish.run_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveFinish.run_returns
+#check @DynamicLexBFS.PaperWholeSpaceActiveCall.begin_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveCall.begin_returns
+#check @DynamicLexBFS.PaperWholeSpaceActivePublish.publish_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActivePublish.publish_returns
+#check @DynamicLexBFS.PaperWholeSpaceEntry.raw
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.raw
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.initialize_index_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.initialize_index_returns
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.install_index_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.install_index_returns
+#check @DynamicLexBFS.PaperWholeSpaceRowFrame.finish
+#print axioms DynamicLexBFS.PaperWholeSpaceRowFrame.finish
+#check @DynamicLexBFS.PaperWholeSpaceRowFrame.initial_search
+#print axioms DynamicLexBFS.PaperWholeSpaceRowFrame.initial_search

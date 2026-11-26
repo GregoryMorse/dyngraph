@@ -1,0 +1,54 @@
+{
+  "card": "pointers",
+  "date": "2026-11-13",
+  "obligation_ids": [
+    "S01.model",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:child_index",
+    "LEX:thm:complexity"
+  ],
+  "necessary_dependency": "Constant-work linked-child mutations at known handles, with scalar/control costs and the same represented store as the composed graph pipeline.",
+  "entry_evidence": "bfs/formal/paper/evidence/attempt_04/result.json",
+  "pseudocode_definitions": [
+    "PaperPointerOps.clear",
+    "PaperPointerOps.append",
+    "PaperPointerOps.erase"
+  ],
+  "source_refinement_targets": [
+    "CircularProgram.clear",
+    "CircularProgram.append",
+    "CircularProgram.erase"
+  ],
+  "computational_model": "First-order pointer/record-RAM code with explicit word-copy, field-addressing, tag/equality-test and control budgets. Handles are atomic pointers; Handle capacity is the bounded-word instance. No uncosted function-valued continuation occurs in Code.",
+  "call_setup_cost": "8 word operations: six scratch-word initializations, argument binding, entry control.",
+  "target_word_budgets_including_setup": {
+    "clear": 25,
+    "append": 75,
+    "erase": 109
+  },
+  "exit_checks": [
+    "The evaluator constructs a derivation of the costed big-step semantics for every input; every such derivation agrees with the evaluator.",
+    "The exact store and selected field count equal the original pointer operation on every input state.",
+    "The word budget is derived from the closed code, including expressions, tests, call setup and return.",
+    "Append/erase preserve the represented row under their existing valid-input conditions; removed links are cleared.",
+    "Heap records outside the executed logical footprint are unchanged, and footprint length is bounded by the selected field count.",
+    "Fresh source-bound type/axiom/kernel verification includes both the graph and pointer roots and generated audits."
+  ],
+  "not_claimed": [
+    "Dictionary membership/index lookup or allocation costs are discharged by this pointer-only proof.",
+    "The graph maintainer has a proved global finite-word capacity or simultaneous workspace bound.",
+    "The selected graph charge already equals complete RAM time or proves the expected update bound.",
+    "Any Python, ABI, compiler, host interpreter or concrete allocator is verified."
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Record the exact unsolved statement and structural cause, then change the proof strategy; do not repeat an unchanged card or weaken the paper claim.",
+  "whole_paper_verified": false,
+  "status": "accepted_closed_pointer_component_full_graph_exit_open",
+  "accepted_evidence": "bfs/formal/paper/evidence/pointers_05/result.json",
+  "accepted_evidence_sha256": "c9c9cedc07e4f4a8070633c6d7a99cec6ec74e8acd4738c62546dbc047b593af",
+  "attempts_used": 5,
+  "fresh_source_modules": 291,
+  "audited_theorems": 1478
+}

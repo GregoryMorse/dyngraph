@@ -1,0 +1,54 @@
+{
+  "card": "ranks",
+  "date": "2026-11-13",
+  "obligation_ids": [
+    "S01.model",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:cache",
+    "LEX:thm:complexity"
+  ],
+  "necessary_dependency": "Pay for the actual rank-array suffix clearing and writing in DeferredRank.update, including scalar/list-control work and justified array/word index bounds.",
+  "entry_evidence": "bfs/formal/paper/evidence/pointers_05/result.json",
+  "pseudocode_definitions": [
+    "PaperRankOps.writeLoop",
+    "PaperRankOps.clearLoop",
+    "PaperRankOps.replace"
+  ],
+  "source_refinement_targets": [
+    "RankStore.writeFrom",
+    "RankStore.clearFrom",
+    "RankStore.replace"
+  ],
+  "computational_model": "Pointer/array RAM with atomic word handles, a cursor over a represented list and a two-word optional-handle array cell. All loops are fixed and first order. Per-iteration allowances include tests, pair addressing, writes, arithmetic, cursor moves and control. Charges and execution proofs are mathematical observations, not allocated runtime data.",
+  "target_complete_call_allowances": {
+    "write": "16*length+8",
+    "clear": "12*count+8",
+    "replace": "12*(oldEnd-T)+16*newSuffix.length+24",
+    "actual_graph_rank_replace": "at most 28*s+24 for the actual remaining universe s"
+  },
+  "exit_checks": [
+    "Exact final cells and selected-charge correspondence with each original rank-store procedure.",
+    "Bounded execution and termination are constructed from the actual input ranges; every write or clear accesses a positive index at most the array capacity.",
+    "Finite-word bounds for every accessed pair offset, final cursor and count follow from the range invariant and an explicit word-room condition.",
+    "Rank model preservation and unchanged cells outside the replaced range.",
+    "The actual composed graph update has exactly the same resulting rank store. Its old invariant and computed new rooted order discharge both loop range bounds and the suffix-sensitive operation charge.",
+    "Fresh source-bound type/axiom/kernel audit includes graph, pointer and rank roots and generated audits."
+  ],
+  "not_claimed": [
+    "Whole-graph primitive accounting, dictionary expectation or total modeled workspace.",
+    "A global graph-address convention follows from a local array-index theorem.",
+    "Initial zeroing, array allocation or resizing is free.",
+    "Python, an ABI, a compiler or a host interpreter is verified."
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Record the exact remaining statement and structural cause, then change strategy without weakening the paper claim.",
+  "whole_paper_verified": false,
+  "status": "accepted_rank_component_full_graph_exit_open",
+  "accepted_evidence": "bfs/formal/paper/evidence/ranks_03/result.json",
+  "accepted_evidence_sha256": "2c76892617eb77de2df10c6798326c455e689ce66b29d54edaf3d4fa95cb8493",
+  "attempts_used": 3,
+  "fresh_source_modules": 293,
+  "audited_theorems": 1500
+}

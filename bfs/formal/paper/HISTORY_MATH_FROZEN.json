@@ -1,0 +1,122 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperCachedStored": {
+      "active": [
+        "def",
+        "def active (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order : List \u03b1)\n    (graph : PaperGraphIndex.State \u03b1) (state : PaperStoredRegistration.State \u03b1)\n    (hm : PaperStoredRegistration.Model E r V order state) :\n    Result (PaperGraphIndex.State \u03b1 \u00d7 List \u03b1 \u00d7 PaperStoredRegistration.State \u03b1 \u00d7 List \u03b1) :=\n  let core := state.base.base.base.core\n  let T := (core.globalOrder.position x).getD 0\n  let up := PaperActiveCache.ascend core.machine.base.certificate.heap T (core.registered+3) state.tip\n  let changed := PaperActiveStored.update state.base (PaperLexCore.model_supported E r V order state.base hm.1)\n    ins x y r graph\n  let walked := PaperActiveCache.descend changed.value.2.2.1.base.base.core.machine.base.certificate.heap\n    (core.registered+3) up.value\n  let normalized := PaperActiveCache.normalize changed.value.2.2.1.base.base.core.machine walked.value\n  \u27e8(changed.value.1,changed.value.2.1,\n      \u27e8PaperCachedInitialize.install changed.value.2.2.1 normalized.value.1,normalized.value.2\u27e9,changed.value.2.2.2),\n    up.words+changed.words+walked.words+normalized.words+128,\n    up.requests+changed.requests+walked.requests+normalized.requests+1\u27e9"
+      ],
+      "raw_eq": [
+        "theorem",
+        "theorem raw_eq (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order : List \u03b1)\n    (graph : PaperGraphIndex.State \u03b1) (state : PaperStoredRegistration.State \u03b1)\n    (hm : PaperStoredRegistration.Model E r V order state) :\n    (PaperActiveStored.update state.base (PaperLexCore.model_supported E r V order state.base hm.1) ins x y r graph).value.2=\n      (PaperActiveGraph.update state.base (PaperLexCore.model_supported E r V order state.base hm.1) ins x y r\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.outgoing)\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.incoming)).value"
+      ],
+      "active_eq": [
+        "theorem",
+        "theorem active_eq (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order pre post : List \u03b1)\n    (graph : PaperGraphIndex.State \u03b1) (state : PaperStoredRegistration.State \u03b1)\n    (hm : PaperStoredRegistration.Model E r V order state)\n    (hseg : PaperStoredRegistration.Model E r V (pre++x::post) state) :\n    (active ins E r x y V order graph state hm).value.2=\n      (PaperActiveCache.update ins E r x y V pre post state hseg\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.outgoing)\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.incoming)).value"
+      ],
+      "cost_replacement": [
+        "theorem",
+        "theorem cost_replacement (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order pre post : List \u03b1)\n    (graph : PaperGraphIndex.State \u03b1) (state : PaperStoredRegistration.State \u03b1)\n    (hm : PaperStoredRegistration.Model E r V order state)\n    (hseg : PaperStoredRegistration.Model E r V (pre++x::post) state) :\n    units (active ins E r x y V order graph state hm)\u2264\n      units (PaperActiveStored.update state.base (PaperLexCore.model_supported E r V order state.base hm.1) ins x y r graph)+\n      units (PaperActiveCache.update ins E r x y V pre post state hseg\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.outgoing)\n        (neighbors (PaperGraphIndex.edit ins graph x y).value.incoming))"
+      ],
+      "correct_bound": [
+        "theorem",
+        "theorem correct_bound (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order pre post : List \u03b1)\n    (graph : PaperGraphIndex.State \u03b1) (state : PaperStoredRegistration.State \u03b1)\n    (hm : PaperStoredRegistration.Model E r V order state)\n    (hseg : PaperStoredRegistration.Model E r V (pre++x::post) state)\n    (hg : PaperGraphIndex.Model E graph) (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V)\n    (hkeep : y\u2209pre++[x]) (ha : E x y = !ins) (hcold : Closed E V) (hcnew : Closed (Dynamic.update ins E x y) V) :\n    let U := remaining V (pre++[x])\n    let edited := (PaperGraphIndex.edit ins graph x y).value\n    let out := active ins E r x y V order graph state hm\n    PaperGraphIndex.Model (Dynamic.update ins E x y) out.value.1 \u2227\n    PaperStoredRegistration.Model (Dynamic.update ins E x y) r V ((pre++[x])++out.value.2.1) out.value.2.2.1 \u2227\n    units out\u2264576460752303423488*(U.length+\n      mass (fun v => (neighbors edited.outgoing v).length) U+mass (fun v => (neighbors edited.incoming v).length) U)"
+      ]
+    },
+    "PaperGrowingStored": {
+      "State": [
+        "structure",
+        "structure State (\u03b1 : Type) where\n  graph : PaperGraphIndex.State \u03b1\n  bfs : PaperStoredRegistration.State \u03b1"
+      ],
+      "Model": [
+        "def",
+        "def Model (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V order : List \u03b1) (state : State \u03b1) : Prop :=\n  PaperGraphIndex.Model E state.graph \u2227 PaperStoredRegistration.Model E r V order state.bfs\n\ninductive Action (\u03b1 : Type) where\n  | register (v : \u03b1)\n  | arc (ins : Bool) (x y : \u03b1)"
+      ],
+      "nextGraph": [
+        "def",
+        "def nextGraph (E : \u03b1 \u2192 \u03b1 \u2192 Bool) : Action \u03b1 \u2192 \u03b1 \u2192 \u03b1 \u2192 Bool\n  | .register _ => E\n  | .arc ins x y => Dynamic.update ins E x y"
+      ],
+      "nextUniverse": [
+        "def",
+        "def nextUniverse (V : List \u03b1) : Action \u03b1 \u2192 List \u03b1\n  | .register v => includeVertex V v\n  | .arc ins x y => preparedVertices ins V x y"
+      ],
+      "arc": [
+        "def",
+        "def arc (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order : List \u03b1)\n    (state : State \u03b1) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) : Result (State \u03b1) :=\n  let prepared := PaperRegistrationProgram.prepare ins state.bfs x y\n  let hp : PaperStoredRegistration.Model E r (preparedVertices ins V x y) order prepared.value := by\n    rw [(PaperRegistrationProgram.prepare_refines ins state.bfs x y).1]\n    exact (prepare_correct ins E r x y V order state.bfs hm.2 hr hn hs).1\n  let found := PaperGraphIndex.contains state.graph x y\n  let guard := PaperFrontend.probe ins found.value prepared.value.base.base.base.core.globalOrder.position x y\n  if guard.idle then\n    let changed := PaperGraphIndex.edit ins state.graph x y\n    \u27e8\u27e8changed.value,prepared.value\u27e9,prepared.words+found.words+guard.words+changed.words+256,\n      prepared.requests+found.requests+guard.positionReads+changed.requests+2\u27e9\n  else\n    let changed := PaperCachedStored.active ins E r x y (preparedVertices ins V x y) order state.graph prepared.value hp\n    \u27e8\u27e8changed.value.1,changed.value.2.2.1\u27e9,prepared.words+found.words+guard.words+changed.words+256,\n      prepared.requests+found.requests+guard.positionReads+changed.requests+2\u27e9"
+      ],
+      "arcBudget": [
+        "def",
+        "def arcBudget (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (x y : \u03b1) (V order : List \u03b1) (state : State \u03b1) : Nat :=\n  let edited := (PaperGraphIndex.edit ins state.graph x y).value\n  PaperAllEntry.arcBudget ins E x y V order state.bfs (neighbors edited.outgoing) (neighbors edited.incoming)"
+      ],
+      "arc_same": [
+        "theorem",
+        "theorem arc_same (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order : List \u03b1)\n    (state : State \u03b1) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    (arc ins E r x y V order state hm hr hn hs).value=\n      \u27e8(PaperGraphIndex.edit ins state.graph x y).value,\n        (PaperAllEntry.arcStep ins E r x y V order state.bfs hm.2 hr hn hs\n          (neighbors (PaperGraphIndex.edit ins state.graph x y).value.outgoing)\n          (neighbors (PaperGraphIndex.edit ins state.graph x y).value.incoming)).value\u27e9"
+      ],
+      "arc_correct_bound": [
+        "theorem",
+        "theorem arc_correct_bound (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r x y : \u03b1) (V order : List \u03b1)\n    (state : State \u03b1) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    (\u2203 selected,Model (Dynamic.update ins E x y) r (preparedVertices ins V x y) selected\n      (arc ins E r x y V order state hm hr hn hs).value \u2227\n      r\u2208preparedVertices ins V x y \u2227 (preparedVertices ins V x y).Nodup \u2227\n      Support (Dynamic.update ins E x y) (preparedVertices ins V x y)) \u2227\n    units (arc ins E r x y V order state hm hr hn hs)\u22642305843009213693952*arcBudget ins E x y V order state"
+      ],
+      "step": [
+        "def",
+        "def step (action : Action \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V order : List \u03b1)\n    (state : State \u03b1) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) : Result (State \u03b1) :=\n  match action with\n  | .register v =>\n    let added := PaperRegistrationProgram.ensure state.bfs v\n    \u27e8\u27e8state.graph,added.value\u27e9,added.words+64,added.requests\u27e9\n  | .arc ins x y => arc ins E r x y V order state hm hr hn hs"
+      ],
+      "stepBudget": [
+        "def",
+        "def stepBudget (action : Action \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (V order : List \u03b1) (state : State \u03b1) : Nat :=\n  match action with\n  | .register _ => 1\n  | .arc ins x y => arcBudget ins E x y V order state"
+      ],
+      "step_correct_bound": [
+        "theorem",
+        "theorem step_correct_bound (action : Action \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V order : List \u03b1)\n    (state : State \u03b1) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    (\u2203 selected,Model (nextGraph E action) r (nextUniverse V action) selected\n      (step action E r V order state hm hr hn hs).value \u2227 r\u2208nextUniverse V action \u2227\n      (nextUniverse V action).Nodup \u2227 Support (nextGraph E action) (nextUniverse V action)) \u2227\n    units (step action E r V order state hm hr hn hs)\u22644611686018427387904*stepBudget action E V order state"
+      ],
+      "step_independent_order": [
+        "theorem",
+        "theorem step_independent_order (action : Action \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V left right : List \u03b1)\n    (state : State \u03b1) (hl : Model E r V left state) (hright : Model E r V right state)\n    (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    step action E r V left state hl hr hn hs=step action E r V right state hright hr hn hs"
+      ]
+    },
+    "PaperStoredHistory": {
+      "finalGraph": [
+        "def",
+        "def finalGraph : (\u03b1 \u2192 \u03b1 \u2192 Bool) \u2192 List (Action \u03b1) \u2192 \u03b1 \u2192 \u03b1 \u2192 Bool\n  | E,[] => E\n  | E,a::rest => finalGraph (nextGraph E a) rest"
+      ],
+      "finalUniverse": [
+        "def",
+        "def finalUniverse : List \u03b1 \u2192 List (Action \u03b1) \u2192 List \u03b1\n  | V,[] => V\n  | V,a::rest => finalUniverse (nextUniverse V a) rest\n\ninductive Run (r : \u03b1) : (\u03b1 \u2192 \u03b1 \u2192 Bool) \u2192 List \u03b1 \u2192 State \u03b1 \u2192 List (Action \u03b1) \u2192 State \u03b1 \u2192 Nat \u2192 Nat \u2192 Prop where\n  | nil {E V order state} (hm : Model E r V order state) : Run r E V state [] state 0 0\n  | cons {E V order state action rest final cost work nextOrder}\n      (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n      (hnext : Model (nextGraph E action) r (nextUniverse V action) nextOrder (step action E r V order state hm hr hn hs).value)\n      (tail : Run r (nextGraph E action) (nextUniverse V action)\n        (step action E r V order state hm hr hn hs).value rest final cost work) :\n      Run r E V state (action::rest) final\n        (units (step action E r V order state hm hr hn hs)+cost) (stepBudget action E V order state+work)"
+      ],
+      "run_exists": [
+        "theorem",
+        "theorem run_exists (r : \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (V order : List \u03b1) (state : State \u03b1)\n    (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) (actions : List (Action \u03b1)) :\n    \u2203 final cost work,Run r E V state actions final cost work"
+      ],
+      "run_sound_cost": [
+        "theorem",
+        "theorem run_sound_cost (r : \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (V : List \u03b1) (state : State \u03b1)\n    (actions : List (Action \u03b1)) (final : State \u03b1) (cost work : Nat) (h : Run r E V state actions final cost work) :\n    (\u2203 selected,Model (finalGraph E actions) r (finalUniverse V actions) selected final) \u2227\n    cost\u22644611686018427387904*work"
+      ],
+      "run_unique": [
+        "theorem",
+        "theorem run_unique (r : \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (V : List \u03b1) (state : State \u03b1)\n    (actions : List (Action \u03b1)) (left right : State \u03b1) (lc lw rc rw : Nat)\n    (hl : Run r E V state actions left lc lw) (hr : Run r E V state actions right rc rw) : left=right"
+      ],
+      "initialize": [
+        "def",
+        "def initialize (graph : PaperGraphIndex.State \u03b1) (r : \u03b1) (V : List \u03b1) : Result (List \u03b1 \u00d7 State \u03b1) :=\n  let built := PaperInitialization.create (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V\n  \u27e8(built.value.1,\u27e8graph,built.value.2\u27e9),built.words+64,built.requests\u27e9"
+      ],
+      "initialized_run": [
+        "theorem",
+        "theorem initialized_run (graph : PaperGraphIndex.State \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V : List \u03b1)\n    (hg : PaperGraphIndex.Model E graph) (hs : Support E V) (hr : r\u2208V) (hn : V.Nodup) (actions : List (Action \u03b1)) :\n    let init := initialize graph r V\n    \u2203 final cost work,Run r E V init.value.2 actions final cost work \u2227\n      (\u2203 selected,Model (finalGraph E actions) r (finalUniverse V actions) selected final) \u2227\n      units init+cost\u226418446744073709551616*\n        (PaperLexCore.initialWork (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) V+work+1)"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperCachedStored": {
+      "path": "PaperCachedStored.lean",
+      "sha256": "10d95c0bc15abc88f6fe834540c70885ebfabe309efa18b5585be8f3b3bb458a"
+    },
+    "PaperGrowingStored": {
+      "path": "PaperGrowingStored.lean",
+      "sha256": "ecdf779deb88ce400f588d2c9d8346ed91dc08031a3fc4e99d4fee597b036e9f"
+    },
+    "PaperStoredHistory": {
+      "path": "PaperStoredHistory.lean",
+      "sha256": "9aa691ef68344959e77515bf6f23f17039dcff5f563da4fa595417d04f3aa083"
+    }
+  },
+  "card": "historymath",
+  "maximum_submissions_per_unchanged_approach": 6
+}

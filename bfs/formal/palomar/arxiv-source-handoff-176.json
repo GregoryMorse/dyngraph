@@ -1,0 +1,37 @@
+{
+  "status": "local_source_archives_prepared_not_uploaded",
+  "date": "2026-11-25",
+  "source_build_receipt": "bfs_paper/palomar_review_metadata/manuscript-build.json",
+  "ordinary": {
+    "target": "correction of arXiv:2604.12370v1",
+    "private_archive": "bfs_paper/arxiv_2604_12370_revision/dynamicbfs-arxiv-v2-source.zip",
+    "private_receipt": "bfs_paper/arxiv_2604_12370_revision/arxiv-upload-receipt.json",
+    "archive_sha256": "0c707994f58d47e846481cccd76b6750cc73d57e8ab7e253a35905018d29d99c",
+    "archive_bytes": 427933,
+    "members": 7,
+    "review_pdf_sha256": "2968b9c7428665d6104de19a72655068cbe4c386626bde841687b945a45afe8f",
+    "review_pdf_pages": 14
+  },
+  "lexbfs": {
+    "target": "first public manuscript version after artifact pin",
+    "private_archive": "bfs_paper/dynlexbfs-arxiv-source-review.zip",
+    "private_receipt": "bfs_paper/palomar_review_metadata/lexbfs/arxiv-upload-receipt.json",
+    "archive_sha256": "b4f9ab3c8a1839d463444e6ac0b48df6448de55ab734d7c131ee7f81b61eac3a",
+    "archive_bytes": 48923,
+    "members": 9,
+    "review_pdf_sha256": "97eae64e651136ef4e16ca49446e6c1875bb07406db08e123cfb19947c29b4cb",
+    "review_pdf_pages": 31
+  },
+  "checks": [
+    "All archive members passed ZIP integrity and round-trip SHA-256 checks.",
+    "Every TeX and generated table source matched the fresh manuscript-build receipt.",
+    "All cited keys have matching included BBL items.",
+    "The ordinary TeX includes only the three packaged figures; the LexBFS TeX includes only the five packaged table rows.",
+    "Fresh review PDFs were visually inspected at title, algorithm, and references pages."
+  ],
+  "limits": [
+    "The ZIPs were not independently compiled after packaging; exact source hashes match the previously compiled fresh review build.",
+    "No source has been uploaded to arXiv; its generated PDF must be reviewed by the author.",
+    "No corrected public version or public proof artifact has been pinned."
+  ]
+}

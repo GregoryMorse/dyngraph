@@ -1,0 +1,86 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperBoundaryFillMean": {
+      "advance": [
+        "def",
+        "def advance (r prev v left right time : Nat) (state : BoundaryArray.State) : BoundaryArray.State :=\n  if decide (v\u2260r \u2227 prev\u2260r \u2227 right\u2260left) then\n    if BoundaryArray.peek state=some (time-1) then state\n    else (PaperBoundaryProgram.push state (time-1)).value\n  else state"
+      ],
+      "advance_source": [
+        "theorem",
+        "theorem advance_source (r prev v time : Nat) (levels : Nat \u2192 Nat) (state : BoundaryArray.State) :\n    advance r prev v (levels prev) (levels v) time state=\n      (PaperBoundaryProgram.step r levels state prev time v).value"
+      ],
+      "advance_work": [
+        "theorem",
+        "theorem advance_work (r prev v time : Nat) (levels : Nat \u2192 Nat) (state : BoundaryArray.State) :\n    (PaperBoundaryProgram.step r levels state prev time v).words+64\u2264256 \u2227\n      (PaperBoundaryProgram.step r levels state prev time v).requests=2"
+      ],
+      "advance_count": [
+        "theorem",
+        "theorem advance_count (r prev v left right time : Nat) (state : BoundaryArray.State) :\n    (advance r prev v left right time state).count\u2264state.count+1"
+      ],
+      "program": [
+        "def",
+        "def program (width bits r : Nat) : BoundaryArray.State \u2192 Nat \u2192 Nat \u2192 List Nat \u2192 Program width BoundaryArray.State\n  | state,_,_,[] => .halt state 64\n  | state,prev,time,v::vs => charge 256\n      (bind (PaperDynamicScalar.read width bits .level prev) (fun left =>\n        bind (PaperDynamicScalar.read width bits .level v) (fun right =>\n          program width bits r (advance r prev v (left.getD 0) (right.getD 0) time state) v (time+1) vs)))"
+      ],
+      "program_meaning": [
+        "theorem",
+        "theorem program_meaning {width : Nat} (bits r prev time : Nat) (xs : List Nat) (state : BoundaryArray.State)\n    (tree : CircularTree.State Nat) (visited done : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : List Entry) (c : Cursor)\n    (hm : PaperDynamicScalar.Rep bits records (PaperDynamicScalar.project tree visited done bounds))\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hp : prev<2^bits) (hx : \u2200 v,v\u2208xs \u2192 v<2^bits) :\n    let out := meaning (program width bits r state prev time xs) c records\n    out.answer=(PaperBoundaryProgram.run r (fun v => (tree.level v).getD 0) state prev time xs).value \u2227\n      out.records=records \u2227 out.words=384*xs.length+64 \u2227 out.calls=2*xs.length \u2227\n      out.answer.count\u2264state.count+xs.length"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r prev time : Nat) (xs : List Nat) (state : BoundaryArray.State)\n    (tree : CircularTree.State Nat) (visited done : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : List Entry) (c : Cursor) (old : PaperAffineHash.Seed width \u2192 PaperLinearDictionary.State)\n    (hold : \u2200 seed,PaperLinearDictionary.Model seed (old seed) records)\n    (control : \u2200 seed,(old seed).cursor=c)\n    (hm : PaperDynamicScalar.Rep bits records (PaperDynamicScalar.project tree visited done bounds))\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hp : prev<2^bits) (hx : \u2200 v,v\u2208xs \u2192 v<2^bits)\n    (room : records.length+2*xs.length<2^(width-2)) :\n    let client := program width bits r state prev time xs\n    let spec := meaning client c records\n    spec.answer.count\u2264state.count+xs.length \u2227\n    (\u2200 seed,PaperLinearDictionary.Model seed (run seed client (old seed)).value.2 records \u2227\n      (run seed client (old seed)).value.2.cursor=spec.cursor \u2227\n      (run seed client (old seed)).value.1=\n        (PaperBoundaryProgram.run r (fun v => (tree.level v).getD 0) state prev time xs).value) \u2227\n    PaperAffineHash.mean (fun seed => units (run seed client (old seed)))\u2264\n      1048576*(xs.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperBoundaryJoinSource": {
+      "body": [
+        "def",
+        "def body (state : CircularCore.State Nat) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) : CircularCore.State Nat :=\n  (PaperActiveStored.bucket state hs ins x y r (PaperGraphIndex.edit ins graph x y).value).value.2.1"
+      ],
+      "body_shape": [
+        "theorem",
+        "theorem body_shape (state : CircularCore.State Nat) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) :\n    let ctx := PaperActiveSuffixEntry.context state hs ins r x y graph\n    let p := PaperCleanupTailSource.pending state hs ins r x y graph\n    let dead := PaperCleanupTailSource.stream state hs ins r x y graph\n    (PaperActiveStored.bucket state hs ins x y r (PaperGraphIndex.edit ins graph x y).value).value.1=ctx.suffix \u2227\n    (body state hs ins r x y graph).tree=\n      (PaperBucketProgram.cleanup r p.core.machine.visited dead (PaperCleanupTailSource.before r ctx)).value"
+      ],
+      "model": [
+        "theorem",
+        "theorem model (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post : List Nat)\n    (state : CircularCore.State Nat) (boundaries : BoundaryArray.State) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hbounds : BoundaryArray.Model boundaries\n      (BoundaryTrace.build r (LevelValues.level (CircularCore.project r state)) (pre++x::post)))\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (closed : Closed (Dynamic.update ins E x y) V) :\n    let hs := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := PaperActiveSuffixEntry.context state hs ins r x y graph\n    let next := body state hs ins r x y graph\n    let trimmed := PaperBoundaryProgram.trim boundaries ctx.cutoff\n    let filled := (PaperBoundaryProgram.run r (fun v => (next.tree.level v).getD 0)\n      trimmed.value x (ctx.cutoff+1) ctx.suffix).value\n    PaperLexCore.Model (Dynamic.update ins E x y) r V ((pre++[x])++ctx.suffix) \u27e8next,filled\u27e9"
+      ],
+      "derive": [
+        "theorem",
+        "theorem derive (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post : List Nat)\n    (state : CircularCore.State Nat) (boundaries : BoundaryArray.State) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hbounds : BoundaryArray.Model boundaries\n      (BoundaryTrace.build r (LevelValues.level (CircularCore.project r state)) (pre++x::post)))\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (closed : Closed (Dynamic.update ins E x y) V) :\n    let hs := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := PaperActiveSuffixEntry.context state hs ins r x y graph\n    let B := PaperActiveJoinSource.budget ins graph x y V pre\n    ctx.cutoff=pre.length+1 \u2227 x\u2208V \u2227 ctx.suffix\u2286V \u2227 ctx.suffix.length+1\u2264B \u2227\n      units (PaperBoundaryProgram.trim boundaries ctx.cutoff)\u226465536*B"
+      ]
+    },
+    "PaperBoundaryJoinMean": {
+      "Output": [
+        "structure",
+        "structure Output where\n  suffix : List Nat\n  deleted : List Nat\n  core : PaperActiveJoinMean.State\n  boundaries : BoundaryArray.State"
+      ],
+      "replaceScalar": [
+        "def",
+        "def replaceScalar (old : PaperActiveJoinMean.State) (scalar : PaperLinearDictionary.State) : PaperActiveJoinMean.State :=\n  {old with fields := {old.fields with tree :=\n    {old.fields.tree with tables := {old.fields.tree.tables with scalar := scalar}}}}"
+      ],
+      "execute": [
+        "def",
+        "def execute {width : Nat} (bits : Nat) (ins : Bool) (r x y count registered next slot : Nat)\n    (links : OrderLinks.Store Nat) (rank : RankStore.Store Nat) (boundaries : BoundaryArray.State)\n    (seed : PaperAffineHash.Seed width) (old : PaperActiveJoinHead.State) : Result Output :=\n  let probe := PaperRequestProgram.run seed (PaperPrefixScanWord.read width bits x) old.position\n  let cut := PaperBoundaryProgram.trim boundaries (probe.value.1.getD 0)\n  let active := PaperCleanupJoinMean.execute bits ins r x y count registered next slot links rank seed\n    {old with position := probe.value.2}\n  let fill := PaperRequestProgram.run seed\n    (PaperBoundaryFillMean.program width bits r cut.value x (probe.value.1.getD 0+1) active.value.1)\n    active.value.2.2.fields.tree.tables.scalar\n  \u27e8\u27e8active.value.1,active.value.2.1,replaceScalar active.value.2.2 fill.value.2,fill.value.1\u27e9,\n    units probe+units cut+units active+units fill+256,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool)\n    (r x y : Nat) (V pre post : List Nat) (state : CircularCore.State Nat) (boundaries : BoundaryArray.State) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (boundaryModel : BoundaryArray.Model boundaries\n      (BoundaryTrace.build r (LevelValues.level (CircularCore.project r state)) (pre++x::post)))\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (closed : Closed (Dynamic.update ins E x y) V)\n    (bounds : Nat \u2192 Option Nat) (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors)\n    (pr : List Entry) (pc : Cursor) (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (old : PaperAffineHash.Seed width \u2192 PaperActiveJoinHead.State)\n    (hold : \u2200 seed,Frame bits seed tr tc pr pc records cursors (old seed) state.tree graph bounds)\n    (hposition : PaperPositionWordModel.Rep bits pr state.base.core.globalOrder.position)\n    (hcertificate : PaperMachineWord.Rep bits (records .certificate) state.base.core.machine.base)\n    (cc : PaperMachineWord.Closed bits state.base.core.machine.base)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.core.machine.done)\n    (treeClosed : PaperTreeWordState.Closed bits state.tree (fun _ => false) (fun _ => false) bounds)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing) (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming) (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (size : V.length<2^bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (edgeLabels : \u2200 p v,v\u2208PaperFirstHitPass.neighbors graph.outgoing p \u2192 PaperMemberWordModel.Vertex bits v)\n    (nextOut : graph.outgoing.nextId+1<2^bits) (nextIn : graph.incoming.nextId+1<2^bits)\n    (headLevel : (state.tree.level x).getD 0+1<2^bits)\n    (timeRoom : pre.length+2+PaperActiveJoinSource.budget ins graph x y V pre<2^bits)\n    (nodeRoom : state.base.core.machine.base.certificate.next+2*PaperActiveJoinSource.budget ins graph x y V pre+6<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.core.machine.base.nextSlot+2*PaperActiveJoinSource.budget ins graph x y V pre+8))\n    (childRoom : state.tree.children.nextId+8*PaperActiveJoinSource.budget ins graph x y V pre+16<2^bits)\n    (rootRoom : state.tree.roots.nextId+4*PaperActiveJoinSource.budget ins graph x y V pre+8<2^bits)\n    (dictionaryRoom : PaperBankProgram.Room width records (1048576*PaperActiveJoinSource.budget ins graph x y V pre))\n    (treeRoom : PaperTreeCallGrowth.Room width tr (512*PaperActiveJoinSource.budget ins graph x y V pre))\n    (positionRoom : pr.length+64*PaperActiveJoinSource.budget ins graph x y V pre<2^(width-2)) :\n    let hs := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := PaperActiveSuffixEntry.context state hs ins r x y graph\n    let source := PaperActiveJoinSource.search state hs ins r x y graph\n    let canonical := PaperCleanupTailSource.canonical state hs ins r x y graph\n    let dead := PaperCleanupTailSource.stream state hs ins r x y graph\n    let next := PaperBoundaryJoinSource.body state hs ins r x y graph\n    let cut := PaperBoundaryProgram.trim boundaries ctx.cutoff\n    let filled := (PaperBoundaryProgram.run r (fun v => (next.tree.level v).getD 0)\n      cut.value x (ctx.cutoff+1) ctx.suffix).value\n    let call := fun seed => execute bits ins r x y state.base.core.globalOrder.count state.base.core.registered\n      state.base.core.machine.base.certificate.next state.base.core.machine.base.nextSlot state.base.core.globalOrder.links\n      state.base.rank boundaries seed (old seed)\n    \u2203 br bc nt nd np npc,\n      PaperLexCore.Model (Dynamic.update ins E x y) r V ((pre++[x])++ctx.suffix) \u27e8next,filled\u27e9 \u2227\n      PaperStoredSearchRead.Post bits br source.state ctx.graph \u2227\n      PaperPositionWordModel.Rep bits np canonical.core.globalOrder.position \u2227\n      PaperTreeWordState.Closed bits next.tree (fun _ => false) (fun _ => false) bounds \u2227\n      (\u2200 seed,Frame bits seed nt nd np npc br bc (call seed).value.core.fields next.tree ctx.graph bounds \u2227\n        (call seed).value.suffix=ctx.suffix \u2227 (call seed).value.deleted=dead \u2227 (call seed).value.boundaries=filled \u2227\n        (call seed).value.core.links=(OrderLinks.replace state.base.core.globalOrder.links x ctx.suffix).1 \u2227\n        (call seed).value.core.rank=(RankStore.replace state.base.rank ctx.cutoff state.base.core.globalOrder.count ctx.suffix).1 \u2227\n        (call seed).value.core.count=ctx.cutoff+ctx.suffix.length \u2227\n        (call seed).value.core.nextNode=source.state.base.certificate.next \u2227\n        (call seed).value.core.nextSlot=source.state.base.nextSlot) \u2227\n      (\u2200 bank,(br bank).length\u2264(records bank).length+65536*PaperActiveJoinSource.budget ins graph x y V pre) \u2227\n      np.length\u2264pr.length+2*PaperActiveJoinSource.budget ins graph x y V pre \u2227\n      Growth tr nt (256*PaperActiveJoinSource.budget ins graph x y V pre) \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        4503599627370496*PaperActiveJoinSource.budget ins graph x y V pre*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperBoundaryFillMean": {
+      "path": "PaperBoundaryFillMean.lean",
+      "sha256": "8e41076d5ed8c40456e34fd61760d25c50503ef56f48ec86e3e0b64f06d6e2b2"
+    },
+    "PaperBoundaryJoinSource": {
+      "path": "PaperBoundaryJoinSource.lean",
+      "sha256": "c97e03f4b51b4b2cb3798e68f3b4cca36ef47279e986cc8bd249856b8c45eba5"
+    },
+    "PaperBoundaryJoinMean": {
+      "path": "PaperBoundaryJoinMean.lean",
+      "sha256": "2b4837032e182cee9d78f83e2d92ae028d51e8eba397bec3271f676f057269de"
+    }
+  },
+  "card": "boundaryjoin",
+  "maximum_submissions_per_unchanged_approach": 6
+}

@@ -1,0 +1,102 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperHeadStored": {
+      "run": [
+        "def",
+        "def run (ins : Bool) (r : \u03b1) (position : PositionStore.Store \u03b1) (tree : CircularTree.State \u03b1)\n    (x y : \u03b1) (incoming : CircularIndex.State \u03b1 \u03b1) : Result (CircularTree.State \u03b1) :=\n  if ins then\n    let changed := PaperTreeHeads.insert r position tree x y\n    \u27e8changed.value,changed.words+64,changed.requests+1\u27e9\n  else if CircularHeadTests.deleteTest r tree x y then\n    let adjacent := PaperGraphRead.row incoming y\n    let changed := PaperTreeHeads.delete r position tree x y adjacent.value\n    \u27e8changed.value,adjacent.words+changed.words+128,adjacent.requests+changed.requests+4\u27e9\n  else \u27e8tree,128,4\u27e9"
+      ],
+      "same_tree": [
+        "theorem",
+        "theorem same_tree (ins : Bool) (r : \u03b1) (position : PositionStore.Store \u03b1) (tree : CircularTree.State \u03b1)\n    (x y : \u03b1) (incoming : CircularIndex.State \u03b1 \u03b1) :\n    (run ins r position tree x y incoming).value=\n      (CircularHeadProgram.run ins r position tree x y (fun p => (PaperGraphRead.row incoming p).value)).1"
+      ],
+      "scan_paid": [
+        "theorem",
+        "theorem scan_paid (r : \u03b1) (position : PositionStore.Store \u03b1) (tree : CircularTree.State \u03b1)\n    (x y : \u03b1) (xs : List \u03b1) (h : CircularHeadTests.deleteTest r tree x y) :\n    xs.length\u2264(CircularHeadDelete.run r position tree x y xs).2"
+      ],
+      "complete_bound": [
+        "theorem",
+        "theorem complete_bound (ins : Bool) (r : \u03b1) (position : PositionStore.Store \u03b1) (tree : CircularTree.State \u03b1)\n    (x y : \u03b1) (incoming : CircularIndex.State \u03b1 \u03b1) (rows : \u03b1 \u2192 List Nat)\n    (hm : CircularIndex.Model incoming rows) :\n    units (run ins r position tree x y incoming)\u22641048576*\n      ((CircularHeadProgram.run ins r position tree x y (fun p => (PaperGraphRead.row incoming p).value)).2+1)"
+      ]
+    },
+    "PaperBoundaryCost": {
+      "step_bound": [
+        "theorem",
+        "theorem step_bound (r : \u03b1) (levels : \u03b1 \u2192 Nat) (state : BoundaryArray.State) (prev : \u03b1) (time : Nat) (v : \u03b1) :\n    units (PaperBoundaryProgram.step r levels state prev time v)\u2264256 \u2227\n    (PaperBoundaryProgram.step r levels state prev time v).requests=2"
+      ],
+      "resume_bound": [
+        "theorem",
+        "theorem resume_bound (r : \u03b1) (levels : \u03b1 \u2192 Nat) (state : BoundaryArray.State) (prev : \u03b1) (time : Nat) (xs : List \u03b1) :\n    units (PaperBoundaryProgram.run r levels state prev time xs)\u2264512*(xs.length+1) \u2227\n    (PaperBoundaryProgram.run r levels state prev time xs).requests=2*xs.length"
+      ],
+      "resume_correct": [
+        "theorem",
+        "theorem resume_correct (r : \u03b1) (levels : \u03b1 \u2192 Nat) (pre suffix : List \u03b1) (state : BoundaryArray.State)\n    (hr : pre.head?=some r) (hm : BoundaryArray.Model state (BoundaryTrace.build r levels pre)) :\n    BoundaryArray.Model (PaperBoundaryProgram.run r levels state (BoundaryTrace.last r pre) (pre.length+1) suffix).value\n      (BoundaryTrace.build r levels (pre++suffix)) \u2227\n    units (PaperBoundaryProgram.run r levels state (BoundaryTrace.last r pre) (pre.length+1) suffix)\u2264512*(suffix.length+1)"
+      ],
+      "trim_correct": [
+        "theorem",
+        "theorem trim_correct (state : BoundaryArray.State) (T : Nat) (kept dropped : List Nat)\n    (hm : BoundaryArray.Model state (kept++dropped)) (hk : \u2200 v\u2208kept,v<T) (hd : \u2200 v\u2208dropped,T\u2264v) :\n    BoundaryArray.Model (PaperBoundaryProgram.trim state T).value (if kept=[] then [1] else kept) \u2227\n    units (PaperBoundaryProgram.trim state T)\u226432768*(dropped.length+1)"
+      ]
+    },
+    "PaperActiveStored": {
+      "row_volume_paid": [
+        "theorem",
+        "theorem row_volume_paid (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (visited : \u03b1 \u2192 Bool)\n    (p : \u03b1) (xs : List \u03b1) (state : CircularFirstHit.State \u03b1) :\n    xs.length\u2264(CircularFirstHitRow.run r position T visited p xs state).2"
+      ],
+      "suffix_volume_paid": [
+        "theorem",
+        "theorem suffix_volume_paid (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (succ : \u03b1 \u2192 List \u03b1)\n    (xs : List \u03b1) (state : CircularFirstHitResume.State \u03b1) :\n    xs.length+mass (fun p => (succ p).length) xs\u2264(CircularFirstHitResume.run r position T succ xs state).2"
+      ],
+      "finish_normalized": [
+        "theorem",
+        "theorem finish_normalized (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (rows : \u03b1 \u2192 List Nat) (hm : CircularIndex.Model graph rows) (xs : List \u03b1) (tree : CircularTree.State \u03b1) :\n    units (PaperFirstHitFinish.run r position T graph xs tree)\u22642097152*\n      ((CircularFirstHitResume.run r position T (neighbors graph) xs\n        \u27e8\u27e8tree,fun _ => false\u27e9,PrefixVisited.prefixFlag position T\u27e9).2+1)"
+      ],
+      "bucket": [
+        "def",
+        "def bucket (state : CircularCore.State \u03b1) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) :\n    Result (List \u03b1 \u00d7 CircularCore.State \u03b1 \u00d7 List \u03b1) :=\n  let T := (state.base.core.globalOrder.position pivot).getD 0\n  let head := PaperHeadStored.run ins r state.base.core.globalOrder.position state.tree pivot y graph.incoming\n  let changed := PaperActiveCore.rank state.base hs ins pivot y r (neighbors graph.outgoing) (neighbors graph.incoming)\n  let resumed := PaperFirstHitFinish.run r changed.value.2.core.globalOrder.position T graph.outgoing changed.value.1 head.value\n  let tail := PaperBucketProgram.tail r T state.base.core.globalOrder.count changed.value.2.core resumed.value.fields.tree\n  let finished := DeferredRank.withPosition changed.value.2 tail.value.2.1\n  \u27e8(changed.value.1,\u27e8finished,tail.value.1\u27e9,tail.value.2.2),\n    head.words+changed.words+resumed.words+tail.words+128,\n    head.requests+changed.requests+resumed.requests+tail.requests+1\u27e9"
+      ],
+      "bucket_refines": [
+        "theorem",
+        "theorem bucket_refines (state : CircularCore.State \u03b1) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) :\n    (bucket state hs ins pivot y r graph).value=\n      (PaperActiveGraph.bucket state hs ins pivot y r (neighbors graph.outgoing) (neighbors graph.incoming)).value"
+      ],
+      "bucket_bound": [
+        "theorem",
+        "theorem bucket_bound (state : CircularCore.State \u03b1) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) (outRows inRows : \u03b1 \u2192 List Nat)\n    (hout : CircularIndex.Model graph.outgoing outRows) (hin : CircularIndex.Model graph.incoming inRows) :\n    units (bucket state hs ins pivot y r graph)\u226417179869184*\n      ((CircularBucketUpdate.update state hs ins pivot y r (neighbors graph.outgoing) (neighbors graph.incoming)).charge+1)"
+      ],
+      "core": [
+        "def",
+        "def core (state : CircularLevelCore.State \u03b1) (hs : StoredExecutable.Supported state.base.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) :\n    Result (List \u03b1 \u00d7 CircularLevelCore.State \u03b1 \u00d7 List \u03b1) :=\n  let T := (state.base.base.core.globalOrder.position pivot).getD 0\n  let trimmed := PaperBoundaryProgram.trim state.bounds T\n  let changed := bucket state.base hs ins pivot y r graph\n  let filled := PaperBoundaryProgram.run r (LevelValues.level (CircularCore.project r changed.value.2.1))\n    trimmed.value pivot (T+1) changed.value.1\n  \u27e8(changed.value.1,\u27e8changed.value.2.1,filled.value\u27e9,changed.value.2.2),\n    trimmed.words+changed.words+filled.words+128,trimmed.requests+changed.requests+filled.requests+1\u27e9"
+      ],
+      "core_refines": [
+        "theorem",
+        "theorem core_refines (state : CircularLevelCore.State \u03b1) (hs : StoredExecutable.Supported state.base.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) :\n    (core state hs ins pivot y r graph).value=\n      (PaperActiveGraph.core state hs ins pivot y r (neighbors graph.outgoing) (neighbors graph.incoming)).value"
+      ],
+      "core_bound": [
+        "theorem",
+        "theorem core_bound (state : CircularLevelCore.State \u03b1) (hs : StoredExecutable.Supported state.base.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) (outRows inRows : \u03b1 \u2192 List Nat)\n    (hout : CircularIndex.Model graph.outgoing outRows) (hin : CircularIndex.Model graph.incoming inRows) :\n    units (core state hs ins pivot y r graph)\u226468719476736*\n      ((CircularRawUpdate.update state hs ins pivot y r (neighbors graph.outgoing) (neighbors graph.incoming)).charge+1)"
+      ],
+      "update": [
+        "def",
+        "def update (state : CircularLevelCore.State \u03b1) (hs : StoredExecutable.Supported state.base.base.core.machine.base)\n    (ins : Bool) (pivot y r : \u03b1) (graph : PaperGraphIndex.State \u03b1) :\n    Result (PaperGraphIndex.State \u03b1 \u00d7 List \u03b1 \u00d7 CircularLevelCore.State \u03b1 \u00d7 List \u03b1) :=\n  let edited := PaperGraphIndex.edit ins graph pivot y\n  let changed := PaperOuterModel.lift (core state hs ins pivot y r edited.value)\n  \u27e8(edited.value,changed.value.1,changed.value.2.1,changed.value.2.2),\n    edited.words+changed.words+64,edited.requests+changed.requests\u27e9"
+      ],
+      "update_correct_bound": [
+        "theorem",
+        "theorem update_correct_bound (ins : Bool) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r pivot y : \u03b1)\n    (V pre post : List \u03b1) (state : PaperLexCore.State \u03b1) (graph : PaperGraphIndex.State \u03b1)\n    (hm : PaperLexCore.Model E r V (pre++pivot::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[pivot]) (ha : E pivot y = !ins)\n    (hcnew : Closed (Dynamic.update ins E pivot y) V) :\n    let U := remaining V (pre++[pivot])\n    let edited := (PaperGraphIndex.edit ins graph pivot y).value\n    let out := update state (PaperLexCore.model_supported E r V _ state hm) ins pivot y r graph\n    PaperGraphIndex.Model (Dynamic.update ins E pivot y) out.value.1 \u2227\n    PaperLexCore.Model (Dynamic.update ins E pivot y) r V ((pre++[pivot])++out.value.2.1) out.value.2.2.1 \u2227\n    RootedOrder (Dynamic.update ins E pivot y) r V ((pre++[pivot])++out.value.2.1) \u2227\n    units out\u2264144115188075855872*(U.length+\n      mass (fun v => (neighbors edited.outgoing v).length) U+mass (fun v => (neighbors edited.incoming v).length) U)"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperHeadStored": {
+      "path": "PaperHeadStored.lean",
+      "sha256": "588e17a2ccb8d8ba6a529633cc09bcca23df06b9979500961b2a0275311b2f87"
+    },
+    "PaperBoundaryCost": {
+      "path": "PaperBoundaryCost.lean",
+      "sha256": "f0d8cc0b0b9abe6d9c419355bc3b9edb2bc81295da15c9ede7ddd54d96bb3aa5"
+    },
+    "PaperActiveStored": {
+      "path": "PaperActiveStored.lean",
+      "sha256": "8a1dc30cf9aaf79ae66bead81cafc63b96f3c7f46cf79a533149d4b7bb80b5ce"
+    }
+  },
+  "card": "activemath",
+  "maximum_submissions_per_unchanged_approach": 6
+}

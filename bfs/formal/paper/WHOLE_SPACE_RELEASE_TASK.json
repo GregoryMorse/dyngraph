@@ -1,0 +1,11 @@
+{
+  "paper_claim_ids_or_necessary_dependency_for": ["LEX:complexity:certificate_space", "LEX:extra:reclamation"],
+  "obligation_ids": ["S04.space", "S03.maintenance", "S01.model"],
+  "pseudocode_definition": "PaperIndexedWordProgram.unlink on the outer list, PaperReclaimMeanBase.eraseCertificate, and retirement of the detached outer slot in the standard sparse-list realization.",
+  "specific_missing_proof": "Unlink rewrites only the two neighbors and the certificate erase only removes node and cell-map fields. A nonterminal removed outer slot can retain its own next entry. Read equivalence and the node-heap schedule alone cannot bound the occupied dictionary keys.",
+  "computational_model_and_hypotheses": "Use the existing indexed doubly linked list and sparse word-RAM dictionary. At a proven detach point, erase the two fields owned by the detached slot. Preserve all live links, other rows and future insertion at that slot. Debit every request and keep the accepted source and time statements unchanged. The additional work requires instantiation on each applicable caller before closing the full space claim.",
+  "target_statement": "Derive the stale-entry observation on an actual unlink and certificate erase. Prove the added local release erases exactly the two keys, preserves the live list and reinitializes as expected at reuse. Derive sparse row occupancy from the actual predecessor/successor and live-set transition, rather than assuming the post-detach support.",
+  "existing_laws_reused": ["IndexedLinks.unlink_rep", "IndexedLinks.path_frame", "PaperIndexedWordProgram.unlink_meaning", "PaperIndexedWordModel.put_rep", "PaperReclaimMeanBase.erase_correct"],
+  "acceptance_evidence": "Freeze the local procedure and compile its exact closure under Lean 4.35.0-rc3 and the existing guards. The complete initialized SpaceTree additionally requires caller coverage, simultaneous words and release at all phases.",
+  "whole_paper_verified": false
+}

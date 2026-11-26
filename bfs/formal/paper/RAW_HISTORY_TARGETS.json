@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "card": "rawhistory",
+  "existing_D3_deliverable": 3,
+  "paper_claim_ids": [
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:extra:mixed_sequences",
+    "LEX:extra:registration",
+    "LEX:lem:noop"
+  ],
+  "obligation_ids": [
+    "S03.maintenance",
+    "S04.expectation"
+  ],
+  "frozen_before_supporting_proofs": true,
+  "source": "bfs/formal/paper/PaperRawHistoryMean.lean",
+  "targets": {
+    "run_correct_mean": [
+      "theorem",
+      "theorem run_correct_mean {width : Nat} (bits r : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (V order : List Nat) (source : State Nat) (actions : List (Action Nat))\n    (hm : Model E r V order source) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (data : Witness) (foot : Footprint) (bounds : Nat \u2192 Option Nat)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    (represented : \u2200 seed,Represented bits seed data (old seed) source bounds)\n    (invariant : Invariant bits V source data bounds) (below : Below data foot)\n    (safe : Safe width bits foot r E V source actions) :\n    \u2203 final cost work (execution : PaperStoredHistory.Run r E V source actions final cost work) (lastData : Witness),\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      Invariant bits (PaperStoredHistory.finalUniverse V actions) final lastData bounds \u2227\n      (\u2200 seed,Represented bits seed lastData (PaperRawHistoryProgram.run bits r seed actions (old seed)).value final bounds) \u2227\n      Calls bits r bounds old execution \u2227\n      PaperAffineHash.mean (fun seed => units (PaperRawHistoryProgram.run bits r seed actions (old seed)))\u2264\n        4611686018427387904*(work+1)*PaperAffineHash.samples width"
+    ],
+    "initialized_correct_mean": [
+      "theorem",
+      "theorem initialized_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (actions : List (Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (initialRows : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (64*PaperInitialSearchFacts.volume graph V+256))\n    (dictionaryRoom : Room width (PaperInitialSearchSeed.records records) (1048576*PaperInitialSearchFacts.volume graph V))\n    (safe : Safe width bits (initialFootprint graph V records) r E V\n      \u27e8graph,(PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n        (PaperFirstHitPass.neighbors graph.incoming) r V).state\u27e9 actions) :\n    let source := PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    let first := fun seed => PaperInitializerMean.execute bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    let call := fun seed => PaperRawHistoryProgram.initialized bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed) actions\n    (\u27e8graph,source.state\u27e9 : State Nat)=(PaperStoredHistory.\u00abinitialize\u00bb graph r V).value.2 \u2227\n    \u2203 final cost work (execution : PaperStoredHistory.Run r E V \u27e8graph,source.state\u27e9 actions final cost work) (lastData : Witness),\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      Invariant bits (PaperStoredHistory.finalUniverse V actions) final lastData (fun _ => none) \u2227\n      (\u2200 seed,Represented bits seed lastData (call seed).value final (fun _ => none)) \u2227\n      Calls bits r (fun _ => none) (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) execution \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        9223372036854775808*(PaperInitialSearchFacts.volume graph V+work+1)*PaperAffineHash.samples width"
+    ]
+  },
+  "algorithm_source": "bfs/formal/paper/PaperRawHistoryProgram.lean",
+  "algorithm_source_sha256": "936171579fddf11eb7127ab259a8d299c5748609d1b5095e4425780aac811bb4",
+  "numeric_domain_and_per_call_spec": "bfs/formal/paper/PaperRawHistoryModel.lean",
+  "numeric_domain_and_per_call_spec_sha256": "92fca1a6b389dfdbdaf1726d85be95181cf3506a6c3d699733f9039e377c1793",
+  "model": "Existing costed word-RAM/ADT and justified retained-seed dictionary law. Witness bundles existing proof indices; Footprint is a numeric length envelope, not simultaneous model space.",
+  "actual_execution": "RawHistoryProgram.run threads every RawEntryProgram.step returned state; initialized executes the accepted initializer before this same run. End tests and loop/control allowances are charged.",
+  "probability": "One uniform retained affine seed. Common initial graph, universe and finite API actions; every call derives a common logical state/records across all seeds. Total and individual means are unconditioned. No latency-conditioned or secret-hash-adaptive adversary claim.",
+  "domain_boundary": "Safe quantifies numeric source word/counter/length margins over mathematical prefixes. It supplies no future representation, invariant, execution existence, visits, expected cost or space. D4 must instantiate global finite-word/address legality and simultaneous model space.",
+  "no_new_representation_or_backend_gate": true,
+  "required_exit": "Both complete targets, actual initialized/source-history equality, every call representation and mean, final invariant, history expectation; canonical source/exact-type/allowed-axiom/fresh imported-kernel audit.",
+  "remaining_after_this_package": "D3 quantifier/manuscript reconciliation; D4 global domains and simultaneous mathematical space; corrected component accounting; ordinary BFS S05-S07; final S08. No whole expected-runtime or whole-paper closure merely from conditional numeric domains."
+}

@@ -1,0 +1,75 @@
+{
+  "status": "C02_2b_two_actual_lookup_branches_finite_RAM_state_and_exact_selected_charge_checked",
+  "delivery_obligation": "C02.2",
+  "check": 949,
+  "new_statements": 5,
+  "baseline_named_statements": 1370,
+  "named_statements": 1375,
+  "named_modules": 347,
+  "closure_modules": 1102,
+  "source_inventory": [
+    {
+      "module": "WordHashCommonBackendRAMGuardBranch",
+      "source_sha256": "fc45ebbd44289a884f7217880c39caf62947902bdb05c60ae7efbafb4edfb56c",
+      "physical_lines": 60,
+      "entire_theorem_header_sha256": [
+        "f2c0739dea297ce3cf82cc0451ce52a827c3073150a1f0e07a800aab418d208b",
+        "b3d52f876d9a876a05409f413249cbd386378ce8db52a5ea45568926ec9743a0"
+      ],
+      "definitions": {
+        "guardCode": "ea7a8291a32b9ca0c4c7387e8c9236ba3cd8676bdb397a4b157e543cc6e7e6a5",
+        "code": "e703077a7bb721ab9debc6b6058f0a966dd435ed48249d4b78690a103028077f"
+      }
+    },
+    {
+      "module": "WordHashCommonBackendRAMLookupAdvance",
+      "source_sha256": "4d7842c097c5ec848e2688f40a52c3821640e6f607cc0671521dad5cfa59ee94",
+      "physical_lines": 68,
+      "entire_theorem_header_sha256": [
+        "5b6f705d2ef5fac47b9e588e9b2d1afe8c8bacb0875a5bbb539d061d240bbd8c",
+        "4acc4b44e6bab9f7a6d9436f5dbe088e40e4be749344f4d0af9e75926882ea58",
+        "727b00543e5b577aad41e5267ce4404b3867ccd302f6988168f22d83565d2522"
+      ],
+      "definitions": {
+        "writeCode": "57041e05cd962fd13c6df9b427540fb42ed805cf18a31e7f6f1cca6b95b653c0",
+        "code": "2a84ddb621780f0a2f0c39ca695a1435cdde1e234f35aef628485a2844af18c1"
+      }
+    }
+  ],
+  "concluding_types": {
+    "DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.run_eq": "DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.run_eq : \u2200 (dataWidth : Nat)\n  (location : DynamicLexBFS.WordHashCallerIR.Location) (literal : Nat)\n  (comparison : DynamicLexBFS.WordHashCommonPrimitive.Comparison)\n  (yes no : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run\n      (DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.code dataWidth location literal comparison yes no) state =\n    have tested := DynamicLexBFS.WordHashCommonBackendCPURoundRuntime.guard dataWidth location literal comparison state;\n    if tested.snd = true then DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run yes tested.fst\n    else DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run no tested.fst",
+    "DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.execute_eq": "DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.execute_eq : \u2200 (dataWidth : Nat)\n  (location : DynamicLexBFS.WordHashCallerIR.Location) (literal : Nat)\n  (comparison : DynamicLexBFS.WordHashCommonPrimitive.Comparison)\n  (yes no : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.code dataWidth location literal comparison yes no) state =\n    have tested := DynamicLexBFS.WordHashCommonBackendCPUGuard.profile dataWidth location literal comparison state;\n    have selected :=\n      if tested.fst.snd = true then DynamicLexBFS.WordHashCommonBackendCPUTarget.execute yes tested.fst.fst\n      else DynamicLexBFS.WordHashCommonBackendCPUTarget.execute no tested.fst.fst;\n    (selected.fst, tested.snd + selected.snd)",
+    "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.run_eq": "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.run_eq : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run\n      (DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.code dataWidth base) state =\n    DynamicLexBFS.WordHashCommonBackendCPURoundRuntime.advance dataWidth base state",
+    "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.execute_eq": "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.execute_eq : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.code dataWidth base) state =\n    DynamicLexBFS.WordHashCommonBackendCPULookupRound.advance dataWidth base state",
+    "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.correct_cost": "DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.correct_cost : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget))\n  (view : DynamicLexBFS.WordHashCommonBackendOwnedCaller.State dataWidth)\n  (reference : DynamicLexBFS.WordHashPhysicalStack.State dataWidth),\n  DynamicLexBFS.WordHashCommonBackendCPUInstructions.Rep dataWidth state.core.memory view \u2192\n    DynamicLexBFS.WordHashCommonBackendCore.CoreRep dataWidth\n        (DynamicLexBFS.WordHashCommonBackendCPUFields.backend dataWidth view) reference \u2192\n      DynamicLexBFS.WordHashCommonBackendRepresentation.Cache dataWidth\n          (DynamicLexBFS.WordHashCommonBackendCPUFields.backend dataWidth view) \u2192\n        (DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n                (DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.code dataWidth base) state).fst =\n            DynamicLexBFS.WordHashCommonBackendCPURoundRuntime.advance dataWidth base state \u2227\n          (DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n                (DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.code dataWidth base) state).snd \u2264\n            DynamicLexBFS.WordHashCommonROMNativeCall.allowance + 665"
+  },
+  "source_sha256": "b14653ce71e46177f87365389e901fc3c657aad95f720bc43c20be5e93aca12f",
+  "results_sha256": "6ad51e8a9fa0851533368bbb16c096c84731b5866a1e6b246672f2ab80121771",
+  "validation_sha256": "5e85f263fc9bef54da476d95f2df750918ee05b876bb491ed331667eb2477877",
+  "complete_headers_and_definitions_unchanged_from_first_source": true,
+  "actual_state_only_runtime_unchanged": true,
+  "full_raw_state_equality": true,
+  "exact_selected_charge_equality": true,
+  "original_allowance_plus_665_derived_from_initial_representation": true,
+  "covered_runtime_sites": [
+    "CPURoundRuntime.advance: initialized guard selection",
+    "CPURoundRuntime.advance: active guard selection"
+  ],
+  "supplied_desired_output_cost_or_branch_premise": false,
+  "complete_C02_2_inventory": false,
+  "outer_lookup_loop_implemented": false,
+  "complete_controller_source_host_cost_proved": false,
+  "full_imported_kernel_invoked": false,
+  "limits_changed": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false,
+  "remaining": [
+    "C02.2a: finish the exhaustive inventory of actual host observations and decodes.",
+    "C02.2b: implement the lookup and unlink outer loops and all remaining controller branches and returns.",
+    "C02.2c: account for source/control creation or prove its elimination by fixed-code refinement.",
+    "C02.2d: implement and charge the streaming history driver with a reusable current-edit buffer.",
+    "C02.2e: compose the same actual resident startup, initializer and complete calls into that driver.",
+    "C02.2f: prove complete accounting and compose the C02.3 ABI-work bound.",
+    "C03-C10: graph binding, allocation/expectation, remaining LexBFS and corrected ordinary BFS, and final audit/submission."
+  ]
+}

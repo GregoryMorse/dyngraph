@@ -1,0 +1,158 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperRegistrationPart": {
+      "MemoFrame": [
+        "def",
+        "def MemoFrame (bits : Nat) (before after : List Entry) : Prop := Keeps (Region bits 3 0) before after"
+      ],
+      "memo_transport": [
+        "theorem",
+        "theorem memo_transport (bits : Nat) (before after : List Entry) (cells : Nat \u2192 Option Nat)\n    (rep : PaperPositionWordModel.Rep bits before cells) (frame : MemoFrame bits before after) :\n    PaperPositionWordModel.Rep bits after cells"
+      ],
+      "node_memo": [
+        "theorem",
+        "theorem node_memo (bits : Nat) (before after : List Entry) (frame : PaperCertificateWord.Frame bits before after) :\n    MemoFrame bits before after"
+      ],
+      "map_memo": [
+        "theorem",
+        "theorem map_memo {width : Nat} (bits cell : Nat) (value : Option Nat) (records : List Entry) (c : Cursor)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hc : cell<2^bits)\n    (hv : \u2200 n,value=some n \u2192 n<2^bits) :\n    MemoFrame bits records (meaning (PaperCellMapWord.write width bits cell value) c records).records"
+      ],
+      "member": [
+        "def",
+        "def member (width bits slot v : Nat) : Program width Unit :=\n  PaperMemberWordProgram.edited width bits .insert (cellCode slot) (vertexCode v) v (some slot)"
+      ],
+      "MemberPost": [
+        "structure",
+        "structure MemberPost (bits : Nat) (before : List Entry) (view : View Unit) (state : IndexedCells.State Nat) : Prop where\n  represented : Rep bits view.records state\n  closed : Closed bits state\n  outer : Keeps (Outer bits) before view.records\n  frame : PaperMachineFrame.Frame bits before view.records\n  memo : MemoFrame bits before view.records\n  words : view.words\u2264256\n  calls : view.calls\u226416"
+      ],
+      "member_correct": [
+        "theorem",
+        "theorem member_correct {width : Nat} (bits slot v : Nat) (records : List Entry) (state : IndexedCells.State Nat) (c : Cursor)\n    (hm : Rep bits records state) (hc : Closed bits state) (hw : 2*bits+3\u2264width) (hsize : 7<2^bits)\n    (hs : Cell bits slot) (hv : Vertex bits v) :\n    MemberPost bits records (meaning (member width bits slot v) c records)\n      (PaperRegistrationProgram.member state slot v).value"
+      ],
+      "program": [
+        "def",
+        "def program (width bits slot v : Nat) : Program width Unit :=\n  charge 128 (bind (PaperMemberWordEmpty.program width bits slot) (fun empty =>\n    bind (member width bits slot v) (fun _ =>\n      if empty then PaperOuterWordModel.outerProgram width bits .insert 0 slot else .halt () 0)))"
+      ],
+      "Post": [
+        "structure",
+        "structure Post (bits : Nat) (before : List Entry) (view : View Unit) (state : IndexedRefinement.State Nat) : Prop where\n  represented : PaperOuterWordModel.Rep bits view.records state\n  closed : PaperOuterWordModel.Closed bits state\n  cells : PaperCellWordRange.Cells bits state.outer\n  frame : PaperMachineFrame.Frame bits before view.records\n  memo : MemoFrame bits before view.records\n  words : view.words\u22641024\n  calls : view.calls\u226432"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits slot v : Nat) (records : List Entry) (state : IndexedRefinement.State Nat) (c : Cursor)\n    (hm : PaperOuterWordModel.Rep bits records state) (hc : PaperOuterWordModel.Closed bits state)\n    (cells : PaperCellWordRange.Cells bits state.outer) (hw : 2*bits+3\u2264width) (hsize : 7<2^bits)\n    (hs : Cell bits slot) (hv : Vertex bits v) :\n    Post bits records (meaning (program width bits slot v) c records) (PaperRegistrationProgram.partition state slot v).value"
+      ]
+    },
+    "PaperRegistrationRoot": {
+      "registers": [
+        "def",
+        "def registers (state : LeafMachine.State Nat) (tip : Nat) : Regs :=\n  (state.base.certificate.next,state.base.nextSlot,tip)"
+      ],
+      "doneWrite": [
+        "def",
+        "def doneWrite (width bits v node : Nat) : PaperRequestProgram.Program width Unit :=\n  .ask (PaperPositionWordModel.action width bits v (some node)) 64 (fun _ => .halt () 0)"
+      ],
+      "program": [
+        "def",
+        "def program (width bits next slot tip w time v : Nat) : PaperBankProgram.Program width Regs :=\n  PaperBankProgram.bind (PaperBankProgram.lift .certificate (PaperRegistrationPart.program width bits slot v)) (fun _ =>\n    PaperBankProgram.bind (PaperBankProgram.lift .certificate\n      (PaperCertificateWord.fork width bits next tip .root 0 (.done w time) (.cell slot))) (fun fresh =>\n      PaperBankProgram.bind (PaperBankProgram.lift .certificate (PaperCellMapWord.write width bits slot (some (next+1)))) (fun _ =>\n        PaperBankProgram.bind (PaperBankProgram.lift .done (doneWrite width bits w next)) (fun _ =>\n          .halt (fresh,slot+1,next+1) 64))))"
+      ],
+      "Post": [
+        "structure",
+        "structure Post (bits : Nat) (before : PaperBankProgram.Records) (view : PaperBankProgram.View Regs)\n    (state : LeafMachine.State Nat) (tip wordBudget callBudget : Nat) : Prop where\n  represented : PaperMachineWord.Rep bits (view.records .certificate) state.base\n  closed : PaperMachineWord.Closed bits state.base\n  done : PaperPositionWordModel.Rep bits (view.records .done) state.done\n  done_closed : PaperFringeMean.Closed bits state.done\n  memo : PaperRegistrationPart.MemoFrame bits (before .certificate) (view.records .certificate)\n  other : \u2200 bank,bank\u2260.certificate \u2192 bank\u2260.done \u2192 view.records bank=before bank\n  answer : view.answer=registers state tip\n  words : view.words\u2264wordBudget\n  calls : view.calls\u2264callBudget"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits tip w time v : Nat) (state : LeafMachine.State Nat)\n    (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (hm : PaperMachineWord.Rep bits (records .certificate) state.base)\n    (hc : PaperMachineWord.Closed bits state.base)\n    (hd : PaperPositionWordModel.Rep bits (records .done) state.done)\n    (hdc : PaperFringeMean.Closed bits state.done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (htip : tip<2^bits)\n    (hv : PaperMemberWordModel.Vertex bits v) (hwv : w<2^bits) (htime : time<2^bits)\n    (hnext : state.base.certificate.next+2<2^bits)\n    (hslot : PaperMemberWordModel.Cell bits (state.base.nextSlot+1)) :\n    let source := PaperRegistrationProgram.atRoot state tip w time v\n    Post bits records (PaperBankProgram.meaning\n      (program width bits state.base.certificate.next state.base.nextSlot tip w time v) records cursors)\n      source.value.1 source.value.2 8192 96"
+      ]
+    },
+    "PaperRegistrationDomain": {
+      "cache_domains": [
+        "theorem",
+        "theorem cache_domains (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (state : PaperStoredRegistration.State Nat) (hm : PaperStoredRegistration.Model E r V order state)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base) :\n    state.tip<2^bits \u2227\n      \u2200 parent born slot,state.base.base.base.core.machine.base.certificate.heap state.tip=some \u27e8parent,born,.cell slot\u27e9 \u2192\n        PaperMemberWordModel.Cell bits slot"
+      ],
+      "outside": [
+        "def",
+        "def outside (state : PaperStoredRegistration.State Nat) :=\n  (state.base.base.base.core.globalOrder,state.base.base.base.rank,state.base.base.tree,state.base.bounds)"
+      ],
+      "ensure_native": [
+        "theorem",
+        "theorem ensure_native (state : PaperStoredRegistration.State Nat) (v : Nat) :\n    outside (PaperEndpointRegistration.ensure state v).1=outside state"
+      ],
+      "ensure_payload": [
+        "theorem",
+        "theorem ensure_payload (state : PaperStoredRegistration.State Nat) (v : Nat) :\n    (PaperRegistrationProgram.ensure state v).value=(PaperEndpointRegistration.ensure state v).1"
+      ]
+    },
+    "PaperRegistrationEntry": {
+      "payload": [
+        "def",
+        "def payload (state : PaperStoredRegistration.State Nat) : PaperRegistrationRoot.Regs \u00d7 Nat :=\n  (PaperRegistrationRoot.registers state.base.base.base.core.machine state.tip,state.base.base.base.core.registered)"
+      ],
+      "probe": [
+        "def",
+        "def probe (width bits v : Nat) : Program width Bool :=\n  .call .certificate (PaperMemberWordModel.readOwner width bits v) 64 (fun owner =>\n    match owner with\n    | some cell => .call .certificate (PaperCellMapWord.read width bits cell) 64 (fun found => .halt found.isSome 64)\n    | none => .call .done (PaperPrefixScanWord.read width bits v) 64 (fun found => .halt found.isSome 64))"
+      ],
+      "probe_correct": [
+        "theorem",
+        "theorem probe_correct {width : Nat} (bits v : Nat) (state : LeafMachine.State Nat)\n    (records : Records) (cursors : Cursors)\n    (hm : PaperMachineWord.Rep bits (records .certificate) state.base)\n    (hc : PaperMachineWord.Closed bits state.base)\n    (hd : PaperPositionWordModel.Rep bits (records .done) state.done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v) :\n    let view := meaning (probe width bits v) records cursors\n    view.records=records \u2227 view.answer=PaperEndpointRegistration.tracked state v \u2227 view.words\u2264512 \u2227 view.calls\u22644"
+      ],
+      "branch": [
+        "def",
+        "def branch (width bits next slot tip v : Nat) (found : Option (Node Nat)) : Program width PaperRegistrationRoot.Regs :=\n  match found with\n  | some \u27e8_,_,.cell cell\u27e9 => bind (lift .certificate (PaperRegistrationPart.program width bits cell v))\n      (fun _ => .halt (next,slot,tip) 64)\n  | some \u27e8_,_,.done w time\u27e9 => PaperRegistrationRoot.program width bits next slot tip w time v\n  | _ => .halt (next,slot,tip) 64"
+      ],
+      "branch_correct": [
+        "theorem",
+        "theorem branch_correct {width : Nat} (bits tip v : Nat) (state : LeafMachine.State Nat) (found : Option (Node Nat))\n    (records : Records) (cursors : Cursors)\n    (hm : PaperMachineWord.Rep bits (records .certificate) state.base)\n    (hc : PaperMachineWord.Closed bits state.base)\n    (hd : PaperPositionWordModel.Rep bits (records .done) state.done) (hdc : PaperFringeMean.Closed bits state.done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v) (htip : tip<2^bits)\n    (hread : state.base.certificate.heap tip=found)\n    (slotDomain : \u2200 parent born cell,state.base.certificate.heap tip=some \u27e8parent,born,.cell cell\u27e9 \u2192 PaperMemberWordModel.Cell bits cell)\n    (hnext : state.base.certificate.next+2<2^bits) (hslot : PaperMemberWordModel.Cell bits (state.base.nextSlot+1)) :\n    let source := PaperStoredRegistration.register state tip v\n    PaperRegistrationRoot.Post bits records\n      (meaning (branch width bits state.base.certificate.next state.base.nextSlot tip v found) records cursors)\n      source.state source.tip 8192 96"
+      ],
+      "fresh": [
+        "def",
+        "def fresh (width bits next slot tip v : Nat) : Program width PaperRegistrationRoot.Regs :=\n  .call .certificate (PaperCertificateWord.read width bits tip) 64 (branch width bits next slot tip v)"
+      ],
+      "fresh_correct": [
+        "theorem",
+        "theorem fresh_correct {width : Nat} (bits tip v : Nat) (state : LeafMachine.State Nat)\n    (records : Records) (cursors : Cursors)\n    (hm : PaperMachineWord.Rep bits (records .certificate) state.base)\n    (hc : PaperMachineWord.Closed bits state.base)\n    (hd : PaperPositionWordModel.Rep bits (records .done) state.done) (hdc : PaperFringeMean.Closed bits state.done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v) (htip : tip<2^bits)\n    (slotDomain : \u2200 parent born cell,state.base.certificate.heap tip=some \u27e8parent,born,.cell cell\u27e9 \u2192 PaperMemberWordModel.Cell bits cell)\n    (hnext : state.base.certificate.next+2<2^bits) (hslot : PaperMemberWordModel.Cell bits (state.base.nextSlot+1)) :\n    let source := PaperStoredRegistration.register state tip v\n    PaperRegistrationRoot.Post bits records\n      (meaning (fresh width bits state.base.certificate.next state.base.nextSlot tip v) records cursors)\n      source.state source.tip 16384 112"
+      ],
+      "program": [
+        "def",
+        "def program (width bits next slot tip registered v : Nat) : Program width (PaperRegistrationRoot.Regs \u00d7 Nat) :=\n  bind (probe width bits v) (fun tracked =>\n    if tracked then .halt ((next,slot,tip),registered) 128 else\n      bind (fresh width bits next slot tip v) (fun regs => .halt (regs,registered+1) 64))"
+      ],
+      "Post": [
+        "structure",
+        "structure Post (bits : Nat) (before : Records) (view : View (PaperRegistrationRoot.Regs \u00d7 Nat))\n    (state : PaperStoredRegistration.State Nat) : Prop where\n  represented : PaperMachineWord.Rep bits (view.records .certificate) state.base.base.base.core.machine.base\n  closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base\n  done : PaperPositionWordModel.Rep bits (view.records .done) state.base.base.base.core.machine.done\n  done_closed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done\n  memo : PaperPositionWordModel.Rep bits (view.records .certificate) (fun _ => none)\n  other : \u2200 bank,bank\u2260.certificate \u2192 bank\u2260.done \u2192 view.records bank=before bank\n  answer : view.answer=payload state\n  registered : view.answer.2<2^bits\n  words : view.words\u226432768\n  calls : view.calls\u2264128"
+      ],
+      "program_correct": [
+        "theorem",
+        "theorem program_correct {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r v : Nat) (V order : List Nat)\n    (state : PaperStoredRegistration.State Nat) (hm : PaperStoredRegistration.Model E r V order state)\n    (hr : r\u2208V) (hn : V.Nodup) (hs : PaperGraphSupport.Support E V)\n    (records : Records) (cursors : Cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+1))\n    (registeredRoom : state.base.base.base.core.registered+1<2^bits) :\n    let out := (PaperEndpointRegistration.ensure state v).1\n    Post bits records (meaning (program width bits state.base.base.base.core.machine.base.certificate.next\n      state.base.base.base.core.machine.base.nextSlot state.tip state.base.base.base.core.registered v) records cursors) out"
+      ]
+    },
+    "PaperRegistrationMean": {
+      "ensure_correct_mean": [
+        "theorem",
+        "theorem ensure_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (r v : Nat) (V order : List Nat) (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors) (old : PaperAffineHash.Seed width \u2192 Stores)\n    (hold : \u2200 seed,Models seed (old seed) records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+1))\n    (registeredRoom : state.base.base.base.core.registered+1<2^bits)\n    (dictionaryRoom : Room width records 128) :\n    let out := (PaperEndpointRegistration.ensure state v).1\n    let p := PaperRegistrationEntry.program width bits\n      state.base.base.base.core.machine.base.certificate.next state.base.base.base.core.machine.base.nextSlot\n      state.tip state.base.base.base.core.registered v\n    let spec := meaning p records cursors\n    PaperStoredRegistration.Model E r (includeVertex V v) order out \u2227\n      PaperRegistrationEntry.Post bits records spec out \u2227\n      (\u2200 seed,Models seed (run seed p (old seed)).value.2 spec.records spec.cursors \u2227\n        (run seed p (old seed)).value.1=PaperRegistrationEntry.payload out) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(records bank).length+128) \u2227\n      PaperAffineHash.mean (fun seed => units (run seed p (old seed)))\u226467108864*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperRegistrationPart": {
+      "path": "PaperRegistrationPart.lean",
+      "sha256": "22fa60d56f07bd2c7a7511e400d47815ca9db1e68635f68e113ebd10fae773d0"
+    },
+    "PaperRegistrationRoot": {
+      "path": "PaperRegistrationRoot.lean",
+      "sha256": "699ad2d274647a02a948bbd0caa0c6d6886e5ed5e62ceabb43de429f0df3e78c"
+    },
+    "PaperRegistrationDomain": {
+      "path": "PaperRegistrationDomain.lean",
+      "sha256": "1aa61423a400333ac0bb45fb44d2844674ad1f9259a988d5d35f99becb6c53a0"
+    },
+    "PaperRegistrationEntry": {
+      "path": "PaperRegistrationEntry.lean",
+      "sha256": "9f54730e129a765ba92fa22b71166ef05ddef0f836a47b7a545cbc8621b934fb"
+    },
+    "PaperRegistrationMean": {
+      "path": "PaperRegistrationMean.lean",
+      "sha256": "444f7590d2699b93289cc6ced739f87a436642a5c6020a934acf59c64073960f"
+    }
+  },
+  "card": "registrationmean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

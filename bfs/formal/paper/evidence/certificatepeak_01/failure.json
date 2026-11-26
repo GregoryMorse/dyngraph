@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperCertificatePeakBasic",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperCertificatePeakBasic"
+  ],
+  "skipped_dependent_modules": [
+    "PaperCertificatePeakRecord"
+  ],
+  "diagnostics": "compile_PaperCertificatePeakBasic:\nPaperCertificatePeakBasic.lean:23:31: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  e - g \u2264 -1\n  d \u2265 0\n  c \u2265 0\n  c - d \u2265 0\nwhere\n c := \u2191b\n d := \u2191a\n e := \u2191i\n f := \u2191{ heap := heap, limit := b }.limit\n g := \u2191{ heap := heap, limit := a }.limit\nPaperCertificatePeakBasic.lean:36:65: error(lean.invalidField): Invalid field `length_le_of_subset`: The environment does not contain `List.Pairwise.length_le_of_subset`, so it is not possible to project the field `length_le_of_subset` from an expression\n  List.Pairwise.filter (fun i => (a.heap i).isSome) List.nodup_range\nof type\n  List.Pairwise (fun x1 x2 => x1 \u2260 x2) (List.filter (fun i => (a.heap i).isSome) (List.range ?m.6))\nPaperCertificatePeakBasic.lean:37:8: error: No goals to be solved\nPaperCertificatePeakBasic.lean:66:3: error: unknown tactic\nPaperCertificatePeakBasic.lean:65:71: error: unsolved goals\nstate : CertificateRecord.State Nat\nbound : CertificateRecord.StoreBound state\ni : Nat\npresent : (state.heap i).isSome = true\n\u22a2 i < state.next\nPaperCertificatePeakBasic.lean:78:29: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  b - c \u2265 0\n  a \u2265 0\n  a - b \u2265 1\nwhere\n a := \u2191limit\n b := \u2191i\n c := \u2191{ heap := write heap key (some node), limit := limit }.limit\n"
+}

@@ -1,0 +1,158 @@
+======================================================================
+M0: check_replay (SPEC D1) vs is_lex_bfs (4-point) -- Claim C1
+======================================================================
+
+[1/3] Exhaustive: all digraphs n<=4, all root-first orders
+  n=1: 2 graphs, 2 orders checked, 0 disagreements
+  n=2: 16 graphs, 16 orders checked, 0 disagreements
+  n=3: 512 graphs, 768 orders checked, 0 disagreements
+  n=4: 10000 graphs...
+  n=4: 20000 graphs...
+  n=4: 30000 graphs...
+  n=4: 40000 graphs...
+  n=4: 50000 graphs...
+  n=4: 60000 graphs...
+  n=4: 65536 graphs, 272384 orders checked, 0 disagreements
+
+[2/3] Random: 1000 digraphs n<=12, shuffled + near-valid orders
+  200/1000 random graphs...
+  400/1000 random graphs...
+  600/1000 random graphs...
+  800/1000 random graphs...
+  1000/1000 random graphs...
+
+[3/3] Speed comparison
+  n=150, |order|=150: check_replay 1.16 ms/call, is_lex_bfs 72.54 ms/call (63x)
+
+[extra] Empty-order / wrong-root rejection (review round 4)
+  OK
+
+[extra] Corrupted-map rejection: leaf/pop_rest/residue (artifact audit)
+  OK
+
+======================================================================
+M1: pivot tree certificate (SPEC D2) -- properties + D3.2
+======================================================================
+
+[1/2] Exhaustive: all digraphs n<=4 (+ all-orders build/check agreement n<=3)
+  n=1: 2 graphs OK
+  n=2: 16 graphs OK
+  n=3: 512 graphs OK
+  n=4: 10000 graphs...
+  n=4: 20000 graphs...
+  n=4: 30000 graphs...
+  n=4: 40000 graphs...
+  n=4: 50000 graphs...
+  n=4: 60000 graphs...
+  n=4: 65536 graphs OK
+
+[2/2] Random: 500 digraphs n<=14
+  100/500 random graphs...
+  200/500 random graphs...
+  300/500 random graphs...
+  400/500 random graphs...
+  500/500 random graphs...
+
+M1 PROPERTIES HOLD on all tested cases.
+
+======================================================================
+C1 HOLDS on all tested cases -- replay oracle validated.
+======================================================================
+======================================================================
+M3/M5: certificate-integrated incremental lex BFS
+======================================================================
+
+[1/8] Exhaustive single additions (all digraphs n<=4)
+  n=1: 2 graphs, all single additions OK
+  n=2: 16 graphs, all single additions OK
+  n=3: 512 graphs, all single additions OK
+  n=4: 10000 graphs...
+  n=4: 20000 graphs...
+  n=4: 30000 graphs...
+  n=4: 40000 graphs...
+  n=4: 50000 graphs...
+  n=4: 60000 graphs...
+  n=4: 65536 graphs, all single additions OK
+
+[2/8] Exhaustive addition pairs (all digraphs n<=3)
+  n=1: 2 graphs, all addition pairs OK
+  n=2: 16 graphs, all addition pairs OK
+  n=3: 512 graphs, all addition pairs OK
+
+[3/8] Exhaustive full buildups from empty (all digraphs n<=3)
+  n=1: 2 graphs, full buildups OK
+  n=2: 16 graphs, full buildups OK
+  n=3: 512 graphs, full buildups OK
+
+[4/8] Brand-new-node growth from {root} (all digraphs n<=3)
+  n=1: 2 graphs, brand-new-node growth OK
+  n=2: 16 graphs, brand-new-node growth OK
+  n=3: 512 graphs, brand-new-node growth OK
+
+[5/8] Exhaustive mixed pairs add/del + del/add incl. toggles (all digraphs n<=3)
+  n=1: 2 graphs, 2 mixed pairs OK
+  n=2: 16 graphs, 160 mixed pairs OK
+  n=3: 512 graphs, 23040 mixed pairs OK
+
+[6/8] New-vertex / deletion / new-vertex sequences (loopless n<=3) + residue-tip regression
+  residue-tip staleness regression OK
+  n=1: 1 loopless graphs, 0 new-vertex/deletion/new-vertex sequences OK
+  n=2: 4 loopless graphs, 96 new-vertex/deletion/new-vertex sequences OK
+  n=3: 64 loopless graphs, 9216 new-vertex/deletion/new-vertex sequences OK
+
+[7/8] Random buildups (200 graphs n<=18, validate every op)
+  50/200 random buildups...
+  100/200 random buildups...
+  150/200 random buildups...
+  200/200 random buildups...
+  200 random buildups OK
+
+[8/8] Mixed add/remove sequences (150 graphs n<=18)
+  50/150 mixed sequences...
+  100/150 mixed sequences...
+  150/150 mixed sequences...
+  150 mixed add/remove sequences OK
+
+======================================================================
+ALL INCREMENTAL TESTS PASSED
+======================================================================
+======================================================================
+M2/M4: certificate-integrated decremental lex BFS
+======================================================================
+
+[0/4] Validator strength: corrupted-tree rejection (artifact audit)
+  OK
+
+[1/4] Exhaustive single removals (all digraphs n<=4)
+  n=1: 2 graphs, all single removals OK
+  n=2: 16 graphs, all single removals OK
+  n=3: 512 graphs, all single removals OK
+  n=4: 10000 graphs...
+  n=4: 20000 graphs...
+  n=4: 30000 graphs...
+  n=4: 40000 graphs...
+  n=4: 50000 graphs...
+  n=4: 60000 graphs...
+  n=4: 65536 graphs, all single removals OK
+
+[2/4] Exhaustive removal pairs (all digraphs n<=3)
+  n=1: 2 graphs, all removal pairs OK
+  n=2: 16 graphs, all removal pairs OK
+  n=3: 512 graphs, all removal pairs OK
+
+[3/4] Exhaustive full teardowns (all digraphs n<=3)
+  n=1: 2 graphs, full teardowns OK
+  n=2: 16 graphs, full teardowns OK
+  n=3: 512 graphs, full teardowns OK
+
+[4/4] Random teardowns (200 graphs n<=18, validate every op)
+  50/200 random teardowns...
+  100/200 random teardowns...
+  150/200 random teardowns...
+  200/200 random teardowns...
+  200 random teardowns OK
+
+======================================================================
+ALL DECREMENTAL TESTS PASSED
+======================================================================
+REGRESSION OK (trimmed oracle module)

@@ -1,0 +1,249 @@
+{
+  "status": "complete_actual_CPU_erase_and_both_bank_caller_checked",
+  "check": 856,
+  "previous_goal_turn": "progress",
+  "component_checks": {
+    "erase_inside": {
+      "attempt": 851,
+      "new_statements": 32,
+      "source_sha256": "4696a877f7520a15039eee8011a6fa48a6c2606edca81c2a628226c525f8a387",
+      "results_sha256": "3a6de6c3016f7e030cdba636925ca87aa222f8f4fc7d3a84dd5b6bbab6c88363",
+      "validation_sha256": "21e114463768399e482403922e8c41d2105b70bf777605a468a31ff7ef690481"
+    },
+    "owned_erase": {
+      "attempt": 856,
+      "new_statements": 15,
+      "source_sha256": "411665702e4c1d3253c61d155cb00971227eb02128f8ad4b33dfeed8bb48a671",
+      "results_sha256": "0d62933819a2756451c1d124c3957486f561c0d376db2d09a88ce1a947ad29b3",
+      "validation_sha256": "cb51d0252dbd9ef57b90a2d5ffeb66984b5e45e33a4d64c4e2d7e61c62033303"
+    }
+  },
+  "itemized_progress": [
+    {
+      "component": "erase_inside",
+      "obligation": "Fixed plant/close, materialized body and return counters",
+      "modules": [
+        "WordHashCommonBackendCPUFixedFront",
+        "WordHashCommonBackendCPUFixedBank",
+        "WordHashCommonBackendCPUOwnedFixedBody",
+        "WordHashCommonBackendCPUOwnedFixed"
+      ],
+      "check": 851,
+      "new_statements": 10
+    },
+    {
+      "component": "erase_inside",
+      "obligation": "First-key load and saved-input capture",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedFirstKey"
+      ],
+      "check": 851,
+      "new_statements": 7
+    },
+    {
+      "component": "erase_inside",
+      "obligation": "Both Found tails and actual first/second protected unlink",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedFoundTail",
+        "WordHashCommonBackendCPUOwnedFound"
+      ],
+      "check": 851,
+      "new_statements": 4
+    },
+    {
+      "component": "erase_inside",
+      "obligation": "Complete Inside search, all guards, missing/singleton/replacement branches",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedEraseReady",
+        "WordHashCommonBackendCPUOwnedInsideLoaded",
+        "WordHashCommonBackendCPUOwnedInsideFrom",
+        "WordHashCommonBackendCPUOwnedInside"
+      ],
+      "check": 851,
+      "new_statements": 11
+    },
+    {
+      "component": "owned_erase",
+      "obligation": "Outer stored-frame hash and complete erase with direct RAM core/counter outcomes",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedHashed",
+        "WordHashCommonBackendCPUOwnedErase"
+      ],
+      "check": 856,
+      "new_statements": 8
+    },
+    {
+      "component": "owned_erase",
+      "obligation": "Selected-counter hash, complete control erase and sequential two-bank erase",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedSelectedHash",
+        "WordHashCommonBackendCPUOwnedControlErase",
+        "WordHashCommonBackendCPUOwnedEraseBoth"
+      ],
+      "check": 856,
+      "new_statements": 7
+    }
+  ],
+  "new_statements": 47,
+  "baseline_named_statements": 855,
+  "named_statements": 902,
+  "named_modules": 186,
+  "closure_modules": 941,
+  "runtime_inventory": [
+    {
+      "module": "WordHashCommonBackendCPUFixedFront",
+      "definition": "run",
+      "source_sha256": "a062e38dc60df1eebc0cb2733aab565352afa02f3bd7a5a96479564befcf319c",
+      "declaration_sha256": "5b9c5d13c819351d789a478fa8fa7e30c62d1987630ada37f1f05318ef6902a9"
+    },
+    {
+      "module": "WordHashCommonBackendCPUFixedBank",
+      "definition": "run",
+      "source_sha256": "968d932ac447fef14b43498835bad55d8353038627a18d7bc336dfa70dea29a8",
+      "declaration_sha256": "e66adcf081375a8f8118a9a2802d9317c2cc371e939d28e6299447cfb5fe7457"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFixedBody",
+      "definition": "prepare",
+      "source_sha256": "2fe993ef39681bb42a148f14000c7e90dbb1113d56a371ef0367e2fd2927c64e",
+      "declaration_sha256": "a33e82275fecb31a86286c10beb9272d774f256f135e3e32758c809bb5712d33"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFixedBody",
+      "definition": "bankRun",
+      "source_sha256": "2fe993ef39681bb42a148f14000c7e90dbb1113d56a371ef0367e2fd2927c64e",
+      "declaration_sha256": "0dfba04e6a87d5ebcb9138f535f7891b925e8950854af7ec6ac0b13a5c09fb7f"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFixedBody",
+      "definition": "run",
+      "source_sha256": "2fe993ef39681bb42a148f14000c7e90dbb1113d56a371ef0367e2fd2927c64e",
+      "declaration_sha256": "1a94e683775edd746c2c2ac1a3c18f2ad2e52d63ebb343ca69092c59295a343b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFixed",
+      "definition": "run",
+      "source_sha256": "ff83d3bdb00a9f307c6ff0032152b7858b40309ca17c99d2bb467460fe3e5697",
+      "declaration_sha256": "b06b9c8d9ab2454d597f1b2859519062a72dcb8a81d8c5264ad4fe3c91b7e1be"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFirstKey",
+      "definition": "raw",
+      "source_sha256": "0ec339fbf06fe0340e0962e575efdf9048307c83f5a8d6947b17c27d6ccd34c7",
+      "declaration_sha256": "4b32ca1dbeadbfb91a97e6dc19620884b16c76c3ba0229291f082aef86f8e10b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFirstKey",
+      "definition": "run",
+      "source_sha256": "0ec339fbf06fe0340e0962e575efdf9048307c83f5a8d6947b17c27d6ccd34c7",
+      "declaration_sha256": "6c37f6fb7382cb4cfeb00bc007862513b6d9faddddc4bc374f2760f85110e6d0"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFoundTail",
+      "definition": "run",
+      "source_sha256": "bf678b1a596f75649dc3a1fc0b4775eee216b4296ee1a262106214145c4853fb",
+      "declaration_sha256": "95a2e1ec3dcf34fffe3b756e441925ef8a487d519f7059bb6f3ace59e2a9405f"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFound",
+      "definition": "run",
+      "source_sha256": "ea35e701fa49a43e803e77af49994c69b23cb87095b778c6f6c4b46382c8e767",
+      "declaration_sha256": "3692a5d2d460dc0119406cf47cc4d31607916bab97f734e6010bca02779d1022"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedInsideLoaded",
+      "definition": "run",
+      "source_sha256": "3d3df782a9862a7f5d267e8a751e0b8e66b166ed203a6f25e3f89aec971b65a2",
+      "declaration_sha256": "7c5000c02363f774dbe08418683e007ea3785c1747f4df15443cdc0072deab1b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedInsideFrom",
+      "definition": "run",
+      "source_sha256": "a1b1131c9de0ee073ab13cb9e40e18e7314e45d60ad51770eaaca6a405fc19a9",
+      "declaration_sha256": "c68c8e0ae5dfab6661b32d8f54f0b11f29d7e6a120bc00be1f6dbc43e2864e9b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedInside",
+      "definition": "run",
+      "source_sha256": "06935d64d6e53c301f34bb88e21c819d20e322e5a4cf8ba35496abfdecdd658c",
+      "declaration_sha256": "93b257643a0dcbcad58440538013e5d9044c402c32f97d4208df50cbe8b06be3"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedHashed",
+      "definition": "prepare",
+      "source_sha256": "8fe7ff381aca9650ba8f16d8a778fd384e771c3034812db3fe75532ca4ccc007",
+      "declaration_sha256": "bb53c9a2ded16537bccfa33e1766632c159b9459f50804d56e41d1ce5e216c3c"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedHashed",
+      "definition": "run",
+      "source_sha256": "8fe7ff381aca9650ba8f16d8a778fd384e771c3034812db3fe75532ca4ccc007",
+      "declaration_sha256": "4abb290e1027e5f9586fe55854615d5cc8d9e64df0372b0998aa353ee2cb4090"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedErase",
+      "definition": "run",
+      "source_sha256": "9e5becd3ef80c4dc5c8223d3ed59df7cbe1aaec039e954cb7b1e99a9978b0bdd",
+      "declaration_sha256": "41e5cfff8d239c334c5d7c671770b6c91b3f6a59ea34c1b4a0322665b79c2216"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedSelectedHash",
+      "definition": "run",
+      "source_sha256": "7ff0ebc120f3cf539ed7e2ebe8cf95925d41635547d14047f5cc8511b55a876b",
+      "declaration_sha256": "1719d753a1aad6fd4df3a956469e4b4da7acd3733df4a3ad449bbf00c858863d"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedControlErase",
+      "definition": "prepared",
+      "source_sha256": "cc598dade61608e643801a05166dbc6b27fd99ca045d422712b004e1892d4552",
+      "declaration_sha256": "c76bde0cf5391801115d2b0ac008f2490481a93555b8dbe6deaab0e87cead45a"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedControlErase",
+      "definition": "run",
+      "source_sha256": "cc598dade61608e643801a05166dbc6b27fd99ca045d422712b004e1892d4552",
+      "declaration_sha256": "26718cb6347f56cf9e858aa9da30cb46351dbb1ab37eedc1f96dbf7946cd7dee"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedEraseBoth",
+      "definition": "run",
+      "source_sha256": "eb8001005a0c60c7e118b2b4dbbc9a9fe3791af6a17ec9b99e172197aa947c10",
+      "declaration_sha256": "49985c0ff3a85ca6693ad0750d7b57862a0b73e7d57565a87cc0dd51f903ad29"
+    }
+  ],
+  "complete_actual_inside_all_branches": true,
+  "complete_actual_owned_erase": true,
+  "complete_actual_control_erase": true,
+  "complete_actual_sequential_both_bank_erase": true,
+  "stored_core_and_head_live_RAM_outcomes": true,
+  "actual_incoming_and_intermediate_Valid_constructed": true,
+  "stored_frame_and_selected_counter_hash_distinct": true,
+  "both_banks_and_all_key_operands": true,
+  "runtime_selects_semantic_input_or_reference": false,
+  "future_desired_output_cost_preservation_contract": false,
+  "selected_bounds": {
+    "fixed_plant": "6*A+7910",
+    "fixed_close": "6*A+7476",
+    "first_key": 48,
+    "hash": "2*A+4069",
+    "control_erase": "(2*A+3635)+(2*A+4069)+Inside.bound(actual_prepared_state)",
+    "both_bank_erase": "ControlErase.bound(false,initial)+ControlErase.bound(true,actual_first_state_and_input)"
+  },
+  "primitive_scope": "Selected prepared CPU operations on actual intermediate states. Host dispatch, code/source construction, allocation and latency excluded.",
+  "original_runtime_and_theorem_headers_preserved_after_freeze": true,
+  "exact_proof_only_classification_review": "R11_native_cpu_owned_erase_drafts_2026-11-04/REVIEW_856.json",
+  "classification_additional_named_statements": 1,
+  "remaining": [
+    "Compose single/dual acceptance, metadata/frame finishing and the same Core/Step/initialized History.",
+    "Instantiate the initial physical bank/bootstrap and reachable representation.",
+    "Finish finite stored controller/code/source ownership and count host dispatch and source/AST construction.",
+    "Prove allocation, lifetimes and simultaneous allocated RAM.",
+    "Close graph expected time, ordinary BFS and both corrected manuscript claim ledgers.",
+    "Run fresh whole-source/imported-kernel audit and reproducible CI; prepare public artifact, referee and Palomar submission."
+  ],
+  "no_Python_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

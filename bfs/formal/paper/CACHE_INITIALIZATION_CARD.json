@@ -1,0 +1,55 @@
+{
+  "card": "cacheinit",
+  "date": "2026-11-13",
+  "status": "accepted_computed_cache_initializer_and_initialized_registration_blocks",
+  "obligation_ids": [
+    "S02.correct",
+    "S02.termination",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:cache",
+    "LEX:extra:registration",
+    "LEX:thm:correct",
+    "LEX:extra:mixed_sequences"
+  ],
+  "entry_evidence": "bfs/formal/paper/evidence/storedregistration_04/result.json",
+  "target": "PaperCachedInitialize.create_correct and initialized_registrations: compute the actual cache, derive its invariant with no cache/height/positive-end-slot input, and compose actual isolated registration blocks from initialization.",
+  "procedure": "Read the root's done-map entry and parent to locate the actual certificate root; follow stored right-child fields using registered+3 fuel; normalize a reserved zero end-cell locally with the already verified CollapseView.collapse, then install the actual machine/cache.",
+  "exit_checks": [
+    "Valid replay derives passive all-miss cells, at most one new right-spine event per selected pivot, and height at most registered+2.",
+    "Root lookup is proved from the root-first event envelope and actual done/heap indices; no scan or supplied root handle is used.",
+    "The same stored right walk terminates before fuel exhaustion and has exactly the proved right-spine node-read count.",
+    "An end cell tagged zero is derived empty. Existing verified local collapse gives it a fresh positive handle, preserving all members, outer order and canonical history without a new representation assumption.",
+    "The actual initializer returns the full old Cache invariant and graph model, with linear cache visits and linear selected initialization charge.",
+    "Actual finite isolated registration blocks preserve the full cached model from this initializer, with selected charge at most 71*k+1 and no external cache hypothesis.",
+    "Source-bound type/axiom/imported-kernel audit covers all new sources and generated audit roots."
+  ],
+  "still_open": [
+    "Active suffix-sensitive cache repair and its retained-address/event-charge proof",
+    "Arbitrary growing-universe mixed arc histories",
+    "Complete RAM/expected-time/model-space proofs",
+    "Corrected ordinary BFS and final acceptance"
+  ],
+  "excluded": [
+    "Python syntax/interpreter behavior",
+    "ABI/compiler output",
+    "host packaging",
+    "concrete runtime allocation"
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Preserve exact diagnostics and review the proof approach without weakening the mathematical target.",
+  "whole_paper_verified": false,
+  "attempts_used": 3,
+  "source_bound_modules": 307,
+  "newly_compiled_modules": 20,
+  "source_and_object_hash_checked_reused_modules": 287,
+  "audited_theorem_statements": 1623,
+  "new_card_declarations": 21,
+  "result_path": "bfs/formal/paper/evidence/cacheinit_03/result.json",
+  "result_sha256": "8150b9b07a34ec5728bee681a2ff55c158887dbbef33d89c2aafe1bab5abde72",
+  "cache_initialization_verified": true,
+  "initialized_isolated_registration_blocks_verified": true,
+  "active_cache_repair_verified": false,
+  "full_paper_claim_closed": false
+}

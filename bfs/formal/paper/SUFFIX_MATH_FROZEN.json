@@ -1,0 +1,146 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperFirstHitPass": {
+      "State": [
+        "structure",
+        "structure State (\u03b1 : Type) where\n  fields : CircularFirstHit.State \u03b1\n  marked : \u03b1 \u2192 Bool"
+      ],
+      "project": [
+        "def",
+        "def project (position : PositionStore.Store \u03b1) (T : Nat) (state : State \u03b1) : CircularFirstHitResume.State \u03b1 :=\n  \u27e8state.fields,PaperPrefixView.view position T state.marked\u27e9"
+      ],
+      "neighbors": [
+        "def",
+        "def neighbors (graph : CircularIndex.State \u03b1 \u03b1) (p : \u03b1) := (PaperGraphRead.row graph p).value"
+      ],
+      "volume": [
+        "def",
+        "def volume (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) := mass (fun p => (neighbors graph p).length) xs+xs.length"
+      ],
+      "candidate": [
+        "def",
+        "def candidate (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p v : \u03b1) (state : State \u03b1) : Result (State \u03b1) :=\n  let seen := PaperPrefixView.read position T state.marked v\n  if seen.value || state.fields.hit v then \u27e8state,seen.words+64,seen.requests+1\u27e9 else\n    let fixed := PaperFirstHit.settled r position T state.fields.tree v\n    if fixed.value then\n      \u27e8\u27e8\u27e8state.fields.tree,IndexedReach.mark state.fields.hit v\u27e9,state.marked\u27e9,\n        seen.words+fixed.words+64,seen.requests+fixed.requests+2\u27e9\n    else\n      let assigned := PaperTreeEdits.assign r state.fields.tree p v\n      \u27e8\u27e8\u27e8assigned.value,IndexedReach.mark state.fields.hit v\u27e9,state.marked\u27e9,\n        seen.words+fixed.words+assigned.words+64,seen.requests+fixed.requests+assigned.requests+2\u27e9"
+      ],
+      "candidate_correct": [
+        "theorem",
+        "theorem candidate_correct (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p v : \u03b1) (state : State \u03b1) :\n    (candidate r position T p v state).value.fields=\n      (PaperFirstHit.step r position T (PaperPrefixView.view position T state.marked) p v state.fields).value \u2227\n    (candidate r position T p v state).value.marked=state.marked \u2227\n    units (candidate r position T p v state)\u2264131072"
+      ],
+      "row": [
+        "def",
+        "def row (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p : \u03b1) : List \u03b1 \u2192 State \u03b1 \u2192 Result (State \u03b1)\n  | [],state => \u27e8state,64,0\u27e9\n  | v::vs,state =>\n    let first := candidate r position T p v state\n    let rest := row r position T p vs first.value\n    \u27e8rest.value,first.words+rest.words+64,first.requests+rest.requests\u27e9"
+      ],
+      "row_correct": [
+        "theorem",
+        "theorem row_correct (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p : \u03b1) (xs : List \u03b1) (state : State \u03b1) :\n    (row r position T p xs state).value.fields=\n      (PaperFirstHit.row r position T (PaperPrefixView.view position T state.marked) p xs state.fields).value \u2227\n    (row r position T p xs state).value.marked=state.marked \u2227\n    units (row r position T p xs state)\u2264262144*(xs.length+1)"
+      ],
+      "run": [
+        "def",
+        "def run (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1) :\n    List \u03b1 \u2192 State \u03b1 \u2192 Result (State \u03b1)\n  | [],state => \u27e8state,64,0\u27e9\n  | p::ps,state =>\n    let marked := PaperPrefixView.mark state.marked p\n    let adjacent := PaperGraphRead.row graph p\n    let first := row r position T p adjacent.value \u27e8state.fields,marked.value\u27e9\n    let rest := run r position T graph ps first.value\n    \u27e8rest.value,marked.words+adjacent.words+first.words+rest.words+128,\n      marked.requests+adjacent.requests+first.requests+rest.requests\u27e9"
+      ],
+      "run_equiv": [
+        "theorem",
+        "theorem run_equiv (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (state : State \u03b1) :\n    project position T (run r position T graph xs state).value=\n      (PaperFirstHit.run r position T (neighbors graph) xs (project position T state)).value"
+      ],
+      "volume_cons": [
+        "theorem",
+        "theorem volume_cons (graph : CircularIndex.State \u03b1 \u03b1) (p : \u03b1) (ps : List \u03b1) :\n    volume graph (p::ps)=(neighbors graph p).length+1+volume graph ps"
+      ],
+      "run_bound": [
+        "theorem",
+        "theorem run_bound (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (rows : \u03b1 \u2192 List Nat) (hm : CircularIndex.Model graph rows) (xs : List \u03b1) (state : State \u03b1) :\n    units (run r position T graph xs state)\u22641048576*(volume graph xs+1)"
+      ],
+      "candidate_hit_frame": [
+        "theorem",
+        "theorem candidate_hit_frame (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p v w : \u03b1)\n    (state : State \u03b1) (hw : w\u2260v) : (candidate r position T p v state).value.fields.hit w=state.fields.hit w"
+      ],
+      "row_hit_frame": [
+        "theorem",
+        "theorem row_hit_frame (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (p : \u03b1) (xs : List \u03b1)\n    (state : State \u03b1) (v : \u03b1) (hv : v\u2209xs) : (row r position T p xs state).value.fields.hit v=state.fields.hit v"
+      ],
+      "Touched": [
+        "def",
+        "def Touched (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) (v : \u03b1) : Prop :=\n  \u2203 p,p\u2208xs \u2227 v\u2208neighbors graph p\n\ninstance touchedDecidable (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) (v : \u03b1) : Decidable (Touched graph xs v) :=\n  decidable_of_iff (v\u2208xs.flatMap (neighbors graph)) List.mem_flatMap"
+      ],
+      "run_marked_frame": [
+        "theorem",
+        "theorem run_marked_frame (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (state : State \u03b1) (v : \u03b1) (hv : v\u2209xs) : (run r position T graph xs state).value.marked v=state.marked v"
+      ],
+      "run_hit_frame": [
+        "theorem",
+        "theorem run_hit_frame (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (state : State \u03b1) (v : \u03b1) (hv : \u00acTouched graph xs v) :\n    (run r position T graph xs state).value.fields.hit v=state.fields.hit v"
+      ]
+    },
+    "PaperFirstHitReset": {
+      "clearKeys": [
+        "def",
+        "def clearKeys : List \u03b1 \u2192 (\u03b1 \u2192 Bool) \u2192 Result (\u03b1 \u2192 Bool)\n  | [],flags => \u27e8flags,64,0\u27e9\n  | v::vs,flags =>\n    let rest := clearKeys vs (VirtualTree.writeFlag flags v false)\n    \u27e8rest.value,rest.words+128,rest.requests+1\u27e9"
+      ],
+      "clearKeys_value": [
+        "theorem",
+        "theorem clearKeys_value (xs : List \u03b1) (flags : \u03b1 \u2192 Bool) (v : \u03b1) :\n    (clearKeys xs flags).value v=if v\u2208xs then false else flags v"
+      ],
+      "clearKeys_metrics": [
+        "theorem",
+        "theorem clearKeys_metrics (xs : List \u03b1) (flags : \u03b1 \u2192 Bool) :\n    (clearKeys xs flags).words=128*xs.length+64 \u2227 (clearKeys xs flags).requests=xs.length"
+      ],
+      "run": [
+        "def",
+        "def run (graph : CircularIndex.State \u03b1 \u03b1) : List \u03b1 \u2192 State \u03b1 \u2192 Result (State \u03b1)\n  | [],state => \u27e8state,64,0\u27e9\n  | p::ps,state =>\n    let adjacent := PaperGraphRead.row graph p\n    let cleared := clearKeys adjacent.value state.fields.hit\n    let next : State \u03b1 := \u27e8\u27e8state.fields.tree,cleared.value\u27e9,VirtualTree.writeFlag state.marked p false\u27e9\n    let rest := run graph ps next\n    \u27e8rest.value,adjacent.words+cleared.words+rest.words+128,\n      adjacent.requests+cleared.requests+rest.requests+1\u27e9"
+      ],
+      "run_tree": [
+        "theorem",
+        "theorem run_tree (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) (state : State \u03b1) :\n    (run graph xs state).value.fields.tree=state.fields.tree"
+      ],
+      "run_marked": [
+        "theorem",
+        "theorem run_marked (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) (state : State \u03b1) (v : \u03b1) :\n    (run graph xs state).value.marked v=if v\u2208xs then false else state.marked v"
+      ],
+      "touched_cons": [
+        "theorem",
+        "theorem touched_cons (graph : CircularIndex.State \u03b1 \u03b1) (p : \u03b1) (ps : List \u03b1) (v : \u03b1) :\n    Touched graph (p::ps) v \u2194 v\u2208neighbors graph p \u2228 Touched graph ps v"
+      ],
+      "run_hit": [
+        "theorem",
+        "theorem run_hit (graph : CircularIndex.State \u03b1 \u03b1) (xs : List \u03b1) (state : State \u03b1) (v : \u03b1) :\n    (run graph xs state).value.fields.hit v=if Touched graph xs v then false else state.fields.hit v"
+      ],
+      "run_bound": [
+        "theorem",
+        "theorem run_bound (graph : CircularIndex.State \u03b1 \u03b1) (rows : \u03b1 \u2192 List Nat) (hm : CircularIndex.Model graph rows)\n    (xs : List \u03b1) (state : State \u03b1) : units (run graph xs state)\u226432768*(volume graph xs+1)"
+      ]
+    },
+    "PaperFirstHitFinish": {
+      "run": [
+        "def",
+        "def run (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (tree : CircularTree.State \u03b1) : Result (State \u03b1) :=\n  let first := PaperFirstHitPass.run r position T graph xs \u27e8\u27e8tree,fun _ => false\u27e9,fun _ => false\u27e9\n  let reset := PaperFirstHitReset.run graph xs first.value\n  \u27e8reset.value,first.words+reset.words+128,first.requests+reset.requests\u27e9"
+      ],
+      "fresh_flags": [
+        "theorem",
+        "theorem fresh_flags (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (tree : CircularTree.State \u03b1) :\n    (run r position T graph xs tree).value.marked=(fun _ => false) \u2227\n    (run r position T graph xs tree).value.fields.hit=(fun _ => false)"
+      ],
+      "same_tree": [
+        "theorem",
+        "theorem same_tree (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat) (graph : CircularIndex.State \u03b1 \u03b1)\n    (xs : List \u03b1) (tree : CircularTree.State \u03b1) :\n    (run r position T graph xs tree).value.fields.tree=\n      (PaperFirstHit.run r position T (neighbors graph) xs\n        \u27e8\u27e8tree,fun _ => false\u27e9,PrefixVisited.prefixFlag position T\u27e9).value.fields.tree"
+      ],
+      "complete_client_bound": [
+        "theorem",
+        "theorem complete_client_bound (r : \u03b1) (position : PositionStore.Store \u03b1) (T : Nat)\n    (graph : CircularIndex.State \u03b1 \u03b1) (rows : \u03b1 \u2192 List Nat) (hm : CircularIndex.Model graph rows)\n    (xs : List \u03b1) (tree : CircularTree.State \u03b1) :\n    units (run r position T graph xs tree)\u22642097152*(volume graph xs+1)"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperFirstHitPass": {
+      "path": "PaperFirstHitPass.lean",
+      "sha256": "d008c33346892f10a9c7d572195cb24d0b848cde950ac8b0e658aad82cef3651"
+    },
+    "PaperFirstHitReset": {
+      "path": "PaperFirstHitReset.lean",
+      "sha256": "3d58367c0fabdc07e2507651005674d35e4b18622f95a2341da17f8f00b474f7"
+    },
+    "PaperFirstHitFinish": {
+      "path": "PaperFirstHitFinish.lean",
+      "sha256": "ec0b88baa8247269095bb38bf11af85e6b27efceeb0f48842d54d40a0ae4e262"
+    }
+  },
+  "card": "suffixmath",
+  "maximum_submissions_per_unchanged_approach": 6
+}

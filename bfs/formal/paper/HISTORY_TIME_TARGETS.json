@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "card": "historytime",
+  "paper_claim_ids": [
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:extra:registration",
+    "LEX:lem:noop",
+    "LEX:extra:mixed_sequences"
+  ],
+  "source": "bfs/formal/paper/PaperHistoryTime.lean",
+  "source_sha256": "a68eafaa02215aaf3ddd1327af0123d0d68f8e4a862e69b061ffec40bcbbb25f",
+  "targets": {
+    "step_correct_mean": [
+      "theorem",
+      "theorem step_correct_mean {width : Nat} (price : Price width) (C : Nat)\n    (positive : 1\u2264C) (law : Law price C) (offset : Nat)\n    (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (state : State Nat) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    let out := step action E r V order state hm hr hn hs\n    (\u2203 selected,Model (nextGraph E action) r (nextUniverse V action) selected out.value \u2227\n      r\u2208nextUniverse V action \u2227 (nextUniverse V action).Nodup \u2227 Support (nextGraph E action) (nextUniverse V action)) \u2227\n    mean (fun seed => charge price offset out.words out.requests seed)\u2264\n      C*4611686018427387904*stepBudget action E V order state*samples width"
+    ],
+    "inert_arc_mean": [
+      "theorem",
+      "theorem inert_arc_mean {width : Nat} (price : Price width) (C : Nat)\n    (positive : 1\u2264C) (law : Law price C) (offset : Nat)\n    (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V order : List Nat)\n    (state : State Nat) (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (idle : (PaperFrontend.probe ins (E x y)\n      (PaperEndpointRegistration.prepare ins state.bfs x y).1.base.base.base.core.globalOrder.position x y).idle=true) :\n    let out := arc ins E r x y V order state hm hr hn hs\n    mean (fun seed => charge price offset out.words out.requests seed)\u2264\n      C*4611686018427387904*samples width"
+    ],
+    "run_mean": [
+      "theorem",
+      "theorem run_mean {width : Nat} (price : Price width) (C : Nat)\n    (positive : 1\u2264C) (law : Law price C) (offset : Nat)\n    (r : Nat) (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (state : State Nat)\n    (actions : List (Action Nat)) (final : State Nat) (cost work : Nat)\n    (execution : PaperStoredHistory.Run r E V state actions final cost work) :\n    \u2203 words requests,PaperHistoryAccounting.Trace r E V state actions final words requests work \u2227\n      words+requests=cost \u2227\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r\n        (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      mean (fun seed => charge price offset words requests seed)\u2264\n        C*4611686018427387904*work*samples width"
+    ],
+    "registration_block": [
+      "theorem",
+      "theorem registration_block {width : Nat} (price : Price width) (C : Nat)\n    (positive : 1\u2264C) (law : Law price C) (offset : Nat)\n    (r : Nat) (E : Nat \u2192 Nat \u2192 Bool) (V order : List Nat) (state : State Nat)\n    (hm : Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) (vertices : List Nat) :\n    \u2203 final words requests,PaperHistoryAccounting.Trace r E V state (vertices.map Action.register) final\n        words requests vertices.length \u2227\n      (\u2203 selected,Model E r (PaperStoredHistory.finalUniverse V (vertices.map Action.register)) selected final) \u2227\n      mean (fun seed => charge price offset words requests seed)\u2264\n        C*4611686018427387904*vertices.length*samples width"
+    ],
+    "initialized_mean": [
+      "theorem",
+      "theorem initialized_mean {width : Nat} (price : Price width) (C : Nat)\n    (positive : 1\u2264C) (law : Law price C) (offset : Nat)\n    (graph : PaperGraphIndex.State Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat)\n    (hg : PaperGraphIndex.Model E graph) (hs : Support E V) (hr : r\u2208V) (hn : V.Nodup) (actions : List (Action Nat)) :\n    let init := PaperStoredHistory.\u00abinitialize\u00bb graph r V\n    \u2203 final words requests work,PaperHistoryAccounting.Trace r E V init.value.2 actions final words requests work \u2227\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r\n        (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      mean (fun seed => charge price offset (init.words+words) (init.requests+requests) seed)\u2264\n        C*18446744073709551616*\n          (PaperLexCore.initialWork (PaperFirstHitPass.neighbors graph.outgoing)\n            (PaperFirstHitPass.neighbors graph.incoming) V+work+1)*samples width"
+    ]
+  },
+  "frozen_before_supporting_modules": true,
+  "whole_paper_verified": false,
+  "remaining": "Instantiate the primitive-law interpretation on the full mathematical request trace with global numeric/domain obligations; simultaneous model space, ordinary BFS and S08 remain. No tagged-layout/backend gate."
+}

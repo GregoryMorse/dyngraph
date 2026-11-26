@@ -1,0 +1,33 @@
+{
+  "status": "six_attempts_reviewed_one_closed_scalar_finalization",
+  "parent_card": "allentry",
+  "failed_attempts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "terminal_failure_path": "bfs/formal/paper/evidence/allentry_06/failure.json",
+  "terminal_failure_sha256": "b07c0e2edd56cc15ef49b68605af52c7a9876dab50044ef572168a14b3eacaac",
+  "last_frozen_manifest_path": "bfs/formal/paper/evidence/allentry_06/sources.json",
+  "last_frozen_manifest_sha256": "e543126b70f3b1666530e796bf4292c734500f57de9c0043cf707291e819c5b6",
+  "prior_compiled_modules": 442,
+  "total_required_modules": 443,
+  "remaining_diagnostic": "Closed Nat inequality was passed to decide before reducing the symbolic registration budget.",
+  "correction": "Expose the concrete scalar target with change, then use kernel-checked decide. This removes all free parameters from the arithmetic decision goal.",
+  "finalization_phase": "allentryfinal",
+  "maximum_finalization_submissions": 1,
+  "source": "bfs/formal/paper/PaperAllEntry.lean",
+  "before_sha256": "949c02153ef5ad4b2b44d7b2cd0aab0bfd3e9dd9e8e7f60c26466fb8971963db",
+  "after_sha256": "3fa66b2a2ccad362721a789c73f046610f57b4517820de2026ef27e219d62c48",
+  "old_line": "| register v => exact Nat.le_trans (PaperRegistrationProgram.ensure_refines state v).2 (by decide)",
+  "new_line": "| register v => exact Nat.le_trans (PaperRegistrationProgram.ensure_refines state v).2 (by change (16384 : Nat) \u2264 576460752303423488; decide)",
+  "changed_physical_lines": 1,
+  "all_other_source_bytes_unchanged": true,
+  "statements_and_programs_unchanged": true,
+  "audit_driver_and_safeguards_unchanged": true,
+  "not_a_new_research_or_proof_search_round": true,
+  "proof_credit_before_final_kernel_acceptance": 0
+}

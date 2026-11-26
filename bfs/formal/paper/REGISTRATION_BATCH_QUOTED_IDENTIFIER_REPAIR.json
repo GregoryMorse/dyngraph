@@ -1,0 +1,37 @@
+{
+  "kind": "required_quoted_identifier_declarations",
+  "module": "PaperRegistrationBatchSource",
+  "identifier": "universe",
+  "spelling": "\u00abuniverse\u00bb",
+  "fresh_final_type_axiom_kernel_audit_required": true,
+  "first_input_sha256": "1030c17f294176ed66ee28ac81a636cdde9363a5caf33a9caa5189a683869276",
+  "failed_log": "bfs/formal/paper/evidence/registrationbatch_01/compile_PaperRegistrationBatchSource.log",
+  "failed_log_sha256": "a3a17a95ed10237ab9fe49dc4832b39476088af22e359e0987cacc71bfc8c2e0",
+  "changes": [
+    {
+      "declaration": "universe",
+      "declaration_kind": "def",
+      "before": "def universe : List Nat \u2192 List Nat \u2192 List Nat\n  | V,[] => V\n  | V,v::rest => universe (includeVertex V v) rest",
+      "after": "def \u00abuniverse\u00bb : List Nat \u2192 List Nat \u2192 List Nat\n  | V,[] => V\n  | V,v::rest => \u00abuniverse\u00bb (includeVertex V v) rest",
+      "before_sha256": "f0763c8f5ccd38b0294260d67d54e201be39fd14033400ac76ad6099234e8584",
+      "after_sha256": "ad9ca32b27139db0d723bdb4e7ac1b6ba08b00f8e802bb990441d1b782565b1b"
+    },
+    {
+      "declaration": "correct",
+      "declaration_kind": "theorem",
+      "before": "theorem correct (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    PaperStoredRegistration.Model E r (universe V vertices) order (apply state vertices)",
+      "after": "theorem correct (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    PaperStoredRegistration.Model E r (\u00abuniverse\u00bb V vertices) order (apply state vertices)",
+      "before_sha256": "e6aadfcc1200ce9a4c28adf9393095044be9533d71491b3e1dd510e55975a99b",
+      "after_sha256": "68600b41d3317eb29927db658c6246551dc1bd2db0e14fb71f284dc5a4566204"
+    },
+    {
+      "declaration": "universe_history",
+      "declaration_kind": "theorem",
+      "before": "theorem universe_history (V vertices : List Nat) :\n    universe V vertices=PaperStoredHistory.finalUniverse V (vertices.map PaperGrowingStored.Action.register)",
+      "after": "theorem universe_history (V vertices : List Nat) :\n    \u00abuniverse\u00bb V vertices=PaperStoredHistory.finalUniverse V (vertices.map PaperGrowingStored.Action.register)",
+      "before_sha256": "0b546fa6a73e1e19c0009c67a236da8ceddcdf286cbc0fb3a81840a3e7e4844e",
+      "after_sha256": "a1a236e2522f73857a6cb728ce79dbc9266f06b93c4368a3a5eddb72e2c4e1b1"
+    }
+  ],
+  "semantic_change": false
+}

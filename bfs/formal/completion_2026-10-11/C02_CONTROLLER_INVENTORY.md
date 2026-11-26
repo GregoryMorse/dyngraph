@@ -1,0 +1,34 @@
+# Remaining controller inventory
+
+The bounded compiler export completed 370 modules: 2493 reached project symbols, 2426 exported functions and 67 source-pinned constructor boundaries. Project-value closure complete: True. This census follows `DynamicLexBFS` references;it does not classify or charge Lean library/runtime calls or allocations.
+
+This source-pinned list records reviewed runtime sites. C02.2a remains open until every runtime operation has a charged implementation or an elimination theorem. Compiler-value closure is inventory evidence,not a complete cost theorem.
+
+**Confirmed sharing obligation:** compiled `CPUCompleteCall.run` calls `copied`,which executes `CPUCompleteStep.run`,then executes the complete step again for its Boolean. The final RAM driver must share that result. An old-state replay cannot be treated as free. The selected counter receipt does not discharge this obligation.
+
+[Source locations,hashes and IR evidence](C02_CONTROLLER_INVENTORY.json).
+
+| ID | Owners | Actual source | Work remaining |
+| --- | --- | --- | --- |
+| CINV:startup | C02.2c, C03.1 | `WordHashCommonBackendCPUCostedStart.initial`:21 | Input-memory function encoding and initial register/base/mask records;graph loading is a distinct obligation. |
+| CINV:startup_source | C02.2c | `WordHashCommonBackendCPUCostedStart.raw`:33 | Constructed source/program data and actual startup;executed selected count alone does not account for all construction. |
+| CINV:lookup | C02.2e | `WordHashCommonBackendCPURoundRuntime.advance`:37 | Finite literal guard branches and lookup loop checked at949/963;substitution into the whole resident pipeline remains. |
+| CINV:unlink_advance | C02.2b | `WordHashCommonBackendCPUUnlinkAdvance.run`:37 | Fuel,cursor,node-tag and key/query decisions;finite code,full raw-state and exact selected-charge equality checked at970. Outer loops/history remain. |
+| CINV:unlink_descent | C02.2b, C02.2e | `WordHashCommonBackendCPUUnlinkDescentStep.run`:25 |  Composed actual finite unlink controller checked at982;original-state/physical refinement,stored fuel/depth termination and selected back-edge cost. Whole-history substitution remains. |
+| CINV:unlink_unwind | C02.2b, C02.2e | `WordHashCommonBackendCPUUnwindStep.run`:26 |  Composed actual finite unlink controller checked at982;original-state/physical refinement,stored fuel/depth termination and selected back-edge cost. Whole-history substitution remains. |
+| CINV:resume | C02.2b, C02.2e | `WordHashCommonBackendCPUResume.run`:43 |  Composed actual finite unlink controller checked at982;original-state/physical refinement,stored fuel/depth termination and selected back-edge cost. Whole-history substitution remains. |
+| CINV:decision | C02.2b | `WordHashCommonBackendCPUDecision.run`:24 |  Component checked at990:source-once word capture,actual15-field snapshot<=676 and original decision result/bound+5. Fixed17word output/auxiliary registers are explicit;whole-history substitution and placement remain. |
+| CINV:dispatch | C02.2b | `WordHashCommonBackendCPUDispatch.run`:20 | Actual rejected path is compiled; accepted handler and full Option(Frame) dispatch remain. Component checked at 997: complete selector, both frame-return paths and actual rejection have finite word programs, original CPU/result refinement and selected bounds. Full preparation/ready/accepted controls and whole history remain. |
+| CINV:selector | C02.2b | `WordHashCommonBackendCPUSelector.run`:37 |  Component checked at 997: complete selector, both frame-return paths and actual rejection have finite word programs, original CPU/result refinement and selected bounds. Full preparation/ready/accepted controls and whole history remain. |
+| CINV:frame_return | C02.2b | `WordHashCommonBackendCPUFrameReturn.run`:18 |  Component checked at 997: complete selector, both frame-return paths and actual rejection have finite word programs, original CPU/result refinement and selected bounds. Full preparation/ready/accepted controls and whole history remain. |
+| CINV:producer_candidate | C02.2b | `WordHashCommonBackendCPUProducer.run`:27 |  B1 component checked at 1020: actual full selector and candidate consume word-register operands without logical decoding; original complete CPU, Option Made, all three canonical payload words and selected charge/bound plus 17 compose. Frame preparation, ready/install, accepted dispatch, source/placement and whole history remain. |
+| CINV:frame_preparation | C02.2b | `WordHashCommonBackendCPUFramePreparation.run`:27 | Actual target-choice, computed tests, reservation and selected frame payload, including stored save/restore stack state. |
+| CINV:ready_install | C02.2b | `WordHashCommonBackendCPUReady.run`:28 | Actual birth, metadata creation, frame installation and Option payload controls; derive represented ready state. |
+| CINV:accepted_finish | C02.2b | `WordHashCommonBackendCPUAccepted.run`:21 | Compile the actual protected core and commit, retain accepted flag and frame, then wire full dispatch. Rejection proof does not close this branch. |
+| CINV:word_observation | C02.2b, C02.2f | `WordHashCommonBackendCPUWordRead.value`:30 |  Component checked at990:source-once word capture,actual15-field snapshot<=676 and original decision result/bound+5. Fixed17word output/auxiliary registers are explicit;whole-history substitution and placement remain. |
+| CINV:frame_packaging | C02.2b, C02.2f, C04 | `WordHashCommonBackendCPUReadFields.run`:28 |  Component checked at990:source-once word capture,actual15-field snapshot<=676 and original decision result/bound+5. Fixed17word output/auxiliary registers are explicit;whole-history substitution and placement remain. |
+| CINV:input_construction | C02.2c, C02.2f | `WordHashCommonBackendCPUInputRuntime.raw`:26 | Input-source list/program construction and interpretation;account for actual source/operand creation. |
+| CINV:complete_call_sharing | C02.2e, C02.2f | `WordHashCommonBackendCPUCompleteCall.run`:32 | IR confirms complete-step recomputation after copied already executed it. Share the first result in the RAM driver;do not assume free old-state replay. |
+| CINV:initialization_results | C02.2c, C02.2e, C02.2f | `WordHashCommonBackendCPUInitializeFull.run`:32 | Repeated initialized-result expressions and returned frame packaging;review actual IR evaluation/sharing. |
+| CINV:history_driver | C02.2d, C02.2e, C02.2f | `WordHashCommonBackendCPUCompleteHistory.run`:25 | Finite input-list recursion,edit/raw unpacking,current frame and continuation handling;replace with a reusable streaming buffer. |
+| CINV:low_level_control | C02.2b, C02.2f | `WordHashCommonPrimitiveRuntime.step`:22 | Stored pc/next/fuel tests and primitive-cycle control;distinguish instruction semantics from enclosing uncharged control. |

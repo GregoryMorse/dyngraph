@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-25",
+  "scope": "LexBFS benchmark reproduction and private arXiv source bundle; no runtime retiming or proof-source change",
+  "status": "passed_current_tables_and_source_bundle",
+  "command": "python -B bfs/verify_paper_data.py",
+  "reproduction": {
+    "raw_files": 443,
+    "timed_runs": 120,
+    "configurations": 12,
+    "generated_table_bodies": 5,
+    "independent_reachability_and_drift_check": "passed",
+    "adversarial_summary_check": "passed",
+    "runtime_retimed": false,
+    "benchmark_source_hashes_match_frozen_campaign": true,
+    "paper_data_sha256": "c229da6c47bc15b38473f70792d8bd64b5e78756cdae6baa388d4eba64f0f069",
+    "workload_analysis_sha256": "1b59bbb7c64308a691e141db54d69c77f57412c056a846433bc331beae08606d",
+    "verifier_sha256": "86bfa361fd5844843cf6cc499b51c0b854a9de8acbf91dcc8f5ff7e64a1b3f7b",
+    "prior_campaign_receipt": "bfs/verification/paper_benchmark_reproduction_170.json"
+  },
+  "private_arxiv_source": {
+    "path": "bfs_paper/dynlexbfs-arxiv-source-slop-cleaned-2026-11-25.zip",
+    "sha256": "4eadda52accf25b18231cdef50033740010e175f3ed5cee3c593c12d373f7557",
+    "table_members_equal_current_paper_inputs_byte_for_byte": true,
+    "table_sha256": {
+      "tab_classes_rows.tex": "45f87965c6ed7da0c5a548be16ed8b53617e3856392c077c51ab77fc0b7f1ab8",
+      "tab_headroom_rows.tex": "d894de78bac082b44b9d4b3755374d1f1b51fa0eb45e35763ecf9dad32ecf8c9",
+      "tab_order_rows.tex": "c0fbef08a80e2c26be2bf9805f7c17a01d9e03867af155b3edce3526c07e56f4",
+      "tab_workload_rows.tex": "1fd7534f29c23d4aea18893343c23c46a161e5e9e2a62258f77ce3d22c298cf5",
+      "tab_drift_rows.tex": "9ff564733eb62e435b5521d61b0235ee7b6b53c6c298596983cb0d73e8263e74"
+    }
+  },
+  "local_ignored_code_supplement_warning": {
+    "path": "artifacts/dynlexbfs_artifact.zip",
+    "sha256": "7db14ba98ecccf652d137624e1d51c63eaeadd7b1d55474ca7f454d890344d8c",
+    "members": 489,
+    "members_matching_current_disk_bytes": 30,
+    "members_differing_from_current_disk_bytes": 457,
+    "generated_members_without_disk_counterpart": 2,
+    "contains_five_private_paper_table_members": true,
+    "release_candidate": false,
+    "action": "Preserve as a historical ignored local archive; regenerate and inspect a separate code supplement before any public upload. Do not ship this ZIP."
+  },
+  "privacy_check": {
+    "command": "python -B rfg_enum/formal/scripts/check_private_manuscripts.py --root .",
+    "tracked_manuscript_path_violations": 0,
+    "limitation": "This check covers tracked publication paths; it does not certify contents of ignored local archives."
+  }
+}

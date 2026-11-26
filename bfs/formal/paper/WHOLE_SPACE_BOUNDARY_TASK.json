@@ -1,0 +1,15 @@
+{
+  "paper_claim_ids_or_necessary_dependency_for": ["LEX:complexity:certificate_space", "LEX:extra:reclamation", "LEX:lem:correction"],
+  "obligation_ids": ["S04.space", "S03.maintenance", "S01.model"],
+  "pseudocode_definition": "BoundaryRows.member/seek/get, BoundaryLists.erase/append/edit, BoundaryLocate.locate/readEvent, BoundarySplice.drop/replace, BoundaryLocal.surgery and BoundarySeed.rebuild on the SAME prepared states used by StoredExecutable.correct.",
+  "computational_model_and_hypotheses": "Existing mutable fixed-word record/list/dictionary ADTs. Count cumulative temporary arena reservation, conservatively retaining all phase allocations until exit. A local recursive block reserves 128 words for scalar/handle locals, result records and at most one copied list/row node; fixed surgery reserves 512 words for its bounded row/fork wrappers. These are an explicit standard-model allocation policy, not CPython/compiler allocation assertions. Persistent nodes/vertex records and dictionary resident/migration storage are separate terms of the unchanged final target.",
+  "target_statement": "Derive allocation(boundary rebuild) <=256*(its actual deterministic source charge+1), from structural recursion on the executed procedures, with no total-cost or space premise. Compose with actual preparation scratch and derive a graph-linear cut/correct/reseed scratch bound on the computed stored-order caller.",
+  "invariant_and_termination_measure_if_applicable": "Reuse existing correctness and termination. Allocation observations follow the actual branch replies, recursive inputs and returned stores; the proofs relate each recurrence to the executed charge. Instantiate the recorded correction theorem from the old maintained state rather than supplying future invariants.",
+  "cost_or_space_measure_if_applicable": "PaperWholeSpaceBoundary allocation observations, counting every recursive/local arena block and copied temporary list/row record. Initial borrowed input/held rows are added separately. Any allocation-prefix occupancy is bounded by initial words plus cumulative reservations. Do not infer space from expected time.",
+  "specific_missing_proof": "The accepted charge alone does not establish temporary allocation or overlap. Prove the per-procedure allocation recurrences, bridge to the actual source charge, then use the existing recorded correction/caller facts to derive the bound. This creates no second field-store or host-runtime gate.",
+  "existing_laws_reused": ["PaperWholeSpacePrepareCore.bound", "PaperWholeSpacePrepareBound.prepared_counts", "PaperBoundaryRebuild.seed_covers", "StoredBoundary.correct_cost", "CertificateReclaim.clear", "BoundarySeed.recorded_rebuild_correct_cost"],
+  "acceptance_evidence": "Freeze the allocation observations before their proofs. Use submissions 13-18 under the source-bound review through 12. Compile diagnostics are supporting evidence; only the unchanged full initialized SpaceTree receives the next complete acceptance.",
+  "new_major_obligations": 0,
+  "partial_acceptance_allowed": false,
+  "whole_paper_verified": false
+}

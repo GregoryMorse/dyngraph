@@ -1,0 +1,13 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperGroupingWord",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperGroupingWord"
+  ],
+  "skipped_dependent_modules": [
+    "PaperGroupingCollect",
+    "PaperRefineWord"
+  ],
+  "diagnostics": "compile_PaperGroupingWord:\nPaperGroupingWord.lean:21:4: error: Type mismatch: After simplification, term\n  hk\n has type\n  k \u2208 (FringeGrouping.accumulate xs FringeGrouping.empty).keys.reverse\nbut is expected to have type\n  k \u2208 List.map (fun x => x) (FringeGrouping.accumulate xs FringeGrouping.empty).keys.reverse\nPaperGroupingWord.lean:40:72: error: Application type mismatch: The argument\n  hn\nhas type\n  xs.length < 2 ^ bits\nbut is expected to have type\n  empty.next + xs.length < 2 ^ bits\nin the application\n  accumulate_correct bits domain xs first.records empty FringeGrouping.empty first.cursor hfirst hd hw\n    (fun z hz => \u27e8List.mem_map.mpr (Exists.intro z \u27e8hz, rfl\u27e9), \u27e8(hx z hz).left, (hx z hz).right\u27e9\u27e9) hn\nPaperGroupingWord.lean:83:4: error: 'change' tactic failed, pattern\n  arena.answer.next = xs.length\nis not definitionally equal to target\n  (meaning (accumulate width bits xs empty) first.cursor first.records).answer.next = empty.next + xs.length\n"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "draft_diagnostic_only",
+  "complete_target_sha256": "78de7bded579aba78eed735bbc9d891bf0fa513f2e892343aa7bbec944b2048f",
+  "declarations": {
+    "PaperInitializedDomainMean": {
+      "initialized_correct_mean": [
+        "theorem",
+        "theorem initialized_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (actions : List (Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (initialRows : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (addedLabels : \u2200 action,action\u2208actions \u2192 \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v)\n    (inputRoom : PaperGlobalDomainModel.need (PaperInitializedDomainModel.envelope graph V records)\n      V.length actions.length<2^bits) :\n    let source := PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    let first := fun seed => PaperInitializerMean.execute bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    let call := fun seed => PaperRawHistoryProgram.initialized bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed) actions\n    (\u27e8graph,source.state\u27e9 : State Nat)=(PaperStoredHistory.\u00abinitialize\u00bb graph r V).value.2 \u2227\n    \u2203 final cost work, \u2203 execution : PaperStoredHistory.Run r E V \u27e8graph,source.state\u27e9 actions final cost work, \u2203 lastData : Witness,\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      Invariant bits (PaperStoredHistory.finalUniverse V actions) final lastData (fun _ => none) \u2227\n      (\u2200 seed,Represented bits seed lastData (call seed).value final (fun _ => none)) \u2227\n      Calls bits r (fun _ => none) (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) execution \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        9223372036854775808*(PaperInitialSearchFacts.volume graph V+work+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperInitializedDomainBounds": {
+      "work_margin": [
+        "theorem",
+        "theorem work_margin (H n q B : Nat) (bounded : B\u2264degreeBudget n) :\n    H+1048576*B+512<need H n q"
+      ],
+      "establish": [
+        "theorem",
+        "theorem establish {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat)\n    (graph : PaperGraphIndex.State Nat) (actions : List (PaperGrowingStored.Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (addedLabels : \u2200 action,action\u2208actions \u2192 \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v)\n    (inputRoom : need (envelope graph V records) V.length actions.length<2^bits) :\n    PaperMemberWordModel.Cell bits (64*PaperInitialSearchFacts.volume graph V+256) \u2227\n      Room width (PaperInitialSearchSeed.records records) (1048576*PaperInitialSearchFacts.volume graph V) \u2227\n      Safe width bits (initialFootprint graph V records) r E V\n        \u27e8graph,(PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n          (PaperFirstHitPass.neighbors graph.incoming) r V).state\u27e9 actions"
+      ]
+    },
+    "PaperInitializedDomainModel": {
+      "inputSize": [
+        "def",
+        "def inputSize (graph : PaperGraphIndex.State Nat) (records : PaperBankProgram.Records) : Nat :=\n  graph.outgoing.nextId+graph.incoming.nextId+(records .outgoing).length+(records .incoming).length"
+      ],
+      "envelope": [
+        "def",
+        "def envelope (graph : PaperGraphIndex.State Nat) (V : List Nat) (records : PaperBankProgram.Records) : Nat :=\n  inputSize graph records+65536*PaperInitialSearchFacts.volume graph V+256"
+      ]
+    },
+    "PaperInitializedDomainWord": {
+      "initial_bits": [
+        "theorem",
+        "theorem initial_bits (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (records : Records) (hg : PaperGraphIndex.Model E graph) (support : Support E V)\n    (k : Nat) (hk : 1\u2264k) (input : inputSize graph records\u22642^k) (vertices : V.length\u22642^k) :\n    envelope graph V records\u22642^(2*k+21)"
+      ],
+      "word_margin": [
+        "theorem",
+        "theorem word_margin (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (records : Records) (hg : PaperGraphIndex.Model E graph) (support : Support E V)\n    (actions : List (PaperGrowingStored.Action Nat)) (k : Nat) (hk : 1\u2264k)\n    (input : inputSize graph records\u22642^k) (vertices : V.length\u22642^k) (calls : actions.length\u22642^k) :\n    need (envelope graph V records) V.length actions.length<2^(6*k+95)"
+      ]
+    },
+    "PaperInitializedDomainSource": {
+      "seed_lengths": [
+        "theorem",
+        "theorem seed_lengths (graph : PaperGraphIndex.State Nat) (records : Records) (bank : Bank) :\n    (PaperInitialSearchSeed.records records bank).length\u2264inputSize graph records"
+      ],
+      "lengths": [
+        "theorem",
+        "theorem lengths (graph : PaperGraphIndex.State Nat) (V : List Nat) (records : Records) :\n    Lengths (envelope graph V records) (initialFootprint graph V records)"
+      ],
+      "discovery_frontier": [
+        "theorem",
+        "theorem discovery_frontier (r : Nat) (succ : Nat \u2192 List Nat) (order : List Nat) (tree : CircularTree.State Nat) :\n    (PaperInitialTree.run r succ order tree).value.children.nextId\u2264tree.children.nextId+\n      4*mass (fun v => (succ v).length) order \u2227\n    (PaperInitialTree.run r succ order tree).value.roots.nextId\u2264tree.roots.nextId+\n      2*mass (fun v => (succ v).length) order"
+      ],
+      "tree_counters": [
+        "theorem",
+        "theorem tree_counters (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup) :\n    let source:=PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    source.state.base.base.tree.children.nextId\u22644*PaperInitialSearchFacts.volume graph V \u2227\n      source.state.base.base.tree.roots.nextId\u22642*PaperInitialSearchFacts.volume graph V"
+      ],
+      "counters": [
+        "theorem",
+        "theorem counters (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) :\n    Counters (envelope graph V records)\n      \u27e8graph,(PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n        (PaperFirstHitPass.neighbors graph.incoming) r V).state\u27e9"
+      ],
+      "volume_bound": [
+        "theorem",
+        "theorem volume_bound (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) :\n    PaperInitialSearchFacts.volume graph V\u2264degreeBudget V.length"
+      ]
+    }
+  }
+}

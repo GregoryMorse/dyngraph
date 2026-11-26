@@ -1,0 +1,52 @@
+{
+  "card": "positions",
+  "date": "2026-11-13",
+  "obligation_ids": [
+    "S01.model",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:cache",
+    "LEX:thm:complexity"
+  ],
+  "necessary_dependency": "Full scalar/control accounting and exact dictionary request counts for the deferred suffix-position writes and computed deletion-stream clears actually used by the composed stored graph update.",
+  "entry_evidence": "bfs/formal/paper/evidence/ranks_03/result.json",
+  "pseudocode_definitions": [
+    "PaperPositionOps.writeLoop",
+    "PaperPositionOps.clearLoop",
+    "PaperPositionOps.finish"
+  ],
+  "source_refinement_targets": [
+    "PositionStore.writeFrom",
+    "PositionStore.clear",
+    "CleanupPositionJoin.finish"
+  ],
+  "computational_model": "Pointer RAM with atomic word handles and represented-list cursors. Dictionary assignments and erasures are distinct ADT requests; their internal work is not charged as constant scalar time. Scalar iteration allowances include tag tests, cursor field loads, bounded-rank arithmetic/value formation, request argument moves and call/loop control.",
+  "target_complete_scalar_allowance": "16*newSuffix.length+12*emittedDeleted.length+24, at most 28*s+24 in the actual registered non-inert update.",
+  "target_dictionary_requests": "Exactly newSuffix.length assignments and emittedDeleted.length erasures, totaling at most 2*s in the actual update.",
+  "exit_checks": [
+    "Exact final store and selected-charge refinement for the same write-then-clear procedure; no clear-first substitute is used.",
+    "Loop executions exist and terminate from justified rank ranges; every operational derivation agrees with the loop evaluator.",
+    "Complete scalar/control metrics and separate assignment/erasure counts are derived from the fixed loops.",
+    "The written intermediate store and final cleared store preserve bounded positive rank values; finite-word values follow from explicit word room.",
+    "Keys outside the written and cleared lists retain their old values.",
+    "The actual graph result's position field equals this same deferred finish; its computed suffix and emitted deletion stream discharge all range and suffix-sensitive bounds.",
+    "Fresh source/type/axiom/imported-kernel audit includes all current graph/component roots and generated audit roots."
+  ],
+  "not_claimed": [
+    "Dictionary requests have constant expected time without a proved dictionary/probability law.",
+    "All other graph primitives, all update entries, global address conventions or simultaneous modeled space are closed.",
+    "Any Python, host interpreter, ABI, compiler output or concrete allocator is verified."
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Record the exact remaining statement and structural cause, then change strategy without weakening the paper claim.",
+  "whole_paper_verified": false,
+  "status": "accepted_deferred_position_component_full_graph_exit_open",
+  "accepted_evidence": "bfs/formal/paper/evidence/positions_02/result.json",
+  "accepted_evidence_sha256": "f1278f42192ccff457b0571ae086ee1fa89ddd1ed3d5a685983d6ab5e07663d2",
+  "attempts_used": 2,
+  "source_bound_modules": 295,
+  "newly_compiled_modules": 8,
+  "reused_fresh_source_and_object_checked_dependencies": 287,
+  "audited_theorems": 1525
+}

@@ -1,0 +1,100 @@
+{
+  "card": "boundaryrepair",
+  "after_submission": 6,
+  "next_approach_submissions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counter_reset": false,
+  "targets_weakened": false,
+  "resource_caps_unchanged": true,
+  "original_driver_sha256": "23a8a4de999ee21a6ff9c25e37b0a803167b48b22c5efbd08141f8207405e41a",
+  "frozen_targets_sha256": "b00248a990228c7c935d7a1e48a01613d95d7e52d2f3d7e9bff463b2539ec8c3",
+  "terminal_failures": [
+    {
+      "attempt": 1,
+      "failed_modules": [
+        "compile_PaperBoundaryForkMean"
+      ],
+      "compiled_modules": 561,
+      "failure_sha256": "063c9a95af1438483bb5d7bb0dd68f31642a16274a72440969a1af7071bd8abb",
+      "input_sha256": "097d784b2ed75abf2f350dde0f9dbb9fc772220e661582470451167f9a5813d3",
+      "source_manifest_sha256": "657d143073c8fad431d8241722c0e7087bd4ebcb4a2f9bc20e46cb02559e7ad1"
+    },
+    {
+      "attempt": 2,
+      "failed_modules": [
+        "compile_PaperBoundaryForkMean"
+      ],
+      "compiled_modules": 561,
+      "failure_sha256": "75ea80882ca3034c987e17c3e12f3390ed8cc26dd5e13f4c57f84aa82f43a720",
+      "input_sha256": "73c3cf949c72d884b51242dcac0cdc88dfa68b90d0c897e4826d0342201867e5",
+      "source_manifest_sha256": "63f17f5e38eb0c404a0be9320c55ba3d8d11293855d265a18ffb6364007e6b4c"
+    },
+    {
+      "attempt": 3,
+      "failed_modules": [
+        "compile_PaperBoundarySurgeryMean"
+      ],
+      "compiled_modules": 562,
+      "failure_sha256": "074bd9a904614931154a60b56abe420fcecd503548a3b0c651c29bcc764160b6",
+      "input_sha256": "d9fc2591c19f8ae3d31db157a360118a872b7028d6890042475169d1b5298364",
+      "source_manifest_sha256": "f24f3890bb5e528ab9471111e00c35dc4e3a826e35418a87890699bc012695bf"
+    },
+    {
+      "attempt": 4,
+      "failed_modules": [
+        "compile_PaperBoundaryApplyMean"
+      ],
+      "compiled_modules": 563,
+      "failure_sha256": "e3739017b182f93221cd1a9b84939cdc168d1d6692862b5c94e08fac8cab61d0",
+      "input_sha256": "68eced2ab796d4079cae5dab2c5f2c63e121f026faf503f792a26c3fa52926e3",
+      "source_manifest_sha256": "1b0eb821c8dc6b4afe15ec7e612bb4b43ed675c836b855fa1a10911b2415c8ed"
+    },
+    {
+      "attempt": 5,
+      "failed_modules": [
+        "compile_PaperBoundaryApplyMean"
+      ],
+      "compiled_modules": 563,
+      "failure_sha256": "1bdb3ef60586690db9633c6816952ed56430e8af16db043f2a1ccc946e393c01",
+      "input_sha256": "5087e7ecda1455bda8537d85d40941c48deeb5b889fce9856344c221eab71e0d",
+      "source_manifest_sha256": "75b31cc968046169a02bb60e01edcad2616d62688756c69a878570d4534b5a30"
+    },
+    {
+      "attempt": 6,
+      "failed_modules": [
+        "compile_PaperBoundaryCorrectMean"
+      ],
+      "compiled_modules": 565,
+      "failure_sha256": "8359ddca52a7379ca516cf3d306ee6e5bb020e03110cd0fdd3904226438b0010",
+      "input_sha256": "8d79d9ce32b272ed27c71c8ce30974c7b72d74de8a9beb623ad1bbf90da5d78b",
+      "source_manifest_sha256": "e3da9d2e7623d8e73dbd6eb68defb0cca477a8e4ab42fd3ef79f9ac43784299a"
+    }
+  ],
+  "new_strategy_id": "opaque_phase_interfaces_for_numeric_composition",
+  "strategy_sources_path": "bfs/formal/paper/BOUNDARY_REPAIR_STRATEGY_SOURCES.json",
+  "strategy_sources_sha256": "adea53859d1a4bc21c508fda22cdbb891babfc39179c86b3d25792c364f4d3b3",
+  "all_original_statement_and_algorithm_bytes_preserved": true,
+  "max_rec_depth_unchanged": 2048,
+  "paper_claim_ids": [
+    "LEX:lem:correction",
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:extra:reclamation"
+  ],
+  "review": [
+    "Submissions 1-2 exposed opaque projections in the fork view, equality transport for its returned counter and multiplication normalization. The fork now has an explicit semantic view and a direct finite-sum inequality; it compiles.",
+    "Submission 3 exposed source aliases, constant-row costs and counter equality in surgery. Explicit common source states and typed costs fixed these without changing any statement or algorithm; the four-case surgery module compiles.",
+    "Submissions 4-5 exposed the held-row alias in discovery/splice equalities and one reversed source splice equation. Exact typed row interfaces and the proved splice equation fixed them; apply, seed and domain modules now compile.",
+    "Submission 6 compiled 565 of 566 modules, including all four new phase modules and the new prepared-source interface. Only the final full caller fails: normalization of large arithmetic contexts exceeds maxRecDepth, the joined-machine counter needs its explicit field type, and the source correction uses pending.rows while the assembled source uses its proved liveCells equality.",
+    "The revised approach keeps the complete caller and all fourteen targets. Capacity comparisons use typed oldRoom/envelope facts and monotonic Nat inequalities. In proof-local arithmetic contexts, clear_value * removes definitional values of phase aliases after their numeric interfaces have been proved, preventing recursive evaluation of programs. The imported Lean 4.35.0-rc3 tactic implementation was inspected locally; no proof axiom or resource increase is involved.",
+    "Source correction equality now explicitly transports pending.rows through CutPending.Result.rows. The final runtime proof first isolates the actual edit-call equality, so rewriting the edit counter cannot rewrite preparation cost arguments. The scalar and expected-cost proofs then consume canonical phase interfaces.",
+    "No new backend, encoding, desired result/invariant, future bank family, termination assumption, visit budget or cost premise is added. All original statement and algorithm bytes remain exact. Driver, audit roots, allowed axioms, toolchain, memory/thread caps, recursion-depth setting and source-size checks remain unchanged. Counter continues at seven; exact types and fresh imported-kernel replay are still required."
+  ]
+}

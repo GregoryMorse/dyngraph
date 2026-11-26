@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperPrimitiveTime",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperPrimitiveTime"
+  ],
+  "skipped_dependent_modules": [
+    "PaperHistoryTime"
+  ],
+  "diagnostics": "compile_PaperPrimitiveTime:\nPaperPrimitiveTime.lean:90:4: error: Type mismatch: After simplification, term\n  actual\n has type\n  (mean fun seed =>\n      units\n        (PaperChildWordProgram.execute seed (PaperLinearHistory.run seed fresh (List.take index actions)).value\n          actions[index])) \u2264\n    131072 * samples width\nbut is expected to have type\n  mean (initializedPrice fresh actions index) \u2264 131072 * samples width\nPaperPrimitiveTime.lean:91:4: error: `simp` made no progress\n"
+}

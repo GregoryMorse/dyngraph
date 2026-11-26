@@ -1,0 +1,78 @@
+{
+  "card": "recording",
+  "date": "2026-11-14",
+  "status": "accepted_complete_actual_recording_and_verifier_client_bound",
+  "obligation_ids": [
+    "S01.model",
+    "S02.interfaces",
+    "S03.cost",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:prop:verify",
+    "LEX:thm:complexity"
+  ],
+  "entry_evidence": "bfs/formal/paper/evidence/verifier_04/result.json",
+  "pseudocode_definitions": [
+    "PaperRecordingLinks",
+    "PaperRecordingCells",
+    "PaperRecordingFront",
+    "PaperRecordingGroups",
+    "PaperRecordingStep",
+    "PaperRecordingSeed",
+    "PaperRecordingRun",
+    "PaperRecordingExtract",
+    "PaperRecordingRecord",
+    "PaperRecordedVerifier"
+  ],
+  "computational_model": "The existing bounded-word fixed-field record and finite dictionary-client model. Charge every indexed get/set and graph adjacency-row lookup as a request, with scalar/control/record work separate. Extensional function stores give ADT semantics; this is not Lean/Python function evaluation, compiler or host-allocation verification.",
+  "targets": [
+    "Prove same-result full client meters for closed linked edits, actual member transfer/seeding/focus/pop, actual certificate edits and grouped neighbor refinement.",
+    "Cost key reversal and every bucket reversal, deriving total key/bucket lengths from the computed grouping; do not assume pre-grouped input or scan multiplicity.",
+    "Compose actual root initialization, named replay, graph measurement and heap/member extraction into canonical recording, deriving a full linear word/request bound from valid graph/order inputs.",
+    "Compose that recording procedure with PaperVerifierSurface.finish, proving complete verifier acceptance and full linear client work under the manuscript input-size promise; retain the accepted recovery pipeline."
+  ],
+  "termination": "Structural finite list recursion, or decreasing explicit extraction fuel. Actual recording output/size and extraction success are derived from the existing graph/certificate invariant chain.",
+  "cost_measure": "Result.words plus Result.requests is deterministic word/request-token volume. Extraction's old selected counter is normalized by a universal same-program client-cost theorem before its graph bound is used.",
+  "prohibited_shortcuts": [
+    "Desired output, next invariant or termination as input",
+    "Assumed linear total client cost",
+    "Uncharged membership/grouping/reversal scans",
+    "Expected dictionary time inferred merely from request count"
+  ],
+  "remaining_after_card": [
+    "Standard dictionary internal expectation law and same-program lift",
+    "Global finite-word/address convention",
+    "Remaining dynamic cut/maintenance/auxiliary operation accounting and model space",
+    "Corrected component accounting and ordinary BFS",
+    "Final exact claim reconciliation and fresh acceptance"
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "diagnostic_policy": "Within an attempt, collect failed independent module compilations and skip their dependents; run no type/axiom/kernel stage if any compilation fails. Acceptance guards, warning-as-error, source hashes, line cap, axiom allowlist and fresh kernel replay remain unchanged.",
+  "whole_paper_verified": false,
+  "attempts_used": 5,
+  "acceptance_evidence": "bfs/formal/paper/evidence/recording_05/result.json",
+  "acceptance_evidence_sha256": "bf176bca12d00db43056081763be14f4e2b880cc8bc2e132b4c2f6e9c064ead1",
+  "new_declarations": 51,
+  "whole_claim_closures_added": 0,
+  "checked_subclauses": [
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "Complete recording-plus-candidate verifier has exactly the existing full acceptance semantics",
+      "theorem": "DynamicLexBFS.PaperRecordedVerifier.same_acceptance"
+    },
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "The SAME whole verifier, including actual initialization, named replay, grouping and heap extraction, has linear total word/request-token volume under the promised candidate size",
+      "theorem": "DynamicLexBFS.PaperRecordedVerifier.correct_client_bound",
+      "excludes": [
+        "Dictionary internal expected time"
+      ]
+    },
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "Successful acceptance of the full costed verifier directly supplies costed order/fringe/slice recoveries; order/fringe requests are zero",
+      "theorem": "DynamicLexBFS.PaperRecordedVerifier.checked_recoveries"
+    }
+  ]
+}

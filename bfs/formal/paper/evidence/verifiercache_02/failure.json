@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperVerifierPopulateInit",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperVerifierPopulateInit"
+  ],
+  "skipped_dependent_modules": [
+    "PaperVerifierCacheWord"
+  ],
+  "diagnostics": "compile_PaperVerifierPopulateInit:\nPaperVerifierPopulateInit.lean:10:3: error: unexpected token 'initialize'; expected identifier\nPaperVerifierPopulateInit.lean:18:25: error: unexpected token 'initialize'; expected ')' or term\nPaperVerifierPopulateInit.lean:18:36: error(lean.unknownIdentifier): Unknown identifier `width`\nPaperVerifierPopulateInit.lean:18:78: error: unexpected token ')'; expected command\nPaperVerifierPopulateInit.lean:34:23: error: unexpected token ','; expected '{', identifier or term\nPaperVerifierPopulateInit.lean:42:19: error: unexpected token 'initialize'; expected ')' or term\nPaperVerifierPopulateInit.lean:42:30: error(lean.unknownIdentifier): Unknown identifier `width`\nPaperVerifierPopulateInit.lean:42:72: error: unexpected token ')'; expected command\nPaperVerifierPopulateInit.lean:54:24: error: unexpected token 'initialize'; expected ')' or term\nPaperVerifierPopulateInit.lean:54:6: error: failed to infer `let` declaration type\nPaperVerifierPopulateInit.lean:53:92: error: unsolved goals\nwidth bits tag leafOwner restOwner : Nat\nV order : List Nat\nh : CandidateTree.View Nat\nrecords : List Entry\nc : Cursor\nhw : 2 * bits + 3 \u2264 width\nht : tag < 8\nhl : leafOwner < 2 ^ bits\nhr : restOwner < 2 ^ bits\nhne : leafOwner \u2260 restOwner\nhv : \u2200 (q : Nat), q \u2208 V \u2192 q < 2 ^ bits\nho : \u2200 (q : Nat), q \u2208 order \u2192 q < 2 ^ bits\nhf : Fits bits h\n\u22a2 let view := meaning (build width bits tag leafOwner restOwner V order h) c records;\n  Rep bits tag leafOwner restOwner (fun q => q \u2208 V) (fun q => q \u2208 order) view.records\n      (PaperVerifierCandidate.populate CandidatePopulate.empty h).value \u2227\n    view.words \u2264 1024 * (TreeCompare.weight (CandidateTree.forget h) + V.length + order.length + 1) \u2227\n      view.calls \u2264 4 * (TreeCompare.weight (CandidateTree.forget h) + V.length + order.length + 1)\nPaperVerifierPopulateInit.lean:54:35: error(lean.unknownIdentifier): Unknown identifier `width`\nPaperVerifierPopulateInit.lean:54:77: error: unexpected token ')'; expected command\n"
+}

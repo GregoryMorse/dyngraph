@@ -1,0 +1,66 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperDeferredOrderMean": {
+      "links": [
+        "def",
+        "def links (old : OrderLinks.Store Nat) (pivot : Nat) (xs : List Nat) : Result (OrderLinks.Store Nat) :=\n  let cut := PaperActiveOrder.cut old pivot\n  let appended := PaperActiveOrder.append cut.value xs\n  \u27e8appended.value,units cut+units appended+64,0\u27e9"
+      ],
+      "links_correct": [
+        "theorem",
+        "theorem links_correct (old : OrderLinks.Store Nat) (pivot : Nat) (xs : List Nat) :\n    (links old pivot xs).value=(OrderLinks.replace old pivot xs).1 \u2227\n    units (links old pivot xs)\u22642048*(xs.length+1)"
+      ],
+      "writes_mean": [
+        "theorem",
+        "theorem writes_mean {width : Nat} (bits T : Nat) (xs : List Nat)\n    (position : PositionStore.Store Nat) (positions : List Entry) (pc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 PaperLinearDictionary.State)\n    (hm : \u2200 seed,PaperLinearDictionary.Model seed (old seed) positions)\n    (hc : \u2200 seed,(old seed).cursor=pc) (hr : PaperPositionWordModel.Rep bits positions position)\n    (hw : 2*bits+2\u2264width) (hx : \u2200 v,v\u2208xs \u2192 v<2^bits)\n    (ht : T+1+xs.length\u22642^width) (room : positions.length+xs.length<2^(width-2)) :\n    let spec := meaning (PaperPositionWordProgram.finish width bits T xs []) pc positions\n    spec.records.length\u2264positions.length+xs.length \u2227\n    PaperPositionWordModel.Rep bits spec.records (PositionStore.writeFrom position (T+1) xs).1 \u2227\n    (\u2200 seed,PaperLinearDictionary.Model seed\n      (run seed (PaperPositionWordProgram.finish width bits T xs []) (old seed)).value.2 spec.records \u2227\n      (run seed (PaperPositionWordProgram.finish width bits T xs []) (old seed)).value.2.cursor=spec.cursor) \u2227\n    PaperAffineHash.mean (fun seed => units\n      (run seed (PaperPositionWordProgram.finish width bits T xs []) (old seed)))\u2264\n      1048576*(xs.length+1)*PaperAffineHash.samples width"
+      ],
+      "State": [
+        "structure",
+        "structure State where\n  replay : PaperFirstHitSuffixState.State\n  links : OrderLinks.Store Nat\n  rank : RankStore.Store Nat\n  count : Nat"
+      ],
+      "prepare": [
+        "def",
+        "def prepare {width : Nat} (bits pivot T oldEnd : Nat) (xs : List Nat)\n    (oldLinks : OrderLinks.Store Nat) (oldRank : RankStore.Store Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperFirstHitSuffixState.State) : Result State :=\n  let linked := links oldLinks pivot xs\n  let ranked := PaperRankOps.replace oldRank T oldEnd xs\n  let written := run seed (PaperPositionWordProgram.finish width bits T xs []) old.replay.position\n  let counted := PaperRecordingRecord.count xs\n  \u27e8\u27e8\u27e8\u27e8old.replay.tree,written.value.2\u27e9,old.graph,old.graphNative\u27e9,\n      linked.value,ranked.cells,T+counted.value\u27e9,\n    units linked+ranked.words+units written+units counted+128,0\u27e9"
+      ],
+      "prepare_mean": [
+        "theorem",
+        "theorem prepare_mean {width : Nat} (bits pivot T oldEnd capacity : Nat) (xs : List Nat)\n    (oldLinks : OrderLinks.Store Nat) (oldRank : RankStore.Store Nat)\n    (position : PositionStore.Store Nat) (graph : CircularIndex.State Nat Nat)\n    (tree : CircularTree.State Nat) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors)\n    (positions graphRecords : List Entry) (pc gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 PaperFirstHitSuffixState.State)\n    (hold : \u2200 seed,PaperFirstHitSuffixState.Post bits seed records c pc positions graphRecords gc\n      (old seed) graph tree (fun _ => false) (fun _ => false) bounds)\n    (hr : PaperPositionWordModel.Rep bits positions position) (hw : 2*bits+2\u2264width)\n    (hx : \u2200 v,v\u2208xs \u2192 v<2^bits) (ht : T+1+xs.length\u22642^width)\n    (hfclear : PaperRankOps.Fits capacity (T+1) (oldEnd-T))\n    (hfwrite : PaperRankOps.Fits capacity (T+1) xs.length)\n    (room : positions.length+xs.length<2^(width-2)) :\n    \u2203 np npc,\n      np.length\u2264positions.length+xs.length \u2227\n      PaperPositionWordModel.Rep bits np (PositionStore.writeFrom position (T+1) xs).1 \u2227\n      PaperRankOps.ReplaceRuns capacity oldRank T oldEnd xs (PaperRankOps.replace oldRank T oldEnd xs) \u2227\n      (\u2200 seed,PaperFirstHitSuffixState.Post bits seed records c npc np graphRecords gc\n        (prepare bits pivot T oldEnd xs oldLinks oldRank seed (old seed)).value.replay\n        graph tree (fun _ => false) (fun _ => false) bounds \u2227\n        (prepare bits pivot T oldEnd xs oldLinks oldRank seed (old seed)).value.links=(OrderLinks.replace oldLinks pivot xs).1 \u2227\n        (prepare bits pivot T oldEnd xs oldLinks oldRank seed (old seed)).value.rank=(RankStore.replace oldRank T oldEnd xs).1 \u2227\n        (prepare bits pivot T oldEnd xs oldLinks oldRank seed (old seed)).value.count=T+xs.length) \u2227\n      PaperAffineHash.mean (fun seed => units (prepare bits pivot T oldEnd xs oldLinks oldRank seed (old seed)))\u2264\n        2097152*(oldEnd-T+xs.length+1)*PaperAffineHash.samples width"
+      ],
+      "context_position": [
+        "theorem",
+        "theorem context_position (state : CircularCore.State Nat)\n    (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) :\n    let ctx := PaperActiveSuffixEntry.context state hs ins r x y graph\n    ctx.position=(PositionStore.writeFrom state.base.core.globalOrder.position (ctx.cutoff+1) ctx.suffix).1"
+      ]
+    },
+    "PaperDeferredOrderEntry": {
+      "derive": [
+        "theorem",
+        "theorem derive (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post : List Nat)\n    (state : CircularCore.State Nat) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (hclosed : Closed (Dynamic.update ins E x y) V) :\n    let hs := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := context state hs ins r x y graph\n    \u2203 d reference,\n      Established (Dynamic.update ins E x y) r V (pre++[x]) ctx d reference \u2227\n      ctx.position=(PositionStore.writeFrom state.base.core.globalOrder.position (ctx.cutoff+1) ctx.suffix).1 \u2227\n      PaperRankOps.Fits V.length (ctx.cutoff+1) (state.base.core.globalOrder.count-ctx.cutoff) \u2227\n      PaperRankOps.Fits V.length (ctx.cutoff+1) ctx.suffix.length \u2227\n      state.base.core.globalOrder.count-ctx.cutoff=post.length \u2227\n      ctx.cutoff+ctx.suffix.length\u2264V.length \u2227\n      post.length\u2264(remaining V (pre++[x])).length \u2227\n      ctx.suffix.length\u2264(remaining V (pre++[x])).length"
+      ]
+    },
+    "PaperDeferredResumeMean": {
+      "resume": [
+        "def",
+        "def resume {width : Nat} (bits r pivot T oldEnd : Nat) (xs : List Nat)\n    (oldLinks : OrderLinks.Store Nat) (oldRank : RankStore.Store Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperFirstHitSuffixState.State) : Result State :=\n  let prepared := prepare bits pivot T oldEnd xs oldLinks oldRank seed old\n  let finished := PaperSuffixMeanProgram.finish bits r T xs seed prepared.value.replay\n  \u27e8\u27e8finished.value,prepared.value.links,prepared.value.rank,prepared.value.count\u27e9,\n    units prepared+units finished+128,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r pivot : Nat)\n    (V kept : List Nat) (ctx : PaperActiveSuffixEntry.Context) (d : Nat \u2192 Nat) (reference : VirtualTree.State Nat)\n    (established : PaperActiveSuffixEntry.Established E r V kept ctx d reference)\n    (oldEnd : Nat) (oldLinks : OrderLinks.Store Nat) (oldRank : RankStore.Store Nat)\n    (position : PositionStore.Store Nat)\n    (hposition : ctx.position=(PositionStore.writeFrom position (ctx.cutoff+1) ctx.suffix).1)\n    (hclear : PaperRankOps.Fits V.length (ctx.cutoff+1) (oldEnd-ctx.cutoff))\n    (hwrite : PaperRankOps.Fits V.length (ctx.cutoff+1) ctx.suffix.length)\n    (hr : r\u2208V) (hn : V.Nodup) (labels : \u2200 v,v\u2208V \u2192 v<2^bits)\n    (size : V.length<2^bits) (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (bounds : Nat \u2192 Option Nat) (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors)\n    (positions graphRecords : List Entry) (pc gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 PaperFirstHitSuffixState.State)\n    (hold : \u2200 seed,PaperFirstHitSuffixState.Post bits seed records c pc positions graphRecords gc\n      (old seed) ctx.graph.outgoing ctx.tree (fun _ => false) (fun _ => false) bounds)\n    (hrep : PaperPositionWordModel.Rep bits positions position)\n    (htree : PaperTreeWordState.Closed bits ctx.tree (fun _ => false) (fun _ => false) bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords ctx.graph.outgoing)\n    (hgraphClosed : PaperRowWordModel.Closed bits ctx.graph.outgoing)\n    (hnextChild : ctx.tree.children.nextId+4*IndexedCost.mass (degree ctx.graph.outgoing) ctx.suffix<2^bits)\n    (hnextRoot : ctx.tree.roots.nextId+2*IndexedCost.mass (degree ctx.graph.outgoing) ctx.suffix<2^bits)\n    (hroom : Room width records (64*volume ctx.graph.outgoing ctx.suffix+4))\n    (proom : positions.length+ctx.suffix.length+1<2^(width-2)) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := (PaperFirstHitFinish.run r ctx.position ctx.cutoff ctx.graph.outgoing ctx.suffix ctx.tree).value\n    \u2203 np nr nc npc ngc,\n      np.length\u2264positions.length+ctx.suffix.length \u2227\n      PaperPositionWordModel.Rep bits np ctx.position \u2227\n      Growth records nr (64*volume ctx.graph.outgoing ctx.suffix) \u2227\n      PaperTreeWordState.Closed bits changed.fields.tree changed.marked changed.fields.hit bounds \u2227\n      changed.marked=(fun _ => false) \u2227 changed.fields.hit=(fun _ => false) \u2227\n      (\u2200 seed,PaperFirstHitSuffixState.Post bits seed nr nc npc np graphRecords ngc\n        (resume bits r pivot ctx.cutoff oldEnd ctx.suffix oldLinks oldRank seed (old seed)).value.replay\n        ctx.graph.outgoing changed.fields.tree changed.marked changed.fields.hit bounds \u2227\n        (resume bits r pivot ctx.cutoff oldEnd ctx.suffix oldLinks oldRank seed (old seed)).value.links=\n          (OrderLinks.replace oldLinks pivot ctx.suffix).1 \u2227\n        (resume bits r pivot ctx.cutoff oldEnd ctx.suffix oldLinks oldRank seed (old seed)).value.rank=\n          (RankStore.replace oldRank ctx.cutoff oldEnd ctx.suffix).1 \u2227\n        (resume bits r pivot ctx.cutoff oldEnd ctx.suffix oldLinks oldRank seed (old seed)).value.count=ctx.cutoff+ctx.suffix.length) \u2227\n      PaperAffineHash.mean (fun seed => units\n        (resume bits r pivot ctx.cutoff oldEnd ctx.suffix oldLinks oldRank seed (old seed)))\u2264\n        34359738368*(oldEnd-ctx.cutoff+(Completion.remaining V kept).length+\n          IndexedCost.mass (fun v => (PaperFirstHitPass.neighbors ctx.graph.outgoing v).length)\n            (Completion.remaining V kept)+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperDeferredOrderMean": {
+      "path": "PaperDeferredOrderMean.lean",
+      "sha256": "9fde02c5c26f16ffb5e1fdc92476c137020c27a739e15b61eee5f16aeb9e288b"
+    },
+    "PaperDeferredOrderEntry": {
+      "path": "PaperDeferredOrderEntry.lean",
+      "sha256": "0504687ce86bd8a2b381d8c3dfc7620aa2eea6badd1a5c737d89b8b84a3c9b09"
+    },
+    "PaperDeferredResumeMean": {
+      "path": "PaperDeferredResumeMean.lean",
+      "sha256": "f87abb1e49ab9f50fd07db9378e23cef3e3941c2250854e4042efb8c0a717e1e"
+    }
+  },
+  "card": "deferredmean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

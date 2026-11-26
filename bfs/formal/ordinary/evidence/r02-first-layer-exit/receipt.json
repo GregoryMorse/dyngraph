@@ -1,0 +1,1754 @@
+{
+  "status": "passed_source_bound_types_axioms_imported_kernel",
+  "toolchain": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "roots": [
+    "OrdinaryBFSInitialize",
+    "OrdinaryBFSInsertionWindow",
+    "OrdinaryBFSChildBlock",
+    "OrdinaryBFSDeletionPrescan",
+    "OrdinaryBFSFirstLayerExit"
+  ],
+  "modules": 224,
+  "sources": {
+    "Boundary": {
+      "path": "bfs/formal/paper/deps/Boundary.lean",
+      "sha256": "b19306c1baa127125d16031fc0cec25ae7de7fdc6b20e9154fbef4fc8eec34be"
+    },
+    "MemberLists": {
+      "path": "bfs/formal/paper/deps/MemberLists.lean",
+      "sha256": "a8553da9ede47e512c076354d2fc4367f308eac6c6f5e542bea9bf83d4478e85"
+    },
+    "History": {
+      "path": "bfs/formal/paper/deps/History.lean",
+      "sha256": "858d1c780a0fb2e5fe3591baf03155890a66fd0937dbf1df19886af95f482d43"
+    },
+    "Dynamic": {
+      "path": "bfs/formal/paper/deps/Dynamic.lean",
+      "sha256": "6b58b9b8ed80106952e32134d1606f2baf5bd8caa9ca3a2574161de46b27b28f"
+    },
+    "Order": {
+      "path": "bfs/formal/paper/deps/Order.lean",
+      "sha256": "48deb9802b85849a48372748efc39c45ed77bf1cba1a44835999174b165e0923"
+    },
+    "Size": {
+      "path": "bfs/formal/paper/deps/Size.lean",
+      "sha256": "805b599648bc922322f1da759842bf6e7aa2c2abeef3548cb60efea59a5d5fbe"
+    },
+    "Partition": {
+      "path": "bfs/formal/paper/deps/Partition.lean",
+      "sha256": "29629a46916864cf9e27021900d6379579260251f4a4941d25c1c4a3b0b646cb"
+    },
+    "Execution": {
+      "path": "bfs/formal/paper/deps/Execution.lean",
+      "sha256": "3618c794435cea07e73f03c63f144347d2acf7a0c2da0259432e2f8982664d24"
+    },
+    "Reachability": {
+      "path": "bfs/formal/paper/deps/Reachability.lean",
+      "sha256": "d62fd45bd0d31a4d06080d18ad4784601341a24b41446765bdcecd52aa0b4ae1"
+    },
+    "Completion": {
+      "path": "bfs/formal/paper/deps/Completion.lean",
+      "sha256": "7b87c4c15626938f2dfff29ff13b8b51f704fb5e02867a97bf0b9d28b605eed2"
+    },
+    "Relabel": {
+      "path": "bfs/formal/paper/deps/Relabel.lean",
+      "sha256": "180c969d573c44b6a317592db07d4a4b3c52ff062580373b4a170224fa2b6487"
+    },
+    "Metric": {
+      "path": "bfs/formal/paper/deps/Metric.lean",
+      "sha256": "d4ff9131ba178f0305403978ce6f5ba95fc97d8bc23957ab85b9f1562b9163dc"
+    },
+    "ParentState": {
+      "path": "bfs/formal/paper/deps/ParentState.lean",
+      "sha256": "ecc5b6292dee6d21c8e4d7f4e45edbd71b33e3efe4798cd02afe319b4ebc89ff"
+    },
+    "ActualDistances": {
+      "path": "bfs/formal/paper/deps/ActualDistances.lean",
+      "sha256": "e02123fcc6d14d7fc5be451eb3c94f0e39cbba3e0b41614b70d6cb171e261bd0"
+    },
+    "ArxivBFSBridge": {
+      "path": "bfs/formal/ordinary/ArxivBFSBridge.lean",
+      "sha256": "014fd081e13f818fa19d2b9ad53455ea2020e6d44d544727992d1c61fe4230c5"
+    },
+    "ArxivBFSMonotonic": {
+      "path": "bfs/formal/ordinary/ArxivBFSMonotonic.lean",
+      "sha256": "4857cc259ddf3774d4fc27f704691893ca2a8ccc8761f9a4c4e557772c34f9ce"
+    },
+    "ArxivBFSNonTreeDeletion": {
+      "path": "bfs/formal/ordinary/ArxivBFSNonTreeDeletion.lean",
+      "sha256": "3dfb97d86a21fb73a6ebcdd78130b06dbc10ea98328b5a7d25d1043452f1e8bc"
+    },
+    "ArxivBFSInsertionGuard": {
+      "path": "bfs/formal/ordinary/ArxivBFSInsertionGuard.lean",
+      "sha256": "6a885891ab299e1fc6f8dbecbcc13da20b9bb9dc52b05e20075b66396ae584c9"
+    },
+    "ArxivBFSUnreachableInsertion": {
+      "path": "bfs/formal/ordinary/ArxivBFSUnreachableInsertion.lean",
+      "sha256": "1ff5c1385341798ff1387700bba34fffae33ad4b6aea0abf109895d56c52cf66"
+    },
+    "ArxivBFSUnchangedInsertion": {
+      "path": "bfs/formal/ordinary/ArxivBFSUnchangedInsertion.lean",
+      "sha256": "f7fc78e77f265951027090e6c91b4ac5ab0a375a3cf1405366953fe6ce2cff75"
+    },
+    "CertificateHeap": {
+      "path": "bfs/formal/paper/deps/CertificateHeap.lean",
+      "sha256": "090504799aff7e84d2dd90292d819f2a0496202d4ab39778dc2b67181adb9b47"
+    },
+    "CertificateContext": {
+      "path": "bfs/formal/paper/deps/CertificateContext.lean",
+      "sha256": "6cdd45a8479c44d94c4220939303fe2857189cded07cda54a1eb3601da1d6061"
+    },
+    "CertificateRecord": {
+      "path": "bfs/formal/paper/deps/CertificateRecord.lean",
+      "sha256": "b9e9acbadcfc867023713db163a326ed176910ac24be8f55749382910a731011"
+    },
+    "IndexedLinks": {
+      "path": "bfs/formal/paper/deps/IndexedLinks.lean",
+      "sha256": "ba3466af8889b7310a0182abb64e4549724dd4bbf725812c81c017f06b8296ad"
+    },
+    "IndexedSplit": {
+      "path": "bfs/formal/paper/deps/IndexedSplit.lean",
+      "sha256": "98018e832b56f01862093a0ccb207e203fdaee6d1f7c30c6c76a8cce7f69ae00"
+    },
+    "IndexedOwners": {
+      "path": "bfs/formal/paper/deps/IndexedOwners.lean",
+      "sha256": "4ac4a6c58245894e3aa064b4c5ef48e102609aab872b78936022cb205f19e9f7"
+    },
+    "EventCharge": {
+      "path": "bfs/formal/paper/deps/EventCharge.lean",
+      "sha256": "8ca4fe09e58af8d87e6a44b9ea14e647a51749dba9194e72535ff9d1b7f63c61"
+    },
+    "MemoWalk": {
+      "path": "bfs/formal/paper/deps/MemoWalk.lean",
+      "sha256": "88481b9c942ed67450cad8fd07d3c32fe7a9d42f39dbacad19b874e0d7416fe6"
+    },
+    "CertificateIndex": {
+      "path": "bfs/formal/paper/deps/CertificateIndex.lean",
+      "sha256": "0d8dca5d313c38deba1066cae4ab9606f812626f696457a04ceb6f814c809500"
+    },
+    "Fringe": {
+      "path": "bfs/formal/paper/deps/Fringe.lean",
+      "sha256": "142fdbefdae844ad306232631f130e82255e9551648cd688c9db08057eb9d6a6"
+    },
+    "FringeGrouping": {
+      "path": "bfs/formal/paper/deps/FringeGrouping.lean",
+      "sha256": "1e7d82a75ab8df5b30510d7b03cb6a49dea7c6b9787da4cbb88dbf744078a4c7"
+    },
+    "NeighborGroups": {
+      "path": "bfs/formal/paper/deps/NeighborGroups.lean",
+      "sha256": "d6d36a6b905beb2835b9e950d60fb7929fb94c666a8861c37bf0a86422eca31c"
+    },
+    "IndexedCells": {
+      "path": "bfs/formal/paper/deps/IndexedCells.lean",
+      "sha256": "1b5b83ee6d8d650ac3b3b80130c342b9cc52825993e7875c7ddf2b6829b019fd"
+    },
+    "IndexedRefinement": {
+      "path": "bfs/formal/paper/deps/IndexedRefinement.lean",
+      "sha256": "1b927927ca77d6e5fafedfeaa0cb0b9b63f6a07dc8d3afedddedf2602f47ad98"
+    },
+    "NeighborSweep": {
+      "path": "bfs/formal/paper/deps/NeighborSweep.lean",
+      "sha256": "97b10992285c319da11be64303dddbc3400cbacc29f103a2d493d18dbf3f8abc"
+    },
+    "NeighborOrder": {
+      "path": "bfs/formal/paper/deps/NeighborOrder.lean",
+      "sha256": "c453dedc873cd44a88b330b9aa1bc5bcf55fa44e79bd7191f520f0aaa0d60b5a"
+    },
+    "IndexedSeed": {
+      "path": "bfs/formal/paper/deps/IndexedSeed.lean",
+      "sha256": "70ffd05afcc77f40aac1a754980bce1f6cc2fb584996eed3eff62a80b71d6586"
+    },
+    "IndexedFront": {
+      "path": "bfs/formal/paper/deps/IndexedFront.lean",
+      "sha256": "f4a875a43e2ebfd3bc91cef12c5a7ae8aed169e0e21a419fc2e96a6c59926727"
+    },
+    "CertificatePop": {
+      "path": "bfs/formal/paper/deps/CertificatePop.lean",
+      "sha256": "c6bfe083e9ed7f9d7566c3ab0fc36eab674dc60f533bd266c3622d270e74df0f"
+    },
+    "CertificateHit": {
+      "path": "bfs/formal/paper/deps/CertificateHit.lean",
+      "sha256": "b9de517091e612c9a63c3d14d6fbd8e04c76914929152475cd7509839fddb53b"
+    },
+    "CertificateFootprint": {
+      "path": "bfs/formal/paper/deps/CertificateFootprint.lean",
+      "sha256": "75c09bd1efde6900f662fcb7f3d33443336db9ab2f9b39b83c7bacb5ea6c5622"
+    },
+    "CertificateCellMap": {
+      "path": "bfs/formal/paper/deps/CertificateCellMap.lean",
+      "sha256": "6bbb661b9b39f56f4dfe34bd6b1f74257dc400551617e354631904ef91b8e858"
+    },
+    "CertificateMachine": {
+      "path": "bfs/formal/paper/deps/CertificateMachine.lean",
+      "sha256": "52837b05e453f0358756304fd54808ad25f9e37d8c3c9201e26b2f0d1891455b"
+    },
+    "CertificateIdentity": {
+      "path": "bfs/formal/paper/deps/CertificateIdentity.lean",
+      "sha256": "853e399bc5786b62928afe52ee2168f5646a29036684d7f175c94c741485422e"
+    },
+    "CertificatePending": {
+      "path": "bfs/formal/paper/deps/CertificatePending.lean",
+      "sha256": "41a5b94710dc3bd1524cb2d49e9e4aef135c33d2248a6c58247569cc55e1c98a"
+    },
+    "CertificateSweep": {
+      "path": "bfs/formal/paper/deps/CertificateSweep.lean",
+      "sha256": "7e453a03752a02ef0f042e16621d36bfc5960558216bbef70c476d6e1418798f"
+    },
+    "CertificateMachinePop": {
+      "path": "bfs/formal/paper/deps/CertificateMachinePop.lean",
+      "sha256": "9cfd75a3d323c254ae5935723eb3cf13d2d2cfcd2a6068e4320597eb6b6e5dc6"
+    },
+    "CertificateLeafMap": {
+      "path": "bfs/formal/paper/deps/CertificateLeafMap.lean",
+      "sha256": "f3561346ee1a7c8478f9c1c2733a01e6f9f35fbeda727f5488ec7beb560de694"
+    },
+    "LeafMaintenance": {
+      "path": "bfs/formal/paper/deps/LeafMaintenance.lean",
+      "sha256": "19568bd1024715158be31ef5ed1b94b4546a8066c2c25a99bd96bd23ab0264f4"
+    },
+    "CellwiseReplay": {
+      "path": "bfs/formal/paper/deps/CellwiseReplay.lean",
+      "sha256": "3aedfbf178c7bf66c13a985e7a857834b7ab75a8e4b6d0f7be00746f91ec29b2"
+    },
+    "IndexedReach": {
+      "path": "bfs/formal/paper/deps/IndexedReach.lean",
+      "sha256": "285e3f6cacb684f1c4586ca94007fc580431f47c9bba0d028918336a4552a4f4"
+    },
+    "FringeInput": {
+      "path": "bfs/formal/paper/deps/FringeInput.lean",
+      "sha256": "1af0c865cefd4129e909f4c522634235648be00074388e415f7165f76a83e7a6"
+    },
+    "HistoryLinear": {
+      "path": "bfs/formal/paper/deps/HistoryLinear.lean",
+      "sha256": "162e272c7d186a5a90c5287f8a8baf435862264ab1795661d2b541ac381b3430"
+    },
+    "IndexedMachine": {
+      "path": "bfs/formal/paper/deps/IndexedMachine.lean",
+      "sha256": "e68a85185fb122edd27f4a185e69bbdf1f5e1650f6f5f2a040f4a1426da72bbd"
+    },
+    "CertificateAdvance": {
+      "path": "bfs/formal/paper/deps/CertificateAdvance.lean",
+      "sha256": "8b22f81653b48600e161a3e0ad0021e14609989c90d586129b388f0867a110e6"
+    },
+    "IndexedCompletion": {
+      "path": "bfs/formal/paper/deps/IndexedCompletion.lean",
+      "sha256": "277c1edb694bb74f5aef5259595033bdd73e438c48d477bd6ea19a5dd14e299c"
+    },
+    "IndexedCost": {
+      "path": "bfs/formal/paper/deps/IndexedCost.lean",
+      "sha256": "72a58bf7f6ee6ac64ac6c2e57238804aa0f29fd63b7e71bd95f1d15e5c572b59"
+    },
+    "StoredMachine": {
+      "path": "bfs/formal/paper/deps/StoredMachine.lean",
+      "sha256": "28d20f135e09ebc174c3aac57892840ba27742ef6f159e425f7d39f736afce36"
+    },
+    "LeafMachine": {
+      "path": "bfs/formal/paper/deps/LeafMachine.lean",
+      "sha256": "8c9dd28f18cfedb5062a4629a0843b2fd2ccc61e4e969a0e5c1c5342f7f9a0b4"
+    },
+    "StoredCompletion": {
+      "path": "bfs/formal/paper/deps/StoredCompletion.lean",
+      "sha256": "060166c03736d137cca16ff3f5a2e602cfb49b35db7c90dfaf62227d6a6fe955"
+    },
+    "StoredCost": {
+      "path": "bfs/formal/paper/deps/StoredCost.lean",
+      "sha256": "b79b06e0c88cb1d93ac29570def9b53cbd0726eaaeb6366071093b082be3af64"
+    },
+    "LeafCompletion": {
+      "path": "bfs/formal/paper/deps/LeafCompletion.lean",
+      "sha256": "ae1f1190726f9634cd85bb1ec9316a3c21226640b4b8bf644e086fc25ef366bd"
+    },
+    "LeafInput": {
+      "path": "bfs/formal/paper/deps/LeafInput.lean",
+      "sha256": "8aae79a811159ba12403fbeaaaff78f8137864137fc250fbd33599196742bc90"
+    },
+    "StoredCertificateWalk": {
+      "path": "bfs/formal/paper/deps/StoredCertificateWalk.lean",
+      "sha256": "529d084bd20b7850ecb285def7f551493840880aa35b4fb718c750f018dee26e"
+    },
+    "FringeExact": {
+      "path": "bfs/formal/paper/deps/FringeExact.lean",
+      "sha256": "9dbb3a00a6483e8cb38f43e5ddf4a4d5a029c21a8918502585ffecf6f4fef61c"
+    },
+    "FringeProgram": {
+      "path": "bfs/formal/paper/deps/FringeProgram.lean",
+      "sha256": "0ed5f7cf4d337ea1fe343b202eadaf32318bd5fca49cbadce89fba8ab379f0e6"
+    },
+    "StoredCertificateFringe": {
+      "path": "bfs/formal/paper/deps/StoredCertificateFringe.lean",
+      "sha256": "b9741e91dfa5bacd7a08d09fa128996ef7a591e639e897a21855f448854e8aac"
+    },
+    "StoredCut": {
+      "path": "bfs/formal/paper/deps/StoredCut.lean",
+      "sha256": "1afc66f1891834b163353b837fec68f574a10ed52d39bba6d16815ed9fc74f89"
+    },
+    "StoredFringeInput": {
+      "path": "bfs/formal/paper/deps/StoredFringeInput.lean",
+      "sha256": "4e69765647d5a8987ff1ba213fea381a69e998705e1ce9b997d9ebb1e9bd6c54"
+    },
+    "StoredFringeProgram": {
+      "path": "bfs/formal/paper/deps/StoredFringeProgram.lean",
+      "sha256": "e841daf695d0d1a6c6e37386d0473fd8928d5cac0773bcc8b99686f298549694"
+    },
+    "CertificateReclaim": {
+      "path": "bfs/formal/paper/deps/CertificateReclaim.lean",
+      "sha256": "196337de3e44050bb1fccba8042f43bca914bd15c095567ee395d6711d86f831"
+    },
+    "StoredCutForest": {
+      "path": "bfs/formal/paper/deps/StoredCutForest.lean",
+      "sha256": "ae060488c8220749827356e2b576fd868d1a8a2303c162bd83818c241e46e6fa"
+    },
+    "CertificateCollapse": {
+      "path": "bfs/formal/paper/deps/CertificateCollapse.lean",
+      "sha256": "44e86d9dfc64169b5a64d736f466dcfbded4f044c48b8cccc8ae8246fb29f9dc"
+    },
+    "CollapseStore": {
+      "path": "bfs/formal/paper/deps/CollapseStore.lean",
+      "sha256": "7b3757914ee02cd5f35116e700778e1b2c3467974b51d5f53695bec1e56b282f"
+    },
+    "CollapseMaps": {
+      "path": "bfs/formal/paper/deps/CollapseMaps.lean",
+      "sha256": "fbaf7edc70dfe4dbb9948c1ff5db6ab505beadc9770c0a118ab5a8b672989932"
+    },
+    "RecordedSupport": {
+      "path": "bfs/formal/paper/deps/RecordedSupport.lean",
+      "sha256": "d63d2f78d42b25bbc11e37a5cb3434fdd5f2988be8b70475da77d47e4d7ab8d5"
+    },
+    "CollapseView": {
+      "path": "bfs/formal/paper/deps/CollapseView.lean",
+      "sha256": "c01ae29a8f1330741ac3e82b6e7a02955babc820d9be098b33139c9d68064c4f"
+    },
+    "CutContext": {
+      "path": "bfs/formal/paper/deps/CutContext.lean",
+      "sha256": "806f619cf9030e4f55fe0c62efe2fe4ef26221a04a446416c5473a305b81206b"
+    },
+    "CutLoop": {
+      "path": "bfs/formal/paper/deps/CutLoop.lean",
+      "sha256": "e80532cff46295de02cfdfc85048d3eacc9797dbed64accd23811d50b9ca9f1b"
+    },
+    "CutRebuild": {
+      "path": "bfs/formal/paper/deps/CutRebuild.lean",
+      "sha256": "05cefce84fb2e09970bb2b5cacfe9d2f00447f210315c02e27d29572a5ecbdb3"
+    },
+    "CutSeeding": {
+      "path": "bfs/formal/paper/deps/CutSeeding.lean",
+      "sha256": "fea15f76897a0328f2930512d2aa41860273020d8e6bd79d0d84c3d7867ae3d5"
+    },
+    "CutPartition": {
+      "path": "bfs/formal/paper/deps/CutPartition.lean",
+      "sha256": "70e2a6276d42b415487656800bf13ea45092793d7190edb6081c9f67457d2bca"
+    },
+    "StoredCutRestore": {
+      "path": "bfs/formal/paper/deps/StoredCutRestore.lean",
+      "sha256": "f2a00ef8e27cbb963a6f1635ee0d88c0066023dd3c7dc5750c9fe593617879a6"
+    },
+    "IndexedDrain": {
+      "path": "bfs/formal/paper/deps/IndexedDrain.lean",
+      "sha256": "3acb7b262af9a9c8542393319107cc292b59fa14c2206fb7b588c50f550c4edc"
+    },
+    "IndexedDrainBound": {
+      "path": "bfs/formal/paper/deps/IndexedDrainBound.lean",
+      "sha256": "43efbaa3a528f37e0aa0139fa90735261592a5effaf5eb6a96f87ea5f00fe559"
+    },
+    "NamedSeed": {
+      "path": "bfs/formal/paper/deps/NamedSeed.lean",
+      "sha256": "ce169106a7a780bedf6c228226e0332236e08710e629735b949f0f41d783b73b"
+    },
+    "NamedSeedContents": {
+      "path": "bfs/formal/paper/deps/NamedSeedContents.lean",
+      "sha256": "82fcbbcb6c711849b34cac5d05772fdfe0998fb33b1c16e8b045adcd5dd41d24"
+    },
+    "CutCollect": {
+      "path": "bfs/formal/paper/deps/CutCollect.lean",
+      "sha256": "00f8cff76d82d581e087fa932e04073be1d891b6069fe28149784d072f76a2bd"
+    },
+    "CutReuse": {
+      "path": "bfs/formal/paper/deps/CutReuse.lean",
+      "sha256": "b373b3acaeddce6e28e43371a0e2bf9257c149e2ea751b166da3641dfe22a290"
+    },
+    "StoredCutReuse": {
+      "path": "bfs/formal/paper/deps/StoredCutReuse.lean",
+      "sha256": "01f6c794c4ef928b3448ac72873084455b1ad8223452d1e165a9033d987b31fc"
+    },
+    "BoundaryFork": {
+      "path": "bfs/formal/paper/deps/BoundaryFork.lean",
+      "sha256": "d5f4571d5aeb55bdc8f80aa14fe4a41638ef74863aa15919fe1001b297b48cf7"
+    },
+    "BoundaryLists": {
+      "path": "bfs/formal/paper/deps/BoundaryLists.lean",
+      "sha256": "6de6d0cebc1c78c3aada47d99edc5518bd12630e05c34e131b28c0cd9e30e61d"
+    },
+    "BoundaryLocal": {
+      "path": "bfs/formal/paper/deps/BoundaryLocal.lean",
+      "sha256": "0adfa58878238569f3594cee08daa71db718c59b7815663ed5aa79e251e4c50b"
+    },
+    "BoundaryContext": {
+      "path": "bfs/formal/paper/deps/BoundaryContext.lean",
+      "sha256": "05e41b0405566359b55e3fe567f3e25c045f150f79ec24f34c606ca325ec2422"
+    },
+    "BoundaryClassified": {
+      "path": "bfs/formal/paper/deps/BoundaryClassified.lean",
+      "sha256": "0bd10e471c606fa517118b24c7fd6f1d6af1c44e48ef52ccef63b7b725c22ede"
+    },
+    "BoundaryFragment": {
+      "path": "bfs/formal/paper/deps/BoundaryFragment.lean",
+      "sha256": "2925e19041bab0df34bda113f792f6de18a031cfa397ab037542bc223f56cb2c"
+    },
+    "BoundaryRows": {
+      "path": "bfs/formal/paper/deps/BoundaryRows.lean",
+      "sha256": "ce2e0f4c041fbd1dc87174d3157d90a2ac6d685e2dacc780870baec743b0b94e"
+    },
+    "BoundaryParent": {
+      "path": "bfs/formal/paper/deps/BoundaryParent.lean",
+      "sha256": "4f5588d01fe565df69712fcd28c0071964c004175668f6407f5b7b72bed9d306"
+    },
+    "BoundaryLocate": {
+      "path": "bfs/formal/paper/deps/BoundaryLocate.lean",
+      "sha256": "9d77c8abebbc55c29c19c6497135dbdffc9bcfc5f475e2b95b3d93ae73286995"
+    },
+    "BoundaryProgram": {
+      "path": "bfs/formal/paper/deps/BoundaryProgram.lean",
+      "sha256": "6d7aec9360f768ca2d1461e01b16fd8880259852249c91a513d166286cd19f8d"
+    },
+    "BoundaryRowContext": {
+      "path": "bfs/formal/paper/deps/BoundaryRowContext.lean",
+      "sha256": "9ddf350207af76897c8eb584cc7d465870fbbe45dd01bf6826cdbbd7d6f0fdc8"
+    },
+    "BoundarySlots": {
+      "path": "bfs/formal/paper/deps/BoundarySlots.lean",
+      "sha256": "5dd5a074bacd970b1b6a6e3062690b6f33b4ade26ae190bf2dadc8fa5755dd81"
+    },
+    "BoundarySplice": {
+      "path": "bfs/formal/paper/deps/BoundarySplice.lean",
+      "sha256": "4872838761db79069c4d8c7df05052a0ac28061a4d1630bb207c1e308fac81a6"
+    },
+    "BoundaryRowsCorrect": {
+      "path": "bfs/formal/paper/deps/BoundaryRowsCorrect.lean",
+      "sha256": "a565bd27bb74552d6912618e5a2e2f8e00425e4472037e5a93cefcd001ad18b3"
+    },
+    "BoundaryAssemble": {
+      "path": "bfs/formal/paper/deps/BoundaryAssemble.lean",
+      "sha256": "1114fb68d9c26b418f4fad6f285cbbc0f9eb48be624a174929591410dd589ebd"
+    },
+    "BoundarySeed": {
+      "path": "bfs/formal/paper/deps/BoundarySeed.lean",
+      "sha256": "a676cb5a27efa19fd1488c7683811bc1ac801516d97b120bece695f2c5800cad"
+    },
+    "CutPending": {
+      "path": "bfs/formal/paper/deps/CutPending.lean",
+      "sha256": "a1335e1da330a3c7b5a4239687373e4d03b1f07f4283ff1556f378a9a6211d10"
+    },
+    "StoredBoundary": {
+      "path": "bfs/formal/paper/deps/StoredBoundary.lean",
+      "sha256": "88d26d8eaa9076c4232a23c39ae0f68a3fd89427205e499e48879466c97466c3"
+    },
+    "StoredFinish": {
+      "path": "bfs/formal/paper/deps/StoredFinish.lean",
+      "sha256": "07e0f7f05471bd089b039c7adde916a8b1b381429aebc39835824afadc7ff288"
+    },
+    "LeafFinish": {
+      "path": "bfs/formal/paper/deps/LeafFinish.lean",
+      "sha256": "13165ced22b9657683a3bb3a578919f52aa43212c1b98d6afd037a13db6235cd"
+    },
+    "StoredPrefix": {
+      "path": "bfs/formal/paper/deps/StoredPrefix.lean",
+      "sha256": "fc3760bf88f42f66c88134f354fded7b99869940e1a8e2a4369c029cc1b9d650"
+    },
+    "VerifiedUpdate": {
+      "path": "bfs/formal/paper/deps/VerifiedUpdate.lean",
+      "sha256": "cfd1b7afd69bae72343c1117c64752c1304b0f619df8013825ead5bf1111c113"
+    },
+    "CellCompletion": {
+      "path": "bfs/formal/paper/deps/CellCompletion.lean",
+      "sha256": "1bbab275d0520d1e1e6f4d64a36a3a6e9b546248453f84ed01fca7c922882fb9"
+    },
+    "CellBoundary": {
+      "path": "bfs/formal/paper/deps/CellBoundary.lean",
+      "sha256": "fb618d325a55b56747c78225b974fc97066cf406e4aadb40d60df3d788278b93"
+    },
+    "CellUpdate": {
+      "path": "bfs/formal/paper/deps/CellUpdate.lean",
+      "sha256": "7498aa354163c4895b023a5664717c38eb8356035b228cbbfd9514e254e35e26"
+    },
+    "IndexedResume": {
+      "path": "bfs/formal/paper/deps/IndexedResume.lean",
+      "sha256": "48bbd615a21a573bb51df0df97f2ab35544407e84dd116b0d270420959a42c6d"
+    },
+    "PrefixVisited": {
+      "path": "bfs/formal/paper/deps/PrefixVisited.lean",
+      "sha256": "53d128162aa57214df667bc94fe6b5f21869832dbeba7d4d40b428daf18d1289"
+    },
+    "IndexedUpdate": {
+      "path": "bfs/formal/paper/deps/IndexedUpdate.lean",
+      "sha256": "53870e0f9afb67844b40df352789dccae27604aefeb129c8f7825a8551efc451"
+    },
+    "StoredUpdate": {
+      "path": "bfs/formal/paper/deps/StoredUpdate.lean",
+      "sha256": "1bae7a0889ec8c09a301a83cade5dd57fd25a334eba577b00c5eaaa5efa4f3e6"
+    },
+    "StoredUpdateBound": {
+      "path": "bfs/formal/paper/deps/StoredUpdateBound.lean",
+      "sha256": "d3c621fa4d462cd29befeb30a04ae2959262713155d783d639ed1064bbef2b62"
+    },
+    "InitialView": {
+      "path": "bfs/formal/paper/deps/InitialView.lean",
+      "sha256": "9b99c1c1c33503c53b7e1754b5d4ea58517d77f368a52e3fc9f19a642781e64a"
+    },
+    "InitialState": {
+      "path": "bfs/formal/paper/deps/InitialState.lean",
+      "sha256": "48413f7c2d33ebf6f4f41e7643e889abf1492811465685b5768c43002721d618"
+    },
+    "InitialSearch": {
+      "path": "bfs/formal/paper/deps/InitialSearch.lean",
+      "sha256": "1ca4e7ce085354e2014a3c6291d5f25630c03f463ce355d582e3440f405a50d0"
+    },
+    "StoredExecutable": {
+      "path": "bfs/formal/paper/deps/StoredExecutable.lean",
+      "sha256": "75284945f0d9932d73513ac7fd05074673f16aed200f38cf06308865ab087c09"
+    },
+    "PositionStore": {
+      "path": "bfs/formal/paper/deps/PositionStore.lean",
+      "sha256": "fbb26999dc9a26558cc07e0fda6bd99beffb1470923220bda09813580564e1dc"
+    },
+    "LinkedRead": {
+      "path": "bfs/formal/paper/deps/LinkedRead.lean",
+      "sha256": "c4d4fb056c723d46bd2c84df463386ef1a4a0a0a87bf84e69e5aba3a7da731a2"
+    },
+    "LinkedCut": {
+      "path": "bfs/formal/paper/deps/LinkedCut.lean",
+      "sha256": "38408f6c39d7b1c8066aa22c1754262aea9c717c1f2afe1a6900f3918ea68c0f"
+    },
+    "OrderLinks": {
+      "path": "bfs/formal/paper/deps/OrderLinks.lean",
+      "sha256": "5167f6c656ea17776f6fcb6dad5a1cba5368af497e8aa087a981dd47207e54b2"
+    },
+    "GlobalOrder": {
+      "path": "bfs/formal/paper/deps/GlobalOrder.lean",
+      "sha256": "af8708d188104f6e4a3e70775ba973d5d8027a944206584fb445ec97374cd172"
+    },
+    "PartitionIdentity": {
+      "path": "bfs/formal/paper/deps/PartitionIdentity.lean",
+      "sha256": "425f53a5ac7c31edc1aca55aed94cd785fde4ae189ac209faac709f1eb1213ed"
+    },
+    "PartitionRead": {
+      "path": "bfs/formal/paper/deps/PartitionRead.lean",
+      "sha256": "4ea1c97edd4bd8d6af9cb8b431b7e484a828fbb17dc74675b814d710edffbee6"
+    },
+    "StoredEnumeration": {
+      "path": "bfs/formal/paper/deps/StoredEnumeration.lean",
+      "sha256": "fc37a67708f5cde09e752c119d685fee6883351b71e729e4385a3c0fd79d0ddf"
+    },
+    "LeafModel": {
+      "path": "bfs/formal/paper/deps/LeafModel.lean",
+      "sha256": "601e183a58696c7e43a934dc189848a7abf192f992fe2e2f9ae19155a9c172de"
+    },
+    "OrderCore": {
+      "path": "bfs/formal/paper/deps/OrderCore.lean",
+      "sha256": "a7047e6f9bec24cc26608aa505fad98b067952a7056d19c2448b222e5d2e1e9e"
+    },
+    "OrderUpdate": {
+      "path": "bfs/formal/paper/deps/OrderUpdate.lean",
+      "sha256": "c8da37657a090c37871cac47c9d1599a31d366cc3fe67117d683966fdd504959"
+    },
+    "RankStore": {
+      "path": "bfs/formal/paper/deps/RankStore.lean",
+      "sha256": "c943f64f62ab7ea78c231f4ef888407b62de9084194d79c1d83eab9ea3f98b45"
+    },
+    "RankIndex": {
+      "path": "bfs/formal/paper/deps/RankIndex.lean",
+      "sha256": "2e7025cdeb201c457e32adc6e27a5a4b10f6e97ee43b3a4d6b1eb9d0f152604b"
+    },
+    "RankCore": {
+      "path": "bfs/formal/paper/deps/RankCore.lean",
+      "sha256": "6547e35b93acb1d9e69bdb24a83b362ba6c8e47b4f1b24a52f15c1ca33d7277f"
+    },
+    "RankUpdate": {
+      "path": "bfs/formal/paper/deps/RankUpdate.lean",
+      "sha256": "41ed4e775a0786cd1895b1d128e01c6420f0689a7e503742a30ca9e4e78d14be"
+    },
+    "PrefixLevels": {
+      "path": "bfs/formal/paper/deps/PrefixLevels.lean",
+      "sha256": "c0c2a4cc2bda653ab257ff6107198068edeb2eaca401c91b83bc17135677a954"
+    },
+    "RankPrefix": {
+      "path": "bfs/formal/paper/deps/RankPrefix.lean",
+      "sha256": "8ddee8838a66b2b962679cbc17fc369195768635298b8fa559dc9f20437eaa9c"
+    },
+    "PositionMinimum": {
+      "path": "bfs/formal/paper/deps/PositionMinimum.lean",
+      "sha256": "e6539f10dae849de648045d572de82ebb8ac53072d2c6d01c9e6491b8adffc61"
+    },
+    "FirstMinimum": {
+      "path": "bfs/formal/paper/deps/FirstMinimum.lean",
+      "sha256": "f173d866d7f4111820fe6760d37892fa153544e2d0392e76f86a9d9eb60bd059"
+    },
+    "IndexedParent": {
+      "path": "bfs/formal/paper/deps/IndexedParent.lean",
+      "sha256": "b2523f5356b91d59403a8bed0edff7af98df5d230be72056f602f3bc2e9b4998"
+    },
+    "AuxFields": {
+      "path": "bfs/formal/paper/deps/AuxFields.lean",
+      "sha256": "5f6babbd2492dc2f9337984aa517f70edc6525444fed892922d92ee04b9ba6da"
+    },
+    "AuxStep": {
+      "path": "bfs/formal/paper/deps/AuxStep.lean",
+      "sha256": "1ac1745f5f4c1b3fb180cdf86236e9deb90510275e10abecdfbc3493aa75b9ac"
+    },
+    "AuxRun": {
+      "path": "bfs/formal/paper/deps/AuxRun.lean",
+      "sha256": "dc5c5e961cebcea0a888656731bb69213d60961d84d886632f15fc0ed9166d7b"
+    },
+    "AuxMass": {
+      "path": "bfs/formal/paper/deps/AuxMass.lean",
+      "sha256": "ab5ed220e9949727e6318f3308c14830d195e5cb4e809c56f23091156bf3fe79"
+    },
+    "AuxCore": {
+      "path": "bfs/formal/paper/deps/AuxCore.lean",
+      "sha256": "5f10c970abfb1bdbc677ed8ade7858b33528f693eafd75a64b9e470923cd0290"
+    },
+    "AuxUpdate": {
+      "path": "bfs/formal/paper/deps/AuxUpdate.lean",
+      "sha256": "3de33bd586c6e77b85d8abe6e86db1b43cfb96566c86399e9d7db434a55ec5f1"
+    },
+    "ChildrenLists": {
+      "path": "bfs/formal/paper/deps/ChildrenLists.lean",
+      "sha256": "76a96c4f61c50ba9ae4b1c6facdae539d6ac539d391c3d0c56319969747b51fa"
+    },
+    "ChildrenEdit": {
+      "path": "bfs/formal/paper/deps/ChildrenEdit.lean",
+      "sha256": "ebb4be005c3de6c5006328dbb544dcf97eade6fb8a4a6ec18e6a72ed20563c09"
+    },
+    "ChildrenRun": {
+      "path": "bfs/formal/paper/deps/ChildrenRun.lean",
+      "sha256": "1e97a1f9c520ba31ea364320678ee01b8fd81b16cc2d9a93181196cfe5112156"
+    },
+    "ChildrenInit": {
+      "path": "bfs/formal/paper/deps/ChildrenInit.lean",
+      "sha256": "7282f193b052732e3fee8e2507ea736cca8821c19d744b59b79405aed13be041"
+    },
+    "ChildrenBridge": {
+      "path": "bfs/formal/paper/deps/ChildrenBridge.lean",
+      "sha256": "0e442052e1558b4e56521d3aab6c504e238e8ffbfed34583923e8195f6294a16"
+    },
+    "ChildrenCore": {
+      "path": "bfs/formal/paper/deps/ChildrenCore.lean",
+      "sha256": "b4eb88abbc3aab2ba084dfda8389921a3bfb9c5876ada5931665ab8ec0253290"
+    },
+    "ChildrenUpdate": {
+      "path": "bfs/formal/paper/deps/ChildrenUpdate.lean",
+      "sha256": "bdad6ed0c1b039813a6de15bf259027eb5beb27968416d6b308d10ebea2c70a0"
+    },
+    "LevelValues": {
+      "path": "bfs/formal/paper/deps/LevelValues.lean",
+      "sha256": "2cafbd94b6f3c0e3663e1a0a4ef9023b67305466ac0ee07276ace4a549f1b368"
+    },
+    "LevelEnds": {
+      "path": "bfs/formal/paper/deps/LevelEnds.lean",
+      "sha256": "5c2938453a30cfbf41974c22b4c1f531f24314816f9116f564372033d07d9a29"
+    },
+    "LevelStore": {
+      "path": "bfs/formal/paper/deps/LevelStore.lean",
+      "sha256": "bdb4c1a401159944b7ca628db3322a7489c1c0dbc04d9a7fdc6ada5a846d73f3"
+    },
+    "LevelRun": {
+      "path": "bfs/formal/paper/deps/LevelRun.lean",
+      "sha256": "6e97eb5ab511d3094f7f526a9aec196e162bbfb58ebb0af3f72882487c902b86"
+    },
+    "LevelCore": {
+      "path": "bfs/formal/paper/deps/LevelCore.lean",
+      "sha256": "74a23b3eb22f08822bb02e5810e7d552b7b283787e000b214d1c1a7d203578e1"
+    },
+    "LevelUpdate": {
+      "path": "bfs/formal/paper/deps/LevelUpdate.lean",
+      "sha256": "b68804dd0b66e8519802e9caaa5f19e1657479639aba118ce58af38aef93453a"
+    },
+    "LevelShape": {
+      "path": "bfs/formal/paper/deps/LevelShape.lean",
+      "sha256": "6fd3efeb48bdcf455c036a49f8a367542db6a7ce1e9cd8fc2eba719b36b09701"
+    },
+    "LevelEndpointSpec": {
+      "path": "bfs/formal/paper/deps/LevelEndpointSpec.lean",
+      "sha256": "21ac1daf80dcbde1352b2b0ccb1a292f24d96e3f25f3e9fe943654e26455f415"
+    },
+    "OrdinaryBFSState": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSState.lean",
+      "sha256": "8ea10b825e987ffa8df38ad61802a82960297e898c4335a9c5137d39c7c6a07f"
+    },
+    "OrdinaryBFSQueue": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSQueue.lean",
+      "sha256": "80fd954a59c9a38bd06b59e3db5162af2bfd62e57831f054c4acf80db49d8592"
+    },
+    "OrdinaryBFSQueueInvariant": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSQueueInvariant.lean",
+      "sha256": "bec55665513641aba4b3b3ceb658b673d9f211be04a9f096d012668fcc7d9690"
+    },
+    "OrdinaryBFSInitialize": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInitialize.lean",
+      "sha256": "378239f63dc0d6862615f221255db1b26ef95015834bd1be4710d4f3e94c557c"
+    },
+    "OrdinaryBFSInsertionWindow": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInsertionWindow.lean",
+      "sha256": "328ec42174dd8741de1134731aff8b4ee5eac18a82b6ed0d997d1029872fa81d"
+    },
+    "OrdinaryBFSChildBlock": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSChildBlock.lean",
+      "sha256": "20b53fc63772af9b4c02bba7f66d8838457786157a14c8c997976cee02c1dbdb"
+    },
+    "OrdinaryBFSDeletionPrescan": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSDeletionPrescan.lean",
+      "sha256": "526b944a4b6e07be2d9b38cc674c18fbe37a165edc8dbf58c23f90e4f0616996"
+    },
+    "OwnedChildLists": {
+      "path": "bfs/formal/paper/deps/OwnedChildLists.lean",
+      "sha256": "5ab5e11c4740a51a948e690177396370bdd4a9f976579830be75598a02dd17eb"
+    },
+    "OwnedChildRelease": {
+      "path": "bfs/formal/paper/deps/OwnedChildRelease.lean",
+      "sha256": "49724172d4e3832d99c97968bacee7cd104def8078c2f5dadc723afb4b464b6a"
+    },
+    "OwnedChildMove": {
+      "path": "bfs/formal/paper/deps/OwnedChildMove.lean",
+      "sha256": "c7782caf3a10021ce614a7f2c517204ce079f0d515e81d4a9dfe472364be8422"
+    },
+    "OwnedChildOwners": {
+      "path": "bfs/formal/paper/deps/OwnedChildOwners.lean",
+      "sha256": "476255b1601171e6c19b16a39d4e348b37cd2c7cb5e3878bd4e86918d9bb3c5b"
+    },
+    "OwnedChildFamily": {
+      "path": "bfs/formal/paper/deps/OwnedChildFamily.lean",
+      "sha256": "87cad471e7a00a85737af002d440c171b233d33d6a8aa6b2415c5dc675ff0ae5"
+    },
+    "SelectiveParentView": {
+      "path": "bfs/formal/paper/deps/SelectiveParentView.lean",
+      "sha256": "60579ae077aa2a41d6cfee2311103da20c382d0c955021d221813a4839b5bf55"
+    },
+    "ParentPrefixEdit": {
+      "path": "bfs/formal/paper/deps/ParentPrefixEdit.lean",
+      "sha256": "81ff0ea93c6312dedd7a46890bae2f04fcaff76f16a25c8b5abde867b481bf45"
+    },
+    "DeletionPrefixScan": {
+      "path": "bfs/formal/paper/deps/DeletionPrefixScan.lean",
+      "sha256": "15141f38235c82ededbf37936b026e2e579516cd0f3499a191c22ffbea29b683"
+    },
+    "HeadFields": {
+      "path": "bfs/formal/paper/deps/HeadFields.lean",
+      "sha256": "7088d961547f6f21ad372d05d7c3534b94c0f131be869316c6c6ee27a0a7be2a"
+    },
+    "HeadInsert": {
+      "path": "bfs/formal/paper/deps/HeadInsert.lean",
+      "sha256": "6c6c6552f417d85c5a4a70354dcd20522e4eb5b41921e9fa2849f5774bc05796"
+    },
+    "HeadDelete": {
+      "path": "bfs/formal/paper/deps/HeadDelete.lean",
+      "sha256": "f2890d689a9e6e88a1a4bc1b71a1dece330cdbe8d9a4b0d17a82f4d60d56d9e9"
+    },
+    "ParentDistanceFacts": {
+      "path": "bfs/formal/paper/deps/ParentDistanceFacts.lean",
+      "sha256": "d23102985a8b9312a8029b5494b78a0b2621e14592b09420d176d302a2297293"
+    },
+    "SettledLevels": {
+      "path": "bfs/formal/paper/deps/SettledLevels.lean",
+      "sha256": "8a5a556c75ad171aa0be8d09467c65e9cd767c244723137b559a9bba77583c57"
+    },
+    "FirstHitStore": {
+      "path": "bfs/formal/paper/deps/FirstHitStore.lean",
+      "sha256": "292f3333b6fd8698f073b11e407c22c44bf0930342e5599d0c42e35bf51773d0"
+    },
+    "VirtualTree": {
+      "path": "bfs/formal/paper/deps/VirtualTree.lean",
+      "sha256": "d31c06dc3d0e1ead46152fadf6944ed40aab4c241ed677aca43e5ae8a26cf197"
+    },
+    "VirtualParentWrites": {
+      "path": "bfs/formal/paper/deps/VirtualParentWrites.lean",
+      "sha256": "50e2e3c37f52c7a8147b64929c2ba108f0df2484a4bba5e79bcfd7a5d866b48e"
+    },
+    "VirtualTreeFacts": {
+      "path": "bfs/formal/paper/deps/VirtualTreeFacts.lean",
+      "sha256": "3a758d1649fa6b849e2e975e0aa9bf93a5ba4798eeb3cbe6eb0cecc3fe575bf0"
+    },
+    "VirtualEdges": {
+      "path": "bfs/formal/paper/deps/VirtualEdges.lean",
+      "sha256": "ba6bf41df858aee85b48251891524c61d64c33a18f626ab8df0f6d1320a5b137"
+    },
+    "VirtualNodes": {
+      "path": "bfs/formal/paper/deps/VirtualNodes.lean",
+      "sha256": "32178468dc00e6e5733436bc1d3045072262fedf37a2352c93016c9820f355fd"
+    },
+    "VirtualLevels": {
+      "path": "bfs/formal/paper/deps/VirtualLevels.lean",
+      "sha256": "76448da9fb3d99a144c3964eb0278d8d16cc2bb1ae89b91f8a039c66fff429ee"
+    },
+    "VirtualPrepare": {
+      "path": "bfs/formal/paper/deps/VirtualPrepare.lean",
+      "sha256": "8bae4981876394aa26595a7839a1afb895389aaf123a02b3db773c00e9fa2481"
+    },
+    "VirtualReparent": {
+      "path": "bfs/formal/paper/deps/VirtualReparent.lean",
+      "sha256": "102514fc59b04df45232db9f485259d8912ba5927ce4fbf15d57ea9a62b4399d"
+    },
+    "OrdinaryBFSNumberingSweep": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSNumberingSweep.lean",
+      "sha256": "84a950579ad3cf978e23f09c5eede3000cb77814b0f0a329ad4c08ee368b127f"
+    },
+    "OrdinaryBFSInsertionQueues": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInsertionQueues.lean",
+      "sha256": "8523b7ab867e9b1bc3787e80f05f06280fa40db901131c5688e440c59e062445"
+    },
+    "OrdinaryBFSInsertionScan": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInsertionScan.lean",
+      "sha256": "21e316006d5f8a5f356d6aa080c596af237fc47da08d1fb62f9c52d0f85bd4af"
+    },
+    "OrdinaryBFSChildEdit": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSChildEdit.lean",
+      "sha256": "1fc10f1db7ad0865cf85e8413342f644c10d2a900dd7f12f5c890560a7ccf681"
+    },
+    "OrdinaryBFSInsertionScanFrame": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInsertionScanFrame.lean",
+      "sha256": "757fb292d4ec63db54e5e1303071529c610de91ea683dcfc82c20af02f25bed7"
+    },
+    "OrdinaryBFSParentBody": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSParentBody.lean",
+      "sha256": "78c50b7dfd2cfd5b01515b0f17267e84cf372754f598230aa275560c42e02246"
+    },
+    "OrdinaryBFSParentLoop": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSParentLoop.lean",
+      "sha256": "910fb30fe48f37467dc2140a612fa9b48c6355881529ac2b881aaeab2e92b4a9"
+    },
+    "OrdinaryBFSParentEntry": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSParentEntry.lean",
+      "sha256": "e24a42685bb0e0510a03b627eda487de024e3cbc3191030a17ffc493d2bd5b6a"
+    },
+    "OrdinaryBFSLiveChildChain": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSLiveChildChain.lean",
+      "sha256": "f76da62e59f19b0ea79abf6834e4110d15afcd3ccfe359a64a86161ac1fabdc4"
+    },
+    "OrdinaryBFSLiveParent": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSLiveParent.lean",
+      "sha256": "15659d7ec432e959785a0fdc1b597c60022deb28f47d7e0b75ff5497849c5034"
+    },
+    "OrdinaryBFSInitialParent": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInitialParent.lean",
+      "sha256": "9e3565cf6c77c69b32302210667eecb284df84639b6cc3300f50bbcf4a004bb8"
+    },
+    "OrdinaryBFSFastAlignment": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFastAlignment.lean",
+      "sha256": "3bd6a22ffab59ca491bb8a244e153a69208243db7f1cfacf01429bcbbf2b5f7f"
+    },
+    "OrdinaryBFSFirstDispatch": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstDispatch.lean",
+      "sha256": "df096c9a1cbdbd0cd25700caf86b42a5f8a956119bf94ebb7af39cf6e59e669e"
+    },
+    "OrdinaryBFSPreTail": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSPreTail.lean",
+      "sha256": "acc0cf2a81d065153f6183d70f261efb996a421f21bce45468f765d872c9e9cd"
+    },
+    "OrdinaryBFSPreTailLoop": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSPreTailLoop.lean",
+      "sha256": "eecaa66b4481e72f74b9f61f5ca1a55d3b5882a82338d7c0bc5830eebb10dc15"
+    },
+    "OrdinaryBFSInitialTailRun": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSInitialTailRun.lean",
+      "sha256": "168c099226ebd4b74de6537db8d3b8262671979abd622ca561a557e1d326752d"
+    },
+    "OrdinaryBFSFirstLayerMetric": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstLayerMetric.lean",
+      "sha256": "2fe362936dca573c0b447d47bf5015c4e7cc302841a0de88e104f580207cb22a"
+    },
+    "OrdinaryBFSFirstLayerParents": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstLayerParents.lean",
+      "sha256": "587882645aae436b835934e1478e56cc958aef26ac3bcec32b2f39796772c85a"
+    },
+    "OrdinaryBFSFirstLayerTree": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstLayerTree.lean",
+      "sha256": "0c3613db16920aa1a34d3435bc9525cdac6a9dad77a2c604faa5a0727b0328dd"
+    },
+    "OrdinaryBFSPostTailScan": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSPostTailScan.lean",
+      "sha256": "6d2f1403ecb6e0651de8dbfba1f1002b498b6e6311f35c4e5a300f4e44cb7bb3"
+    },
+    "OrdinaryBFSPostTail": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSPostTail.lean",
+      "sha256": "b6bec7b7b4c4b78783f43d4b7a42bbad7a590dce09327d3a59486d0bdddb56b2"
+    },
+    "OrdinaryBFSFirstLayerCut": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstLayerCut.lean",
+      "sha256": "8fa079085e93744aed2dd5b357fc8c2024bd1439cbd9206b48d6280d02eac435"
+    },
+    "OwnedChildOrder": {
+      "path": "bfs/formal/paper/deps/OwnedChildOrder.lean",
+      "sha256": "447af5fb46a16d834af053ca1073c8b917c3e729b6a9b69d08c973038731ae85"
+    },
+    "VirtualOrderedEdges": {
+      "path": "bfs/formal/paper/deps/VirtualOrderedEdges.lean",
+      "sha256": "7fead6511fadc2786ea6c78207f77ee7df2ae4341d936ebf9d7089b2b653726a"
+    },
+    "VirtualOrderedReparent": {
+      "path": "bfs/formal/paper/deps/VirtualOrderedReparent.lean",
+      "sha256": "4eda6bac6a9ebff28eb211209b3eaabae316fb51cdad41985dda7ff5fe983902"
+    },
+    "OrdinaryBFSPostTailRows": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSPostTailRows.lean",
+      "sha256": "27803eec7f03ebb4b59d681bfab9474c4e28d38da1c842f55177b2f5f494aba0"
+    },
+    "OrdinaryBFSAfterTailCut": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSAfterTailCut.lean",
+      "sha256": "f2d06407c5489124071931214c1adf51cd84919a17f4df50a0d6cfa813f8062a"
+    },
+    "OrdinaryBFSRemainingParent": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSRemainingParent.lean",
+      "sha256": "0841950f8b5f48bc8e400e68abed8a6fecf9797c4a11a4e3e645ff6f002e63e0"
+    },
+    "OrdinaryBFSRemainingLayer": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSRemainingLayer.lean",
+      "sha256": "2cb4dfc0852321c1c5875b65ec019f4744baf420a4e224d1ceb55bd70d0ede44"
+    },
+    "OrdinaryBFSFirstLayerExit": {
+      "path": "bfs/formal/ordinary/OrdinaryBFSFirstLayerExit.lean",
+      "sha256": "25683e8afc761805d4b45d92904f2389706afed8d21345bf5110d7df9f546b43"
+    }
+  },
+  "axioms": {
+    "DynamicLexBFS.ArxivBFSBridge.lex_three_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.lex_to_bfs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.first_edges": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.first_outside": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.lex_view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.edge_relaxation": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.parent_decreases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.zero_only_root": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.parent_chain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.level_blocks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.no_skipping_edge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.parent_minimal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.static_view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSBridge.nonunique_parent_choices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSMonotonic.walk_mono": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.reach_mono": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.insert_includes": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.delete_included": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.insertion_reach": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.deletion_reach": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.common_distance_le": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.insertion_distances": [],
+    "DynamicLexBFS.ArxivBFSMonotonic.deletion_distances": [],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_edge_preserved": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.find_preserved": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.first_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_edges_retained": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_walk_survives": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.reach_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.shortest_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.deleted_edge_identified": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.find_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.find_at": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.prefix_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.three_point_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_nontree_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSInsertionGuard.new_head": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSInsertionGuard.started_level": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSInsertionGuard.old_expression_agrees": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSInsertionGuard.no_missing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.edge_same": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.reach_back": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.walk_back": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.find_same": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.first_same": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.insertion_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnreachableInsertion.first_return_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.changed_edge": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.miss_old": [],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.position_at_idx": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.find_insert_first": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.first_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.three_point": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.relaxation": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.reach_inside": [
+      "propext"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.walk_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.insertion_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.guard_conditions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.ArxivBFSUnchangedInsertion.unchanged_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.materialize_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.initial_view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.at_index": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.inverse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.level_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.earlier_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.earliest_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.parent_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.delete_non_tree": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSState.insert_unchanged": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueue.seen": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueue.seed_stored": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueue.push_stored": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueue.scan_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.head_mem": [],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.prefix_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.suffix_pos": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.head_pos": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.sorted_indices": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.seed_frontier": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.step_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSQueueInvariant.step_frontier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialize.finished": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialize.run_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialize.initialize_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionWindow.end_exists": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionWindow.parent_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionWindow.active_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionWindow.guard_defined": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSChildBlock.parent_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSChildBlock.child_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_outside": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.edge_of_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_shortest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.first_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.predecessor_scan_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_edge_is_parent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSDeletionPrescan.admitted_candidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.base_inverse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.begin_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.place_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.live_done": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.live_unwritten": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.numbered_in_prefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.stale_or_after_last_write": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_aligned": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.start_marked": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.rotate_marked": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_marks": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_preserves": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.monitor_enables_next": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_repeated": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_preserves": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionQueues.choose_after_write": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionScan.offer_defined": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionScan.scan_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSChildEdit.edit_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSChildEdit.edit_promoted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_outcome": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_frame": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInsertionScanFrame.scan_frame": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentBody.emit_child": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentLoop.run_children": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentLoop.child_row_present": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentLoop.run_parent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentEntry.first_link": [],
+    "DynamicLexBFS.OrdinaryBFSParentEntry.first_child": [],
+    "DynamicLexBFS.OrdinaryBFSParentEntry.start_ready": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSParentEntry.enter_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveChildChain.existing_child_links": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveChildChain.row_path": [],
+    "DynamicLexBFS.OrdinaryBFSLiveChildChain.walk_links": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveChildChain.append_run": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveParent.live_fast_iff": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveParent.live_refines": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSLiveParent.live_correct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialParent.child_depth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialParent.last_read": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialParent.prefix_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialParent.initially_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialParent.run_tail_when_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.consecutive_ranks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.old_ranks_ordered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.rank_of_take": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.before_first_child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.covered_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFastAlignment.retained_aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstDispatch.initial_aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstDispatch.run_first_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPreTail.first_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPreTail.cut_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPreTail.skip_unchanged_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPreTailLoop.run_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPreTailLoop.run_to_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialTailRun.tail_row_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSInitialTailRun.run_through_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerMetric.active_bounds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerMetric.short_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerMetric.first_distances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerParents.no_edge_before_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerParents.first_parent_head": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerParents.earlier_parent_preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerParents.semantic_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_presence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.row_parent": [
+      "propext"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_fields": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_nonroot": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_reparents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_edit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerTree.no_child_of_head_at_target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_here": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_here": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_monitor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_monitor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.quiet_children": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTail.interpret_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerCut.through_tail_membership": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerCut.post_tail_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.old_owner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.read_rows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.write_rows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.row_formula": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.edit_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.size_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.later_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSPostTailRows.run_with_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSAfterTailCut.start_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSAfterTailCut.later_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSAfterTailCut.plus_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSAfterTailCut.before_retained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSAfterTailCut.later_aligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingParent.emit_keeps_early": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingParent.retained_level": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingParent.dispatch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingLayer.emit_next": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingLayer.initial_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSRemainingLayer.run_remaining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerExit.old_cut_at_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerExit.cursor_before_tail": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerExit.prefix_before_tail": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerExit.layer_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DynamicLexBFS.OrdinaryBFSFirstLayerExit.run_first_layer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "reused_exact_source_modules": [],
+  "fresh_imported_kernel": true,
+  "audit_root_sha256": "ad855f4a3ef482d802efc648b5387a08b1dc1558ae63dc6cdce76b50a5f60596",
+  "types_and_axioms_sha256": "113078d64387f7bb734a63141c7e518aee80e6f5fbeea74ff44990507de96c4b",
+  "kernel_sha256": "57831bbde1908d593fedc068c625d474ef6384107324f14bb0ffd72abd776da6",
+  "whole_paper_verified": false
+}

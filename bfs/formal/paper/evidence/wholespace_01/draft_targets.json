@@ -1,0 +1,182 @@
+{
+  "status": "diagnostic_only_no_partial_acceptance",
+  "target_sha256": "e17d8208d98505e4a04df9455ea6ac955e29900274959234ca9b188a97ba5976",
+  "declarations": {
+    "PaperWholeSpaceOwnedRead": {
+      "state_ext": [
+        "theorem",
+        "theorem state_ext {a b : State} (hn : a.nodes=b.nodes) (hv : a.vertices=b.vertices)\n    (hc : a.cell=b.cell) (hf : a.first=b.first) (hl : a.last=b.last) : a=b"
+      ],
+      "node_exact": [
+        "theorem",
+        "theorem node_exact (V : List Nat) (source : LeafMachine.State Nat) (i : Nat) :\n    node (pack V source) i=source.base.certificate.heap i"
+      ],
+      "vertex_next": [
+        "theorem",
+        "theorem vertex_next (V : List Nat) (source : LeafMachine.State Nat) (v : Nat) (member : v\u2208V) :\n    memberNext (pack V source) (.inr v)=some (source.base.partition.members.links.next (.inr v))"
+      ],
+      "vertex_prev": [
+        "theorem",
+        "theorem vertex_prev (V : List Nat) (source : LeafMachine.State Nat) (v : Nat) (member : v\u2208V) :\n    memberPrev (pack V source) (.inr v)=some (source.base.partition.members.links.prev (.inr v))"
+      ],
+      "owner_exact": [
+        "theorem",
+        "theorem owner_exact (V : List Nat) (source : LeafMachine.State Nat)\n    (support : \u2200 v c,source.base.partition.members.owner v=some c \u2192 v\u2208V) (v : Nat) :\n    owner (pack V source) v=source.base.partition.members.owner v"
+      ],
+      "done_exact": [
+        "theorem",
+        "theorem done_exact (V : List Nat) (source : LeafMachine.State Nat)\n    (support : \u2200 v i,source.done v=some i \u2192 v\u2208V) (v : Nat) : done (pack V source) v=source.done v"
+      ],
+      "header_exact": [
+        "theorem",
+        "theorem header_exact (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c i : Nat) (found : source.base.cellNode c=some i) :\n    cellHeader (pack V source) c=some (header source c)"
+      ],
+      "slot_header": [
+        "theorem",
+        "theorem slot_header (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) : cellHeader (pack V source) c=some (header source c)"
+      ],
+      "cell_next": [
+        "theorem",
+        "theorem cell_next (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) :\n    memberNext (pack V source) (.inl c)=some (source.base.partition.members.links.next (.inl c))"
+      ],
+      "cell_prev": [
+        "theorem",
+        "theorem cell_prev (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) :\n    memberPrev (pack V source) (.inl c)=some (source.base.partition.members.links.prev (.inl c))"
+      ],
+      "outer_next": [
+        "theorem",
+        "theorem outer_next (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (live : c=0 \u2228 c\u2208order) : outerNext (pack V source) c=some (source.base.partition.outer.next c)"
+      ],
+      "outer_prev": [
+        "theorem",
+        "theorem outer_prev (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (live : c=0 \u2228 c\u2208order) : outerPrev (pack V source) c=some (source.base.partition.outer.prev c)"
+      ],
+      "node_keys": [
+        "theorem",
+        "theorem node_keys (V : List Nat) (source : LeafMachine.State Nat) :\n    nodeKeys source.base.certificate.next (pack V source)=CertificateFootprint.allocated source.base.certificate"
+      ],
+      "vertex_keys": [
+        "theorem",
+        "theorem vertex_keys (V : List Nat) (source : LeafMachine.State Nat) : vertexKeys V (pack V source)=V"
+      ],
+      "cell_keys": [
+        "theorem",
+        "theorem cell_keys (V : List Nat) (source : LeafMachine.State Nat) :\n    cellKeys source.base.nextSlot (pack V source)=PaperCertificateSpaceModel.cellKeys source"
+      ],
+      "finite": [
+        "theorem",
+        "theorem finite (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V) :\n    (\u2200 i,source.machine.base.certificate.next\u2264i \u2192 (pack V source.machine).nodes i=none) \u2227\n      (\u2200 v,v\u2209V \u2192 (pack V source.machine).vertices v=none) \u2227\n      (\u2200 c,source.machine.base.nextSlot\u2264c \u2192 (pack V source.machine).cell c=none)"
+      ],
+      "word_bound": [
+        "theorem",
+        "theorem word_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V) :\n    words source.machine.base.certificate.next source.machine.base.nextSlot V (pack V source.machine)\u2264\n      128*PaperTimeClausesModel.graphSize E V+256"
+      ]
+    },
+    "PaperWholeSpaceOwned": {
+      "Header": [
+        "structure",
+        "structure Header where\n  nextMember : Address\n  prevMember : Address\n  nextCell : Nat\n  prevCell : Nat"
+      ],
+      "NodeBlock": [
+        "structure",
+        "structure NodeBlock where\n  payload : Node Nat\n  header : Option Header"
+      ],
+      "VertexBlock": [
+        "structure",
+        "structure VertexBlock where\n  next : Address\n  prev : Address\n  owner : Option Nat\n  done : Option Nat"
+      ],
+      "State": [
+        "structure",
+        "structure State where\n  nodes : Nat \u2192 Option NodeBlock\n  vertices : Nat \u2192 Option VertexBlock\n  cell : CertificateCellMap.Map\n  first : Nat\n  last : Nat"
+      ],
+      "header": [
+        "def",
+        "def header (source : LeafMachine.State Nat) (c : Nat) : Header :=\n  \u27e8source.base.partition.members.links.next (.inl c),source.base.partition.members.links.prev (.inl c),\n    source.base.partition.outer.next c,source.base.partition.outer.prev c\u27e9"
+      ],
+      "packNode": [
+        "def",
+        "def packNode (source : LeafMachine.State Nat) (node : Node Nat) : NodeBlock :=\n  \u27e8node,match node.data with | .cell c => some (header source c) | _ => none\u27e9"
+      ],
+      "packVertex": [
+        "def",
+        "def packVertex (source : LeafMachine.State Nat) (v : Nat) : VertexBlock :=\n  \u27e8source.base.partition.members.links.next (.inr v),source.base.partition.members.links.prev (.inr v),\n    source.base.partition.members.owner v,source.done v\u27e9"
+      ],
+      "pack": [
+        "def",
+        "def pack (V : List Nat) (source : LeafMachine.State Nat) : State :=\n  \u27e8fun i => (source.base.certificate.heap i).map (packNode source),\n    fun v => if v\u2208V then some (packVertex source v) else none,source.base.cellNode,\n    source.base.partition.outer.next 0,source.base.partition.outer.prev 0\u27e9"
+      ],
+      "node": [
+        "def",
+        "def node (state : State) (i : Nat) : Option (Node Nat) := (state.nodes i).map NodeBlock.payload"
+      ],
+      "cellHeader": [
+        "def",
+        "def cellHeader (state : State) (c : Nat) : Option Header :=\n  (state.cell c).bind (fun i => (state.nodes i).bind NodeBlock.header)"
+      ],
+      "memberNext": [
+        "def",
+        "def memberNext (state : State) : Address \u2192 Option Address\n  | .inl c => (cellHeader state c).map Header.nextMember\n  | .inr v => (state.vertices v).map VertexBlock.next"
+      ],
+      "memberPrev": [
+        "def",
+        "def memberPrev (state : State) : Address \u2192 Option Address\n  | .inl c => (cellHeader state c).map Header.prevMember\n  | .inr v => (state.vertices v).map VertexBlock.prev"
+      ],
+      "outerNext": [
+        "def",
+        "def outerNext (state : State) (c : Nat) : Option Nat :=\n  if c=0 then some state.first else (cellHeader state c).map Header.nextCell"
+      ],
+      "outerPrev": [
+        "def",
+        "def outerPrev (state : State) (c : Nat) : Option Nat :=\n  if c=0 then some state.last else (cellHeader state c).map Header.prevCell"
+      ],
+      "owner": [
+        "def",
+        "def owner (state : State) (v : Nat) : Option Nat := (state.vertices v).bind VertexBlock.owner"
+      ],
+      "done": [
+        "def",
+        "def done (state : State) (v : Nat) : Option Nat := (state.vertices v).bind VertexBlock.done"
+      ],
+      "stores": [
+        "def",
+        "def stores (source : LeafMachine.State Nat) : CertificateReclaim.Stores Nat :=\n  \u27e8source.base.certificate.heap,source.base.cellNode,source.done\u27e9"
+      ],
+      "withStores": [
+        "def",
+        "def withStores (source : LeafMachine.State Nat) (out : CertificateReclaim.Stores Nat) : LeafMachine.State Nat :=\n  \u27e8\u27e8source.base.partition,\u27e8out.heap,source.base.certificate.next\u27e9,out.cell,source.base.nextSlot\u27e9,source.visited,out.done\u27e9"
+      ],
+      "put": [
+        "def",
+        "def put {\u03b1 : Type} (heap : Nat \u2192 Option \u03b1) (i : Nat) (value : Option \u03b1) : Nat \u2192 Option \u03b1 :=\n  fun j => if j=i then value else heap j"
+      ],
+      "eraseRoot": [
+        "def",
+        "def eraseRoot (state : State) (i : Nat) (data : Data Nat) : State :=\n  let removed:={state with nodes:=put state.nodes i none}\n  match data with\n  | .cell c => {removed with cell:=CertificateCellMap.put state.cell c none}\n  | .done v _ => {removed with vertices:=put state.vertices v ((state.vertices v).map (fun vertex => {vertex with done:=none}))}\n  | .branch _ _ _ _ => removed"
+      ],
+      "clear": [
+        "def",
+        "def clear : Nat \u2192 Nat \u2192 State \u2192 State\n  | 0,_,state => state\n  | fuel+1,i,state =>\n    match node state i with\n    | none => state\n    | some old =>\n      match old.data with\n      | .branch _ _ left right => eraseRoot (clear fuel right (clear fuel left state)) i old.data\n      | .cell _ | .done _ _ => eraseRoot state i old.data"
+      ],
+      "clearFrames": [
+        "def",
+        "def clearFrames (frames : Nat) : Nat \u2192 Nat \u2192 CertificateReclaim.Stores Nat \u2192 List Nat\n  | 0,_,_ => [frames]\n  | fuel+1,i,state =>\n    match state.heap i with\n    | none => [frames]\n    | some old =>\n      match old.data with\n      | .branch _ _ left right =>\n        frames::(clearFrames (frames+1) fuel left state++\n          clearFrames (frames+1) fuel right (CertificateReclaim.clear fuel left state).1++[frames])\n      | .cell _ | .done _ _ => [frames]"
+      ],
+      "nodeKeys": [
+        "def",
+        "def nodeKeys (limit : Nat) (state : State) : List Nat :=\n  (List.range limit).filter (fun i => (state.nodes i).isSome)"
+      ],
+      "vertexKeys": [
+        "def",
+        "def vertexKeys (V : List Nat) (state : State) : List Nat := V.filter (fun v => (state.vertices v).isSome)"
+      ],
+      "cellKeys": [
+        "def",
+        "def cellKeys (limit : Nat) (state : State) : List Nat :=\n  (List.range limit).filter (fun c => (state.cell c).isSome)\n\n/-- Fixed 32-word tagged node/vertex blocks, three sparse indices, scalar\nfields. Tagged member addresses use at most two words. Reuse the existing\ndictionary occupancy law; no new per-field bank implementation is required. -/"
+      ],
+      "words": [
+        "def",
+        "def words (nodeLimit slotLimit : Nat) (V : List Nat) (state : State) : Nat :=\n  let nodes:=(nodeKeys nodeLimit state).length\n  let vertices:=(vertexKeys V state).length\n  let cells:=(cellKeys slotLimit state).length\n  32*(nodes+vertices)+PaperCertificateSpaceModel.indexWords nodes+\n    PaperCertificateSpaceModel.indexWords cells+PaperCertificateSpaceModel.indexWords vertices+8"
+      ]
+    }
+  }
+}

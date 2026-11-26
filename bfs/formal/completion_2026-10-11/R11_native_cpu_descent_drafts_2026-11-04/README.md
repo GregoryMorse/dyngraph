@@ -1,0 +1,5 @@
+# Checked actual initialized CPU descent
+
+See [the component report](../R11_PUBLIC_INITIALIZED_DESCENT_805.md) for exact scope and exclusions.
+
+Next806:compose original resume:popCode,actual pair guard(cursor,saved.next),backCode or restoreCode/unlinkWrite at the real intermediate states. Prove full bank/CoreRep/Cache,outer/depth preservation and actual selected CPU charge. Compose checked depth test/down with resume into original unwind,derive strict actual RAM depth decrease from typed words and discharge that phase input typing using checked805 initialized descent. Then prefix/suffix,both original clear call sites and complete PhysicalBank.unlink. Retain all six full deliverables,remaining bank/erase/controller/Core/Step/initialized History,initial physical representation/input construction,finite stored controller/code/source ownership,allocation/lifetimes/simultaneous RAM,graph expectation,ordinary BFS,both manuscripts and final source/kernel/CI/public artifact/referee/Palomar. Goal active;limits unchanged;805 terminal,independently validated and fetched;no remote job remains. Review completed card 800-805 before preparing the next source check.

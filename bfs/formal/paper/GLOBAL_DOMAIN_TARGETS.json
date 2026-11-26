@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "card": "globaldomain",
+  "existing_D4_item": 1,
+  "paper_claim_ids": [
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:extra:mixed_sequences"
+  ],
+  "obligation_ids": [
+    "S01.model",
+    "S03.maintenance",
+    "S04.expectation"
+  ],
+  "entry_receipt": "bfs/formal/paper/RAW_HISTORY_ACCEPTED.json",
+  "entry_receipt_sha256": "a3cdcff30c88b752c9c97c4c82bce8a4989861f3390067524c1eaae64aa09e71",
+  "model": "bfs/formal/paper/PaperGlobalDomainModel.lean",
+  "model_sha256": "ba9bcb0f8a7fe7d6b15db98190a9f77c4089ade5f93ded3cb98a95e0bd31bcec",
+  "main_target": {
+    "module": "PaperGlobalDomainSafe",
+    "header": "theorem safe_from_input {width : Nat} (bits r : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (V : List Nat) (source : PaperGrowingStored.State Nat) (foot : PaperRawHistoryModel.Footprint)\n    (actions : List (PaperGrowingStored.Action Nat)) (H : Nat)\n    (counts : PaperGlobalDomainModel.Counters H source) (lengths : PaperGlobalDomainModel.Lengths H foot)\n    (labels : \u2200 action,action\u2208actions \u2192 \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (room : PaperGlobalDomainModel.need H V.length actions.length<2^bits) :\n    PaperRawHistoryModel.Safe width bits foot r E V source actions"
+  },
+  "polynomial_target": {
+    "module": "PaperGlobalDomainWord",
+    "header": "theorem polynomial (H n q s : Nat) (hs : 2\u2264s) (hH : H\u2264s) (hn : n\u2264s) (hq : q\u2264s) :\n    PaperGlobalDomainModel.need H n q\u22642147483648*(s*s*s)"
+  },
+  "drafted_semantic_headers": {
+    "PaperFiniteDomainSource": {
+      "rows": [
+        "theorem",
+        "theorem rows (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (model : PaperGraphIndex.Model E graph) (support : Support E V) (v : Nat) :\n    (PaperFirstHitPass.neighbors graph.outgoing v).length\u2264V.length \u2227\n      (PaperFirstHitPass.neighbors graph.incoming v).length\u2264V.length"
+      ],
+      "mass_bound": [
+        "theorem",
+        "theorem mass_bound (weight : Nat \u2192 Nat) (xs : List Nat) (bound : Nat)\n    (bounded : \u2200 v,v\u2208xs \u2192 weight v\u2264bound) : mass weight xs\u2264bound*xs.length"
+      ],
+      "order_length": [
+        "theorem",
+        "theorem order_length (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (support : Support E V) : order.length\u2264V.length"
+      ],
+      "positions": [
+        "theorem",
+        "theorem positions (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (support : Support E V) (v : Nat) :\n    (source.bfs.base.base.base.core.globalOrder.position v).getD 0\u2264V.length"
+      ],
+      "levels": [
+        "theorem",
+        "theorem levels (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (unique : V.Nodup) (support : Support E V) (v : Nat) :\n    (source.bfs.base.base.tree.level v).getD 0+1\u2264V.length+1"
+      ],
+      "next_length": [
+        "theorem",
+        "theorem next_length (V : List Nat) (action : Action Nat) :\n    (nextUniverse V action).length\u2264V.length+2"
+      ],
+      "degree_mono": [
+        "theorem",
+        "theorem degree_mono (left right : Nat) (le : left\u2264right) : degreeBudget left\u2264degreeBudget right"
+      ],
+      "budget": [
+        "theorem",
+        "theorem budget (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (unique : V.Nodup) (support : Support E V) :\n    PaperRawEntryModel.budget action V order source\u2264degreeBudget (V.length+2)"
+      ],
+      "history_universe": [
+        "theorem",
+        "theorem history_universe (V : List Nat) (actions : List (Action Nat)) :\n    (PaperStoredHistory.finalUniverse V actions).length\u2264V.length+2*actions.length"
+      ]
+    }
+  },
+  "freeze_timing": "After eight uncompiled semantic proof drafts, before further helpers and first Lean submission; not before all draft proofs.",
+  "maximum_submissions_per_unchanged_approach": 6,
+  "no_future_invariant_execution_visit_cost_or_space_assumptions": true,
+  "entire_D4_or_whole_paper_closed": false
+}

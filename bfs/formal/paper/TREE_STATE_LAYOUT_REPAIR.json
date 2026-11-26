@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "One theorem statement layout repair in a failed first source freeze; no mathematical tokens or algorithm definitions change",
+  "module": "PaperTreeWordSource",
+  "declaration": "edge_shape",
+  "before_statement": "theorem edge_shape (ins : Bool) (r : Nat) (tree : CircularTree.State Nat) (p v : Nat) :\n    edge ins r tree p v=if p=r then\n      {tree with roots := (PaperRowWordProgram.source ins tree.roots r v).value}\n    else {tree with parent := OwnedChildOwners.writeParent tree.parent v (some (if ins then p else r)),\n      children := (moved ins r p v tree.children).value}",
+  "after_statement": "theorem edge_shape (ins : Bool) (r : Nat) (tree : CircularTree.State Nat) (p v : Nat) :\n    edge ins r tree p v=if p=r then\n      {tree with roots := (PaperRowWordProgram.source ins tree.roots r v).value}\n    else {tree with parent := OwnedChildOwners.writeParent tree.parent v (some (if ins then p else r)),\n                    children := (moved ins r p v tree.children).value}",
+  "failed_first_audit": "bfs/formal/paper/evidence/treestate_01/failure.json",
+  "failed_first_audit_sha256": "171feb3d83a4f6dcf458a6c8c67401d5285e9082d7e3d04e10c48624c6b158b5",
+  "first_input_sha256": "f38b3b586f08a564fcb5d815029c9e872189fc9058cc45a42cf6cfc86ee3c5d9",
+  "before_statement_sha256": "0eed3a65a1cb777e707e3b327f60d55aa3a053ba5ca41b19c74b83309bf418e1",
+  "after_statement_sha256": "3cf82f780b2a74b1458579a7e2cfbddfade20d617ccca2360d74941e75ff9735",
+  "whitespace_only": true,
+  "first_failed_source_preserved": true,
+  "old_receipts_relabelled": false,
+  "fresh_final_type_axiom_kernel_audit_required": true
+}

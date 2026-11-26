@@ -1,0 +1,58 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperActiveSuffixEntry": {
+      "Context": [
+        "structure",
+        "structure Context where\n  graph : PaperGraphIndex.State Nat\n  tree : CircularTree.State Nat\n  position : PositionStore.Store Nat\n  cutoff : Nat\n  suffix : List Nat"
+      ],
+      "context": [
+        "def",
+        "def context (state : CircularCore.State Nat) (hs : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) : Context :=\n  let edited := (PaperGraphIndex.edit ins graph x y).value\n  let head := PaperHeadStored.run ins r state.base.core.globalOrder.position state.tree x y edited.incoming\n  let ranked := PaperActiveCore.rank state.base hs ins x y r\n    (PaperFirstHitPass.neighbors edited.outgoing) (PaperFirstHitPass.neighbors edited.incoming)\n  \u27e8edited,head.value,ranked.value.2.core.globalOrder.position,\n    (state.base.core.globalOrder.position x).getD 0,ranked.value.1\u27e9"
+      ],
+      "Established": [
+        "structure",
+        "structure Established (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V kept : List Nat)\n    (ctx : Context) (d : Nat \u2192 Nat) (reference : VirtualTree.State Nat) : Prop where\n  graph_model : PaperGraphIndex.Model E ctx.graph\n  ready : PaperFirstHitSuffixSource.Ready E r V kept ctx.suffix d ctx.position ctx.cutoff\n    \u27e8ctx.tree,fun _ => false,fun _ => false\u27e9 reference\n  cutoff_eq : ctx.cutoff=kept.length\n  cutoff_le : ctx.cutoff\u2264V.length\n  root_visible : PrefixVisited.prefixFlag ctx.position ctx.cutoff r=true\n  suffix_subset : ctx.suffix\u2286remaining V kept\n  distance_bound : \u2200 v,v\u2208ctx.suffix \u2192 d v+1\u2264V.length\n  volume_bound : PaperFirstHitSuffixSource.volume ctx.graph.outgoing ctx.suffix\u2264\n    (remaining V kept).length+\n      mass (fun v => (PaperFirstHitPass.neighbors ctx.graph.outgoing v).length) (remaining V kept)"
+      ],
+      "view_congr": [
+        "theorem",
+        "theorem view_congr (left right : PositionStore.Store Nat) (T : Nat) (state : FirstHitStore.State Nat)\n    (he : PrefixVisited.prefixFlag left T=PrefixVisited.prefixFlag right T) :\n    FirstHitStore.view left T state=FirstHitStore.view right T state"
+      ],
+      "level_index_bound": [
+        "theorem",
+        "theorem level_index_bound (E : Nat \u2192 Nat \u2192 Bool) (n : Nat) (parent level : Nat \u2192 Nat)\n    (hp : Reachability.Earliest E n parent) (hl : Reachability.LevelRecurrence n parent level)\n    (i : Nat) (hi : i<n) : level i\u2264i"
+      ],
+      "shortest_bound": [
+        "theorem",
+        "theorem shortest_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (d : Nat \u2192 Nat)\n    (hr : r\u2208V) (hn : V.Nodup) (ho : RootedOrder E r V order) (hd : ShortestOn E r order d)\n    (v : Nat) (hv : v\u2208order) : d v+1\u2264order.length"
+      ],
+      "old_closed": [
+        "theorem",
+        "theorem old_closed (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (x y : Nat) (V : List Nat)\n    (hy : y\u2208V) (hc : Closed (Dynamic.update ins E x y) V) : Closed E V"
+      ],
+      "head_ready": [
+        "theorem",
+        "theorem head_ready (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post suffix : List Nat)\n    (state : CircularCore.State Nat) (incoming : CircularIndex.State Nat Nat) (position : PositionStore.Store Nat)\n    (d : Nat \u2192 Nat) (hm : CircularCore.Model E r V (pre++x::post) state)\n    (hr : r\u2208V) (hn : V.Nodup) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (hpred : \u2200 p,p\u2208PaperFirstHitPass.neighbors incoming y \u2194 Dynamic.update ins E x y p y=true)\n    (ho : RootedOrder (Dynamic.update ins E x y) r V ((pre++[x])++suffix))\n    (hd : ShortestOn (Dynamic.update ins E x y) r ((pre++[x])++suffix) d)\n    (hflags : PrefixVisited.prefixFlag position (pre++[x]).length=\n      PrefixVisited.prefixFlag state.base.core.globalOrder.position (pre++[x]).length) :\n    \u2203 reference,PaperFirstHitSuffixSource.Ready (Dynamic.update ins E x y) r V (pre++[x]) suffix d position (pre++[x]).length\n      \u27e8(PaperHeadStored.run ins r state.base.core.globalOrder.position state.tree x y incoming).value,\n        fun _ => false,fun _ => false\u27e9 reference"
+      ],
+      "derive": [
+        "theorem",
+        "theorem derive (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post : List Nat)\n    (state : CircularCore.State Nat) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (hclosed : Closed (Dynamic.update ins E x y) V) :\n    let hs := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := context state hs ins r x y graph\n    \u2203 d reference,Established (Dynamic.update ins E x y) r V (pre++[x]) ctx d reference"
+      ],
+      "word_domains": [
+        "theorem",
+        "theorem word_domains (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V kept : List Nat) (ctx : Context)\n    (d : Nat \u2192 Nat) (reference : VirtualTree.State Nat) (he : Established E r V kept ctx d reference)\n    (bits width : Nat) (hr : r\u2208V) (labels : \u2200 v,v\u2208V \u2192 v<2^bits) (size : V.length<2^bits) (hw : bits\u2264width) :\n    r<2^bits \u2227 ctx.cutoff<2^width \u2227 (\u2200 v,v\u2208ctx.suffix \u2192 v<2^bits) \u2227 (\u2200 v,v\u2208ctx.suffix \u2192 d v+1<2^bits)"
+      ],
+      "phase_mean": [
+        "theorem",
+        "theorem phase_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V kept : List Nat)\n    (ctx : Context) (d : Nat \u2192 Nat) (reference : VirtualTree.State Nat)\n    (he : Established E r V kept ctx d reference) (hr : r\u2208V) (hn : V.Nodup)\n    (labels : \u2200 v,v\u2208V \u2192 v<2^bits) (size : V.length<2^bits) (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (bounds : Nat \u2192 Option Nat) (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors)\n    (pc : Cursor) (positions graphRecords : List Entry) (gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 PaperFirstHitSuffixState.State)\n    (hold : \u2200 seed,PaperFirstHitSuffixState.Post bits seed records c pc positions graphRecords gc (old seed)\n      ctx.graph.outgoing ctx.tree (fun _ => false) (fun _ => false) bounds)\n    (hposition : PaperPositionWordModel.Rep bits positions ctx.position)\n    (htree : PaperTreeWordState.Closed bits ctx.tree (fun _ => false) (fun _ => false) bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords ctx.graph.outgoing)\n    (hgraphClosed : PaperRowWordModel.Closed bits ctx.graph.outgoing)\n    (hnextChild : ctx.tree.children.nextId+4*mass (PaperFirstHitSuffixSource.degree ctx.graph.outgoing) ctx.suffix<2^bits)\n    (hnextRoot : ctx.tree.roots.nextId+2*mass (PaperFirstHitSuffixSource.degree ctx.graph.outgoing) ctx.suffix<2^bits)\n    (hroom : PaperTreeCallGrowth.Room width records (64*PaperFirstHitSuffixSource.volume ctx.graph.outgoing ctx.suffix+4))\n    (proom : positions.length+1<2^(width-2)) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := (PaperFirstHitFinish.run r ctx.position ctx.cutoff ctx.graph.outgoing ctx.suffix ctx.tree).value\n    \u2203 nr nc npc ngc,\n      PaperTreeCallGrowth.Growth records nr (64*PaperFirstHitSuffixSource.volume ctx.graph.outgoing ctx.suffix) \u2227\n      PaperTreeWordState.Closed bits changed.fields.tree changed.marked changed.fields.hit bounds \u2227\n      changed.marked=(fun _ => false) \u2227 changed.fields.hit=(fun _ => false) \u2227\n      (\u2200 seed,PaperFirstHitSuffixState.Post bits seed nr nc npc positions graphRecords ngc\n        (PaperSuffixMeanProgram.finish bits r ctx.cutoff ctx.suffix seed (old seed)).value\n        ctx.graph.outgoing changed.fields.tree changed.marked changed.fields.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units\n        (PaperSuffixMeanProgram.finish bits r ctx.cutoff ctx.suffix seed (old seed)))\u2264\n        17179869184*((remaining V kept).length+\n          mass (fun v => (PaperFirstHitPass.neighbors ctx.graph.outgoing v).length) (remaining V kept)+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperActiveSuffixEntry": {
+      "path": "PaperActiveSuffixEntry.lean",
+      "sha256": "462cfd9c3aea0522a08c73a6795f2e50f779f9e05da2f947e0d6d33fa5d5fd99"
+    }
+  },
+  "card": "entrymean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

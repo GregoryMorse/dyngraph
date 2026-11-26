@@ -1,0 +1,105 @@
+{
+  "status": "C02_2b_actual_finite_unlink_advance_state_and_selected_cost_checked",
+  "delivery_obligation": "C02.2",
+  "check": 970,
+  "new_statements": 15,
+  "baseline_named_statements": 1392,
+  "named_statements": 1407,
+  "named_modules": 358,
+  "closure_modules": 1113,
+  "source_inventory": [
+    {
+      "module": "WordHashCommonBackendRAMWordBranch",
+      "source_sha256": "91419e0ebe9b06401c74a5cdd84d8b9aa0ccc71f320f1d0c5b55abab16f54188",
+      "physical_lines": 54,
+      "entire_theorem_header_sha256": [
+        "7f65c511d90e5a1b859ac35668498c26bfa88a9b5a93553fa10c7b0f3c2fbbfa",
+        "68bdf5764a2c379b653c842b74ff8f6a2a71e4373c757a888c11ee1f572e53ab"
+      ]
+    },
+    {
+      "module": "WordHashCommonBackendRAMUnlinkTemplate",
+      "source_sha256": "9bf91f4e7bfa75939542905974ae522f0dd9c7c4fa8e639592631d404124be85",
+      "physical_lines": 62,
+      "entire_theorem_header_sha256": [
+        "9c2c86eea275563b4cbf9d6cdcd2c6335cbc1b56dff32dc660c65389f08bf744"
+      ]
+    },
+    {
+      "module": "WordHashCommonBackendRAMUnlinkFlowMap",
+      "source_sha256": "d59eab5339a8e00454ac4a6360c4c3ed362048d915574367d18feb3974d066ec",
+      "physical_lines": 41,
+      "entire_theorem_header_sha256": [
+        "0d8927fbc5e73552a9b5a5c9a7f72aa2d961941eec38e76066c745cf9d360461"
+      ]
+    },
+    {
+      "module": "WordHashCommonBackendRAMUnlinkLeaves",
+      "source_sha256": "4eda01a164ec714d0afa54843a2c23f8d5039fd2eac5cb67974b7dad90e7daa8",
+      "physical_lines": 103,
+      "entire_theorem_header_sha256": [
+        "e18b2fe22bd54c276bb6f9b6b3c73fa2df8bad25221e152c532984209388e702",
+        "0e99fc92ad789551a098897afa5e17c64bf9af773ad1c5c8db7bee5a086e7d7a",
+        "13fa3eb6cee6aac5d47d2d7c7cd81a99fac3a84aca12a0b424ba7fabade365f4",
+        "ed9e43fe03fd59109b7a8572277bceb04fffa8383a2bbf86180db21fea8739d0",
+        "cad86bf94d758bc2ce9bd692e42ab5564948bfc494ab50264679a2d70a0b51d2",
+        "9956a54d419edf801bae045f156b69546f688071a6ef024cf65b67459068262e",
+        "989a612f7eedd0cc3c85f8fdf264ef3b8dd19c8587a0b3aeb9e69bd5cd757bc0"
+      ]
+    },
+    {
+      "module": "WordHashCommonBackendRAMUnlinkAdvance",
+      "source_sha256": "ff611c05abc0ee0c16f036ce6421a844b4ee44bffc04005fdea85a255202d3ab",
+      "physical_lines": 98,
+      "entire_theorem_header_sha256": [
+        "1cc873f4b6f1d9c439ad05ce9b5070840ddc4f840e7c5140a29e7408e8b25300",
+        "aac320d53c55d1baa45bb1bc3cbc9ec817243b52fd0c2b2e25d5953285261b95",
+        "5b24dae3b67a76a6fc48559f44becc86ed25f39d5cebd8c1106a54e871388861",
+        "010776b806712a68d69477615d59b4617e38ae9f6797012c014176dd10e76269"
+      ]
+    }
+  ],
+  "concluding_types": {
+    "DynamicLexBFS.WordHashCommonBackendRAMWordBranch.execute_eq": "DynamicLexBFS.WordHashCommonBackendRAMWordBranch.execute_eq : \u2200 (dataWidth : Nat)\n  (preparation : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (comparison : DynamicLexBFS.WordHashCommonPrimitive.Comparison)\n  (yes no : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendRAMWordBranch.code dataWidth preparation comparison yes no) state =\n    have tested := DynamicLexBFS.WordHashCommonBackendRAMWordBranch.observe dataWidth preparation comparison state;\n    have selected :=\n      if tested.fst.snd = true then DynamicLexBFS.WordHashCommonBackendCPUTarget.execute yes tested.fst.fst\n      else DynamicLexBFS.WordHashCommonBackendCPUTarget.execute no tested.fst.fst;\n    (selected.fst, tested.snd + selected.snd)",
+    "DynamicLexBFS.WordHashCommonBackendRAMWordBranch.run_eq": "DynamicLexBFS.WordHashCommonBackendRAMWordBranch.run_eq : \u2200 (dataWidth : Nat)\n  (preparation : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (comparison : DynamicLexBFS.WordHashCommonPrimitive.Comparison)\n  (yes no : DynamicLexBFS.WordHashCommonBackendCPUTarget.Program dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run\n      (DynamicLexBFS.WordHashCommonBackendRAMWordBranch.code dataWidth preparation comparison yes no) state =\n    have prepared := DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run preparation state;\n    if\n        DynamicLexBFS.WordHashCommonPrimitive.compare comparison\n            (prepared.core.registers DynamicLexBFS.WordHashCommonPrimitive.Register.y)\n            (prepared.core.registers DynamicLexBFS.WordHashCommonPrimitive.Register.z) =\n          true then\n      DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run yes prepared\n    else DynamicLexBFS.WordHashCommonBackendCPUTargetRuntime.run no prepared",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkTemplate.execute_eq": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkTemplate.execute_eq : \u2200 (dataWidth : Nat)\n  (blocks : DynamicLexBFS.WordHashCommonBackendRAMUnlinkTemplate.Code dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkTemplate.measureCode dataWidth blocks state =\n    DynamicLexBFS.WordHashCommonBackendRAMUnlinkTemplate.flow dataWidth blocks state",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.map_flow": "@DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.map_flow : \u2200 {A : Type u_1} {B : Type u_2} (project : A \u2192 B)\n  (fuel nullable missing matched : A \u2192 (A \u00d7 Bool) \u00d7 Nat) (load clear proceed done again : A \u2192 A \u00d7 Nat)\n  (rawFuel rawNullable rawMissing rawMatched : B \u2192 (B \u00d7 Bool) \u00d7 Nat)\n  (rawLoad rawClear rawProceed rawDone rawAgain : B \u2192 B \u00d7 Nat),\n  (\u2200 (state : A),\n      DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard project (fuel state) = rawFuel (project state)) \u2192\n    (\u2200 (state : A),\n        DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard project (nullable state) =\n          rawNullable (project state)) \u2192\n      (\u2200 (state : A),\n          DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard project (missing state) =\n            rawMissing (project state)) \u2192\n        (\u2200 (state : A),\n            DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard project (matched state) =\n              rawMatched (project state)) \u2192\n          (\u2200 (state : A),\n              DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project (load state) =\n                rawLoad (project state)) \u2192\n            (\u2200 (state : A),\n                DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project (clear state) =\n                  rawClear (project state)) \u2192\n              (\u2200 (state : A),\n                  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project (proceed state) =\n                    rawProceed (project state)) \u2192\n                (\u2200 (state : A),\n                    DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project (done state) =\n                      rawDone (project state)) \u2192\n                  (\u2200 (state : A),\n                      DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project (again state) =\n                        rawAgain (project state)) \u2192\n                    \u2200 (state : A),\n                      DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action project\n                          (DynamicLexBFS.WordHashCommonBackendUnlinkFlow.flow fuel nullable missing matched load clear\n                            proceed done again state) =\n                        DynamicLexBFS.WordHashCommonBackendUnlinkFlow.flow rawFuel rawNullable rawMissing rawMatched\n                          rawLoad rawClear rawProceed rawDone rawAgain (project state)",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.observe_guard": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.observe_guard : \u2200 (dataWidth : Nat)\n  (location : DynamicLexBFS.WordHashCallerIR.Location)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendRAMWordBranch.observe dataWidth\n      (DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.guardCode dataWidth location 0)\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state =\n    DynamicLexBFS.WordHashCommonBackendCPUGuard.profile dataWidth location 0\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.observe_pair": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.observe_pair : \u2200 (dataWidth : Nat)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  DynamicLexBFS.WordHashCommonBackendRAMWordBranch.observe dataWidth\n      (DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.pairCode dataWidth)\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state =\n    DynamicLexBFS.WordHashCommonBackendCPUPairGuard.profile dataWidth\n      (DynamicLexBFS.WordHashInteriorUnlinkCost.Source.register\n        (DynamicLexBFS.WordHashCallerIR.Location.packet false DynamicLexBFS.WordHashScalarLanguage.Reg.key))\n      (DynamicLexBFS.WordHashInteriorUnlinkCost.Source.register\n        (DynamicLexBFS.WordHashCallerIR.Location.packet false DynamicLexBFS.WordHashScalarLanguage.Reg.query))\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.guard_map": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.guard_map : \u2200 (dataWidth : Nat)\n  (location : DynamicLexBFS.WordHashCallerIR.Location)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.guardProfile dataWidth location state) =\n    DynamicLexBFS.WordHashCommonBackendRAMWordBranch.observe dataWidth\n      (DynamicLexBFS.WordHashCommonBackendRAMGuardBranch.guardCode dataWidth location 0)\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state.val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.pair_map": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.pair_map : \u2200 (dataWidth : Nat)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.guard Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.pairProfile dataWidth state) =\n    DynamicLexBFS.WordHashCommonBackendRAMWordBranch.observe dataWidth\n      (DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.pairCode dataWidth)\n      DynamicLexBFS.WordHashCommonPrimitive.Comparison.equal state.val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.kernel_map": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.kernel_map : \u2200 (dataWidth : Nat)\n  (kernel : DynamicLexBFS.WordHashBankFootprint.Kernel)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.kernelProfile dataWidth kernel state) =\n    DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendCPUTarget.compile\n        (DynamicLexBFS.WordHashCommonBackendMachine.Program.callback\n          (DynamicLexBFS.WordHashCommonFamily.Entry.kernel kernel)))\n      state.val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.continue_map": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.continue_map : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.continueProfile dataWidth base state) =\n    DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendCPUTarget.compile\n        (DynamicLexBFS.WordHashCommonBackendUnlinkLocal.continueProgram dataWidth base))\n      state.val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.tag_map": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkLeaves.tag_map : \u2200 (dataWidth : Nat) (flag : Bool)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.tagProfile dataWidth flag state) =\n    DynamicLexBFS.WordHashCommonBackendCPUTarget.execute\n      (DynamicLexBFS.WordHashCommonBackendRAMLookupAdvance.writeCode dataWidth\n        DynamicLexBFS.WordHashCommonPrimitive.Register.tag (if flag = true then 1 else 0))\n      state.val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.profile_eq": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.profile_eq : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.profile dataWidth base state.val =\n    DynamicLexBFS.WordHashCommonBackendRAMUnlinkFlowMap.action Subtype.val\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.profile dataWidth base state)",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.erasure": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.erasure : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state :\n    DynamicLexBFS.WordHashCommonMetadataMachine.State\n      (DynamicLexBFS.WordHashCommonROMLayout.layout dataWidth DynamicLexBFS.WordHashCommonROMLayout.budget)),\n  (DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.profile dataWidth base state).fst =\n    DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.run dataWidth base state",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.run_eq": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.run_eq : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.run dataWidth base state.val =\n    (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.run dataWidth base state).val",
+    "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.correct_cost": "DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.correct_cost : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth),\n  DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.run dataWidth base state.val =\n      (DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.run dataWidth base state).val \u2227\n    (DynamicLexBFS.WordHashCommonBackendRAMUnlinkAdvance.profile dataWidth base state.val).snd =\n      DynamicLexBFS.WordHashCommonBackendCPUUnlinkAdvance.charge dataWidth base state"
+  },
+  "source_sha256": "bb2526b55f80bb4dfd0c43b7581b22761f257794be4a5e4d1389be989ac8a0b0",
+  "results_sha256": "ba8657068f2560b82f50e22b20ff978bfa32b8b21b05d677e8b70839eb93971d",
+  "validation_sha256": "dac9ce576a53f59a44678438f9cf05cf2a1438a17ec24493b312cca5388dbe2d",
+  "complete_headers_definitions_and_Code_fields_frozen_at_964": true,
+  "actual_four_guards_and_original_five_leaves": true,
+  "nine_leaf_maps_instantiated": true,
+  "full_original_advance_raw_state_equality": true,
+  "exact_original_selected_charge_equality": true,
+  "supplied_future_result_cost_validity_or_termination_premise": false,
+  "whole_unlink_descent_unwind_verified": false,
+  "whole_pipeline_calls_new_advance": false,
+  "encoded_source_creation_or_placement_verified": false,
+  "complete_controller_source_host_cost_proved": false,
+  "graph_expected_time_proved": false,
+  "allocated_RAM_proved": false,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false,
+  "remaining": [
+    "C02.2b: finite actual unlink descent/depth, resume and unwind, and all remaining decisions/reads/frame packaging.",
+    "C02.2a/c: finish source inventory classification; account for source construction/placement and code footprint.",
+    "C02.2d/e: streaming input and shared complete-call result, actual resident startup/initializer/history composition.",
+    "C02.2f: complete controller/host cost composed with the accepted C02.3 selected ABI-work bound.",
+    "C03-C10: graph binding, allocated RAM, expectation, remaining LexBFS and corrected ordinary BFS, final audit/CI/artifact/referee/submission."
+  ]
+}

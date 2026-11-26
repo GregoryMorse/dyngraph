@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-25",
+  "scope": "exact recovery of local proof Git objects",
+  "staging_receipt_sha256": "05cebf2858b62dd5993ebeff2e333657548ed6c22f6ca7efb4ff84c155238536",
+  "candidates": {
+    "ordinary": {
+      "bundle": "bfs_paper/palomar_review_metadata/publication_recovery/ordinary-441c3f6e93.bundle",
+      "sha256": "96689ba1a6c2deaf44ae2340a2e8eb33cfd7936002798ec342c78ef76b7d82c6",
+      "bytes": 1124650,
+      "restored_commit": "441c3f6e936be57b68e4d7a325c392e7391c730a",
+      "restored_tree": "10d9f186514b309aa210deb8e99eb4abeef61594",
+      "commits_screened": 4,
+      "files_at_tip": 518,
+      "lean_blobs_matching_verified_source_zip": 507,
+      "verified_source_zip_sha256": "63115a9bc3004df6b535120ae81c898ded4c3db34b63958509b2f578431d20ee",
+      "bundled_refs": [
+        "refs/heads/main"
+      ],
+      "full_strict_fsck_exit": 0
+    },
+    "lexbfs": {
+      "bundle": "bfs_paper/palomar_review_metadata/publication_recovery/lexbfs-a3f7b97a58.bundle",
+      "sha256": "345ab63133a340b9f93136c7bcd00fb62e287145cfc943fd3fbb75049671c84c",
+      "bytes": 1932568,
+      "restored_commit": "a3f7b97a58284bf1d5a569bb6043689338365b5d",
+      "restored_tree": "caeff98fbf1df2b19d5af0214a5b013870e2e998",
+      "commits_screened": 4,
+      "files_at_tip": 1024,
+      "lean_blobs_matching_verified_source_zip": 1012,
+      "verified_source_zip_sha256": "550178abb7f4105b600eae4373730d6176c094cd8e2e66bb7ed285d4203619ce",
+      "bundled_refs": [
+        "refs/heads/main"
+      ],
+      "full_strict_fsck_exit": 0
+    }
+  },
+  "separate_lexbfs_code_asset": {
+    "path": "artifacts/dynlexbfs_code_candidate.zip",
+    "sha256": "3ffa1ee28f1de9a6a5d659866458912cfdad509aa357cb0d6b917469d5bf9758",
+    "bytes": 2693714
+  },
+  "verification": "Both standalone bundles restored all reachable commits. Full strict fsck, proof/configuration path allowlist for every commit, exact Lean blobs, and pinned metadata, workflow and source manifest checks passed.",
+  "limitations": "Recovery of local Git objects only. No new Lean compilation, public publication, hosted CI or protected checker result."
+}

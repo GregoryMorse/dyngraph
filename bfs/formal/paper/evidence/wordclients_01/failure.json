@@ -1,0 +1,15 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperWordStore",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperWordStore",
+    "compile_PaperDictionarySegment"
+  ],
+  "skipped_dependent_modules": [
+    "PaperChildWordModel",
+    "PaperChildWordProgram",
+    "PaperChildWordCost"
+  ],
+  "diagnostics": "compile_PaperWordStore:\nPaperWordStore.lean:18:80: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a \u2265 0\nwhere\n a := \u2191query\nPaperWordStore.lean:18:80: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 0\n  a \u2265 0\n  a - b \u2264 -1\nwhere\n a := \u2191key\n b := \u2191query\nPaperWordStore.lean:18:80: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 1\nwhere\n a := \u2191key\n b := \u2191entry.fst\nPaperWordStore.lean:18:80: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  b - c \u2264 -1\n  a \u2265 0\n  a - b \u2265 1\n  a - c \u2264 -1\nwhere\n a := \u2191query\n b := \u2191entry.fst\n c := \u2191key\nPaperWordStore.lean:18:72: error: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  [apply] simp [dropRecords, lookup, he, hq, hr]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPaperWordStore.lean:23:28: error: This simp argument is unused:\n  lookup_erase\n\nHint: Omit it from the simp argument list.\n  [apply] simp [putRecords, lookup, he]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n\ncompile_PaperDictionarySegment:\nPaperDictionarySegment.lean:54:2: error: Type mismatch: After simplification, term\n  ht\n has type\n  (mean fun seed => units (loop seed { value := old seed, words := 0, requests := 0 } actions)) \u2264\n    samples width * 0 + 131072 * (actions.length + 1) * samples width\nbut is expected to have type\n  (mean fun seed => units (loop seed { value := old seed, words := 0, requests := 0 } actions)) \u2264\n    131072 * (actions.length + 1) * samples width\n"
+}

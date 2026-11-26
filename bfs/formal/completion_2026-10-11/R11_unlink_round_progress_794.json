@@ -1,0 +1,229 @@
+{
+  "status": "same_actual_CPU_unlink_round_refinement_charge_and_RAM_fuel_decrease_checked",
+  "check": 794,
+  "new_statements": 20,
+  "named_statements": 651,
+  "named_modules": 123,
+  "closure_modules": 878,
+  "same_UnlinkFlow_flow_instantiated_with_actual_CPU_procedures": true,
+  "refines_actual_WordHashUnlinkMachine_advance_not_unused_historical_advance": true,
+  "all_generic_flow_premises_discharged_by_actual_leaf_proofs": true,
+  "state_only_branch_erasure_checked": true,
+  "full_bank_CoreRep_Cache_continuations": true,
+  "preserved_frame": [
+    "limit",
+    "counters",
+    "depth",
+    "incoming",
+    "owned"
+  ],
+  "original_continueProgram_push_callback_and_decrementFuel_preserved": true,
+  "actual_RAM_fuel_strict_decrease_from_real_more_fuel": true,
+  "generic_decreases_field_or_desired_cost_contract_assumed": false,
+  "primitive_charges": {
+    "zero_guard": 77,
+    "pair_guard": 117,
+    "kernel_allowance_addend": 55,
+    "continue_allowance_addend": 2295,
+    "stored_tag": 8,
+    "final_tag_test": 13,
+    "advance_allowance_factor": 2,
+    "advance_addend": 2706,
+    "round_allowance_factor": 2,
+    "round_addend": 2719
+  },
+  "runtime_inventory": [
+    {
+      "module": "WordHashCommonBackendCPUUnlinkLeaves",
+      "definition": "guard",
+      "source_sha256": "c7785263536fcae97159c2fc64c618148274450e4e9610681ef76650126debf3",
+      "declaration_sha256": "9c54d9945537c58a005abb91e8672e5601bb39dd708a4bf1663a8ec19e0d0a94"
+    },
+    {
+      "module": "WordHashCommonBackendCPUUnlinkLeaves",
+      "definition": "tag",
+      "source_sha256": "c7785263536fcae97159c2fc64c618148274450e4e9610681ef76650126debf3",
+      "declaration_sha256": "c13c44b21512a97e3cac0ddd3391426e5523fb4082934604d2e523fe3757ff62"
+    },
+    {
+      "module": "WordHashCommonBackendCPUUnlinkLeaves",
+      "definition": "continueRun",
+      "source_sha256": "c7785263536fcae97159c2fc64c618148274450e4e9610681ef76650126debf3",
+      "declaration_sha256": "30dc1709562c5ae84bba68beb9cbde5c3d17394461e77215bcbc8dec05bc3ba6"
+    },
+    {
+      "module": "WordHashCommonBackendCPUUnlinkLeaves",
+      "definition": "test",
+      "source_sha256": "c7785263536fcae97159c2fc64c618148274450e4e9610681ef76650126debf3",
+      "declaration_sha256": "f72bb7c3d5089ca56128a1a13be12df28eb085ab5897d29ba0e16ff93624183b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUUnlinkAdvance",
+      "definition": "run",
+      "source_sha256": "82848a3b2b0fecb73c5c1b7247c4d556f471ba2039cafaa29d0417211c0f79d8",
+      "declaration_sha256": "a90038d6bfabfa8a166d25f2f68aa3305da297f171600e5065770d557279e35f"
+    },
+    {
+      "module": "WordHashCommonBackendCPUUnlinkRound",
+      "definition": "run",
+      "source_sha256": "5d43c9d15071da99226f85aec44186418ba528c9b89e239709293202c2a154f2",
+      "declaration_sha256": "9f71ea6ecc94f2c8444745e05f6402c2b64fbd1d85ffb09c675b6d26e72244f5"
+    }
+  ],
+  "separate_measurement": true,
+  "primitive_scope": "Actual CPU-target measured primitive execution;not host Lean evaluation,source/AST construction,allocation,lifetimes or enclosing stored controller/code ownership.",
+  "runtime_and_profile_definition_bodies_unchanged_from_779": true,
+  "charge_abbreviation_experiment_failed_and_reverted": true,
+  "exact_scalar_statement_expansion": {
+    "attempt": 794,
+    "baseline_attempt": 779,
+    "definition_bodies_unchanged": true,
+    "reason": "Diagnostic792 checks the bound without the charge alias,but even rfl conversion through the alias exceeds kernel recursion. Expand only the scalar aliases in the two statements;retain exactly the same measured quantities,parameters,predicates and bounds.",
+    "headers": {
+      "WordHashCommonBackendCPUUnlinkAdvance": {
+        "theorem": "correct_cost",
+        "old": "charge dataWidth base state\u2264",
+        "new": "(profile dataWidth base state).2\u2264"
+      },
+      "WordHashCommonBackendCPUUnlinkRound": {
+        "theorem": "correct_cost",
+        "old": "charge dataWidth base state\u2264",
+        "new": "((WordHashCommonBackendCPUUnlinkAdvance.profile dataWidth base state).2+\n        WordHashCommonBackendCPUUnlinkLeaves.testCharge dataWidth (WordHashCommonBackendCPUUnlinkAdvance.run dataWidth base state))\u2264"
+      }
+    },
+    "no_new_premise_no_bound_change_no_runtime_change": true,
+    "limits_changed": false
+  },
+  "every_other_statement_header_byte_preserved": true,
+  "depth_descent_resume_unwind_prefix_suffix_and_full_unlink_verified": false,
+  "initial_physical_bank_input_construction_verified": false,
+  "finite_stored_controller_verified": false,
+  "source_construction_and_simultaneous_RAM_verified": false,
+  "enclosing_Core_Step_initialized_History_verified": false,
+  "graph_expected_time_verified": false,
+  "ordinary_BFS_and_both_papers_complete": false,
+  "failed_inputs": [
+    {
+      "attempt": 779,
+      "source_sha256": "ecc75a921422048f9a64695c678bc8eb2be93a1543aa2549af19f7b45932639a",
+      "results_sha256": "c6f28a1eca7d1d2acb821b61b0d957b38293b6c71527212a0304394d1da9407e",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 780,
+      "source_sha256": "019a990aada38baaebf50ae53558eb59e95cdb0a25793c1e53ec87ab51d6b25f",
+      "results_sha256": "347147df3f4b21fa969853f523453de963af79576b9c18a5f1a54bdd9f80e6b7",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 781,
+      "source_sha256": "bf1f9c7521b78a8d55e6bdc2f60a735ea5121a0f11df022c4ec3df5d51a612ac",
+      "results_sha256": "86e35e6766e1d956390df82f1cef3e631cd9055f8ea6dd3a0f0fb065982b6acb",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 782,
+      "source_sha256": "1afda811713a9174201ded6888eb6a9c1de8b885cfa98d720c460e95336b75f3",
+      "results_sha256": "935b03a411779a9c80fd893ca09b86431d11b02563968159007e084a948e759a",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 783,
+      "source_sha256": "5400ea278a43fed95d2dda3a5aef7ce0e509faa487a03d4f43390c54f593108a",
+      "results_sha256": "d635d48daec19e426f454abfa8b70a1a54ba97c01555d5a9d4716a81522d7e8b",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 784,
+      "source_sha256": "e9f659b6dd454497f0ce14e01317c1d2a21ff5f13ec2c021761196aa8c41120d",
+      "results_sha256": "d136d25191d6445359d5109f6ee5783f1aaf48edd9a511c7657e5edc6b54cc9b",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 785,
+      "source_sha256": "bf7d2814aec25ff6e51c79afc40cb3e424a1d80f1ddd530a00f59049d00cd9f3",
+      "results_sha256": "cc136d3fb15a540bf6881f742a8f37f51433de08164cfeaf51600d8221964ce5",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 786,
+      "source_sha256": "55b037407ba7d0983788433281c2d061469f5e2d6c064bf611e6eb042227e34c",
+      "results_sha256": "d0d06e2a550e1d82dd8a207df3f83ba567086de616945f94d5a1f36bf3d47fa1",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 787,
+      "source_sha256": "dd629e5f69f00f4d026c9742edaa93fa0120c8b3f772394de81d94a4c256ba70",
+      "results_sha256": "7d84c4b63600e51e317df3b7cee1515a86f4e05a4d70270db25d38922733cf6d",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 788,
+      "source_sha256": "d6b35abbbe023af2745516107486873f53f42d07045c57bd218ab9f0169eea2b",
+      "results_sha256": "6e5eb80b31c6dcab87ada7a26b5591052c336817f5b6318c0cae6cb6d395d520",
+      "diagnostic_only": true,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 789,
+      "source_sha256": "361a611819fd41fda281ef8a97c544ed474480ffa74dfc8bf20d1351685cf25a",
+      "results_sha256": "0a7ec73eb93e13b536123c800997375f90ad7df5d138dfe5507dbfc43ddd93dd",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 790,
+      "source_sha256": "e0fc4f6d7358217ab7dcc3e775f8206a8b772455d50fac5d5f1099ca2727ea5a",
+      "results_sha256": "5e9ed5482983288887ce5404981ca2c471423142c73320be7c5fc69c5e2f65a3",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 791,
+      "source_sha256": "cafec42fd35e88c3483bfc58a65af6f729361f3928d5dfc9bb955cc306142b90",
+      "results_sha256": "b458c46a8fcee54f959f1ead6e3e3a40f21228af522c09c3dafad5defae7e67b",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 792,
+      "source_sha256": "1b5da46de6a249b9ab7146d192af5bd5b1645ce8822e8812b611fbcdd9eb647a",
+      "results_sha256": "3a84d47949a9f40604367e8bc84d50925b003d506c5506642beb6e22250bfd6f",
+      "diagnostic_only": true,
+      "accepted_proof_credit": 0
+    },
+    {
+      "attempt": 793,
+      "source_sha256": "fc8e7ca3c99b3a4fc78f2811948a04b39fe121184af6eb3b019b8fa252f5599b",
+      "results_sha256": "8b306582bfbbc1a8fc40f9a4a29413221d3c766b8366b1e0c60a967c61cadff7",
+      "diagnostic_only": false,
+      "accepted_proof_credit": 0
+    }
+  ],
+  "validation": {
+    "path": "bfs/formal/completion_2026-10-11/R11_public_component_794/validation.json",
+    "sha256": "10f59340748a50cf02fe5708a92a7e8aec46ec6caea421b7c3a249ea7488e845"
+  },
+  "previous_goal_turn": {
+    "classification": "progress",
+    "evidence": "Committed truthful incomplete source/evidence checkpoint8cab76da12."
+  },
+  "current_goal_turn": {
+    "classification": "progress",
+    "evidence": "Diagnosed scalar alias conversion;20 original-runtime unlink round statements now compile with named types and allowed axioms independently reconciled at794."
+  },
+  "no_Python_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

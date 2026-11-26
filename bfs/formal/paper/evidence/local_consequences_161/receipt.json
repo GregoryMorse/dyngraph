@@ -1,0 +1,103 @@
+{
+  "limits": {
+    "aggregate_committed_limit_bytes": 1249996800,
+    "per_process_committed_limit_bytes": 1249996800,
+    "maximum_child_processes": 4,
+    "current_process_hard_working_set_bytes": 349999104,
+    "lean_memory_option_megabytes": 2048,
+    "lean_threads": 1,
+    "actual_inherited_limits_verified": true
+  },
+  "compiler": "Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "kernel": {
+    "status": 0,
+    "output": "replaying LocalConsequencesAudit with --fresh\n"
+  },
+  "modules": {
+    "Boundary": {
+      "sha256": "b19306c1baa127125d16031fc0cec25ae7de7fdc6b20e9154fbef4fc8eec34be",
+      "status": 0,
+      "output": "'DynamicLexBFS.insert_boundary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.delete_boundary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.hit_all_keeps_empty_miss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.hit_none_records_no_event' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.singleton_hit_is_recorded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.residue_has_no_reachable_predecessor' does not depend on any axioms\n'DynamicLexBFS.residue_no_prefix_predecessor_after_insert' does not depend on any axioms\n'DynamicLexBFS.residue_no_prefix_predecessor_after_delete' does not depend on any axioms\n'DynamicLexBFS.firstHit_exact' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "MemberLists": {
+      "sha256": "a8553da9ede47e512c076354d2fc4367f308eac6c6f5e542bea9bf83d4478e85",
+      "status": 0,
+      "output": ""
+    },
+    "History": {
+      "sha256": "858d1c780a0fb2e5fe3591baf03155890a66fd0937dbf1df19886af95f482d43",
+      "status": 0,
+      "output": ""
+    },
+    "Dynamic": {
+      "sha256": "6b58b9b8ed80106952e32134d1606f2baf5bd8caa9ca3a2574161de46b27b28f",
+      "status": 0,
+      "output": ""
+    },
+    "Order": {
+      "sha256": "48deb9802b85849a48372748efc39c45ed77bf1cba1a44835999174b165e0923",
+      "status": 0,
+      "output": ""
+    },
+    "Size": {
+      "sha256": "805b599648bc922322f1da759842bf6e7aa2c2abeef3548cb60efea59a5d5fbe",
+      "status": 0,
+      "output": ""
+    },
+    "Partition": {
+      "sha256": "29629a46916864cf9e27021900d6379579260251f4a4941d25c1c4a3b0b646cb",
+      "status": 0,
+      "output": ""
+    },
+    "Execution": {
+      "sha256": "3618c794435cea07e73f03c63f144347d2acf7a0c2da0259432e2f8982664d24",
+      "status": 0,
+      "output": ""
+    },
+    "Reachability": {
+      "sha256": "d62fd45bd0d31a4d06080d18ad4784601341a24b41446765bdcecd52aa0b4ae1",
+      "status": 0,
+      "output": ""
+    },
+    "Completion": {
+      "sha256": "7b87c4c15626938f2dfff29ff13b8b51f704fb5e02867a97bf0b9d28b605eed2",
+      "status": 0,
+      "output": ""
+    },
+    "Relabel": {
+      "sha256": "180c969d573c44b6a317592db07d4a4b3c52ff062580373b4a170224fa2b6487",
+      "status": 0,
+      "output": ""
+    },
+    "Metric": {
+      "sha256": "d4ff9131ba178f0305403978ce6f5ba95fc97d8bc23957ab85b9f1562b9163dc",
+      "status": 0,
+      "output": ""
+    },
+    "Instability": {
+      "sha256": "5dda7de1f1d7dde31fe64410913a34ac5db1a2ba5ecf72a7c11d5a7da3519ee3",
+      "status": 0,
+      "output": ""
+    },
+    "ClassicalLabels": {
+      "sha256": "8652ff073a8b7c99b72dee39600e2474667a2fcc38e43658f0c3438ce1e89423",
+      "status": 0,
+      "output": ""
+    },
+    "RootedLabels": {
+      "sha256": "4b2164eb50b8884be0755178f703d2639df14631f98f5893114f3a12ed2f6cb1",
+      "status": 0,
+      "output": ""
+    },
+    "PaperLocalConsequences": {
+      "sha256": "32b52a87a915e6541fe92d58acd70ddd49e4a149396c8f4f4573022b9cb850cd",
+      "status": 0,
+      "output": ""
+    },
+    "LocalConsequencesAudit": {
+      "sha256": "3c57983706fe907f70f91d0cb3af007fe9b6e30d2e31743c03e3c197ecade38e",
+      "status": 0,
+      "output": "DynamicLexBFS.PaperLocalConsequences.prefix_change_bound : \u2200 (V pre left right : List Nat),\n  V.Nodup \u2192\n    pre.Nodup \u2192\n      pre \u2286 V \u2192\n        (List.filter (fun v => List.idxOf? v (pre ++ left) != List.idxOf? v (pre ++ right)) V).length \u2264\n          V.length - pre.length\n'DynamicLexBFS.PaperLocalConsequences.prefix_change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nDynamicLexBFS.PaperLocalConsequences.deletion_creates_proper_split : have old := fun x y =>\n  x == 0 && (y == 1 || y == 2);\nhave edited := DynamicLexBFS.Dynamic.update false old 0 2;\nDynamicLexBFS.History.fringe (DynamicLexBFS.History.pop 0 1 (DynamicLexBFS.Size.initial 0 [0, 1, 2])) = [[1, 2]] \u2227\n  DynamicLexBFS.MemberLists.record [1, 2] (old 0) = DynamicLexBFS.MemberLists.CellEvent.split [1, 2] [] \u2227\n    DynamicLexBFS.MemberLists.record [1, 2] (edited 0) = DynamicLexBFS.MemberLists.CellEvent.split [1] [2]\n'DynamicLexBFS.PaperLocalConsequences.deletion_creates_proper_split' depends on axioms: [propext]\nDynamicLexBFS.PaperLocalConsequences.first_arc_deletion : \u2200 (n : Nat),\n  2 \u2264 n \u2192\n    DynamicLexBFS.Instability.path n 0 1 = true \u2227\n      DynamicLexBFS.Completion.RootedOrder (DynamicLexBFS.Dynamic.update false (DynamicLexBFS.Instability.path n) 0 1) 0\n        (List.range n) [0]\n'DynamicLexBFS.PaperLocalConsequences.first_arc_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]\nDynamicLexBFS.PaperLocalConsequences.first_arc_attains_ceiling : \u2200 (n : Nat),\n  2 \u2264 n \u2192 (List.filter (fun v => List.idxOf? v (List.range n) != List.idxOf? v [0]) (List.range n)).length = n - 1\n'DynamicLexBFS.PaperLocalConsequences.first_arc_attains_ceiling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "reviewed_new_component_source_check_only",
+  "first_source_attempt": 868,
+  "predecessor_component": "dual_transfer",
+  "new_statements": 33,
+  "new_modules": [
+    "WordHashCommonBackendCPUOwnedCounterZero",
+    "WordHashCommonBackendCPUOwnedBatch",
+    "WordHashCommonBackendCPUOwnedCoreSpec",
+    "WordHashCommonBackendCPUOwnedNonMigrating",
+    "WordHashCommonBackendCPUOwnedCoreTag",
+    "WordHashCommonBackendCPUOwnedScheduledPut",
+    "WordHashCommonBackendCPUOwnedScheduledErase",
+    "WordHashCommonBackendCPUOwnedMigrating",
+    "WordHashCommonBackendCPUOwnedCoreBody"
+  ],
+  "source_identity": "Actual RAM counter-zero test,recursive batch,scheduled put/erase,frame finishing and complete physical core body dispatch. Original initial representations,width,physical references and saved input results retained.",
+  "representation": "Every next Valid and full bank/control/Cache/OwnedRep derived on actual execution. CoreSpec retains full resulting control witness plus exact core/frame/heap/acceptance;no cost assumption field.",
+  "counter_zero_lowering": "Three actual RAM primitive atoms plus hardware comparison,4 operations. Reads actual counter and preserves RAM. Observationally equivalent predicate and physical result;private scratch differs from older guard. No bit-identical scratch claim.",
+  "targets": "Selected actual subprocedure charges,4 per batch guard,117 core tag,at most4 actual transfers per schedule,2A+7168 dual frame finish. Batch recursion proved for every Nat count.",
+  "excluded": "Initial normalization/bootstrap,whole Core/Step/initialized History,finite stored outer controller/source construction,host dispatch/Boolean packaging,allocation/lifetimes/total RAM,graph expectation,ordinary BFS,both manuscripts,fresh whole-source/imported-kernel/CI/public artifact/referee/Palomar remain.",
+  "no_Python_runtime_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false,
+  "reviewed_factorization_attempt": 871,
+  "baseline_attempt": 868,
+  "reason": "Checks869/870 hit kernel recursion while compiling concrete dependent batch runtime, before its correctness theorem. Factor only run/profile through generic Nat recursion, with explicit original zero/successor equations, runtime/profile erasure and original recurrence uniqueness. Preserve all original27 theorem headers,physical references,cost expressions,initial representations and limits. No accepted proof is relabeled.",
+  "original_review": "REVIEW.json",
+  "factorization": {
+    "module": "WordHashCommonBackendCPUOwnedBatch",
+    "definitions": {
+      "run": {
+        "before": "def run (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) : Nat→(state : Live dataWidth)→Valid dataWidth state→Live dataWidth\n  | 0,state,_ => state\n  | remaining+1,state,valid =>\n    let checked:=WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount state\n    let checkedValid:=WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount state valid\n    if checked.2 then checked.1 else\n      let moved:=WordHashCommonBackendCPUOwnedTransfer.run dataWidth base checked.1 checkedValid hword\n      run dataWidth base hword remaining moved.1 (WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base checked.1 checkedValid hword)\n\n",
+        "after": "def run (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) : Nat→(state : Live dataWidth)→Valid dataWidth state→Live dataWidth :=\n  loopRun (WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount)\n    (WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount)\n    (fun state valid=>(WordHashCommonBackendCPUOwnedTransfer.run dataWidth base state valid hword).1)\n    (fun state valid=>WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base state valid hword)\n\n"
+      },
+      "profile": {
+        "before": "def profile (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) : (remaining : Nat)→(state : Live dataWidth)→Valid dataWidth state→Live dataWidth × Nat\n  | 0,state,valid => (run dataWidth base hword 0 state valid,0)\n  | remaining+1,state,valid =>\n    let checked:=WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount state\n    let checkedValid:=WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount state valid\n    (run dataWidth base hword (remaining+1) state valid,(WordHashCommonBackendCPUOwnedCounterZero.profile dataWidth .oldCount state).2+\n      (if checked.2 then 0 else\n        (WordHashCommonBackendCPUOwnedTransfer.profile dataWidth base checked.1 checkedValid hword).2+\n        (profile dataWidth base hword remaining (WordHashCommonBackendCPUOwnedTransfer.run dataWidth base checked.1 checkedValid hword).1\n          (WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base checked.1 checkedValid hword)).2))\n\n",
+        "after": "def profile (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) : (remaining : Nat)→(state : Live dataWidth)→Valid dataWidth state→Live dataWidth × Nat :=\n  fun remaining state valid=>(run dataWidth base hword remaining state valid,\n    loopCost (WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount)\n      (WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount)\n      (fun state valid=>(WordHashCommonBackendCPUOwnedTransfer.run dataWidth base state valid hword).1)\n      (fun state valid=>WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base state valid hword)\n      (fun state=>(WordHashCommonBackendCPUOwnedCounterZero.profile dataWidth .oldCount state).2)\n      (fun state valid=>(WordHashCommonBackendCPUOwnedTransfer.profile dataWidth base state valid hword).2) remaining state valid)\n\n"
+      }
+    },
+    "helpers": {
+      "loopRun": "def loopRun {S : Type} {P : S→Prop} (check : S→S×Bool) (checked : ∀ state,P state→P (check state).1)\n    (move : (state : S)→P state→S) (moved : ∀ state valid,P (move state valid)) : Nat→(state : S)→P state→S\n  | 0,state,_ => state\n  | remaining+1,state,valid =>\n    let next:=check state\n    let ready:=checked state valid\n    if next.2 then next.1 else loopRun check checked move moved remaining (move next.1 ready) (moved next.1 ready)\n\n",
+      "loopCost": "def loopCost {S : Type} {P : S→Prop} (check : S→S×Bool) (checked : ∀ state,P state→P (check state).1)\n    (move : (state : S)→P state→S) (moved : ∀ state valid,P (move state valid))\n    (checkCost : S→Nat) (moveCost : (state : S)→P state→Nat) : Nat→(state : S)→P state→Nat\n  | 0,_,_ => 0\n  | remaining+1,state,valid =>\n    let next:=check state\n    let ready:=checked state valid\n    checkCost state+(if next.2 then 0 else moveCost next.1 ready+\n      loopCost check checked move moved checkCost moveCost remaining (move next.1 ready) (moved next.1 ready))\n\n"
+    },
+    "added_theorem_headers": {
+      "run_zero": "theorem run_zero (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) (state : Live dataWidth) (valid : Valid dataWidth state) :\n    run dataWidth base hword 0 state valid=state",
+      "run_succ": "theorem run_succ (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) (remaining : Nat) (state : Live dataWidth) (valid : Valid dataWidth state) :\n    run dataWidth base hword (remaining+1) state valid=\n      let checked:=WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount state\n      let checkedValid:=WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount state valid\n      if checked.2 then checked.1 else\n        let moved:=WordHashCommonBackendCPUOwnedTransfer.run dataWidth base checked.1 checkedValid hword\n        run dataWidth base hword remaining moved.1 (WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base checked.1 checkedValid hword)",
+      "profile_zero": "theorem profile_zero (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) (state : Live dataWidth) (valid : Valid dataWidth state) :\n    (profile dataWidth base hword 0 state valid).2=0",
+      "profile_succ": "theorem profile_succ (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) (remaining : Nat) (state : Live dataWidth) (valid : Valid dataWidth state) :\n    (profile dataWidth base hword (remaining+1) state valid).2=\n      let checked:=WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount state\n      let checkedValid:=WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount state valid\n      (WordHashCommonBackendCPUOwnedCounterZero.profile dataWidth .oldCount state).2+(if checked.2 then 0 else\n        (WordHashCommonBackendCPUOwnedTransfer.profile dataWidth base checked.1 checkedValid hword).2+\n        (profile dataWidth base hword remaining (WordHashCommonBackendCPUOwnedTransfer.run dataWidth base checked.1 checkedValid hword).1\n          (WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base checked.1 checkedValid hword)).2)",
+      "profile_erasure": "theorem profile_erasure (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth) (remaining : Nat) (state : Live dataWidth) (valid : Valid dataWidth state) :\n    (profile dataWidth base hword remaining state valid).1=run dataWidth base hword remaining state valid",
+      "run_unique": "theorem run_unique (dataWidth : Nat) (base : Word dataWidth) (hword : 7<2^dataWidth)\n    (candidate : Nat→(state : Live dataWidth)→Valid dataWidth state→Live dataWidth)\n    (zero : ∀ state valid,candidate 0 state valid=state)\n    (succ : ∀ remaining state valid,candidate (remaining+1) state valid=\n      let checked:=WordHashCommonBackendCPUOwnedCounterZero.run dataWidth .oldCount state\n      let checkedValid:=WordHashCommonBackendCPUOwnedCounterZero.valid_after dataWidth .oldCount state valid\n      if checked.2 then checked.1 else\n        let moved:=WordHashCommonBackendCPUOwnedTransfer.run dataWidth base checked.1 checkedValid hword\n        candidate remaining moved.1 (WordHashCommonBackendCPUOwnedTransfer.valid_after dataWidth base checked.1 checkedValid hword)) :\n    candidate=run dataWidth base hword"
+    }
+  }
+}

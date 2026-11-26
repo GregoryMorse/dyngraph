@@ -1,0 +1,66 @@
+{
+  "round": 179,
+  "purpose": "Test whether compiling the frozen LexBFS candidate with official Lean 4.37.0-rc1 removes the protected NanoDa checker obstacle",
+  "conclusion": "No toolchain migration or source change is promoted. Four proof-only compatibility edits compiled, but the fifth dependent module failed before either kernel ran. The 4.37 bundled NanoDa binary is identical to the previously tested default-stack checker, so this trial gives no basis to replace the verified 4.35.0-rc3 pin.",
+  "frozen_source_manifest_sha256": "edf28dcf12e7d0cdaa5af6925aff961b32649e1c44ba297b12edb9284b6a734a",
+  "frozen_archive_sha256": "78da6529e91e070ed24f43f651a89cc6f54e17c4158b3aa02990b89d49e0bd49",
+  "compiler": "Lean 4.37.0-rc1, commit 0b77e12952ad39077d80d8bd6b66d601f225c321",
+  "bundled_nanoda_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+  "same_checker_precedents": [
+    "bfs/formal/palomar/lexbfs/nanoda-released-default-172.json",
+    "bfs/formal/palomar/lexbfs/nanoda-released-stack-172.json"
+  ],
+  "guard": {
+    "host": "157.181.172.111",
+    "isolated_elan_home": true,
+    "memory_max_bytes": 8000000000,
+    "swap_max_bytes": 0,
+    "tasks_max": 64,
+    "cpu_affinity_count": 2,
+    "oom_events_all_passes": 0
+  },
+  "passes": [
+    {
+      "number": 1,
+      "source": "frozen proof sources, trial toolchain pin only",
+      "failed_modules": ["PaperRecordingWordStep", "PaperReclaimMean"],
+      "overall_comparator_exit": 1,
+      "lean_kernel_ran": false,
+      "nanoda_ran": false,
+      "log_sha256": "b4f0e05ae33dcd10bab17491df9de7c02d0dd05b6f9fa24d0d4fde2efcb80b92"
+    },
+    {
+      "number": 2,
+      "source": "proof-only edits in PaperRecordingWordStep and PaperReclaimMean",
+      "failed_modules": ["PaperReclaimMean"],
+      "overall_comparator_exit": 1,
+      "log_sha256": "19017099b6db5936be39f943bccd250950d17103d870577b7e1773905c241d6f"
+    },
+    {
+      "number": 3,
+      "source": "second proof-only edit in PaperReclaimMean",
+      "failed_modules": ["PaperCollapseMean"],
+      "overall_comparator_exit": 1,
+      "log_sha256": "47df69416febd0d9178eceb36aa63928cacc5a502f41e54fb9d0e96b4559461e"
+    },
+    {
+      "number": 4,
+      "source": "proof-only edit in PaperCollapseMean",
+      "failed_modules": ["PaperDrainMean"],
+      "overall_comparator_exit": 1,
+      "log_sha256": "af0562aa1af82ae337f8a2b9cf527b0cb66f7b12c121b4f9b353c9b5a9edb27a"
+    },
+    {
+      "number": 5,
+      "source": "proof-only edit in PaperDrainMean",
+      "failed_modules": ["PaperBoundarySurgeryMean"],
+      "overall_comparator_exit": 1,
+      "lean_kernel_ran": false,
+      "nanoda_ran": false,
+      "log_sha256": "922969536c2145558a10f520dbabac59fb4712943429a7255467a4fe05842e9e",
+      "trial_manifest_sha256": "26125a29362924bc15622c9fa192dfab810339dd3ee46ab0f02dd71327127377"
+    }
+  ],
+  "recovery": "All five logs and receipts, the final trial manifest and the four edited proof files were retrieved into ignored tmp/bfs-palomar-179 and hash checked. The exact trial folder on .111 was removed after terminal-service and hash checks. Frozen source candidates were not modified.",
+  "status": "diagnostic_only_not_a_verification_receipt"
+}

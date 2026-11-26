@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "card": "registrationmean",
+  "source": "bfs/formal/paper/PaperRegistrationMean.lean",
+  "source_sha256": "444f7590d2699b93289cc6ced739f87a436642a5c6020a934acf59c64073960f",
+  "targets": {
+    "ensure_correct_mean": [
+      "theorem",
+      "theorem ensure_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (r v : Nat) (V order : List Nat) (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors) (old : PaperAffineHash.Seed width \u2192 Stores)\n    (hold : \u2200 seed,Models seed (old seed) records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+1))\n    (registeredRoom : state.base.base.base.core.registered+1<2^bits)\n    (dictionaryRoom : Room width records 128) :\n    let out := (PaperEndpointRegistration.ensure state v).1\n    let p := PaperRegistrationEntry.program width bits\n      state.base.base.base.core.machine.base.certificate.next state.base.base.base.core.machine.base.nextSlot\n      state.tip state.base.base.base.core.registered v\n    let spec := meaning p records cursors\n    PaperStoredRegistration.Model E r (includeVertex V v) order out \u2227\n      PaperRegistrationEntry.Post bits records spec out \u2227\n      (\u2200 seed,Models seed (run seed p (old seed)).value.2 spec.records spec.cursors \u2227\n        (run seed p (old seed)).value.1=PaperRegistrationEntry.payload out) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(records bank).length+128) \u2227\n      PaperAffineHash.mean (fun seed => units (run seed p (old seed)))\u226467108864*PaperAffineHash.samples width"
+    ]
+  },
+  "frozen_before_supporting_modules": true,
+  "whole_paper_verified": false,
+  "paper_claim_ids": [
+    "LEX:extra:registration",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability"
+  ],
+  "remaining": "Actual initialization, all-entry/history primitive instantiation, global domains/model space, corrected components, ordinary BFS and S08."
+}

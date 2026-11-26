@@ -1,0 +1,54 @@
+{
+  "status": "draft_diagnostic_only",
+  "complete_target_sha256": "4abc3ca5def5c377238f1c101abc435e8ec6787e0aafcc62e688ddc32af368be",
+  "declarations": {
+    "PaperRawHistoryProgram": {
+      "run": [
+        "def",
+        "def run {width : Nat} (bits r : Nat) (seed : PaperAffineHash.Seed width) :\n    List (PaperGrowingStored.Action Nat) \u2192 State \u2192 Result State\n  | [],old => \u27e8old,64,0\u27e9\n  | action::rest,old =>\n    let next := step bits r action seed old\n    let last := run bits r seed rest next.value\n    \u27e8last.value,units next+units last+64,0\u27e9"
+      ],
+      "initialized": [
+        "def",
+        "def initialized {width : Nat} (bits r : Nat) (V : List Nat)\n    (outgoing incoming : PaperRowWordModel.Native) (fresh : PaperHashChain.Table)\n    (seed : PaperAffineHash.Seed width) (old : PaperBankProgram.Stores)\n    (actions : List (PaperGrowingStored.Action Nat)) : Result State :=\n  let first := PaperInitializerMean.execute bits r V outgoing incoming fresh seed old\n  let last := run bits r seed actions (fromInitializer first.value)\n  \u27e8last.value,units first+units last+128,0\u27e9"
+      ]
+    },
+    "PaperRawHistoryModel": {
+      "Witness": [
+        "structure",
+        "structure Witness where\n  tree : PaperTreeWordState.Records\n  treeCursor : PaperTreeWordState.Cursors\n  position : List PaperHashBuckets.Entry\n  positionCursor : PaperLinearCursor.Cursor\n  records : Records\n  cursors : Cursors\n\nabbrev Represented {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (data : Witness) (actual : PaperRawEntryProgram.State) (source : State Nat) (bounds : Nat \u2192 Option Nat) :=\n  PaperRawEntryModel.Represented bits seed data.tree data.treeCursor data.position data.positionCursor\n    data.records data.cursors actual source bounds\n\nabbrev Invariant (bits : Nat) (V : List Nat) (source : State Nat) (data : Witness) (bounds : Nat \u2192 Option Nat) :=\n  PaperRawEntryModel.Invariant bits V source data.records data.position bounds"
+      ],
+      "Footprint": [
+        "structure",
+        "structure Footprint where\n  banks : Bank \u2192 Nat\n  children : Nat\n  roots : Nat\n  scalar : Nat\n  positions : Nat"
+      ],
+      "Below": [
+        "def",
+        "def Below (data : Witness) (foot : Footprint) : Prop :=\n  (\u2200 bank,(data.records bank).length\u2264foot.banks bank) \u2227\n    data.tree.children.length\u2264foot.children \u2227 data.tree.roots.length\u2264foot.roots \u2227\n    data.tree.scalar.length\u2264foot.scalar \u2227 data.position.length\u2264foot.positions"
+      ],
+      "advance": [
+        "def",
+        "def advance (foot : Footprint) (B : Nat) : Footprint :=\n  \u27e8fun bank => foot.banks bank+131072*B+512,foot.children+256*B,\n    foot.roots+256*B,foot.scalar+256*B,foot.positions+2*B\u27e9"
+      ],
+      "initialFootprint": [
+        "def",
+        "def initialFootprint (graph : PaperGraphIndex.State Nat) (V : List Nat) (records : Records) : Footprint :=\n  let B := PaperInitialSearchFacts.volume graph V\n  \u27e8fun bank => (PaperInitialSearchSeed.records records bank).length+65536*B,\n    32*B+2,32*B+2,32*B+2,B\u27e9"
+      ],
+      "EntryRoom": [
+        "structure",
+        "structure EntryRoom (width bits : Nat) (action : Action Nat) (V order : List Nat)\n    (source : State Nat) (foot : Footprint) : Prop where\n  width_room : 2*bits+4\u2264width\n  bits_room : 3\u2264bits\n  universe_room : V.length+3<2^bits\n  action_labels : \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v\n  outgoing_room : source.graph.outgoing.nextId+1<2^bits\n  incoming_room : source.graph.incoming.nextId+1<2^bits\n  level_room : (source.bfs.base.base.tree.level (PaperRawEntryModel.pivot action)).getD 0+1<2^bits\n  time_room : PaperRawEntryModel.cutoff action source+1+PaperRawEntryModel.budget action V order source<2^bits\n  node_room : source.bfs.base.base.base.core.machine.base.certificate.next+2*PaperRawEntryModel.budget action V order source+16<2^bits\n  slot_room : PaperMemberWordModel.Cell bits (source.bfs.base.base.base.core.machine.base.nextSlot+2*PaperRawEntryModel.budget action V order source+16)\n  registered_room : source.bfs.base.base.base.core.registered+4<2^bits\n  child_room : source.bfs.base.base.tree.children.nextId+8*PaperRawEntryModel.budget action V order source+32<2^bits\n  root_room : source.bfs.base.base.tree.roots.nextId+4*PaperRawEntryModel.budget action V order source+16<2^bits\n  bank_room : \u2200 bank,foot.banks bank+1048576*PaperRawEntryModel.budget action V order source+512<2^(width-2)\n  children_room : foot.children+512*PaperRawEntryModel.budget action V order source+64<2^(width-2)\n  roots_room : foot.roots+512*PaperRawEntryModel.budget action V order source+64<2^(width-2)\n  scalar_room : foot.scalar+512*PaperRawEntryModel.budget action V order source+64<2^(width-2)\n  position_room : foot.positions+64*PaperRawEntryModel.budget action V order source+8<2^(width-2)"
+      ],
+      "Fits": [
+        "def",
+        "def Fits (width bits : Nat) (foot : Footprint) {r : Nat} :\n    {E : Nat \u2192 Nat \u2192 Bool} \u2192 {V : List Nat} \u2192 {source : State Nat} \u2192\n    {actions : List (Action Nat)} \u2192 {final : State Nat} \u2192 {cost work : Nat} \u2192\n    PaperStoredHistory.Run r E V source actions final cost work \u2192 Prop\n  | _,_,_,_,_,_,_,.nil _ => True\n  | _,_,_,_,_,_,_,@PaperStoredHistory.Run.cons E V order source action rest final cost work nextOrder hm hr hn hs hnext tail =>\n    EntryRoom width bits action V order source foot \u2227\n      Fits width bits (advance foot (PaperRawEntryModel.budget action V order source)) tail"
+      ],
+      "Safe": [
+        "def",
+        "def Safe (width bits : Nat) (foot : Footprint) (r : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (V : List Nat) (source : State Nat) (actions : List (Action Nat)) : Prop :=\n  \u2200 k final cost work (execution : PaperStoredHistory.Run r E V source (actions.take k) final cost work),\n    Fits width bits foot execution"
+      ],
+      "Calls": [
+        "def",
+        "def Calls {width : Nat} (bits r : Nat) (bounds : Nat \u2192 Option Nat)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State) :\n    {E : Nat \u2192 Nat \u2192 Bool} \u2192 {V : List Nat} \u2192 {source : State Nat} \u2192\n    {actions : List (Action Nat)} \u2192 {final : State Nat} \u2192 {cost work : Nat} \u2192\n    PaperStoredHistory.Run r E V source actions final cost work \u2192 Prop\n  | _,_,_,_,_,_,_,.nil _ => True\n  | _,_,_,_,_,_,_,@PaperStoredHistory.Run.cons E V order source action rest final cost work nextOrder hm hr hn hs hnext tail =>\n    (\u2203 data,Invariant bits V source data bounds \u2227 \u2200 seed,Represented bits seed data (old seed) source bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperRawEntryProgram.step bits r action seed (old seed)))\u2264\n        2305843009213693952*stepBudget action E V order source*PaperAffineHash.samples width \u2227\n      Calls bits r bounds (fun seed => (PaperRawEntryProgram.step bits r action seed (old seed)).value) tail"
+      ]
+    }
+  }
+}

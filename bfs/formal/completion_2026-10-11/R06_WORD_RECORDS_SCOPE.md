@@ -1,0 +1,7 @@
+The structured finite-word program now executes guarded packed-record reads and writes against the bank heap. Address arithmetic and guarded point stores refine the checked bank fields under start+7*capacity < 2^width and 7 < 2^width. No record-level constant-cost callback is assumed.
+
+Loading performs live-count masking, null and capacity checks, tag inspection and three payload loads. The entire returned machine equals the checked bank loader result: heap and all unaffected packet fields, including query and answer, are preserved. Its actual run uses at most 96 selected word-model units.
+
+Writing executes four individually guarded field stores, choosing a missing record or the current key/value/next fields by node tag. Its entire returned machine has unchanged packet and exactly the bank writeRecord heap. Per-field guards remain active for wrapped or invalid indices. The actual run uses at most 160 selected word-model units. Units are those in R06_WORD_COST_SCOPE.md; these are local structured-word charges, not latency or full-call/setup charges.
+
+Packet step/loop composition, put/erase, migration and arena-controller cost composition remain open. Hash-family/probability and graph/domain admission, flat instruction lowering, complete expected update time, simultaneous execution/allocator peak and reclamation, Python refinement and the final whole-source/CI audit remain open. R06 and whole-paper flags stay false.

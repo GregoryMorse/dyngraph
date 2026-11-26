@@ -1,0 +1,30 @@
+{
+  "kind": "required_quoted_identifier_declarations",
+  "module": "PaperStoredHistory",
+  "identifier": "initialize",
+  "spelling": "\u00abinitialize\u00bb",
+  "failed_log": "bfs/formal/paper/evidence/historymath_03/compile_PaperStoredHistory.log",
+  "failed_log_sha256": "13435c79bf5dbbe5770e7a5c7d37f785ec8c28419ad75433f551673539c3896f",
+  "failed_input_sha256": "838643400f1acedbbf6bc1a47496dadc50f56b3782b7a43f27fd137a6a4d20a1",
+  "first_input_sha256": "5d45bdaddf80eb3ddf85b826b8a53cb01b49a5333a9019e5eaf811d5e7455305",
+  "changes": [
+    {
+      "declaration": "initialize",
+      "declaration_kind": "def",
+      "before": "def initialize (graph : PaperGraphIndex.State \u03b1) (r : \u03b1) (V : List \u03b1) : Result (List \u03b1 \u00d7 State \u03b1) :=\n  let built := PaperInitialization.create (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V\n  \u27e8(built.value.1,\u27e8graph,built.value.2\u27e9),built.words+64,built.requests\u27e9",
+      "after": "def \u00abinitialize\u00bb (graph : PaperGraphIndex.State \u03b1) (r : \u03b1) (V : List \u03b1) : Result (List \u03b1 \u00d7 State \u03b1) :=\n  let built := PaperInitialization.create (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V\n  \u27e8(built.value.1,\u27e8graph,built.value.2\u27e9),built.words+64,built.requests\u27e9",
+      "before_sha256": "003eecbdb871fceed2b2a7d85deb48b7cfe7e526c21419f3a96a3beffcd52403",
+      "after_sha256": "03c0a4876244cabef407ab0fe314163ece9af3ab74fffd98a52accb34d57d59a"
+    },
+    {
+      "declaration": "initialized_run",
+      "declaration_kind": "theorem",
+      "before": "theorem initialized_run (graph : PaperGraphIndex.State \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V : List \u03b1)\n    (hg : PaperGraphIndex.Model E graph) (hs : Support E V) (hr : r\u2208V) (hn : V.Nodup) (actions : List (Action \u03b1)) :\n    let init := initialize graph r V\n    \u2203 final cost work,Run r E V init.value.2 actions final cost work \u2227\n      (\u2203 selected,Model (finalGraph E actions) r (finalUniverse V actions) selected final) \u2227\n      units init+cost\u226418446744073709551616*\n        (PaperLexCore.initialWork (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) V+work+1)",
+      "after": "theorem initialized_run (graph : PaperGraphIndex.State \u03b1) (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1) (V : List \u03b1)\n    (hg : PaperGraphIndex.Model E graph) (hs : Support E V) (hr : r\u2208V) (hn : V.Nodup) (actions : List (Action \u03b1)) :\n    let init := \u00abinitialize\u00bb graph r V\n    \u2203 final cost work,Run r E V init.value.2 actions final cost work \u2227\n      (\u2203 selected,Model (finalGraph E actions) r (finalUniverse V actions) selected final) \u2227\n      units init+cost\u226418446744073709551616*\n        (PaperLexCore.initialWork (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) V+work+1)",
+      "before_sha256": "803bd26cbeb6f388c1d8cd626704086563f4162a9153d467680d12c6e05c4ca8",
+      "after_sha256": "90336656d75dbf78048ead18ab9aea0d28b3df0ceee732ac8b7cdc3ce315bc3c"
+    }
+  ],
+  "only_required_quotes_changed": true,
+  "fresh_final_type_axiom_kernel_audit_required": true
+}

@@ -1,0 +1,88 @@
+name: LexBFS code supplement replay
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'artifacts/dynlexbfs_code_candidate.zip'
+      - 'bfs/*.py'
+      - 'bfs/*.json'
+      - 'bfs/SPEC.md'
+      - 'bfs/README_CURRENT_SUPPLEMENT.md'
+      - 'bfs/verification/current_code_supplement_214.json'
+      - 'bfs/verification/exhaustive_214/**'
+      - 'bfs/verification/exhaustive_214_run.json'
+      - 'bfs/verification/fringe_214/**'
+      - 'bfs/verification/paper_source_bundle_check_20261125.json'
+      - 'graph.py'
+      - '.github/workflows/bfs-code-supplement.yml'
+  pull_request:
+    paths:
+      - 'artifacts/dynlexbfs_code_candidate.zip'
+      - 'bfs/*.py'
+      - 'bfs/*.json'
+      - 'bfs/SPEC.md'
+      - 'bfs/README_CURRENT_SUPPLEMENT.md'
+      - 'bfs/verification/current_code_supplement_214.json'
+      - 'bfs/verification/exhaustive_214/**'
+      - 'bfs/verification/exhaustive_214_run.json'
+      - 'bfs/verification/fringe_214/**'
+      - 'bfs/verification/paper_source_bundle_check_20261125.json'
+      - 'graph.py'
+      - '.github/workflows/bfs-code-supplement.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfs-code-supplement-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /graph.py
+            /artifacts/dynlexbfs_code_candidate.zip
+            /bfs/adjacency.py
+            /bfs/bfs_tree.py
+            /bfs/lex_cert.py
+            /bfs/bfs_inc.py
+            /bfs/bfs_dec.py
+            /bfs/bfs_lex.py
+            /bfs/bench_paper.py
+            /bfs/run_bench.py
+            /bfs/analyze_workloads.py
+            /bfs/verify_paper_data.py
+            /bfs/test_bfs_tree.py
+            /bfs/test_nolex_insertion.py
+            /bfs/test_adjacency.py
+            /bfs/test_boundary_model.py
+            /bfs/test_exhaustive_updates.py
+            /bfs/run_exhaustive_updates.py
+            /bfs/check_fringe_scale.py
+            /bfs/analyze_fringe_scale.py
+            /bfs/plot_fringe_scale.py
+            /bfs/SPEC.md
+            /bfs/README_CURRENT_SUPPLEMENT.md
+            /bfs/replay_public_supplement.py
+            /bfs/make_current_supplement.py
+            /bfs/paper_data5.json
+            /bfs/workload_analysis.json
+            /bfs/bench_checkpoint.json
+            /bfs/verification/paper_benchmark_reproduction_170.json
+            /bfs/verification/paper_source_bundle_check_20261125.json
+            /bfs/verification/current_code_supplement_214.json
+            /bfs/verification/exhaustive_214/*.json
+            /bfs/verification/exhaustive_214_run.json
+            /bfs/verification/fringe_214/*
+            /bfs/verify_current_supplement_archive.py
+      - name: Verify the code supplement, regressions, and all five tables
+        run: python3 -B bfs/verify_current_supplement_archive.py

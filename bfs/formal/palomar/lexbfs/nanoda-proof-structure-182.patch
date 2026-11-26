@@ -1,0 +1,23 @@
+--- a/bfs/formal/paper/PaperFirstHitPass.lean
++++ b/bfs/formal/paper/PaperFirstHitPass.lean
+@@ -118,7 +118,7 @@
+     volume graph (p::ps)=(neighbors graph p).length+1+volume graph ps := by
+   simp only [volume,mass,List.length_cons];omega
+ 
+-theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
++private theorem run_bound_impl (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
+     (rows : α → List Nat) (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
+     units (run r position T graph xs state)≤1048576*(volume graph xs+1) := by
+   induction xs generalizing state with
+@@ -135,6 +135,11 @@
+     simp only [run,units,PaperPrefixView.mark,neighbors]
+     simp only [units] at hrb hf ht
+     omega
++
++theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
++    (rows : α → List Nat) (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
++    units (run r position T graph xs state)≤1048576*(volume graph xs+1) := by
++  exact run_bound_impl r position T graph rows hm xs state
+ 
+ theorem candidate_hit_frame (r : α) (position : PositionStore.Store α) (T : Nat) (p v w : α)
+     (state : State α) (hw : w≠v) : (candidate r position T p v state).value.fields.hit w=state.fields.hit w := by

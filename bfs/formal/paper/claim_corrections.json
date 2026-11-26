@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "LEX:extra:component_updates",
+      "original_claim": "Two-arc undirected updates and dynamic connected-component split/merge rebuilding fit the claimed budget.",
+      "original_status": "refuted_component_rebuild_suffix_budget",
+      "corrected_claim": "Undirected updates use two directed rooted updates. Component discovery and registry work are separately charged; once affected component vertex/edge lists are supplied, from-scratch rebuilding is O(n_C+m_C), separately from the rooted suffix budgets. No suffix-sensitive time claim is made for the full split/merge component layer.",
+      "corrected_claim_complete": false,
+      "refutation_theorem": "DynamicLexBFS.PaperComponentPath.no_uniform_rebuild_bound",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperComponentPath.rooted_path",
+        "DynamicLexBFS.PaperComponentPath.remaining_suffix",
+        "DynamicLexBFS.PaperComponentPath.last_successors",
+        "DynamicLexBFS.PaperComponentPath.last_predecessors",
+        "DynamicLexBFS.PaperComponentPath.last_unreachable",
+        "DynamicLexBFS.PaperComponentPath.two_arc_delete",
+        "DynamicLexBFS.PaperComponentPath.suffix_measure",
+        "DynamicLexBFS.PaperComponentPath.rebuilt_component"
+      ],
+      "kernel_result": "bfs/formal/paper/evidence/interfaces_04/result.json",
+      "kernel_result_sha256": "56d50b3701845a5f24aedec9176affeb49d791b74b870ced34fba6b14cb997af",
+      "manuscript_change_receipt": "bfs/formal/paper/INTERFACE_MANUSCRIPT_CORRECTION.json",
+      "manuscript_change_receipt_sha256": "61907ec5b527992ee8dd8846f8821b99a91aff55913f87ee2f596f1ac176e2ea",
+      "mathematical_completion_target_retained": true,
+      "interpretation": "Refutes the proposed from-scratch rebuilding charge, not all possible dynamic component algorithms."
+    }
+  ]
+}

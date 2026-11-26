@@ -1,0 +1,15 @@
+{
+  "status": "reviewed_new_component_source_check_only",
+  "predecessor": 794,
+  "new_statements": 30,
+  "new_modules": ["WordHashCommonBackendCPUDepthFields", "WordHashCommonBackendCPUDepthProgram", "WordHashCommonBackendCPUDepthRuntime", "WordHashCommonBackendCPUDepthTest"],
+  "source_identity": "The six operations of original BackendDepth.bump(up/down) are lowered with existing checked CPU register/metadata primitives;logical effects equal the original program. Original DepthTest read/literal/comparison is lowered,including its actual RAM flag. No direct reference fallback or replacement depth algorithm.",
+  "representation": "Full bank/CoreRep/Cache and outer limit/counters/incoming/owned frame;typed actual depth word transported through actual RAM. Runtime readiness works for arbitrary depth words,without assuming typed/zero depth. Typed bump conclusion retains an explicit actual-input RAM typing premise for later initialization to discharge. RAM fuel unchanged from actual representation.",
+  "targets": "Exact29 up,30 down and12 for original depth test. State-only runtimes erase measured execution. No source/AST allocation or enclosing stored-controller cost is included.",
+  "excluded": "Initial clears,descent,resume/unwind,prefix/suffix,full PhysicalBank.unlink,enclosing controller/Core/Step/initialized History,initial physical bank/input construction,finite stored controller/code/source ownership,allocation/lifetimes/simultaneous RAM,graph expected time,ordinary BFS,both manuscripts,full source/imported-kernel/CI/public artifact/referee/Palomar remain.",
+  "no_Python_runtime_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-25",
+  "status": "pinned_rc3_nanoda_source_with_minimal_nat_guard_patch_accepts_exact_frozen_full_lexbfs_export",
+  "scope": "independent checker diagnostic only; no proof source, theorem statement, Palomar protected checker, or public submission changed",
+  "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "nanoda_source_commit": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+  "upstream_prs_checked": {
+    "45": "merged; immediately before and after both overflow on compact export",
+    "58": "merged as 9d6964f78d0fa4c93fd22fe956e17afe7e72a441; immediately before overflows and immediately after accepts compact export",
+    "59": "merged; immediately before and after both accept compact export",
+    "71": "open; separate infer_let change did not clear full export in earlier exact trial",
+    "78": "merged; adds configurable worker stack to later NanoDa"
+  },
+  "upstream_issues_checked": {
+    "55": "closed by PR 59; its reported path is not the isolated compact-export boundary",
+    "61": "open; proposes the narrow Nat.succ free-variable guard used here"
+  },
+  "palomar_prs_checked": {
+    "196": "open; would classify checker aborts but still fail verification",
+    "200": "open; would reserve stack configuration for maintainers and does not change the published stack"
+  },
+  "compact_export": {
+    "bytes": 7662297,
+    "sha256": "2d92ac578cb53c97e9cc66618026d220a9f7a6558fea2e9b2be83f66c90a25af",
+    "config_sha256": "a48615b364bb41a58ff253ab6f0127d9efe9c84805138d0d1e5dfe56d0155b42",
+    "declarations_checked_when_accepted": 2024
+  },
+  "full_export": {
+    "bytes": 229102319,
+    "sha256": "13b9dafec49a2754320c4d0bc241d442dab516afc8060b22cc68fcbfd3f2d019",
+    "config_sha256": "909ff99c1e91392ef096b199644427bf6ffb73a02e8f21b86eac0216765d8ca9",
+    "num_threads": 2,
+    "worker_stack": "checker default; no stack_size_bytes or RUST_MIN_STACK override",
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  },
+  "gdb_original_rc3": {
+    "signal": "SIGSEGV following main-thread stack overflow",
+    "backtrace": "repeated TypeChecker::def_eq frames below whnf_no_unfolding_aux, inst_aux and mk_proj",
+    "memory_peak_bytes": 3009118208,
+    "oom_events": 0
+  },
+  "version_bisect": {
+    "pre_pr45": "exit 134 on compact export",
+    "post_pr45": "exit 134 on compact export",
+    "pre_pr58_commit": "f67473ba5f9397266f89c7852082c9c914b5d219",
+    "pre_pr58": "exit 134 on compact export",
+    "post_pr58_commit": "9d6964f78d0fa4c93fd22fe956e17afe7e72a441",
+    "post_pr58": "exit 0, 2024 declarations, zero typechecker errors on compact export",
+    "post_pr59": "exit 0, 2024 declarations, zero typechecker errors on compact export"
+  },
+  "rc3_patch_trials": {
+    "pr58_only": {
+      "patch_sha256": "3b13c4ff7d36f6004d2d41510bba325368b4a70c6b0e02e5472ef54a5ea35c71",
+      "compact": "exit 0, 2024 declarations, zero typechecker errors",
+      "full": "exit 134, thread_1 stack overflow"
+    },
+    "pr58_plus_succ": {
+      "tracked_patch": "nanoda-rc3-guard-199.patch",
+      "patch_sha256": "f149e6bfd0aa234f89f22732012334efd31e25c7aa2df5a07134b4d3e6797e7a",
+      "binary_sha256": "79546aa5322ea8457edc2003b02d623cb615fe61df875cc7b5066280bfe8f339",
+      "compact": "exit 0, 2024 declarations, zero typechecker errors",
+      "full": "exit 0 in 19.25 seconds, 15617 declarations, zero typechecker errors",
+      "full_log_sha256": "b2e32c549e662e810bd87d9f43aa116bf8fee533db518e5313ef5c98dab81f18",
+      "pretty_printer_note": "Unable to print axioms, after successful typechecking"
+    }
+  },
+  "resource_guard": {
+    "server": "157.181.172.111",
+    "memory_max_bytes": 8000000000,
+    "swap_max_bytes": 0,
+    "cpu_quota": "200%",
+    "patch_trial_peak_bytes": 634548224,
+    "patch_trial_oom_events": 0
+  },
+  "evidence": {
+    "ignored_local_archive": "tmp/bfs-nanoda-backtrace-199/evidence.tar.gz",
+    "archive_sha256": "d5cbaf1f5a8835d21fb2e03eb0a8701a306aaf07d4546aa96f3224496a7a32f0",
+    "manifest_files_hash_verified": 77,
+    "isolated_server_folder_removed": true
+  },
+  "limitation": "The patched binary was built independently from the rc3 NanoDa source and checked an already frozen export. Palomar's protected verifier still uses its own unchanged checker; this is not a Palomar acceptance, nor a new Lean proof."
+}

@@ -1,0 +1,34 @@
+module
+public import PaperWholeSpaceActiveSearch
+public import PaperWholeSpaceCacheMaintenance
+public import PaperWholeSpacePositionInventory
+
+@[expose] public section
+
+set_option format.width 160
+#check @DynamicLexBFS.PaperWholeSpaceScratch.installed_pop
+#print axioms DynamicLexBFS.PaperWholeSpaceScratch.installed_pop
+#check @DynamicLexBFS.PaperWholeSpaceScratch.installed_split
+#print axioms DynamicLexBFS.PaperWholeSpaceScratch.installed_split
+#check @DynamicLexBFS.PaperWholeSpaceSweep.loop_correct_with_frame
+#print axioms DynamicLexBFS.PaperWholeSpaceSweep.loop_correct_with_frame
+#check @DynamicLexBFS.PaperWholeSpaceSweep.refine_correct_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceSweep.refine_correct_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceStoredStep.pop_correct_with_frame
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredStep.pop_correct_with_frame
+#check @DynamicLexBFS.PaperWholeSpaceStoredStep.advance_correct_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredStep.advance_correct_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_correct_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_correct_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_expected_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_expected_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.correct_scratch_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.correct_scratch_returns
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_scratch
+#check @DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_returns
+#check @DynamicLexBFS.PaperWholeSpacePositionInventory.finish_inventory
+#print axioms DynamicLexBFS.PaperWholeSpacePositionInventory.finish_inventory

@@ -1,0 +1,135 @@
+{
+  "status": "draft_diagnostic_only",
+  "complete_raw_API_proved": false,
+  "complete_target_sha256": "596bed6814857e3ee067ebca7a2d9e8ed61abfd14c4f779418a9b80f644812b8",
+  "declarations": {
+    "PaperRawEntryRegistration": {
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V order vertices : List Nat) (source : PaperGrowingStored.State Nat)\n    (hm : PaperGrowingStored.Model E r V order source) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (bounds : Nat \u2192 Option Nat) (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors)\n    (pr : List PaperHashBuckets.Entry) (pc : PaperLinearCursor.Cursor) (records : Records) (cursors : Cursors)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    (hold : \u2200 seed,Represented bits seed tr tc pr pc records cursors (old seed) source bounds)\n    (invariant : Invariant bits V source records pr bounds)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits)\n    (labels : \u2200 v,v\u2208vertices \u2192 PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : source.bfs.base.base.base.core.machine.base.certificate.next+2*vertices.length+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (source.bfs.base.base.base.core.machine.base.nextSlot+vertices.length+1))\n    (registeredRoom : source.bfs.base.base.base.core.registered+vertices.length+1<2^bits)\n    (dictionaryRoom : Room width records (128*vertices.length)) :\n    let final : PaperGrowingStored.State Nat := \u27e8source.graph,PaperRegistrationBatchSource.apply source.bfs vertices\u27e9\n    let W := PaperRegistrationBatchSource.universe V vertices\n    let p := PaperRegistrationBatch.program width bits (PaperRegistrationEntry.payload source.bfs) vertices\n    let spec := meaning p records cursors\n    PaperGrowingStored.Model E r W order final \u2227\n      Invariant bits W final spec.records pr bounds \u2227\n      (\u2200 seed,Represented bits seed tr tc pr pc spec.records spec.cursors\n        (PaperRawEntryProgram.registrations bits vertices seed (old seed)).value final bounds) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(records bank).length+128*vertices.length) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units\n        (PaperRawEntryProgram.registrations bits vertices seed (old seed)))\u2264\n        134217728*(vertices.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperRawEntryModel": {
+      "Native": [
+        "def",
+        "def Native (given : PaperRawEntryProgram.State) (source : PaperStoredRegistration.State Nat) : Prop :=\n  given.core.links=source.base.base.base.core.globalOrder.links \u2227\n  given.core.rank=source.base.base.base.rank \u2227\n  given.core.count=source.base.base.base.core.globalOrder.count \u2227\n  given.core.nextNode=source.base.base.base.core.machine.base.certificate.next \u2227\n  given.core.nextSlot=source.base.base.base.core.machine.base.nextSlot \u2227\n  given.boundaries=source.base.bounds \u2227\n  given.registered=source.base.base.base.core.registered \u2227 given.tip=source.tip"
+      ],
+      "Represented": [
+        "structure",
+        "structure Represented {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors)\n    (pr : List PaperHashBuckets.Entry) (pc : PaperLinearCursor.Cursor) (records : Records) (cursors : Cursors)\n    (given : PaperRawEntryProgram.State) (source : PaperGrowingStored.State Nat) (bounds : Nat \u2192 Option Nat) : Prop where\n  fields : PaperActiveJoinHead.Frame bits seed tr tc pr pc records cursors given.core.fields\n    source.bfs.base.base.tree source.graph bounds\n  native : Native given source.bfs"
+      ],
+      "Invariant": [
+        "structure",
+        "structure Invariant (bits : Nat) (V : List Nat) (source : PaperGrowingStored.State Nat)\n    (records : Records) (pr : List PaperHashBuckets.Entry) (bounds : Nat \u2192 Option Nat) : Prop where\n  machine : PaperStoredSearchRead.Post bits records source.bfs.base.base.base.core.machine source.graph\n  memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none)\n  position : PaperPositionWordModel.Rep bits pr source.bfs.base.base.base.core.globalOrder.position\n  tree : PaperTreeWordState.Closed bits source.bfs.base.base.tree (fun _ => false) (fun _ => false) bounds\n  outgoing : PaperRowWordModel.Closed bits source.graph.outgoing\n  incoming : PaperRowWordModel.Closed bits source.graph.incoming\n  labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v"
+      ],
+      "budget": [
+        "def",
+        "def budget (action : Action Nat) (V order : List Nat) (source : PaperGrowingStored.State Nat) : Nat :=\n  match action with\n  | .register _ => 1\n  | .arc ins x y =>\n    let W := PaperEndpointRegistration.preparedVertices ins V x y\n    let U := remaining W (order.take ((source.bfs.base.base.base.core.globalOrder.position x).getD 0))\n    let graph := (PaperGraphIndex.edit ins source.graph x y).value\n    U.length+mass (fun v => (PaperFirstHitPass.neighbors graph.outgoing v).length) U+\n      mass (fun v => (PaperFirstHitPass.neighbors graph.incoming v).length) U+1"
+      ],
+      "vertices": [
+        "def",
+        "def vertices : Action Nat \u2192 List Nat\n  | .register v => [v]\n  | .arc _ x y => [x,y]"
+      ],
+      "cutoff": [
+        "def",
+        "def cutoff (action : Action Nat) (source : PaperGrowingStored.State Nat) : Nat :=\n  match action with\n  | .register _ => 0\n  | .arc _ x _ => (source.bfs.base.base.base.core.globalOrder.position x).getD 0"
+      ],
+      "pivot": [
+        "def",
+        "def pivot (action : Action Nat) : Nat :=\n  match action with | .register v => v | .arc _ x _ => x"
+      ],
+      "Domains": [
+        "structure",
+        "structure Domains (width bits : Nat) (action : Action Nat) (V order : List Nat)\n    (source : PaperGrowingStored.State Nat) (records : Records)\n    (tr : PaperTreeWordState.Records) (pr : List PaperHashBuckets.Entry) : Prop where\n  width_room : 2*bits+4\u2264width\n  bits_room : 3\u2264bits\n  universe_room : V.length+3<2^bits\n  action_labels : \u2200 v,v\u2208vertices action \u2192 PaperMemberWordModel.Vertex bits v\n  outgoing_room : source.graph.outgoing.nextId+1<2^bits\n  incoming_room : source.graph.incoming.nextId+1<2^bits\n  level_room : (source.bfs.base.base.tree.level (pivot action)).getD 0+1<2^bits\n  time_room : cutoff action source+1+budget action V order source<2^bits\n  node_room : source.bfs.base.base.base.core.machine.base.certificate.next+2*budget action V order source+16<2^bits\n  slot_room : PaperMemberWordModel.Cell bits\n    (source.bfs.base.base.base.core.machine.base.nextSlot+2*budget action V order source+16)\n  registered_room : source.bfs.base.base.base.core.registered+4<2^bits\n  child_room : source.bfs.base.base.tree.children.nextId+8*budget action V order source+32<2^bits\n  root_room : source.bfs.base.base.tree.roots.nextId+4*budget action V order source+16<2^bits\n  dictionary_room : Room width records (1048576*budget action V order source+512)\n  tree_room : PaperTreeCallGrowth.Room width tr (512*budget action V order source+64)\n  position_room : pr.length+64*budget action V order source+8<2^(width-2)"
+      ]
+    },
+    "PaperRawEntryFacts": {
+      "view": [
+        "def",
+        "def view (source : PaperStoredRegistration.State Nat) (fields : PaperActiveJoinHead.State) : PaperRawEntryProgram.State :=\n  \u27e8\u27e8fields,source.base.base.base.core.globalOrder.links,source.base.base.base.rank,\n    source.base.base.base.core.globalOrder.count,source.base.base.base.core.machine.base.certificate.next,\n    source.base.base.base.core.machine.base.nextSlot\u27e9,source.base.bounds,source.base.base.base.core.registered,source.tip\u27e9"
+      ],
+      "native_view": [
+        "theorem",
+        "theorem native_view (source : PaperStoredRegistration.State Nat) (fields : PaperActiveJoinHead.State) :\n    Native (view source fields) source"
+      ],
+      "native_eta": [
+        "theorem",
+        "theorem native_eta (given : PaperRawEntryProgram.State) (source : PaperStoredRegistration.State Nat)\n    (h : Native given source) : given=view source given.core.fields"
+      ],
+      "payload": [
+        "theorem",
+        "theorem payload (given : PaperRawEntryProgram.State) (source : PaperStoredRegistration.State Nat)\n    (h : Native given source) : PaperRawEntryProgram.payload given=PaperRegistrationEntry.payload source"
+      ],
+      "outside": [
+        "theorem",
+        "theorem outside (source : PaperStoredRegistration.State Nat) (vertices : List Nat) :\n    let final := PaperRegistrationBatchSource.apply source vertices\n    final.base.base.base.core.globalOrder=source.base.base.base.core.globalOrder \u2227\n      final.base.base.base.rank=source.base.base.base.rank \u2227\n      final.base.base.tree=source.base.base.tree \u2227 final.base.bounds=source.base.bounds"
+      ],
+      "install_view": [
+        "theorem",
+        "theorem install_view (source : PaperStoredRegistration.State Nat) (vertices : List Nat)\n    (fields : PaperActiveJoinHead.State) (banks : PaperBankProgram.Stores) :\n    PaperRawEntryProgram.install (view source fields)\n        (PaperRegistrationEntry.payload (PaperRegistrationBatchSource.apply source vertices)) banks=\n      view (PaperRegistrationBatchSource.apply source vertices) {fields with banks := banks}"
+      ],
+      "universe_labels": [
+        "theorem",
+        "theorem universe_labels (V vertices : List Nat) (bits : Nat)\n    (old : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (added : \u2200 v,v\u2208vertices \u2192 PaperMemberWordModel.Vertex bits v) :\n    \u2200 v,v\u2208PaperRegistrationBatchSource.universe V vertices \u2192 PaperMemberWordModel.Vertex bits v"
+      ],
+      "model_visited": [
+        "theorem",
+        "theorem model_visited (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : PaperStoredRegistration.State Nat) (hm : PaperStoredRegistration.Model E r V order source)\n    (hr : r\u2208V) (hn : V.Nodup) :\n    source.base.base.base.core.machine.visited=(fun v => (source.base.base.base.core.machine.done v).isSome)"
+      ],
+      "prepared_apply": [
+        "theorem",
+        "theorem prepared_apply (ins : Bool) (source : PaperStoredRegistration.State Nat) (x y : Nat) :\n    PaperRegistrationBatchSource.apply source (if ins then [x,y] else [])=\n      (PaperEndpointRegistration.prepare ins source x y).1"
+      ],
+      "prepared_universe": [
+        "theorem",
+        "theorem prepared_universe (ins : Bool) (V : List Nat) (x y : Nat) :\n    PaperRegistrationBatchSource.universe V (if ins then [x,y] else [])=\n      PaperEndpointRegistration.preparedVertices ins V x y"
+      ],
+      "universe_preserves": [
+        "theorem",
+        "theorem universe_preserves (r : Nat) (V vertices : List Nat) (hr : r\u2208V) (hn : V.Nodup) :\n    r\u2208PaperRegistrationBatchSource.universe V vertices \u2227\n      (PaperRegistrationBatchSource.universe V vertices).Nodup \u2227\n      V\u2286PaperRegistrationBatchSource.universe V vertices"
+      ]
+    },
+    "PaperRawEntryProgram": {
+      "State": [
+        "structure",
+        "structure State where\n  core : PaperActiveJoinMean.State\n  boundaries : BoundaryArray.State\n  registered : Nat\n  tip : Nat"
+      ],
+      "fromInitializer": [
+        "def",
+        "def fromInitializer (out : PaperInitializerMean.Output) : State :=\n  \u27e8\u27e8out.fields,out.links,out.rank,out.count,out.nextNode,out.nextSlot\u27e9,\n    out.boundaries,out.registered,out.tip\u27e9"
+      ],
+      "payload": [
+        "def",
+        "def payload (state : State) : PaperRegistrationRoot.Regs \u00d7 Nat :=\n  ((state.core.nextNode,state.core.nextSlot,state.tip),state.registered)"
+      ],
+      "install": [
+        "def",
+        "def install (state : State) (regs : PaperRegistrationRoot.Regs \u00d7 Nat) (banks : Stores) : State :=\n  {state with core := {state.core with fields := {state.core.fields with banks := banks},\n    nextNode := regs.1.1,nextSlot := regs.1.2.1},registered := regs.2,tip := regs.1.2.2}"
+      ],
+      "registrations": [
+        "def",
+        "def registrations {width : Nat} (bits : Nat) (vertices : List Nat)\n    (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let out := run seed (PaperRegistrationBatch.program width bits (payload old) vertices) old.core.fields.banks\n  \u27e8install old out.value.1 out.value.2,units out+256,0\u27e9"
+      ],
+      "probePositions": [
+        "def",
+        "def probePositions {width : Nat} (bits : Nat) (ins oldArc : Bool) (x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperActiveJoinHead.State) :\n    Result (Bool \u00d7 PaperActiveJoinHead.State) :=\n  if oldArc=ins then \u27e8(true,old),64,0\u27e9 else\n    let first := PaperRequestProgram.run seed (PaperPrefixScanWord.read width bits x) old.position\n    let next := {old with position := first.value.2}\n    match first.value.1 with\n    | none => \u27e8(true,next),units first+128,0\u27e9\n    | some T =>\n      let second := PaperRequestProgram.run seed (PaperPrefixScanWord.read width bits y) next.position\n      let final := {next with position := second.value.2}\n      let idle := match second.value.1 with | none => false | some S => decide (S\u2264T)\n      \u27e8(idle,final),units first+units second+128,0\u27e9"
+      ],
+      "probe": [
+        "def",
+        "def probe {width : Nat} (bits : Nat) (ins : Bool) (x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperActiveJoinHead.State) :\n    Result (Bool \u00d7 PaperActiveJoinHead.State) :=\n  let arc := PaperRequestProgram.run seed (PaperRowWordModel.get width bits 0 x y) (old.banks .outgoing)\n  let next := {old with banks := put old.banks .outgoing arc.value.2}\n  let positions := probePositions bits ins arc.value.1.isSome x y seed next\n  \u27e8positions.value,units arc+units positions+128,0\u27e9"
+      ],
+      "edit": [
+        "def",
+        "def edit {width : Nat} (bits : Nat) (ins : Bool) (x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperActiveJoinHead.State) : Result PaperActiveJoinHead.State :=\n  let outgoing := PaperRequestProgram.run seed\n    (PaperRowWordProgram.program width bits ins x y old.outgoing) (old.banks .outgoing)\n  let incoming := PaperRequestProgram.run seed\n    (PaperRowWordProgram.program width bits ins y x old.incoming) (old.banks .incoming)\n  \u27e8{old with banks := put (put old.banks .outgoing outgoing.value.2) .incoming incoming.value.2,\n    outgoing := outgoing.value.1,incoming := incoming.value.1},units outgoing+units incoming+256,0\u27e9"
+      ],
+      "arc": [
+        "def",
+        "def arc {width : Nat} (bits : Nat) (ins : Bool) (r x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let added := registrations bits (if ins then [x,y] else []) seed old\n  let guard := probe bits ins x y seed added.value.core.fields\n  let ready := {added.value with core := {added.value.core with fields := guard.value.2}}\n  if guard.value.1 then\n    let edited := edit bits ins x y seed ready.core.fields\n    \u27e8{ready with core := {ready.core with fields := edited.value}},\n      units added+units guard+units edited+256,0\u27e9\n  else\n    let changed := PaperCacheJoinMean.execute bits ins r x y ready.tip ready.core.count ready.registered\n      ready.core.nextNode ready.core.nextSlot ready.core.links ready.core.rank ready.boundaries seed ready.core.fields\n    \u27e8\u27e8changed.value.body.core,changed.value.body.boundaries,ready.registered,changed.value.tip\u27e9,\n      units added+units guard+units changed+256,0\u27e9"
+      ],
+      "step": [
+        "def",
+        "def step {width : Nat} (bits r : Nat) (action : Action Nat)\n    (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  match action with\n  | .register v => registrations bits [v] seed old\n  | .arc ins x y => arc bits ins r x y seed old"
+      ]
+    }
+  }
+}

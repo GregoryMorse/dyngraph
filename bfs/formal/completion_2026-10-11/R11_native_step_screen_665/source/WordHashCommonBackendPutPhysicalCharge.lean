@@ -1,0 +1,110 @@
+import WordHashCommonBackendLookupPhysicalCharge
+import WordHashCommonBackendBankPutCore
+set_option autoImplicit false
+namespace DynamicLexBFS.WordHashCommonBackendPutPhysicalCharge
+open WordHashLookupPacket (Word)
+open WordHashPhysicalStack (State)
+
+attribute [local irreducible] WordHashCommonROMNativeCall.allowance WordHashCommonBackendLookup.factor
+  WordHashPhysicalMutationCost.callerProfile WordHashPhysicalLoopCost.queryProfile
+  WordHashPhysicalMutationCost.overwriteProfile
+
+def fixed : Nat := 6*WordHashCommonROMNativeCall.allowance+75+
+  56*(WordHashInteriorKernelCost.putInputsCode.length+WordHashInteriorKernelCost.overwriteInputsCode.length)
+
+def factor : Nat := fixed+WordHashCommonBackendLookup.factor*WordHashCommonBackendLookupPhysicalCharge.factor
+
+theorem fixed_bounds :
+    5*WordHashCommonROMNativeCall.allowance+60+56*WordHashInteriorKernelCost.putInputsCode.length≤fixed ∧
+    3*WordHashCommonROMNativeCall.allowance+60≤fixed ∧
+    6*WordHashCommonROMNativeCall.allowance+75+56*WordHashInteriorKernelCost.overwriteInputsCode.length≤fixed ∧
+    1≤fixed := by
+  unfold fixed
+  omega
+
+theorem factor_bounds : fixed≤factor ∧
+    WordHashCommonBackendLookup.factor*WordHashCommonBackendLookupPhysicalCharge.factor≤factor := by
+  unfold factor
+  omega
+
+theorem put_charge {width : Nat} (base : Word width) (state : State width) :
+    WordHashCommonBackendBankPutCore.charge base state≤factor*(WordHashPhysicalMutationCost.putProfile base.val state).2 := by
+  let saved:=WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state
+  let searched:=WordHashPhysicalKernels.query base.val saved
+  let firstLogical:=(WordHashInteriorLookup.profile (WordHashPhysicalKernels.prepareQuery base.val saved).store).2
+  let firstPhysical:=(WordHashPhysicalLoopCost.queryProfile base.val saved).2
+  have firstBound : firstLogical≤WordHashCommonBackendLookupPhysicalCharge.factor*firstPhysical :=
+    WordHashCommonBackendLookupPhysicalCharge.query_charge base.val saved
+  have absorb (l1 l2 p1 p2 total : Nat)
+      (first : l1≤WordHashCommonBackendLookupPhysicalCharge.factor*p1)
+      (second : l2≤WordHashCommonBackendLookupPhysicalCharge.factor*p2) (counts : p1+p2+1≤total) :
+      fixed+WordHashCommonBackendLookup.factor*l1+WordHashCommonBackendLookup.factor*l2≤factor*total := by
+    calc
+      fixed+WordHashCommonBackendLookup.factor*l1+WordHashCommonBackendLookup.factor*l2=
+          fixed+WordHashCommonBackendLookup.factor*(l1+l2) := by rw [Nat.mul_add];omega
+      _≤fixed+WordHashCommonBackendLookup.factor*
+          (WordHashCommonBackendLookupPhysicalCharge.factor*p1+WordHashCommonBackendLookupPhysicalCharge.factor*p2) :=
+        Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add first second)) _
+      _=fixed+(WordHashCommonBackendLookup.factor*WordHashCommonBackendLookupPhysicalCharge.factor)*(p1+p2) := by
+        simp only [Nat.mul_add,Nat.mul_assoc]
+      _≤factor+factor*(p1+p2) := Nat.add_le_add factor_bounds.1 (Nat.mul_le_mul_right _ factor_bounds.2)
+      _=factor*(p1+p2+1) := by rw [Nat.mul_add,Nat.mul_one];omega
+      _≤factor*total := Nat.mul_le_mul_left factor counts
+  by_cases missing : WordHashInteriorStore.test WordHashWordPut.missing searched.store=true
+  · by_cases room : WordHashInteriorStore.test WordHashWordPut.room searched.store=true
+    · have counts : firstPhysical+0+1≤(WordHashPhysicalMutationCost.putProfile base.val state).2 := by
+        simp only [WordHashPhysicalMutationCost.putProfile,WordHashPhysicalMutationCost.caller_erasure,
+          WordHashPhysicalLoopCost.query_erasure,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+          ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,room,ite_true]
+        omega
+      have upper : WordHashCommonBackendBankPutCore.charge base state≤fixed+WordHashCommonBackendLookup.factor*firstLogical+
+          WordHashCommonBackendLookup.factor*0 := by
+        simp only [WordHashCommonBackendBankPutCore.charge,WordHashCommonBackendBankPutCore.searched,
+          WordHashCommonBackendPutCases.afterBound,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+          ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,room,ite_true,Nat.mul_zero]
+        have bound:=fixed_bounds.1
+        omega
+      exact upper.trans (absorb firstLogical 0 firstPhysical 0 _ firstBound (by simp) counts)
+    · have counts : firstPhysical+0+1≤(WordHashPhysicalMutationCost.putProfile base.val state).2 := by
+        simp only [WordHashPhysicalMutationCost.putProfile,WordHashPhysicalMutationCost.caller_erasure,
+          WordHashPhysicalLoopCost.query_erasure,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+          ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,room,ite_true,ite_false]
+        omega
+      have upper : WordHashCommonBackendBankPutCore.charge base state≤fixed+WordHashCommonBackendLookup.factor*firstLogical+
+          WordHashCommonBackendLookup.factor*0 := by
+        simp only [WordHashCommonBackendBankPutCore.charge,WordHashCommonBackendBankPutCore.searched,
+          WordHashCommonBackendPutCases.afterBound,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+          ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,room,ite_true,ite_false,Nat.mul_zero]
+        have bound:=fixed_bounds.2.1
+        omega
+      exact upper.trans (absorb firstLogical 0 firstPhysical 0 _ firstBound (by simp) counts)
+  · let restored:=WordHashPhysicalCaller.raw WordHashCallerIR.restoreCode searched
+    let secondLogical:=(WordHashInteriorLookup.profile (WordHashPhysicalKernels.prepareQuery base.val restored).store).2
+    let secondPhysical:=(WordHashPhysicalLoopCost.queryProfile base.val restored).2
+    have secondBound : secondLogical≤WordHashCommonBackendLookupPhysicalCharge.factor*secondPhysical :=
+      WordHashCommonBackendLookupPhysicalCharge.query_charge base.val restored
+    have counts : firstPhysical+secondPhysical+1≤(WordHashPhysicalMutationCost.putProfile base.val state).2 := by
+      simp only [WordHashPhysicalMutationCost.putProfile,WordHashPhysicalMutationCost.caller_erasure,
+        WordHashPhysicalLoopCost.query_erasure,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+        ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,ite_false,
+        WordHashPhysicalMutationCost.overwriteProfile,WordHashPhysicalMutationCost.caller_erasure,
+        ←show WordHashPhysicalCaller.raw WordHashCallerIR.restoreCode searched=restored from rfl]
+      omega
+    have upper : WordHashCommonBackendBankPutCore.charge base state≤fixed+WordHashCommonBackendLookup.factor*firstLogical+
+        WordHashCommonBackendLookup.factor*secondLogical := by
+      simp only [WordHashCommonBackendBankPutCore.charge,WordHashCommonBackendBankPutCore.searched,
+        WordHashCommonBackendPutCases.afterBound,←show WordHashPhysicalCaller.raw WordHashCallerIR.saveCode state=saved from rfl,
+        ←show WordHashPhysicalKernels.query base.val saved=searched from rfl,missing,ite_false,
+        ←show WordHashPhysicalCaller.raw WordHashCallerIR.restoreCode searched=restored from rfl]
+      have bound:=fixed_bounds.2.2.1
+      omega
+    exact upper.trans (absorb firstLogical secondLogical firstPhysical secondPhysical _ firstBound secondBound counts)
+
+theorem native_put_profile_charge (width : Nat) (base : Word width) (state : WordHashCommonBackendBankState.Live width)
+    (hword : 7<2^width) (physical : State width)
+    (represented : WordHashCommonBackendCore.CoreRep width state.val.backend physical) :
+    (WordHashCommonBackendBankPutCore.profile width base state hword).2≤
+      factor*(WordHashPhysicalMutationCost.putProfile base.val physical).2 := by
+  have actual:=WordHashCommonBackendBankPutCore.run_correct_cost width base state hword physical represented
+  exact actual.2.trans (put_charge base physical)
+end DynamicLexBFS.WordHashCommonBackendPutPhysicalCharge

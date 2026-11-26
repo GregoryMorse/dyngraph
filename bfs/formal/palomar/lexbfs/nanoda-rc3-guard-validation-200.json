@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-25",
+  "status": "patched_rc3_checker_tests_and_controls_passed",
+  "scope": "Independent checker validation; no Lean proof source, theorem statement, protected Palomar verifier, or public submission changed",
+  "source_commit": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+  "tracked_patch": "nanoda-rc3-guard-199.patch",
+  "patch_sha256": "f149e6bfd0aa234f89f22732012334efd31e25c7aa2df5a07134b4d3e6797e7a",
+  "toolchain": {
+    "rustc": "1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "1.100.0 (3acc79c0c 2026-11-05)",
+    "locked_dependencies": true,
+    "release_binary_sha256": "f2f7d9177bc7c1c55fa156dee49ca7eb286e8282b545907531d8468073644335"
+  },
+  "checks": {
+    "cargo_test": "38 passed, 0 failed, 8 doc tests ignored",
+    "positive_fixture": "Upstream Empty export: 0 declarations, no typechecker errors; separate known Unable to print axioms pretty-printer notice",
+    "negative_fixture": "Upstream ProjFromProp export: checker panicked with infer_proj prop, as the upstream should_panic test requires",
+    "previous_exact_export": "The same patch accepted the unchanged 229102319-byte, 15617-declaration frozen LexBFS export at default checker stack; see nanoda-rc3-guard-bisect-199.json"
+  },
+  "resource_guard": {
+    "server": "157.181.172.111",
+    "memory_max_bytes": 8000000000,
+    "swap_max_bytes": 0,
+    "cpu_quota": "200%",
+    "cached_rerun_peak_bytes": 99078144,
+    "uncached_build_peak_bytes": "not captured: the first guarded run stopped after all tests and controls because its wrapper over-restricted the cosmetic success message",
+    "oom_events": 0
+  },
+  "evidence": {
+    "ignored_local_archive": "tmp/bfs-nanoda-validation-20261125/evidence.tar.gz",
+    "archive_sha256": "07cad7beaea06504ccb794cfede1c7e36283741bdc11863d184020787335fabe",
+    "archive_members": 13,
+    "source_copies_in_archive": 0,
+    "isolated_server_folder_removed": true
+  },
+  "pr_status_checked": {
+    "nanoda_58": "merged; removes broad try_reduce_nat free-variable guard",
+    "nanoda_59": "merged; quick alpha equivalence, distinct from this guard",
+    "nanoda_71": "open; let-body fix did not clear this full export in prior exact trial",
+    "nanoda_78": "merged; configurable stack, unavailable to frozen rc3 bundled checker",
+    "nanoda_40": "open; cosmetic pretty-printer success-message issue",
+    "nanoda_67": "merged; telescope optimization, distinct path",
+    "nanoda_69": "open; mutual-inductive optimization, distinct path",
+    "nanoda_86": "open; recursive Prop elimination, distinct path",
+    "palomar_196": "open; classifies checker crashes but does not accept them",
+    "palomar_200": "open; maintainer-only stack setting, published profile unchanged"
+  },
+  "limitation": "Rust tests and negative controls support the candidate checker repair but cannot establish checker soundness. This is not protected Palomar acceptance."
+}

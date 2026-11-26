@@ -1,0 +1,15 @@
+{
+  "paper_claim_ids_or_necessary_dependency_for": ["LEX:complexity:certificate_space", "LEX:thm:complexity"],
+  "obligation_ids": ["S04.space", "S03.maintenance", "S01.model"],
+  "pseudocode_definition": "The actual NeighborGroups.collect / FringeGrouping.groups / CertificateSweep.refine / LeafMachine.advance / IndexedReach.test / LeafCompletion.finish called by StoredExecutable.update.",
+  "computational_model_and_hypotheses": "Reuse the fixed-word local arena policy and existing mutable ADTs. Count actual neighbor collection, bucket/key construction/reversal, member-transfer recursion, reachability scans, continuation frames and suffix conses. Persistent node/header storage and dictionary migration remain caller terms. No host runtime allocation or second field encoding.",
+  "target_statement": "Derive cumulative continuation allocation <=128*(the actual LeafCompletion.finish charge+1), with all intermediate grouping/transfer/scan allocations proved from source control flow. Instantiate the count on the same returned corrected state and derive the claimed graph-linear allocation using the accepted actual-update cost theorem.",
+  "invariant_and_termination_measure_if_applicable": "Allocation bounds hold on finite procedure inputs without a future invariant, successful update or visit budget. Actual caller correctness supplies graph/nodup and old-state hypotheses only when deriving its semantic charge bound.",
+  "cost_or_space_measure_if_applicable": "PaperWholeSpaceResume allocation observations. Cumulative reservation conservatively covers simultaneous phase-local allocations; stable grouping counts each actual bucket reversal once using derived key uniqueness and total bucket membership.",
+  "specific_missing_proof": "The deterministic source charge is not itself an allocation theorem. Prove the allocation recurrences and every needed transfer/grouping multiplicity, then compose the source caller. Reuse already proved graph/word/time results.",
+  "existing_laws_reused": ["PaperWholeSpaceGroups.key_count", "PaperWholeSpaceGroups.member_count", "FringeGrouping.groups_mass", "PaperLeafReach.peek_charge_positive", "OrderUpdate.update_correct_cost"],
+  "acceptance_evidence": "Freeze observations before proof; use the reviewed submissions 13-18. Development compile evidence adds no partial acceptance or claim closure. Full initialized SpaceTree and its exact-type/axiom/kernel audit remain the acceptance exit.",
+  "new_major_obligations": 0,
+  "partial_acceptance_allowed": false,
+  "whole_paper_verified": false
+}

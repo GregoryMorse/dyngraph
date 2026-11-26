@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "updated_date": "2026-11-16",
+  "authority": "Explicit user mathematical scope correction, reaffirmed on 2026-11-17",
+  "goal": "Formalize both corrected papers’ mathematical concepts, pseudocode correctness, invariants, termination and stated time/space bounds under an explicit standard computational model.",
+  "legacy_completion_ledger": {
+    "revision": "6561e6058eb999825598e4df9dc19572656ec133",
+    "path": "bfs/COMPLETION_LEDGER.json"
+  },
+  "superseded_bfs_v1_claims": {
+    "BFS:15": "The corrected depth discussion charges each explicit level assignment. Its revised accounting includes repeated assignments in the actual sweep charge.",
+    "BFS:32": "The corrected text withdraws the O(n+m) per-update bound. Static BFS retains its linear input-size bound, and the linear numbering witness remains required.",
+    "BFS:33": "The corrected proof charges visits with multiplicity. The fast skip still charges constant work per invocation under the stored representation."
+  },
+  "supersedes_as_completion_requirements": [
+    "C01-C10 delivery decomposition",
+    "C02-B/B2-B5 CPU/controller/ABI work cards",
+    "Historical backend/compiler/interpreter/allocated-host-RAM prerequisites"
+  ],
+  "excluded_without_separate_authorization": [
+    "Python syntax",
+    "Python interpreter behavior",
+    "ABI",
+    "compiler-generated code",
+    "host-language packaging",
+    "concrete runtime allocation"
+  ],
+  "computational_model": {
+    "machine": "Explicit costed graph/list/pointer pseudocode on a standard word-RAM; choose and record the exact model/ADT interface in S01.model.",
+    "word_size": "State a finite-universe/address/word-size convention covering identifiers, counters and handles. Do not charge arbitrary-precision arithmetic or a hidden list scan as one word operation.",
+    "primitives": "Bounded-word operations and pointer/array field reads/writes cost O(1); actual list traversals, copies, grouping, reindexing and reclamation cost their executed work.",
+    "dictionaries": "The paper permits standard expected-constant-time dictionaries. State the operation-level probabilistic/cost law and its standard mathematical justification or proved instance, including load, client/seed dependence and resizing. No seed-word/ABI implementation proof is required by default.",
+    "expectation": "Prove the lift from the same pseudocode request trace to the exact expected bound. Do not demand a stronger adversary than the paper or silently weaken the paper to an easier law. Resolve ambiguous quantifiers explicitly before closing the claim.",
+    "space": "Count the mathematical records/words required by the paper representation, including modeled transient data whenever covered by its space claim. Distinguish the certificate-size theorem from total host allocation.",
+    "prohibited_shortcuts": [
+      "Assumed correct output or final invariant",
+      "Assumed termination",
+      "Assumed suffix-sensitive total charge",
+      "Unproved O(1) scan/membership/grouping",
+      "Unproved O(1) scan multiplicity",
+      "Hash expectation discharged merely by counting unit dictionary calls",
+      "Space theorem obtained by ignoring modeled storage covered by the claim"
+    ]
+  },
+  "task_contract_required_fields": [
+    "paper_claim_ids_or_necessary_dependency_for",
+    "pseudocode_definition",
+    "computational_model_and_hypotheses",
+    "target_statement",
+    "invariant_and_termination_measure_if_applicable",
+    "cost_or_space_measure_if_applicable",
+    "specific_missing_proof",
+    "acceptance_evidence"
+  ],
+  "completion_boundary": {
+    "path": "bfs/PAPER_TASK_BOUNDARY.json",
+    "model_decision": "bfs/formal/paper/MATHEMATICAL_COMPLETION_BOUNDARY.md",
+    "target": "The paper pseudocode under justified standard mathematical primitive laws, with the same execution's correctness, invariants, termination and actual time/space bounds.",
+    "concrete_encoding_of_every_caller_is_required": false,
+    "lower_level_proof_existence_creates_new_gate": false,
+    "new_representation_work_requires": [
+      "Named paper claim or necessary dependency",
+      "Exact missing mathematical fact",
+      "Existing primitive law considered",
+      "Reason the existing law cannot discharge that fact"
+    ],
+    "retained_obligations": [
+      "Same-pseudocode charged trace and all actual operation multiplicities",
+      "Correctness, maintained invariants and termination derived rather than assumed",
+      "Explicit justified dictionary law and same-trace expected-cost composition",
+      "Finite word/address domains and the manuscript's simultaneous model-level space"
+    ],
+    "scope_change_closes_mathematical_claims": false,
+    "active_card_policy": "Apply the same boundary to current work: a frozen conclusion does not require a particular supporting implementation. Prove missing ADT footprints and actual algorithmic counts/lifetimes; no second per-field owned-store implementation is a completion gate."
+  },
+  "rounds": [
+    {
+      "id": "S01",
+      "title": "Paper concepts and explicit computational model",
+      "depends_on": [],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S01.model",
+          "paper_claim_ids": [
+            "LEX:thm:correct",
+            "LEX:thm:complexity",
+            "BFS:revised:accounting"
+          ],
+          "required_conclusion": "Define the mathematical state, pseudocode transitions, costed operations, word/pointer assumptions, dictionary law, space measure and exact paper-to-model correspondence. No CPU/interpreter/ABI bridge is required.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S01.concepts",
+          "paper_claim_ids": [
+            "LEX:thm:replay",
+            "LEX:thm:instability",
+            "BFS:01"
+          ],
+          "required_conclusion": "Reconcile the paper definitions and semantic side results against their existing checked statements; instantiate all graph/root/order/coverage and output-interface hypotheses.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "LexBFS pseudocode correctness, invariants and termination",
+      "depends_on": [
+        "S01"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S02.correct",
+          "paper_claim_ids": [
+            "LEX:thm:correct",
+            "LEX:lem:correction",
+            "LEX:lem:aux"
+          ],
+          "required_conclusion": "Prove the pseudocode update returns precisely the paper order, certificate event history, reachable BFS tree, levels and boundaries. Cover all four boundary cases, residue entrants, registration, inert and non-inert cases.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S02.termination",
+          "paper_claim_ids": [
+            "LEX:thm:correct",
+            "LEX:extra:mixed_sequences"
+          ],
+          "required_conclusion": "Derive well-founded measures for every loop/recursion and preservation from initialization through arbitrary finite valid edit sequences; do not assume a terminating call or a correct next state.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S02.interfaces",
+          "paper_claim_ids": [
+            "LEX:prop:verify",
+            "LEX:prop:proj",
+            "LEX:extra:component_updates"
+          ],
+          "required_conclusion": "Prove the mathematical verifier, projection, component-update and output-interface clauses actually asserted in the manuscript, including their stated preconditions.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Complete LexBFS operation accounting",
+      "depends_on": [
+        "S01",
+        "S02"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S03.cost",
+          "paper_claim_ids": [
+            "LEX:lem:fringe",
+            "LEX:lem:events",
+            "LEX:thm:complexity"
+          ],
+          "required_conclusion": "For the same costed pseudocode, prove all non-dictionary work and dictionary-request multiplicities are bounded by the exact suffix/degree expression. Compose reconstructed fringe with the actual resumed update; no scanning reference may inherit the efficient bound.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S03.maintenance",
+          "paper_claim_ids": [
+            "LEX:extra:child_index",
+            "LEX:extra:cache",
+            "LEX:extra:reclamation",
+            "LEX:extra:registration",
+            "LEX:extra:setup"
+          ],
+          "required_conclusion": "Discharge mathematical list/handle/index operations, live-record allocation/reuse, reclamation, registration, cache walks, seeding, boundary correction and scratch reset. Prove any scans/copies/repeated visits are paid for; no host-runtime allocation proof.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "LexBFS expected time and model-level space",
+      "depends_on": [
+        "S03"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S04.expectation",
+          "paper_claim_ids": [
+            "LEX:thm:complexity",
+            "LEX:complexity:probability"
+          ],
+          "required_conclusion": "Derive the expected active, inert, registration-block and global bounds from the same operation trace and the explicit standard dictionary model. State seed/client/conditioning, load and per-call versus amortized quantifiers; prove or instantiate the required mathematical law. A deterministic unit-dictionary count alone is not the expected-time theorem.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S04.space",
+          "paper_claim_ids": [
+            "LEX:lem:size",
+            "LEX:complexity:certificate_space"
+          ],
+          "required_conclusion": "Prove exactly the manuscript certificate/model-record space bound at all specified times, paying for modeled detached/recycled records and required scratch or migration storage. Do not turn this into a CPython allocator, ABI-bank or garbage-collector theorem.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Corrected ordinary BFS state, initialization and insertion",
+      "depends_on": [
+        "S01"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S05.state",
+          "paper_claim_ids": [
+            "BFS:14",
+            "BFS:18",
+            "BFS:19",
+            "BFS:20"
+          ],
+          "required_conclusion": "Formalize the corrected Appendix state and initializer: parent/children/distances, numbering/inverse, boundaries, parent-index tie policy and reachability. Derive the initial joint invariant.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S05.insertion",
+          "paper_claim_ids": [
+            "BFS:11",
+            "BFS:21",
+            "BFS:22",
+            "BFS:23",
+            "BFS:24",
+            "BFS:25",
+            "BFS:revised:level_access"
+          ],
+          "required_conclusion": "Prove the insertion pseudocode is defined, terminates and preserves the full invariant and claimed unaffected state, including new/unreachable endpoints and the corrected level access.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Ordinary BFS deletion and mixed histories",
+      "depends_on": [
+        "S05"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S06.deletion",
+          "paper_claim_ids": [
+            "BFS:12",
+            "BFS:13",
+            "BFS:26",
+            "BFS:27",
+            "BFS:28",
+            "BFS:29",
+            "BFS:30"
+          ],
+          "required_conclusion": "Prove deletion guards, candidate completeness, prescan, ordered/layered repair, reattachment, stopping and reverse cleanup. Handle replacements inside the old subtree and remove precisely newly unreachable vertices; supply a termination measure.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S06.histories",
+          "paper_claim_ids": [
+            "BFS:18",
+            "BFS:19",
+            "BFS:20",
+            "BFS:37"
+          ],
+          "required_conclusion": "Compose insertion/deletion from actual mathematical initialization through arbitrary valid mixed histories, retaining the complete invariant, earliest-parent rule and stated locality.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Corrected ordinary BFS complexity, space and queries",
+      "depends_on": [
+        "S05",
+        "S06"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S07.cost",
+          "paper_claim_ids": [
+            "BFS:08",
+            "BFS:16",
+            "BFS:revised:accounting",
+            "BFS:revised:numbering_witness"
+          ],
+          "required_conclusion": "Derive the static O(n+m) traversal charge and the corrected O(1+P+C+Q+X+L+B+H) update charge from actual pseudocode multiplicities. Cover constant work per skipped block and explicit depth assignment, including the numbering witness for unchanged-parent vertices. Preserve the counterexample to the v1 affected-set assertion.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S07.space_queries",
+          "paper_claim_ids": [
+            "BFS:14",
+            "BFS:17",
+            "BFS:34",
+            "BFS:35",
+            "BFS:revised:numbering_witness"
+          ],
+          "required_conclusion": "Prove the stated mathematical storage and query/path-output bounds and remaining examples/witnesses. These concern the pseudocode state and graph interface, not Python prototype conformance.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Exact claim reconciliation and final Lean acceptance",
+      "depends_on": [
+        "S02",
+        "S04",
+        "S06",
+        "S07"
+      ],
+      "maximum_submissions_per_unchanged_approach": 6,
+      "obligations": [
+        {
+          "id": "S08.reconcile",
+          "paper_claim_ids": [
+            "LEX:thm:correct",
+            "LEX:thm:complexity",
+            "BFS:revised:accounting"
+          ],
+          "required_conclusion": "Every asserted mathematical claim must match a checked declaration, exact model, hypotheses and quantifiers; definitions have explicit interpretations. Keep conjectures unproved and refuted originals separate from corrected claims. A helper or removed implementation requirement does not close a claim.",
+          "status": "open_no_new_proof_claimed"
+        },
+        {
+          "id": "S08.kernel",
+          "paper_claim_ids": [
+            "LEX:thm:correct",
+            "LEX:thm:complexity",
+            "BFS:revised:accounting"
+          ],
+          "required_conclusion": "Freshly build the required mathematical source/dependency closure under leanprover/lean4:v4.35.0-rc3; check all statement types, allowed axioms and kernel evidence with unchanged resource and source-size safeguards. No Python/compiler/ABI proof prerequisite; release/CI/referee logistics are a separate track.",
+          "status": "open_no_new_proof_claimed"
+        }
+      ]
+    }
+  ],
+  "after_six_failures": "Record the precise missing endpoint and structural cause, then change the proof strategy. Do not add implementation layers, silently weaken the theorem or repeat an unchanged card.",
+  "publication_track": [
+    "Corrected manuscripts and wording",
+    "Affected experiments only if executable performance changes",
+    "Reproducible CI/public artifact/human referee/submission logistics"
+  ],
+  "publication_track_is_mathematical_proof_prerequisite": false,
+  "legacy_execution_requirements_are_completion_gates": false,
+  "proof_goal_resumed_by_this_scope_update": false,
+  "whole_paper_verified": false,
+  "claim_domain_clarifications": {
+    "LEX:prop:verify": "The manuscript explicitly supplies a replay-valid order on exactly the reachable set. Independent alleged-order recognition or removing that hypothesis is not required. Complete costs of the actual candidate check and recovery remain required; selected counters are not a full RAM theorem.",
+    "LEX:extra:component_updates": "The old suffix-only from-scratch rebuilding budget is refuted by PaperComponentPath. The corrected private manuscript charges component discovery/registry/rebuilding separately. Prove that corrected accounting; do not mark the preserved original true."
+  },
+  "obligation_status_authority": "bfs/COMPLETION_LEDGER.json; the round definitions below retain their original entry statuses."
+}

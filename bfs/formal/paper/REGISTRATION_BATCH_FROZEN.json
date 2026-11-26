@@ -1,0 +1,82 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperRegistrationBatchSource": {
+      "apply": [
+        "def",
+        "def apply : PaperStoredRegistration.State Nat \u2192 List Nat \u2192 PaperStoredRegistration.State Nat\n  | state,[] => state\n  | state,v::rest => apply (PaperEndpointRegistration.ensure state v).1 rest"
+      ],
+      "universe": [
+        "def",
+        "def universe : List Nat \u2192 List Nat \u2192 List Nat\n  | V,[] => V\n  | V,v::rest => universe (includeVertex V v) rest"
+      ],
+      "machine_growth": [
+        "theorem",
+        "theorem machine_growth (state : LeafMachine.State Nat) (tip v : Nat) :\n    let out := PaperStoredRegistration.register state tip v\n    out.state.base.certificate.next\u2264state.base.certificate.next+2 \u2227\n      out.state.base.nextSlot\u2264state.base.nextSlot+1"
+      ],
+      "ensure_growth": [
+        "theorem",
+        "theorem ensure_growth (state : PaperStoredRegistration.State Nat) (v : Nat) :\n    let out := (PaperEndpointRegistration.ensure state v).1\n    out.base.base.base.core.machine.base.certificate.next\u2264state.base.base.base.core.machine.base.certificate.next+2 \u2227\n      out.base.base.base.core.machine.base.nextSlot\u2264state.base.base.base.core.machine.base.nextSlot+1 \u2227\n      out.base.base.base.core.registered\u2264state.base.base.base.core.registered+1"
+      ],
+      "growth": [
+        "theorem",
+        "theorem growth (state : PaperStoredRegistration.State Nat) (vertices : List Nat) :\n    let out := apply state vertices\n    out.base.base.base.core.machine.base.certificate.next\u2264state.base.base.base.core.machine.base.certificate.next+2*vertices.length \u2227\n      out.base.base.base.core.machine.base.nextSlot\u2264state.base.base.base.core.machine.base.nextSlot+vertices.length \u2227\n      out.base.base.base.core.registered\u2264state.base.base.base.core.registered+vertices.length"
+      ],
+      "native": [
+        "theorem",
+        "theorem native (state : PaperStoredRegistration.State Nat) (vertices : List Nat) :\n    PaperRegistrationDomain.outside (apply state vertices)=PaperRegistrationDomain.outside state"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    PaperStoredRegistration.Model E r (universe V vertices) order (apply state vertices)"
+      ],
+      "universe_history": [
+        "theorem",
+        "theorem universe_history (V vertices : List Nat) :\n    universe V vertices=PaperStoredHistory.finalUniverse V (vertices.map PaperGrowingStored.Action.register)"
+      ],
+      "traced": [
+        "theorem",
+        "theorem traced (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (graph : PaperGraphIndex.State Nat) (state : PaperStoredRegistration.State Nat)\n    (hg : PaperGraphIndex.Model E graph)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V) :\n    \u2203 words requests,PaperHistoryAccounting.Trace r E V \u27e8graph,state\u27e9\n      (vertices.map PaperGrowingStored.Action.register) \u27e8graph,apply state vertices\u27e9 words requests vertices.length"
+      ]
+    },
+    "PaperRegistrationBatch": {
+      "program": [
+        "def",
+        "def program (width bits : Nat) : (PaperRegistrationRoot.Regs \u00d7 Nat) \u2192 List Nat \u2192 Program width (PaperRegistrationRoot.Regs \u00d7 Nat)\n  | regs,[] => .halt regs 64\n  | regs,v::rest => charge 64 (bind\n      (PaperRegistrationEntry.program width bits regs.1.1 regs.1.2.1 regs.1.2.2 regs.2 v)\n      (fun next => program width bits next rest))"
+      ],
+      "Post": [
+        "structure",
+        "structure Post (bits : Nat) (before : Records) (view : View (PaperRegistrationRoot.Regs \u00d7 Nat))\n    (state : PaperStoredRegistration.State Nat) (count : Nat) : Prop where\n  represented : PaperMachineWord.Rep bits (view.records .certificate) state.base.base.base.core.machine.base\n  closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base\n  done : PaperPositionWordModel.Rep bits (view.records .done) state.base.base.base.core.machine.done\n  done_closed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done\n  memo : PaperPositionWordModel.Rep bits (view.records .certificate) (fun _ => none)\n  other : \u2200 bank,bank\u2260.certificate \u2192 bank\u2260.done \u2192 view.records bank=before bank\n  answer : view.answer=PaperRegistrationEntry.payload state\n  words : view.words\u226432832*count+64\n  calls : view.calls\u2264128*count"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (state : PaperStoredRegistration.State Nat) (hm : PaperStoredRegistration.Model E r V order state)\n    (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits)\n    (labels : \u2200 v,v\u2208vertices \u2192 PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2*vertices.length+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+vertices.length+1))\n    (registeredRoom : state.base.base.base.core.registered+vertices.length+1<2^bits) :\n    Post bits records (meaning (program width bits (PaperRegistrationEntry.payload state) vertices) records cursors)\n      (PaperRegistrationBatchSource.apply state vertices) vertices.length"
+      ]
+    },
+    "PaperRegistrationBatchMean": {
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (r : Nat) (V order vertices : List Nat) (graph : PaperGraphIndex.State Nat)\n    (state : PaperStoredRegistration.State Nat)\n    (hg : PaperGraphIndex.Model E graph)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors) (old : PaperAffineHash.Seed width \u2192 Stores)\n    (hold : \u2200 seed,Models seed (old seed) records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits)\n    (labels : \u2200 v,v\u2208vertices \u2192 PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2*vertices.length+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+vertices.length+1))\n    (registeredRoom : state.base.base.base.core.registered+vertices.length+1<2^bits)\n    (dictionaryRoom : Room width records (128*vertices.length)) :\n    let final := PaperRegistrationBatchSource.apply state vertices\n    let p := PaperRegistrationBatch.program width bits (PaperRegistrationEntry.payload state) vertices\n    let spec := meaning p records cursors\n    PaperStoredRegistration.Model E r (PaperRegistrationBatchSource.universe V vertices) order final \u2227\n      (\u2203 words requests,PaperHistoryAccounting.Trace r E V \u27e8graph,state\u27e9 (vertices.map Action.register)\n        \u27e8graph,final\u27e9 words requests vertices.length) \u2227\n      PaperRegistrationDomain.outside final=PaperRegistrationDomain.outside state \u2227\n      PaperRegistrationBatch.Post bits records spec final vertices.length \u2227\n      (\u2200 seed,Models seed (run seed p (old seed)).value.2 spec.records spec.cursors \u2227\n        (run seed p (old seed)).value.1=PaperRegistrationEntry.payload final) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(records bank).length+128*vertices.length) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (run seed p (old seed)))\u2264\n        67108864*(vertices.length+1)*PaperAffineHash.samples width"
+      ],
+      "nonempty_linear": [
+        "theorem",
+        "theorem nonempty_linear {width : Nat} (vertices : List Nat) (cost : PaperAffineHash.Seed width \u2192 Nat)\n    (nonempty : vertices\u2260[]) (bound : PaperAffineHash.mean cost\u226467108864*(vertices.length+1)*PaperAffineHash.samples width) :\n    PaperAffineHash.mean cost\u2264134217728*vertices.length*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperRegistrationBatchSource": {
+      "path": "PaperRegistrationBatchSource.lean",
+      "sha256": "46e82611aca5a9c0a125aef8ae23bf8c59695516abbe3018bd8c72a0d0c38f22"
+    },
+    "PaperRegistrationBatch": {
+      "path": "PaperRegistrationBatch.lean",
+      "sha256": "a3fdf1d28cce1b8c51ae5a40644cddfb3be9cb565d9eab32c428981cc6a437b3"
+    },
+    "PaperRegistrationBatchMean": {
+      "path": "PaperRegistrationBatchMean.lean",
+      "sha256": "27af4b566f00a9a5bcd865fbca36acfd586b5dee2258d249e2cd13ba439576e8"
+    }
+  },
+  "card": "registrationbatch",
+  "maximum_submissions_per_unchanged_approach": 6
+}

@@ -1,0 +1,56 @@
+{
+  "card": "frontend",
+  "date": "2026-11-13",
+  "obligation_ids": [
+    "S02.correct",
+    "S02.termination"
+  ],
+  "paper_claim_ids": [
+    "LEX:lem:noop",
+    "LEX:thm:correct",
+    "LEX:extra:mixed_sequences"
+  ],
+  "necessary_dependency": "Complete the registered update interface with the paper's inert branches, deriving replay history and the entire new-graph model while leaving the actual stored state unchanged.",
+  "entry_evidence": "bfs/formal/paper/evidence/positions_02/result.json",
+  "pseudocode_definition": "PaperFrontend.dispatch",
+  "active_branch": "The exact existing CircularRawUpdate.update / PaperLexCore program, with stored support derived from the old invariant.",
+  "inert_tests": "Old arc value already equals the requested value, absent tail position, or a present head position at most the tail position. The latter includes self-loops and backward arcs.",
+  "proof_strategy": "Prove exact replay and validity transport from agreement on every still-live target after each pop, derive rooted coverage and parent/distance equality, then transport the complete maintained model. Derive that input agreement from cached positions; never assume a desired new history, invariant or termination.",
+  "frontend_model_cost_target": "At most 64 scalar/control words plus one arc-status query and at most two position queries. Dictionary-internal expected time and the separately modeled graph edit remain outside this local guard count.",
+  "exit_checks": [
+    "Replay agreement proves exact run equality and replay validity; it covers every recorded event, not just reachability.",
+    "Rooted coverage, selected parents and shortest distances are derived for the updated graph.",
+    "The unchanged stored order/certificate/tree/levels/boundaries satisfy the complete new-graph joint model in each inert branch.",
+    "Cached tests derive the inert condition or a valid non-inert prefix split without a runtime scan of ghost order lists.",
+    "The active branch calls the same previously verified stored procedure; the total registered frontend preserves the joint invariant on every valid edit.",
+    "Initialization followed by any finite valid insertion/deletion stream has an execution made of these actual dispatcher calls, with every next invariant derived by correctness. Graph closure is derived from registered endpoints, not supplied as a desired postcondition.",
+    "The finite execution is unique and every such actual execution preserves the final joint invariant; correctness does not select a lucky execution witness.",
+    "Endpoint position ranks are bounded by the registered universe; scalar and ADT query counts remain explicit and separate.",
+    "Fresh source-bound theorem-type/axiom/imported-kernel audit covers every new module and generated audit roots."
+  ],
+  "still_open": [
+    "Registration of previously unknown endpoints and the resulting growing-universe invariant.",
+    "Growing-universe mixed sequences after new endpoint registration.",
+    "Complete graph operation accounting, dictionary expectation and simultaneous modeled space.",
+    "Corrected ordinary BFS and final whole-paper acceptance."
+  ],
+  "excluded": [
+    "Python syntax/interpreter behavior",
+    "ABI/compiler output",
+    "host packaging",
+    "concrete runtime allocation"
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Record the exact obstruction, review the proof strategy, then change approach without weakening the paper statement.",
+  "whole_paper_verified": false,
+  "status": "accepted_registered_all_cases_and_initialized_fixed_universe_sequences",
+  "attempts_used": 5,
+  "source_bound_modules": 299,
+  "newly_compiled_modules": 12,
+  "source_and_object_hash_checked_reused_modules": 287,
+  "audited_theorem_statements": 1564,
+  "new_card_declarations": 39,
+  "result_path": "bfs/formal/paper/evidence/frontend_05/result.json",
+  "result_sha256": "05667b39828678f7a70984525d5e1ef62625c1d3ecc114b8a2fdc7f978b2e638",
+  "full_paper_claim_closed": false
+}

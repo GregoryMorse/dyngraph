@@ -1,0 +1,176 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperLiveCursor": {
+      "read": [
+        "def",
+        "def read {width : Nat} {\u03ba : Type} [DecidableEq \u03ba] (next : \u03ba \u2192 Program width \u03ba) (stop : \u03ba) :\n    Nat \u2192 \u03ba \u2192 Program width (List \u03ba)\n  | 0,_ => .halt [] 64\n  | fuel+1,start => charge 64 (bind (next start) (fun found =>\n      if found=stop then .halt [] 64 else\n        bind (read next stop fuel found) (fun tail => .halt (found::tail) 64)))"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} {\u03ba : Type} [DecidableEq \u03ba]\n    (next : \u03ba \u2192 Program width \u03ba) (link : \u03ba \u2192 \u03ba) (stop : \u03ba) (valid : \u03ba \u2192 Prop)\n    (records : List Entry)\n    (primitive : \u2200 start c,valid start \u2192\n      let out := meaning (next start) c records\n      out.answer=link start \u2227 out.records=records \u2227 out.words\u226464 \u2227 out.calls\u22641)\n    (closed : \u2200 start,valid start \u2192 valid (link start)) (fuel : Nat) (start : \u03ba) (c : Cursor)\n    (hs : valid start) :\n    let view := meaning (read next stop fuel start) c records\n    let source := LinkedRead.read link stop fuel start\n    view.answer=source.1 \u2227 view.records=records \u2227\n      view.words\u2264512*(source.2+1) \u2227 view.calls\u2264source.2"
+      ]
+    },
+    "PaperLiveEnumeration": {
+      "outerNext": [
+        "def",
+        "def outerNext (width bits cell : Nat) := PaperIndexedWordProgram.read width bits 0 (some 0) false cell"
+      ],
+      "memberNext": [
+        "def",
+        "def memberNext (width bits : Nat) (address : Sum Nat Nat) : Program width (Sum Nat Nat) :=\n  bind (PaperMemberWordLinks.readNext width bits (PaperIndexedWordTransport.encode address))\n    (fun value => .halt (PaperIndexedWordTransport.decode value) 0)"
+      ],
+      "cell": [
+        "def",
+        "def cell (width bits fuel row : Nat) : Program width (List Nat) :=\n  bind (PaperLiveCursor.read (memberNext width bits) (.inl row) fuel (.inl row)) (fun found =>\n    let filtered := PaperActiveRead.members found\n    .halt filtered.value filtered.words)"
+      ],
+      "rows": [
+        "def",
+        "def rows (width bits fuel : Nat) : List Nat \u2192 Program width (List (List Nat))\n  | [] => .halt [] 64\n  | row::rest => charge 64 (bind (cell width bits fuel row) (fun first =>\n      bind (rows width bits fuel rest) (fun tail => .halt (first::tail) 0)))"
+      ],
+      "residue": [
+        "def",
+        "def residue (width bits fuel : Nat) : Program width (List Nat) :=\n  charge 64 (bind (PaperLiveCursor.read (outerNext width bits) 0 fuel 0) (fun slots =>\n    bind (rows width bits fuel slots) (fun found =>\n      let flat := PaperActiveRead.flattenRows found\n      .halt flat.value flat.words)))"
+      ],
+      "outer_correct": [
+        "theorem",
+        "theorem outer_correct {width : Nat} (bits fuel start : Nat) (records : List Entry)\n    (state : IndexedRefinement.State Nat) (c : Cursor)\n    (hm : PaperOuterWordModel.Rep bits records state) (hc : PaperOuterWordModel.Closed bits state)\n    (hw : 2*bits+3\u2264width) (hs : start<2^bits) :\n    let view := meaning (PaperLiveCursor.read (outerNext width bits) 0 fuel start) c records\n    let source := LinkedRead.read state.outer.next 0 fuel start\n    view.answer=source.1 \u2227 view.records=records \u2227 view.words\u2264512*(source.2+1) \u2227 view.calls\u2264source.2"
+      ],
+      "member_correct": [
+        "theorem",
+        "theorem member_correct {width : Nat} (bits fuel row : Nat) (records : List Entry)\n    (state : IndexedCells.State Nat) (c : Cursor)\n    (hm : PaperMemberWordModel.Rep bits records state) (hc : PaperMemberWordModel.Closed bits state)\n    (hw : 2*bits+3\u2264width) (hsize : 1<2^bits) (hr : PaperMemberWordModel.Cell bits row) :\n    let view := meaning (PaperLiveCursor.read (memberNext width bits) (.inl row) fuel (.inl row)) c records\n    let source := LinkedRead.read state.links.next (.inl row) fuel (.inl row)\n    view.answer=source.1 \u2227 view.records=records \u2227 view.words\u2264512*(source.2+1) \u2227 view.calls\u2264source.2"
+      ],
+      "cell_correct": [
+        "theorem",
+        "theorem cell_correct {width : Nat} (bits fuel row : Nat) (records : List Entry)\n    (state : IndexedCells.State Nat) (c : Cursor)\n    (hm : PaperMemberWordModel.Rep bits records state) (hc : PaperMemberWordModel.Closed bits state)\n    (hw : 2*bits+3\u2264width) (hsize : 1<2^bits) (hr : PaperMemberWordModel.Cell bits row) :\n    let view := meaning (cell width bits fuel row) c records\n    let source := PartitionRead.cell state row fuel\n    view.answer=source.1 \u2227 view.records=records \u2227 view.words\u22642048*(source.2+1) \u2227 view.calls\u2264source.2"
+      ],
+      "rows_correct": [
+        "theorem",
+        "theorem rows_correct {width : Nat} (bits fuel : Nat) (slots : List Nat) (records : List Entry)\n    (state : IndexedCells.State Nat) (c : Cursor)\n    (hm : PaperMemberWordModel.Rep bits records state) (hc : PaperMemberWordModel.Closed bits state)\n    (hw : 2*bits+3\u2264width) (hsize : 1<2^bits)\n    (hr : \u2200 row,row\u2208slots \u2192 PaperMemberWordModel.Cell bits row) :\n    let view := meaning (rows width bits fuel slots) c records\n    let source := PartitionRead.rows state fuel slots\n    view.answer=source.1 \u2227 view.records=records \u2227 view.words\u22644096*source.2+64 \u2227 view.calls\u2264source.2"
+      ],
+      "residue_correct": [
+        "theorem",
+        "theorem residue_correct {width : Nat} (bits fuel : Nat) (records : List Entry)\n    (state : IndexedRefinement.State Nat) (c : Cursor)\n    (hm : PaperOuterWordModel.Rep bits records state) (hc : PaperOuterWordModel.Closed bits state)\n    (cells : PaperCellWordRange.Cells bits state.outer) (hw : 2*bits+3\u2264width) (hsize : 1<2^bits) :\n    let view := meaning (residue width bits fuel) c records\n    let source := PartitionRead.residue state fuel\n    view.answer=source.1 \u2227 view.records=records \u2227 view.words\u226416384*(source.2+1) \u2227 view.calls\u2264source.2"
+      ]
+    },
+    "PaperActiveGatherMean": {
+      "gather": [
+        "def",
+        "def gather {width : Nat} (bits pivot count fuel : Nat) (links : OrderLinks.Store Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperBankProgram.Stores) :\n    Result ((List Nat\u00d7List Nat)\u00d7PaperBankProgram.Stores) :=\n  let suffix := PaperActiveOrder.suffix \u27e8links,(fun _ => none),count\u27e9 pivot\n  let residue := PaperRequestProgram.run seed (PaperLiveEnumeration.residue width bits fuel) (old .certificate)\n  let joined := PaperBoundaryRows.append suffix.value residue.value.1\n  \u27e8((suffix.value,joined.value),PaperBankProgram.put old .certificate residue.value.2),\n    units suffix+units residue+units joined+128,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits pivot fuel : Nat) (pre post : List Nat)\n    (global : GlobalOrder.State Nat) (state : LeafMachine.State Nat) (h : Tree Nat)\n    (cells : Nat \u2192 List Nat) (order : List Nat) (shape : Shape Nat)\n    (hg : GlobalOrder.Model global (pre++pivot::post))\n    (hl : LeafMachine.Model state (pre++pivot::post) h)\n    (hm : CertificateMachine.Model state.base cells order shape) (he : Equiv (interpret cells shape) h)\n    (enough : (fringe (interpret cells shape)).flatten.length<fuel)\n    (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (old : PaperAffineHash.Seed width \u2192 PaperBankProgram.Stores)\n    (hold : \u2200 seed,PaperBankProgram.Models seed (old seed) records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base)\n    (closed : PaperMachineWord.Closed bits state.base)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits)\n    (room : (records .certificate).length+16*((fringe (interpret cells shape)).flatten.length+1)<2^(width-2)) :\n    let input := post++(fringe (interpret cells shape)).flatten\n    let client := PaperLiveEnumeration.residue width bits fuel\n    let spec := PaperRequestProgram.meaning client (cursors .certificate) (records .certificate)\n    let nc := PaperBankProgram.put cursors .certificate spec.cursor\n    (\u2200 seed,PaperBankProgram.Models seed\n        (gather bits pivot global.count fuel global.links seed (old seed)).value.2 records nc \u2227\n      (gather bits pivot global.count fuel global.links seed (old seed)).value.1=(post,input)) \u2227\n    PaperAffineHash.mean (fun seed => units\n      (gather bits pivot global.count fuel global.links seed (old seed)))\u2264\n      268435456*(input.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperActiveJoinHead": {
+      "State": [
+        "structure",
+        "structure State where\n  banks : PaperBankProgram.Stores\n  tree : PaperTreeWordState.State\n  position : PaperLinearDictionary.State\n  outgoing : PaperRowWordModel.Native\n  incoming : PaperRowWordModel.Native"
+      ],
+      "head": [
+        "def",
+        "def head (state : State) : PaperHeadMean.State := \u27e8state.tree,state.position,state.banks .incoming\u27e9"
+      ],
+      "Frame": [
+        "structure",
+        "structure Frame {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors) (pr : List Entry) (pc : Cursor)\n    (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (state : State) (tree : CircularTree.State Nat) (graph : PaperGraphIndex.State Nat)\n    (bounds : Nat \u2192 Option Nat) : Prop where\n  tree : PaperTreeWordState.Post bits seed tr tc state.tree tree (fun _ => false) (fun _ => false) bounds\n  position : PaperLinearDictionary.Model seed state.position pr\n  position_cursor : state.position.cursor=pc\n  banks : PaperBankProgram.Models seed state.banks records cursors\n  outgoing : state.outgoing=PaperRowWordModel.native graph.outgoing\n  incoming : state.incoming=PaperRowWordModel.native graph.incoming"
+      ],
+      "run": [
+        "def",
+        "def run {width : Nat} (bits : Nat) (ins : Bool) (r x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let outgoing := PaperRequestProgram.run seed (PaperRowWordProgram.program width bits ins x y old.outgoing) (old.banks .outgoing)\n  let incoming := PaperRequestProgram.run seed (PaperRowWordProgram.program width bits ins y x old.incoming) (old.banks .incoming)\n  let changed := PaperHeadMean.run bits ins r x y incoming.value.1 seed {head old with incoming := incoming.value.2}\n  \u27e8\u27e8PaperBankProgram.put (PaperBankProgram.put old.banks .outgoing outgoing.value.2) .incoming changed.value.incoming,\n      changed.value.tree,changed.value.position,outgoing.value.1,incoming.value.1\u27e9,\n    units outgoing+units incoming+units changed+256,0\u27e9"
+      ],
+      "projection": [
+        "theorem",
+        "theorem projection {width : Nat} (bits : Nat) (ins : Bool) (r x y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : State) :\n    let given := PaperHeadMean.editRun bits ins r x y old.outgoing old.incoming seed (old.banks .outgoing) (head old)\n    let result := run bits ins r x y seed old\n    (result.value.outgoing,result.value.banks .outgoing,head result.value)=given.value \u2227\n    units result=units given+128"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool)\n    (r x y : Nat) (V pre post : List Nat) (state : CircularCore.State Nat)\n    (graph : PaperGraphIndex.State Nat) (bounds : Nat \u2192 Option Nat)\n    (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors) (pr : List Entry) (pc : Cursor)\n    (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hkeep : y\u2209pre++[x])\n    (hg : PaperGraphIndex.Model E graph)\n    (hold : \u2200 seed,Frame bits seed tr tc pr pc records cursors (old seed) state.tree graph bounds)\n    (hposition : PaperPositionWordModel.Rep bits pr state.base.core.globalOrder.position)\n    (hclosed : PaperTreeWordState.Closed bits state.tree (fun _ => false) (fun _ => false) bounds)\n    (horep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing) (hoc : PaperRowWordModel.Closed bits graph.outgoing)\n    (hirep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming) (hic : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hr : r<2^bits) (hx : x<2^bits) (hy : y<2^bits)\n    (hno : graph.outgoing.nextId+1<2^bits) (hni : graph.incoming.nextId+1<2^bits)\n    (hnc : state.tree.children.nextId+4<2^bits) (hnr : state.tree.roots.nextId+2<2^bits)\n    (hl : (state.tree.level x).getD 0+1<2^bits) (troom : PaperTreeCallGrowth.Room width tr 32)\n    (proom : pr.length+2*(PaperGraphRead.row (PaperGraphIndex.edit ins graph x y).value.incoming y).value.length+4<2^(width-2))\n    (oroom : (records .outgoing).length+6<2^(width-2)) (iroom : (records .incoming).length+8<2^(width-2)) :\n    let edited := (PaperGraphIndex.edit ins graph x y).value\n    let changed := (PaperHeadStored.run ins r state.base.core.globalOrder.position state.tree x y edited.incoming).value\n    \u2203 nr nc npc br bc,\n      PaperGraphIndex.Model (Dynamic.update ins E x y) edited \u2227\n      PaperRowWordModel.Rep bits (br .outgoing) edited.outgoing \u2227 PaperRowWordModel.Closed bits edited.outgoing \u2227\n      PaperRowWordModel.Rep bits (br .incoming) edited.incoming \u2227 PaperRowWordModel.Closed bits edited.incoming \u2227\n      PaperTreeCallGrowth.Growth tr nr 32 \u2227 PaperTreeWordState.Closed bits changed (fun _ => false) (fun _ => false) bounds \u2227\n      br .certificate=records .certificate \u2227 br .done=records .done \u2227\n      (\u2200 bank,(br bank).length\u2264(records bank).length+6) \u2227\n      (\u2200 seed,Frame bits seed nr nc pr npc br bc (run bits ins r x y seed (old seed)).value changed edited bounds) \u2227\n      PaperAffineHash.mean (fun seed => units (run bits ins r x y seed (old seed)))\u2264\n        2147483648*((PaperGraphRead.row edited.incoming y).value.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperActiveJoinSource": {
+      "input": [
+        "def",
+        "def input (state : CircularCore.State Nat) (pivot : Nat) :=\n  (StoredEnumeration.build state.base.core.globalOrder state.base.core.machine pivot (state.base.core.registered+1)).input"
+      ],
+      "search": [
+        "def",
+        "def search (state : CircularCore.State Nat) (supported : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) :=\n  let ctx := PaperActiveSuffixEntry.context state supported ins r x y graph\n  StoredExecutable.update state.base.core.machine.base state.base.core.machine.done ctx.cutoff supported\n    (input state x) ins x y r state.base.core.globalOrder.position\n    (PaperFirstHitPass.neighbors ctx.graph.outgoing) (PaperFirstHitPass.neighbors ctx.graph.incoming) state.base.core.registered"
+      ],
+      "budget": [
+        "def",
+        "def budget (ins : Bool) (graph : PaperGraphIndex.State Nat) (x y : Nat) (V pre : List Nat) :=\n  PaperStoredSearchMean.envelope (PaperGraphIndex.edit ins graph x y).value V (pre++[x])"
+      ],
+      "suffix": [
+        "theorem",
+        "theorem suffix (state : CircularCore.State Nat) (supported : StoredExecutable.Supported state.base.core.machine.base)\n    (ins : Bool) (r x y : Nat) (graph : PaperGraphIndex.State Nat) :\n    let ctx := PaperActiveSuffixEntry.context state supported ins r x y graph\n    let source := StoredExecutable.update state.base.core.machine.base state.base.core.machine.done\n      ctx.cutoff supported (input state x) ins x y r state.base.core.globalOrder.position\n      (PaperFirstHitPass.neighbors ctx.graph.outgoing) (PaperFirstHitPass.neighbors ctx.graph.incoming) state.base.core.registered\n    ctx.suffix=source.suffix"
+      ],
+      "parameters": [
+        "theorem",
+        "theorem parameters (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V pre post : List Nat)\n    (state : CircularCore.State Nat) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x])\n    (cells : Nat \u2192 List Nat) (order : List Nat) (shape : Shape Nat)\n    (hb : CertificateMachine.Model state.base.core.machine.base cells order shape)\n    (he : Equiv (interpret cells shape) (History.run E 1 (pre++x::post) (Size.initial r V))) :\n    let edited := (PaperGraphIndex.edit ins graph x y).value\n    let U := remaining V (pre++[x])\n    let B := PaperStoredSearchMean.envelope edited V (pre++[x])\n    input state x=post++(fringe (interpret cells shape)).flatten \u2227\n    (input state x).length=U.length \u2227 (input state x)\u2286V \u2227\n    EventCharge.laterEvents (pre.length+1) (interpret cells shape)\u2264\n      U.length+mass (fun v => (PaperFirstHitPass.neighbors edited.outgoing v).length) U \u2227\n    (PaperFirstHitPass.neighbors edited.incoming y).length+1\u2264B \u2227 1\u2264B"
+      ],
+      "head_frontier": [
+        "theorem",
+        "theorem head_frontier (ins : Bool) (r x y : Nat) (position : PositionStore.Store Nat)\n    (tree : CircularTree.State Nat) (incoming : CircularIndex.State Nat Nat) :\n    let changed := (PaperHeadStored.run ins r position tree x y incoming).value\n    changed.children.nextId\u2264tree.children.nextId+4 \u2227 changed.roots.nextId\u2264tree.roots.nextId+2"
+      ],
+      "edited_labels": [
+        "theorem",
+        "theorem edited_labels (bits : Nat) (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (graph : PaperGraphIndex.State Nat)\n    (x y : Nat) (hm : PaperGraphIndex.Model E graph)\n    (labels : \u2200 p v,v\u2208PaperFirstHitPass.neighbors graph.outgoing p \u2192 PaperMemberWordModel.Vertex bits v)\n    (hy : PaperMemberWordModel.Vertex bits y) :\n    \u2200 p v,v\u2208PaperFirstHitPass.neighbors (PaperGraphIndex.edit ins graph x y).value.outgoing p \u2192\n      PaperMemberWordModel.Vertex bits v"
+      ]
+    },
+    "PaperActiveJoinMean": {
+      "State": [
+        "structure",
+        "structure State where\n  fields : PaperActiveJoinHead.State\n  links : OrderLinks.Store Nat\n  rank : RankStore.Store Nat\n  count : Nat\n  nextNode : Nat\n  nextSlot : Nat"
+      ],
+      "replay": [
+        "def",
+        "def replay (state : PaperActiveJoinHead.State) : PaperFirstHitSuffixState.State :=\n  \u27e8\u27e8state.tree,state.position\u27e9,state.banks .outgoing,state.outgoing\u27e9"
+      ],
+      "complete": [
+        "def",
+        "def complete (old : PaperActiveJoinHead.State) (banks : PaperBankProgram.Stores)\n    (out : PaperDeferredOrderMean.State) (next slot : Nat) : State :=\n  \u27e8\u27e8PaperBankProgram.put banks .outgoing out.replay.graph,out.replay.replay.tree,\n      out.replay.replay.position,out.replay.graphNative,old.incoming\u27e9,\n    out.links,out.rank,out.count,next,slot\u27e9"
+      ],
+      "execute": [
+        "def",
+        "def execute {width : Nat} (bits : Nat) (ins : Bool) (r x y count registered next slot : Nat)\n    (links : OrderLinks.Store Nat) (rank : RankStore.Store Nat)\n    (seed : PaperAffineHash.Seed width) (old : PaperActiveJoinHead.State) : Result (List Nat\u00d7State) :=\n  let probe := PaperRequestProgram.run seed (PaperPrefixScanWord.read width bits x) old.position\n  let T := probe.value.1.getD 0\n  let gathered := PaperActiveGatherMean.gather bits x count (registered+1) links seed old.banks\n  let headed := PaperActiveJoinHead.run bits ins r x y seed {old with banks := gathered.value.2,position := probe.value.2}\n  let searched := PaperStoredResumeMean.execute bits T next slot r x y registered ins gathered.value.1.2\n    headed.value.outgoing headed.value.incoming seed headed.value.banks\n  let continued := PaperDeferredResumeMean.resume bits r x T count searched.value.1.1 links rank seed\n    (replay {headed.value with banks := searched.value.2})\n  \u27e8(searched.value.1.1,complete headed.value searched.value.2 continued.value searched.value.1.2.1 searched.value.1.2.2),\n    units probe+units gathered+units headed+units searched+units continued+512,0\u27e9"
+      ],
+      "joint_allowance": [
+        "theorem",
+        "theorem joint_allowance (B input incoming core deferred : Nat) (positive : 1\u2264B)\n    (hi : input+1\u2264B) (hp : incoming+1\u2264B) (hc : core\u22643*B) (hd : deferred\u22642*B) :\n    524352+268435456*(input+1)+2147483648*(incoming+1)+35184372088832*core+\n      34359738368*deferred+512\u2264281474976710656*B"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool)\n    (r x y : Nat) (V pre post : List Nat) (state : CircularCore.State Nat) (graph : PaperGraphIndex.State Nat)\n    (hm : CircularCore.Model E r V (pre++x::post) state) (hg : PaperGraphIndex.Model E graph)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[x]) (ha : E x y = !ins)\n    (closed : Closed (Dynamic.update ins E x y) V)\n    (bounds : Nat \u2192 Option Nat) (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors)\n    (pr : List Entry) (pc : Cursor) (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (old : PaperAffineHash.Seed width \u2192 PaperActiveJoinHead.State)\n    (hold : \u2200 seed,Frame bits seed tr tc pr pc records cursors (old seed) state.tree graph bounds)\n    (hposition : PaperPositionWordModel.Rep bits pr state.base.core.globalOrder.position)\n    (hcertificate : PaperMachineWord.Rep bits (records .certificate) state.base.core.machine.base)\n    (cc : PaperMachineWord.Closed bits state.base.core.machine.base)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.core.machine.done)\n    (treeClosed : PaperTreeWordState.Closed bits state.tree (fun _ => false) (fun _ => false) bounds)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing) (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming) (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (size : V.length<2^bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (edgeLabels : \u2200 p v,v\u2208PaperFirstHitPass.neighbors graph.outgoing p \u2192 PaperMemberWordModel.Vertex bits v)\n    (nextOut : graph.outgoing.nextId+1<2^bits) (nextIn : graph.incoming.nextId+1<2^bits)\n    (headLevel : (state.tree.level x).getD 0+1<2^bits)\n    (timeRoom : pre.length+2+PaperActiveJoinSource.budget ins graph x y V pre<2^bits)\n    (nodeRoom : state.base.core.machine.base.certificate.next+2*PaperActiveJoinSource.budget ins graph x y V pre+6<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.core.machine.base.nextSlot+2*PaperActiveJoinSource.budget ins graph x y V pre+8))\n    (childRoom : state.tree.children.nextId+4*PaperActiveJoinSource.budget ins graph x y V pre+8<2^bits)\n    (rootRoom : state.tree.roots.nextId+2*PaperActiveJoinSource.budget ins graph x y V pre+4<2^bits)\n    (dictionaryRoom : PaperBankProgram.Room width records (1048576*PaperActiveJoinSource.budget ins graph x y V pre))\n    (treeRoom : PaperTreeCallGrowth.Room width tr (256*PaperActiveJoinSource.budget ins graph x y V pre))\n    (positionRoom : pr.length+64*PaperActiveJoinSource.budget ins graph x y V pre<2^(width-2)) :\n    let supported := CircularCore.supported E r V (pre++x::post) state hm\n    let ctx := PaperActiveSuffixEntry.context state supported ins r x y graph\n    let source := PaperActiveJoinSource.search state supported ins r x y graph\n    let changed := (PaperFirstHitFinish.run r ctx.position ctx.cutoff ctx.graph.outgoing ctx.suffix ctx.tree).value\n    let call := fun seed => execute bits ins r x y state.base.core.globalOrder.count state.base.core.registered\n      state.base.core.machine.base.certificate.next state.base.core.machine.base.nextSlot\n      state.base.core.globalOrder.links state.base.rank seed (old seed)\n    \u2203 nr nc nt nd np npc,\n      RootedOrder (Dynamic.update ins E x y) r V ((pre++[x])++source.suffix) \u2227\n      LeafMachine.Model source.state ((pre++[x])++source.suffix)\n        (History.run (Dynamic.update ins E x y) 1 ((pre++[x])++source.suffix) (Size.initial r V)) \u2227\n      PaperStoredSearchRead.Post bits nr source.state ctx.graph \u2227\n      PaperPositionWordModel.Rep bits np ctx.position \u2227\n      PaperTreeWordState.Closed bits changed.fields.tree (fun _ => false) (fun _ => false) bounds \u2227\n      (\u2200 seed,Frame bits seed nt nd np npc nr nc (call seed).value.2.fields changed.fields.tree ctx.graph bounds \u2227\n        (call seed).value.1=source.suffix \u2227\n        (call seed).value.2.links=(OrderLinks.replace state.base.core.globalOrder.links x source.suffix).1 \u2227\n        (call seed).value.2.rank=(RankStore.replace state.base.rank ctx.cutoff state.base.core.globalOrder.count source.suffix).1 \u2227\n        (call seed).value.2.count=ctx.cutoff+source.suffix.length \u2227\n        (call seed).value.2.nextNode=source.state.base.certificate.next \u2227\n        (call seed).value.2.nextSlot=source.state.base.nextSlot) \u2227\n      (\u2200 bank,(nr bank).length\u2264(records bank).length+65536*PaperActiveJoinSource.budget ins graph x y V pre) \u2227\n      np.length\u2264pr.length+PaperActiveJoinSource.budget ins graph x y V pre \u2227\n      PaperTreeCallGrowth.Growth tr nt (128*PaperActiveJoinSource.budget ins graph x y V pre) \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        281474976710656*PaperActiveJoinSource.budget ins graph x y V pre*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperLiveCursor": {
+      "path": "PaperLiveCursor.lean",
+      "sha256": "81984920c1b07954af5f2543c93e33f48a0a1591cc5be94e1c6c4272d46d77cb"
+    },
+    "PaperLiveEnumeration": {
+      "path": "PaperLiveEnumeration.lean",
+      "sha256": "9070a2efc72ff7ecc385561291eb67a3531e8b3185b8792154de11a581de43ed"
+    },
+    "PaperActiveGatherMean": {
+      "path": "PaperActiveGatherMean.lean",
+      "sha256": "a92125a0517a03d4677a843b0a507da7e06726e0a7e6c1eae396d7dd34e95d8b"
+    },
+    "PaperActiveJoinHead": {
+      "path": "PaperActiveJoinHead.lean",
+      "sha256": "c5aee22949eb2faa0c5374a0c3265fa3e33aa2615353059e3ef2aa5f4591bcb7"
+    },
+    "PaperActiveJoinSource": {
+      "path": "PaperActiveJoinSource.lean",
+      "sha256": "e148011313f059143b01cae61be12cba09784babde8cd0c488d4bc8a7e6541d5"
+    },
+    "PaperActiveJoinMean": {
+      "path": "PaperActiveJoinMean.lean",
+      "sha256": "eae9d2eabbda22a92b30a58f97edda4501f3eb7266f190eab54464597e98de5f"
+    }
+  },
+  "card": "activejoin",
+  "maximum_submissions_per_unchanged_approach": 6
+}

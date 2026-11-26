@@ -1,0 +1,114 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperInitialDiscoveryHit": {
+      "hit": [
+        "def",
+        "def hit {width : Nat} (bits r p w : Nat) (seed : PaperAffineHash.Seed width)\n    (old : Tables) (side : Side) : Result State :=\n  let found := PaperRequestProgram.run seed (PaperDynamicScalar.read width bits .present w) old.scalar\n  let probed : Tables := {old with scalar := found.value.2}\n  if found.value.1.isSome then\n    \u27e8\u27e8probed,side\u27e9,units found+128,0\u27e9\n  else\n    let changed := PaperTreeReparentWord.reparent bits r p w seed probed side\n    \u27e8changed.value,units found+units changed+128,0\u27e9"
+      ],
+      "frontier": [
+        "theorem",
+        "theorem frontier (r p w : Nat) (tree : CircularTree.State Nat) :\n    (PaperInitialTree.hit r p w tree).value.children.nextId\u2264tree.children.nextId+4 \u2227\n      (PaperInitialTree.hit r p w tree).value.roots.nextId\u2264tree.roots.nextId+2"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r p w : Nat) (tree : CircularTree.State Nat)\n    (reference : VirtualTree.State Nat) (visited done : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : Records) (c : Cursors) (old : PaperAffineHash.Seed width \u2192 Tables)\n    (hd : \u2200 seed,Model seed (old seed) records) (hcur : \u2200 seed,Control (old seed) c)\n    (hm : Rep bits records tree visited done bounds) (hc : Closed bits tree visited done bounds)\n    (related : CircularTree.Related r tree reference) (valid : VirtualTree.Model r reference)\n    (real : VirtualDiscovery.Real r reference) (pivot : reference.present p=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (hp : p<2^bits) (hv : w<2^bits)\n    (hnextChild : tree.children.nextId+4<2^bits) (hnextRoot : tree.roots.nextId+2<2^bits)\n    (hlevel : (tree.level p).getD 0+1<2^bits) (hroom : Room width records 32) :\n    let changed := (PaperInitialTree.hit r p w tree).value\n    let nextReference := (VirtualDiscovery.hit r p w reference).1\n    \u2203 nextRecords nextCursors,\n      Growth records nextRecords 32 \u2227 Closed bits changed visited done bounds \u2227\n      CircularTree.Related r changed nextReference \u2227 VirtualTree.Model r nextReference \u2227\n      VirtualDiscovery.Real r nextReference \u2227\n      (\u2200 seed,Post bits seed nextRecords nextCursors (hit bits r p w seed (old seed) (native tree)).value\n        changed visited done bounds) \u2227\n      PaperAffineHash.mean (fun seed => units (hit bits r p w seed (old seed) (native tree)))\u2264\n        134217728*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperInitialDiscoveryRow": {
+      "run": [
+        "def",
+        "def run {width : Nat} (bits r p : Nat) : List Nat \u2192 PaperAffineHash.Seed width \u2192 Tables \u2192 Side \u2192 Result State\n  | [],_,old,side => \u27e8\u27e8old,side\u27e9,64,0\u27e9\n  | w::rest,seed,old,side =>\n    let first := PaperInitialDiscoveryHit.hit bits r p w seed old side\n    let tail := run bits r p rest seed first.value.tables first.value.side\n    \u27e8tail.value,units first+units tail+64,0\u27e9"
+      ],
+      "frontier": [
+        "theorem",
+        "theorem frontier (r p : Nat) (neighbors : List Nat) (tree : CircularTree.State Nat) :\n    (PaperInitialTree.row r p neighbors tree).value.children.nextId\u2264tree.children.nextId+4*neighbors.length \u2227\n      (PaperInitialTree.row r p neighbors tree).value.roots.nextId\u2264tree.roots.nextId+2*neighbors.length"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r p : Nat) (neighbors : List Nat) (tree : CircularTree.State Nat)\n    (reference : VirtualTree.State Nat) (visited done : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : Records) (c : Cursors) (old : PaperAffineHash.Seed width \u2192 Tables)\n    (hd : \u2200 seed,Model seed (old seed) records) (hcur : \u2200 seed,Control (old seed) c)\n    (hm : Rep bits records tree visited done bounds) (hc : Closed bits tree visited done bounds)\n    (related : CircularTree.Related r tree reference) (valid : VirtualTree.Model r reference)\n    (real : VirtualDiscovery.Real r reference) (pivot : reference.present p=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (hp : p<2^bits)\n    (labels : \u2200 w,w\u2208neighbors \u2192 w<2^bits)\n    (hnextChild : tree.children.nextId+4*neighbors.length+4<2^bits)\n    (hnextRoot : tree.roots.nextId+2*neighbors.length+2<2^bits)\n    (hlevel : (tree.level p).getD 0+1<2^bits) (hroom : Room width records (32*neighbors.length)) :\n    let changed := (PaperInitialTree.row r p neighbors tree).value\n    let nextReference := (VirtualDiscoveryRow.run r p neighbors reference).1\n    \u2203 nextRecords nextCursors,\n      Growth records nextRecords (32*neighbors.length) \u2227 Closed bits changed visited done bounds \u2227\n      CircularTree.Related r changed nextReference \u2227 VirtualTree.Model r nextReference \u2227\n      VirtualDiscovery.Real r nextReference \u2227\n      (\u2200 seed,Post bits seed nextRecords nextCursors (run bits r p neighbors seed (old seed) (native tree)).value\n        changed visited done bounds) \u2227\n      PaperAffineHash.mean (fun seed => units (run bits r p neighbors seed (old seed) (native tree)))\u2264\n        268435456*(neighbors.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperInitialDiscoveryRun": {
+      "State": [
+        "structure",
+        "structure State where\n  tree : PaperTreeWordState.State\n  outgoing : PaperLinearDictionary.State"
+      ],
+      "run": [
+        "def",
+        "def run {width : Nat} (bits r : Nat) (outgoing : PaperRowWordModel.Native) :\n    List Nat \u2192 PaperAffineHash.Seed width \u2192 State \u2192 Result State\n  | [],_,old => \u27e8old,64,0\u27e9\n  | p::rest,seed,old =>\n    let neighbors := PaperRequestProgram.run seed (PaperRowReadWord.program width bits p outgoing) old.outgoing\n    let built := PaperInitialDiscoveryRow.run bits r p neighbors.value.1 seed old.tree.tables old.tree.side\n    let tail := run bits r outgoing rest seed \u27e8built.value,neighbors.value.2\u27e9\n    \u27e8tail.value,units neighbors+units built+units tail+128,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r : Nat) (E : Nat \u2192 Nat \u2192 Bool) (V pre suffix : List Nat)\n    (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (tree : CircularTree.State Nat) (reference : VirtualTree.State Nat) (d : Nat \u2192 Nat)\n    (records : Records) (c : Cursors) (gr : List PaperHashBuckets.Entry) (gc : PaperLinearCursor.Cursor)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hd : \u2200 seed,Model seed (old seed).tree.tables records) (hcur : \u2200 seed,Control (old seed).tree.tables c)\n    (native : \u2200 seed,(old seed).tree.side=PaperTreeWordState.native tree)\n    (gd : \u2200 seed,PaperLinearDictionary.Model seed (old seed).outgoing gr)\n    (gcur : \u2200 seed,(old seed).outgoing.cursor=gc)\n    (hm : Rep bits records tree (fun _ => false) (fun _ => false) (fun _ => none))\n    (hc : Closed bits tree (fun _ => false) (fun _ => false) (fun _ => none))\n    (related : CircularTree.Related r tree reference) (valid : VirtualTree.Model r reference)\n    (real : VirtualDiscovery.Real r reference)\n    (root : r\u2208V) (unique : V.Nodup) (order : RootedOrder E r V (pre++suffix))\n    (distance : ShortestOn E r (pre++suffix) d)\n    (parents : VirtualTree.parent r reference=ParentState.first E r pre)\n    (settled : SettledLevels.Ready r (VirtualTree.parent r reference) (VirtualTree.fields r reference) d)\n    (graphRep : PaperRowWordModel.Rep bits gr graph.outgoing) (graphClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits)\n    (labels : \u2200 p,p\u2208suffix \u2192 p<2^bits)\n    (edgeLabels : \u2200 p w,w\u2208PaperFirstHitPass.neighbors graph.outgoing p \u2192 w<2^bits)\n    (levels : \u2200 p,p\u2208suffix \u2192 d p+1<2^bits)\n    (nextChild : tree.children.nextId+4*mass (fun p => (PaperFirstHitPass.neighbors graph.outgoing p).length) suffix+4<2^bits)\n    (nextRoot : tree.roots.nextId+2*mass (fun p => (PaperFirstHitPass.neighbors graph.outgoing p).length) suffix+2<2^bits)\n    (room : Room width records (32*mass (fun p => (PaperFirstHitPass.neighbors graph.outgoing p).length) suffix))\n    (graphRoom : gr.length+2<2^(width-2)) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let changed := (PaperInitialTree.run r succ suffix tree).value\n    let nextReference := (VirtualDiscoveryRun.run r succ suffix reference).1\n    \u2203 nextRecords nextCursors nextGraphCursor,\n      Growth records nextRecords (32*mass (fun p => (succ p).length) suffix) \u2227\n      Closed bits changed (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      CircularTree.Related r changed nextReference \u2227\n      (\u2200 seed,Post bits seed nextRecords nextCursors\n          (run bits r (PaperRowWordModel.native graph.outgoing) suffix seed (old seed)).value.tree changed\n          (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n        PaperLinearDictionary.Model seed\n          (run bits r (PaperRowWordModel.native graph.outgoing) suffix seed (old seed)).value.outgoing gr \u2227\n        (run bits r (PaperRowWordModel.native graph.outgoing) suffix seed (old seed)).value.outgoing.cursor=nextGraphCursor) \u2227\n      PaperAffineHash.mean (fun seed => units (run bits r (PaperRowWordModel.native graph.outgoing) suffix seed (old seed)))\u2264\n        536870912*(mass (fun p => (succ p).length) suffix+suffix.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperInitialDiscoverySeed": {
+      "program": [
+        "def",
+        "def program (width bits r : Nat) : Program width Unit :=\n  bind (PaperDynamicScalar.write width bits .level r (some 0)) (fun _ =>\n    PaperDynamicScalar.write width bits .present r (some 1))"
+      ],
+      "execute": [
+        "def",
+        "def execute {width : Nat} (bits r : Nat) (fresh : Table) (seed : PaperAffineHash.Seed width) : Result State :=\n  let empty := PaperLinearHistory.create fresh\n  let scalar := run seed (program width bits r) empty.value\n  \u27e8\u27e8\u27e8empty.value,empty.value,scalar.value.2\u27e9,native (CircularTree.initial r).1\u27e9,\n    units scalar+3*units empty+256,0\u27e9"
+      ],
+      "empty_owner": [
+        "theorem",
+        "theorem empty_owner (r : Nat) :\n    (CircularIndexInit.initOwner (CircularIndex.empty : CircularIndex.State Nat Nat) r).1=CircularIndex.empty"
+      ],
+      "empty_row": [
+        "theorem",
+        "theorem empty_row (bits : Nat) : PaperRowWordModel.Rep bits [] (CircularIndex.empty : CircularIndex.State Nat Nat)"
+      ],
+      "empty_row_closed": [
+        "theorem",
+        "theorem empty_row_closed (bits : Nat) : PaperRowWordModel.Closed bits (CircularIndex.empty : CircularIndex.State Nat Nat)"
+      ],
+      "initial_projection": [
+        "theorem",
+        "theorem initial_projection (r : Nat) :\n    PaperDynamicScalar.project (CircularTree.initial r).1 (fun _ => false) (fun _ => false) (fun _ => none)=\n      PaperDynamicScalar.put (PaperDynamicScalar.put (fun _ _ => none) .level r (some 0)) .present r (some 1)"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r : Nat) (fresh : Table)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hr : r<2^bits) (room : 2<2^(width-2)) :\n    \u2203 records cursors,\n      records.children=[] \u2227 records.roots=[] \u2227 records.scalar.length\u22642 \u2227\n      Closed bits (CircularTree.initial r).1 (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      (\u2200 seed,Post bits seed records cursors (execute bits r fresh seed).value (CircularTree.initial r).1\n        (fun _ => false) (fun _ => false) (fun _ => none)) \u2227\n      PaperAffineHash.mean (fun seed => units (execute bits r fresh seed))\u22642097152*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperInitialDiscoveryMean": {
+      "execute": [
+        "def",
+        "def execute {width : Nat} (bits r : Nat) (order : List Nat) (outgoing : PaperRowWordModel.Native)\n    (fresh : PaperHashChain.Table) (seed : PaperAffineHash.Seed width) (graph : PaperLinearDictionary.State) :\n    Result PaperInitialDiscoveryRun.State :=\n  let begun := PaperInitialDiscoverySeed.execute bits r fresh seed\n  let built := PaperInitialDiscoveryRun.run bits r outgoing order seed \u27e8begun.value,graph\u27e9\n  \u27e8built.value,units begun+units built+128,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (rooted : RootedOrder E r V order)\n    (gr : List PaperHashBuckets.Entry) (gc : PaperLinearCursor.Cursor) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 PaperLinearDictionary.State)\n    (gd : \u2200 seed,PaperLinearDictionary.Model seed (old seed) gr) (gcur : \u2200 seed,(old seed).cursor=gc)\n    (graphRep : PaperRowWordModel.Rep bits gr graph.outgoing) (graphClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (16*PaperInitialSearchFacts.volume graph V+64))\n    (dictionaryRoom : 32*PaperInitialSearchFacts.volume graph V+2<2^(width-2))\n    (graphRoom : gr.length+2<2^(width-2)) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let tree := (PaperInitialTree.create r succ order).value\n    \u2203 records cursors graphCursor,\n      records.children.length\u226432*PaperInitialSearchFacts.volume graph V \u2227\n      records.roots.length\u226432*PaperInitialSearchFacts.volume graph V \u2227\n      records.scalar.length\u226432*PaperInitialSearchFacts.volume graph V+2 \u2227\n      Closed bits tree (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      CircularTree.Related r tree (VirtualTreeInit.create r succ order).1 \u2227\n      (\u2200 seed,Post bits seed records cursors\n          (execute bits r order (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.tree tree\n          (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n        PaperLinearDictionary.Model seed\n          (execute bits r order (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.outgoing gr \u2227\n        (execute bits r order (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.outgoing.cursor=graphCursor) \u2227\n      PaperAffineHash.mean (fun seed => units\n        (execute bits r order (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)))\u2264\n        1073741824*PaperInitialSearchFacts.volume graph V*PaperAffineHash.samples width"
+      ],
+      "computed_mean": [
+        "theorem",
+        "theorem computed_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat)\n    (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (gr : List PaperHashBuckets.Entry) (gc : PaperLinearCursor.Cursor) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 PaperLinearDictionary.State)\n    (gd : \u2200 seed,PaperLinearDictionary.Model seed (old seed) gr) (gcur : \u2200 seed,(old seed).cursor=gc)\n    (graphRep : PaperRowWordModel.Rep bits gr graph.outgoing) (graphClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (16*PaperInitialSearchFacts.volume graph V+64))\n    (dictionaryRoom : 32*PaperInitialSearchFacts.volume graph V+2<2^(width-2))\n    (graphRoom : gr.length+2<2^(width-2)) :\n    let searched := InitialSearch.search (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    let tree := (PaperInitialTree.create r (PaperFirstHitPass.neighbors graph.outgoing) searched.suffix).value\n    \u2203 records cursors graphCursor,\n      Closed bits tree (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      (\u2200 seed,Post bits seed records cursors\n          (execute bits r searched.suffix (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.tree tree\n          (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n        PaperLinearDictionary.Model seed\n          (execute bits r searched.suffix (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.outgoing gr \u2227\n        (execute bits r searched.suffix (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)).value.outgoing.cursor=graphCursor) \u2227\n      PaperAffineHash.mean (fun seed => units\n        (execute bits r searched.suffix (PaperRowWordModel.native graph.outgoing) fresh seed (old seed)))\u2264\n        1073741824*PaperInitialSearchFacts.volume graph V*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperInitialDiscoveryHit": {
+      "path": "PaperInitialDiscoveryHit.lean",
+      "sha256": "2767afccbe7fce930b023676e863b46773c6c4952dd815a278030c8f86fe84fc"
+    },
+    "PaperInitialDiscoveryRow": {
+      "path": "PaperInitialDiscoveryRow.lean",
+      "sha256": "28a3843e24d6caee8f365e29d8a47cff3b97a0758f4056c32c3719757e2ae7c5"
+    },
+    "PaperInitialDiscoveryRun": {
+      "path": "PaperInitialDiscoveryRun.lean",
+      "sha256": "1e4d2c48bdb203b388a567fa7b3799d765826693a7b7a6a647f34a9162642b19"
+    },
+    "PaperInitialDiscoverySeed": {
+      "path": "PaperInitialDiscoverySeed.lean",
+      "sha256": "ad881876d0b524f736bd3ab001f8777926b3e1156bea2ea7c29952e9f3bc8671"
+    },
+    "PaperInitialDiscoveryMean": {
+      "path": "PaperInitialDiscoveryMean.lean",
+      "sha256": "2dae185384f5bc388af0c63ecc877ab10797ad0823641840e95513d853c7ec65"
+    }
+  },
+  "card": "initialdiscovery",
+  "maximum_submissions_per_unchanged_approach": 6
+}

@@ -1,0 +1,147 @@
+{
+  "scope": "Pure finite sums, dyadic multiply-shift collision counting and bucket semantics only. No backend/ABI/import closure is a new paper gate.",
+  "originals_modified": false,
+  "old_verification_receipts_relabelled": false,
+  "requires_fresh_acceptance": true,
+  "namespace_replacements": {
+    "WordHashDenseOccupancy": "PaperHashPermutation",
+    "WordHashLookupPacket": "PaperHashWords",
+    "WordHashOddUnits": "PaperHashOdd",
+    "FiniteHashSums": "PaperHashSums",
+    "WordHashMultiplyShiftUniversal": "PaperHashUniversal",
+    "WordHashMultiplyShiftCount": "PaperHashCount",
+    "WordHashMultiplyShift": "PaperHashMultiplyShift",
+    "WordHashDyadicDifference": "PaperHashDyadic",
+    "WordHashBucketLookup": "PaperHashBuckets"
+  },
+  "sources": [
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashDenseOccupancy.lean",
+      "original_sha256": "0babd9eba549d686163e0445c653183d01dcbbe2448aefcfa9a1c8addfdc8472",
+      "extracted": "bfs/formal/paper/PaperHashPermutation.lean",
+      "extracted_sha256": "c3fcf0fd98a5bb45a71d9d7d51cc8427d27ed85f959789dfa239ceb8b76d7310",
+      "declarations": [
+        "mapped_nodup",
+        "finite_full"
+      ],
+      "excluded_backend_declarations": [
+        "All concrete dense-bank/heap declarations; original complete source remains unchanged."
+      ]
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashOddUnits.lean",
+      "original_sha256": "5dff478d52bcd2ecab032796a89a40a8b60f4967e67da31d69712f125840b736",
+      "extracted": "bfs/formal/paper/PaperHashOdd.lean",
+      "extracted_sha256": "2b8eb36a6c90504871f274122dac88d912535bbff01e7d196032c78ef3e8f047",
+      "declarations": [
+        "odd_coprime_two",
+        "odd_coprime_power",
+        "mod_difference",
+        "odd_mod_injective",
+        "odd_product_nonzero",
+        "odd_mod_perm",
+        "odd_uniform_sum"
+      ],
+      "excluded_backend_declarations": []
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/FiniteHashSums.lean",
+      "original_sha256": "2fc1508d53496ac1fbaa4e323937b76f414e1bdca1074f0ba24e8ca58798f975",
+      "extracted": "bfs/formal/paper/PaperHashSums.lean",
+      "extracted_sha256": "b0a4631948498afadb38dc5fceb29e65885a5cf029cb1259c49e371da1a4330d",
+      "declarations": [
+        "total_zero",
+        "total_succ",
+        "total_congr",
+        "total_add",
+        "total_constant",
+        "total_scale",
+        "total_mono",
+        "total_split",
+        "total_periodic",
+        "total_low",
+        "total_upper",
+        "total_window",
+        "permutation_sum",
+        "shift_perm",
+        "total_shift",
+        "total_odd_affine"
+      ],
+      "excluded_backend_declarations": []
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashMultiplyShift.lean",
+      "original_sha256": "ca305029b794263c2fe2a8736d124ddb601b6023145168ec104ae8e845c74c84",
+      "extracted": "bfs/formal/paper/PaperHashMultiplyShift.lean",
+      "extracted_sha256": "c9768bc0553121dc55fe784861524a8edf66d3f2ba93b8598cbaff51d1f485c1",
+      "declarations": [
+        "power_split",
+        "multiplier_odd",
+        "high_value",
+        "same_bin_close",
+        "modular_window",
+        "collision_window"
+      ],
+      "excluded_backend_declarations": [
+        "execute",
+        "execute_refinement (backend-register client, preserved in original source)"
+      ]
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashDyadicDifference.lean",
+      "original_sha256": "44c0eef8e382d535a9ab6a4eee533097cb166691fecd90ce34dde67aa16e3c78",
+      "extracted": "bfs/formal/paper/PaperHashDyadic.lean",
+      "extracted_sha256": "8eacfb1e60eabc5f143f7d855984d193e0259f16ed32a1c75778cf1fb243b987",
+      "declarations": [
+        "odd_factor",
+        "bounded_factor",
+        "full_power",
+        "seed_power",
+        "odd_double_mod",
+        "normalized_product",
+        "difference_distribution",
+        "bounded_difference_distribution"
+      ],
+      "excluded_backend_declarations": []
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashMultiplyShiftCount.lean",
+      "original_sha256": "86d5b4638b9948a57bd761fe2e271c834383c2c8d20119666ef632b27e4fcf90",
+      "extracted": "bfs/formal/paper/PaperHashCount.lean",
+      "extracted_sha256": "199b8493a39b3d4996f36687502a5ff345f04e39dcc156bb72f7d6428c9757a6",
+      "declarations": [
+        "scaled_window_count",
+        "difference_window_count"
+      ],
+      "excluded_backend_declarations": []
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashMultiplyShiftUniversal.lean",
+      "original_sha256": "a8ce710bbbdeffc2ff5a4c2ed3d11b0b10abb71941b322aa055b74fd96e37fea",
+      "extracted": "bfs/formal/paper/PaperHashUniversal.lean",
+      "extracted_sha256": "7fa866e891506d2e3743b563185e6aeca24e01d47053125e2ce0e52b8647024e",
+      "declarations": [
+        "collision_count_symm",
+        "ordered_collision_count",
+        "collision_count_bound",
+        "uniform_collision_factor_two"
+      ],
+      "excluded_backend_declarations": []
+    },
+    {
+      "original": "bfs/formal/completion_2026-10-11/R11_module_migration_733_full/retrieved/source/WordHashBucketLookup.lean",
+      "original_sha256": "9ab4c8c10b2cd597b068dd51f78afa71911ee6233f489afd4b3b5ac7a9886650",
+      "extracted": "bfs/formal/paper/PaperHashBuckets.lean",
+      "extracted_sha256": "e12d125e6a2aa3364bc4c4451d443e934d92295ce94f803b8b8af7669064c3b8",
+      "declarations": [
+        "lookup_bucket",
+        "examined_bound",
+        "own_zero",
+        "own_bound",
+        "bucket_length",
+        "examined_collisions"
+      ],
+      "excluded_backend_declarations": []
+    }
+  ]
+}

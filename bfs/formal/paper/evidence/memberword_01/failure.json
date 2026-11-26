@@ -1,0 +1,17 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperMemberWordModel",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperMemberWordModel"
+  ],
+  "skipped_dependent_modules": [
+    "PaperMemberWordLinks",
+    "PaperMemberWordProgram",
+    "PaperMemberWordCorrect",
+    "PaperMemberWordLoops",
+    "PaperMemberWordEmpty",
+    "PaperMemberWordCost"
+  ],
+  "diagnostics": "compile_PaperMemberWordModel:\nPaperMemberWordModel.lean:34:132: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 0\n  b \u2265 0\n  a - b \u2265 1\n  a - c \u2264 0\nwhere\n a := \u21912 ^ bits\n b := \u2191(match Sum.inr v with\n  | Sum.inl n => 2 * n\n  | Sum.inr n => 2 * n + 1)\n c := \u2191v\nPaperMemberWordModel.lean:35:126: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d \u2265 0\n  b \u2265 0\n  a - b \u2265 1\n  a - d \u2264 0\nwhere\n a := \u21912 ^ bits\n b := \u2191(match Sum.inl c with\n  | Sum.inl n => 2 * n\n  | Sum.inr n => 2 * n + 1)\n d := \u2191c\nPaperMemberWordModel.lean:92:40: error: Failed to rewrite using equation theorems for `IndexedOwners.put`\n"
+}

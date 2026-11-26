@@ -1,0 +1,62 @@
+{
+  "status": "draft_diagnostic_only",
+  "complete_target_sha256": "a518ac0131d462752aac2c4dc532e6e03ae028078ff9d8b2b2ec6826659f42ea",
+  "declarations": {
+    "PaperFiniteDomainSource": {
+      "rows": [
+        "theorem",
+        "theorem rows (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (model : PaperGraphIndex.Model E graph) (support : Support E V) (v : Nat) :\n    (PaperFirstHitPass.neighbors graph.outgoing v).length\u2264V.length \u2227\n      (PaperFirstHitPass.neighbors graph.incoming v).length\u2264V.length"
+      ],
+      "mass_bound": [
+        "theorem",
+        "theorem mass_bound (weight : Nat \u2192 Nat) (xs : List Nat) (bound : Nat)\n    (bounded : \u2200 v,v\u2208xs \u2192 weight v\u2264bound) : mass weight xs\u2264bound*xs.length"
+      ],
+      "order_length": [
+        "theorem",
+        "theorem order_length (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (support : Support E V) : order.length\u2264V.length"
+      ],
+      "positions": [
+        "theorem",
+        "theorem positions (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (support : Support E V) (v : Nat) :\n    (source.bfs.base.base.base.core.globalOrder.position v).getD 0\u2264V.length"
+      ],
+      "levels": [
+        "theorem",
+        "theorem levels (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (unique : V.Nodup) (support : Support E V) (v : Nat) :\n    (source.bfs.base.base.tree.level v).getD 0+1\u2264V.length+1"
+      ],
+      "next_length": [
+        "theorem",
+        "theorem next_length (V : List Nat) (action : Action Nat) :\n    (nextUniverse V action).length\u2264V.length+2"
+      ],
+      "degree_mono": [
+        "theorem",
+        "theorem degree_mono (left right : Nat) (le : left\u2264right) : degreeBudget left\u2264degreeBudget right"
+      ],
+      "budget": [
+        "theorem",
+        "theorem budget (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V)\n    (unique : V.Nodup) (support : Support E V) :\n    PaperRawEntryModel.budget action V order source\u2264degreeBudget (V.length+2)"
+      ],
+      "history_universe": [
+        "theorem",
+        "theorem history_universe (V : List Nat) (actions : List (Action Nat)) :\n    (PaperStoredHistory.finalUniverse V actions).length\u2264V.length+2*actions.length"
+      ]
+    },
+    "PaperGlobalDomainModel": {
+      "degreeBudget": [
+        "def",
+        "def degreeBudget (n : Nat) : Nat := n+2*(n*n)+1"
+      ],
+      "Counters": [
+        "structure",
+        "structure Counters (bound : Nat) (source : State Nat) : Prop where\n  outgoing : source.graph.outgoing.nextId\u2264bound\n  incoming : source.graph.incoming.nextId\u2264bound\n  nodes : source.bfs.base.base.base.core.machine.base.certificate.next\u2264bound\n  slots : source.bfs.base.base.base.core.machine.base.nextSlot\u2264bound\n  children : source.bfs.base.base.tree.children.nextId\u2264bound\n  roots : source.bfs.base.base.tree.roots.nextId\u2264bound"
+      ],
+      "Lengths": [
+        "structure",
+        "structure Lengths (bound : Nat) (foot : Footprint) : Prop where\n  banks : \u2200 bank,foot.banks bank\u2264bound\n  children : foot.children\u2264bound\n  roots : foot.roots\u2264bound\n  scalar : foot.scalar\u2264bound\n  positions : foot.positions\u2264bound"
+      ],
+      "need": [
+        "def",
+        "def need (initial universeSize calls : Nat) : Nat :=\n  initial+2097152*(calls+1)*(degreeBudget (universeSize+2*calls+2)+1)+universeSize+2*calls+2048"
+      ]
+    }
+  }
+}

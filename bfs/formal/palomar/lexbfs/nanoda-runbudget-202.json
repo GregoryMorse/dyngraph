@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-25",
+  "status": "lean_kernel_accepted_but_pinned_nanoda_still_stack_overflowed",
+  "paper_claim_dependency": "LEX:thm:complexity, first-hit pass operation charge",
+  "scope": "one isolated same-statement source-only proof trial; frozen proof sources and submission candidates unchanged",
+  "frozen_module": "bfs/formal/paper/PaperFirstHitPass.lean",
+  "frozen_module_sha256": "46413004f331815f4646d3df29eff9c3e2fc8ed5b2ee80ef7738d650111a1cac",
+  "trial_source_sha256": "340b871a39fe46e410c6903b23b05a19a1397462dbdf5f1540f7466ade78817b",
+  "trial_source_physical_lines": 210,
+  "trial_patch": "bfs/formal/palomar/lexbfs/nanoda-runbudget-202.patch",
+  "trial_patch_sha256": "a1721fa2d68f00c1c34dfec47ecc00bc6133e7157d93b2f1967d35576e94cf2f",
+  "trial_patch_applies_to_frozen_source": true,
+  "public_run_bound_statement_identical_after_whitespace_normalization": true,
+  "change": "Separate the stateful list induction from the large numerical target: first prove actual run units at most a state-independent recursive runBudget, then prove that budget at most 1048576 times the existing volume expression. Definitions of run, row and candidate and the public run_bound statement are unchanged.",
+  "toolchain": "leanprover/lean4:v4.35.0-rc3",
+  "build": {
+    "target": "+PaperFirstHitPass:olean",
+    "dependency_jobs": 408,
+    "exit": 0,
+    "final_warning_free": true,
+    "final_build_log_sha256": "78c50504194fb88979652a7c8f775f0316ea6a2c65bb5c320cc6a12e8bc46ad2",
+    "memory_peak_bytes": 173826048,
+    "oom_events": 0
+  },
+  "compact_export": {
+    "roots": "the same roots as nanoda-minimal-repro-190.json",
+    "bytes": 7717193,
+    "sha256": "51dde44b150c9ac737306c7c87d71fc3da7d63712914f731e07af1670ca8d267",
+    "lean_default_kernel_exit": 0,
+    "lean_default_kernel_log_sha256": "00e9f634756eabfae2afa4bb416e17f6287e9610b849b49e906b073e7eb7225c",
+    "lean_default_kernel_axioms": ["propext", "Quot.sound"]
+  },
+  "bundled_nanoda": {
+    "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "config_sha256": "bf0a5a9f790150cf7c153aa599c48cbdd64be1df0c4628863b3714190591bd64",
+    "exit": 134,
+    "failure": "main-thread stack overflow",
+    "log_sha256": "efdb804d8d5cb17516d4e9392e20c40b8859ff9439e7101fd95a47da09c20eba",
+    "memory_peak_bytes": 2980204544,
+    "oom_events": 0
+  },
+  "guard": {
+    "server": "157.181.172.111",
+    "memory_max_bytes": 8000000000,
+    "memory_swap_max_bytes": 0,
+    "tasks_max": 64,
+    "cpu_quota": "200%",
+    "build_cpu_affinity_count": 2,
+    "checker_process_stack_bytes": 268435456
+  },
+  "evidence": {
+    "ignored_local_archive": "tmp/bfs-runbound-budget-20261125/evidence.tar.gz",
+    "local_archive_sha256": "dd0235805ae476acc47d0f4212d6fc2cd66f0e4ec5807d61973c7063b59675f9",
+    "original_retrieved_archive_sha256": "2df9a1e01c278d9173a00079184107f2970e45bd4a419c573dd2bc6c4da93a73",
+    "archive_packaging_correction": "The retrieved archive's top-level source was an earlier copy; the local archive replaced only that member with the exact final project source whose hash is printed in check-resource.log, and added the local generator. The export and raw build/kernel/checker logs are byte-identical to the retrieved archive.",
+    "server_folder_removed_after_hash_verified_retrieval": true
+  },
+  "disposition": "Do not promote. This different state-independent budget decomposition passes Lean but still fails the pinned NanoDa compact check. A full Comparator replay would not change this failing declaration boundary; the protected Palomar gate remains open."
+}

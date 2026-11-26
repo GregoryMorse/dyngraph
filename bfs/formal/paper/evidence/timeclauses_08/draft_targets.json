@@ -1,0 +1,132 @@
+{
+  "status": "draft_diagnostic_only",
+  "complete_target_sha256": "40524927dccfa79dbf76f029b061ab7512077bcd0595763ce535d9be90d6d4ab",
+  "declarations": {
+    "PaperTimeClausesModel": {
+      "touched": [
+        "def",
+        "def touched (ins : Bool) (x y : Nat) (V order : List Nat) (source : State Nat) : List Nat :=\n  remaining (PaperEndpointRegistration.preparedVertices ins V x y)\n    (order.take ((source.bfs.base.base.base.core.globalOrder.position x).getD 0))"
+      ],
+      "volume": [
+        "def",
+        "def volume (graph : PaperGraphIndex.State Nat) (xs : List Nat) : Nat :=\n  xs.length+mass (fun v => (PaperFirstHitPass.neighbors graph.outgoing v).length) xs+\n    mass (fun v => (PaperFirstHitPass.neighbors graph.incoming v).length) xs"
+      ],
+      "idle": [
+        "def",
+        "def idle (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (x y : Nat) (source : State Nat) : Bool :=\n  (PaperFrontend.probe ins (E x y) source.bfs.base.base.base.core.globalOrder.position x y).idle"
+      ],
+      "measure": [
+        "def",
+        "def measure (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (V order : List Nat) (source : State Nat) : Nat :=\n  match action with\n  | .register _ => 1\n  | .arc ins x y => if idle ins E x y source then 1 else\n      volume (PaperGraphIndex.edit ins source.graph x y).value (touched ins x y V order source)"
+      ],
+      "graphSize": [
+        "def",
+        "def graphSize (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) : Nat := V.length+Size.arcs E V"
+      ],
+      "globalMeasure": [
+        "def",
+        "def globalMeasure (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) : Nat :=\n  graphSize (nextGraph E action) (nextUniverse V action)"
+      ],
+      "total": [
+        "def",
+        "def total {r : Nat} : {E : Nat \u2192 Nat \u2192 Bool} \u2192 {V : List Nat} \u2192 {source : State Nat} \u2192\n    {actions : List (Action Nat)} \u2192 {final : State Nat} \u2192 {cost work : Nat} \u2192\n    Schedule r E V source actions final cost work \u2192 Nat\n  | _,_,_,_,_,_,_,.nil _ => 0\n  | _,_,_,_,_,_,_,@Schedule.cons _ E V order source action _ _ _ _ _ _ _ _ _ _ tail =>\n      measure action E V order source+total tail"
+      ],
+      "CallTree": [
+        "def",
+        "def CallTree {width : Nat} (bits r : Nat) (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State) :\n    {E : Nat \u2192 Nat \u2192 Bool} \u2192 {V : List Nat} \u2192 {source : State Nat} \u2192\n    {actions : List (Action Nat)} \u2192 {final : State Nat} \u2192 {cost work : Nat} \u2192\n    Schedule r E V source actions final cost work \u2192 Prop\n  | _,_,_,_,_,_,_,.nil _ => True\n  | _,_,_,_,_,_,_,@Schedule.cons _ E V order source action _ _ _ _ _ _ _ _ _ _ tail =>\n      (PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperRawEntryProgram.step bits r action seed (old seed)))\u2264\n        6917529027641081856*measure action E V order source*PaperAffineHash.samples width) \u2227\n      (PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperRawEntryProgram.step bits r action seed (old seed)))\u2264\n        13835058055282163712*globalMeasure action E V*PaperAffineHash.samples width) \u2227\n      CallTree bits r (fun seed => (PaperRawEntryProgram.step bits r action seed (old seed)).value) tail"
+      ]
+    },
+    "PaperTimeClausesMean": {
+      "initialized_correct_mean": [
+        "theorem",
+        "theorem initialized_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (actions : List (Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (initialRows : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (addedLabels : \u2200 action,action\u2208actions \u2192 \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v)\n    (inputRoom : PaperGlobalDomainModel.need (PaperInitializedDomainModel.envelope graph V records)\n      V.length actions.length<2^bits) :\n    let source := PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    let first := fun seed => PaperInitializerMean.execute bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    let call := fun seed => PaperRawHistoryProgram.initialized bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed) actions\n    (\u27e8graph,source.state\u27e9 : State Nat)=(PaperStoredHistory.\u00abinitialize\u00bb graph r V).value.2 \u2227\n    \u2203 final cost work, \u2203 execution : PaperStoredHistory.Run r E V \u27e8graph,source.state\u27e9 actions final cost work, \u2203 lastData : Witness,\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      Invariant bits (PaperStoredHistory.finalUniverse V actions) final lastData (fun _ => none) \u2227\n      (\u2200 seed,Represented bits seed lastData (call seed).value final (fun _ => none)) \u2227\n      Calls bits r (fun _ => none) (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) execution \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        9223372036854775808*(PaperInitialSearchFacts.volume graph V+work+1)*PaperAffineHash.samples width \u2227\n      \u2203 schedule : Schedule r E V \u27e8graph,source.state\u27e9 actions final cost work,\n        PaperTimeClausesModel.CallTree bits r\n          (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) schedule \u2227\n        work\u22643*PaperTimeClausesModel.total schedule \u2227\n        PaperAffineHash.mean (fun seed => units (call seed))\u2264\n          27670116110564327424*(PaperTimeClausesModel.graphSize E V+PaperTimeClausesModel.total schedule+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperTimeClausesBounds": {
+      "prepared_order": [
+        "theorem",
+        "theorem prepared_order (ins : Bool) (source : PaperStoredRegistration.State Nat) (x y : Nat) :\n    (PaperEndpointRegistration.prepare ins source x y).1.base.base.base.core.globalOrder=source.base.base.base.core.globalOrder"
+      ],
+      "active_positive": [
+        "theorem",
+        "theorem active_positive (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (support : Support E V)\n    (active : idle ins E x y source=false) : 1\u2264volume (PaperGraphIndex.edit ins source.graph x y).value (touched ins x y V order source)"
+      ],
+      "step_bound": [
+        "theorem",
+        "theorem step_bound (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (support : Support E V) :\n    stepBudget action E V order source\u22643*measure action E V order source"
+      ],
+      "global_bound": [
+        "theorem",
+        "theorem global_bound (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (support : Support E V) :\n    measure action E V order source\u22642*globalMeasure action E V"
+      ],
+      "scalar_bounds": [
+        "theorem",
+        "theorem scalar_bounds (action : Action Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat)\n    (source : State Nat) (model : Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (support : Support E V) :\n    2305843009213693952*stepBudget action E V order source\u22646917529027641081856*PaperTimeClausesModel.measure action E V order source \u2227\n      2305843009213693952*stepBudget action E V order source\u226413835058055282163712*globalMeasure action E V"
+      ]
+    },
+    "PaperTimeClausesDegrees": {
+      "mass_zero": [
+        "theorem",
+        "theorem mass_zero (xs : List Nat) : mass (fun _ => 0) xs=0"
+      ],
+      "mass_add": [
+        "theorem",
+        "theorem mass_add (f g : Nat \u2192 Nat) (xs : List Nat) :\n    mass (fun x => f x+g x) xs=mass f xs+mass g xs"
+      ],
+      "mass_swap": [
+        "theorem",
+        "theorem mass_swap (f : Nat \u2192 Nat \u2192 Nat) (xs ys : List Nat) :\n    mass (fun x => mass (f x) ys) xs=mass (fun y => mass (fun x => f x y) xs) ys"
+      ],
+      "filter_mass": [
+        "theorem",
+        "theorem filter_mass (p : Nat \u2192 Bool) (xs : List Nat) :\n    (xs.filter p).length=mass (fun x => if p x then 1 else 0) xs"
+      ],
+      "weight_mass": [
+        "theorem",
+        "theorem weight_mass (f : Nat \u2192 Nat) (xs : List Nat) : Size.weight f xs=mass f xs"
+      ],
+      "arcs_swap": [
+        "theorem",
+        "theorem arcs_swap (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) : Size.arcs (fun u v => E v u) V=Size.arcs E V"
+      ],
+      "row_masses": [
+        "theorem",
+        "theorem row_masses (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (model : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V) (unique : V.Nodup) :\n    mass (fun v => (PaperFirstHitPass.neighbors graph.outgoing v).length) V=Size.arcs E V \u2227\n      mass (fun v => (PaperFirstHitPass.neighbors graph.incoming v).length) V=Size.arcs E V"
+      ],
+      "volume_global": [
+        "theorem",
+        "theorem volume_global (E : Nat \u2192 Nat \u2192 Bool) (V before : List Nat) (graph : PaperGraphIndex.State Nat)\n    (model : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V) (unique : V.Nodup) :\n    volume graph (remaining V before)\u22642*graphSize E V"
+      ],
+      "initial_volume": [
+        "theorem",
+        "theorem initial_volume (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (graph : PaperGraphIndex.State Nat) (r : Nat)\n    (model : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V) (unique : V.Nodup) (root : r\u2208V) :\n    PaperInitialSearchFacts.volume graph V\u22643*graphSize E V"
+      ]
+    },
+    "PaperTimeClausesHistory": {
+      "work_bound": [
+        "theorem",
+        "theorem work_bound {r : Nat} {E : Nat \u2192 Nat \u2192 Bool} {V : List Nat} {source : State Nat}\n    {actions : List (Action Nat)} {final : State Nat} {cost work : Nat}\n    (schedule : Schedule r E V source actions final cost work) : work\u22643*PaperTimeClausesModel.total schedule"
+      ],
+      "calls": [
+        "theorem",
+        "theorem calls {width : Nat} (bits r : Nat) (bounds : Nat \u2192 Option Nat)\n    {E : Nat \u2192 Nat \u2192 Bool} {V : List Nat} {source : State Nat} {actions : List (Action Nat)}\n    {final : State Nat} {cost work : Nat} (schedule : Schedule r E V source actions final cost work)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State) (checked : CallTree bits r bounds old schedule) :\n    PaperTimeClausesModel.CallTree bits r old schedule"
+      ],
+      "registration_total": [
+        "theorem",
+        "theorem registration_total {r : Nat} (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (source : State Nat)\n    (vertices : List Nat) (final : State Nat) (cost work : Nat)\n    (schedule : Schedule r E V source (vertices.map Action.register) final cost work) :\n    PaperTimeClausesModel.total schedule=vertices.length"
+      ],
+      "run_mean": [
+        "theorem",
+        "theorem run_mean {width : Nat} (bits r : Nat)\n    {E : Nat \u2192 Nat \u2192 Bool} {V : List Nat} {source : State Nat} {actions : List (Action Nat)}\n    {final : State Nat} {cost work : Nat} (schedule : Schedule r E V source actions final cost work)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    (checked : PaperTimeClausesModel.CallTree bits r old schedule) :\n    PaperAffineHash.mean (fun seed => units (PaperRawHistoryProgram.run bits r seed actions (old seed)))\u2264\n      13835058055282163712*(PaperTimeClausesModel.total schedule+1)*PaperAffineHash.samples width"
+      ],
+      "registration_mean": [
+        "theorem",
+        "theorem registration_mean {width : Nat} (bits r : Nat) (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat)\n    (source : State Nat) (vertices : List Nat) (final : State Nat) (cost work : Nat)\n    (schedule : Schedule r E V source (vertices.map Action.register) final cost work)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    (checked : PaperTimeClausesModel.CallTree bits r old schedule) (nonempty : vertices\u2260[]) :\n    PaperAffineHash.mean (fun seed => units (PaperRawHistoryProgram.run bits r seed (vertices.map Action.register) (old seed)))\u2264\n      27670116110564327424*vertices.length*PaperAffineHash.samples width"
+      ],
+      "from_calls": [
+        "theorem",
+        "theorem from_calls {width : Nat} (bits r : Nat) (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat)\n    (graph : PaperGraphIndex.State Nat) (actions : List (Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    {final : State Nat} {cost work : Nat}\n    (execution : PaperStoredHistory.Run r E V\n      \u27e8graph,(PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V).state\u27e9 actions final cost work)\n    (checked : Calls bits r (fun _ => none) old execution)\n    (runCost : PaperAffineHash.Seed width \u2192 Nat)\n    (bound : PaperAffineHash.mean runCost\u22649223372036854775808*(PaperInitialSearchFacts.volume graph V+work+1)*PaperAffineHash.samples width) :\n    \u2203 schedule : Schedule r E V\n        \u27e8graph,(PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V).state\u27e9 actions final cost work,\n      PaperTimeClausesModel.CallTree bits r old schedule \u2227 work\u22643*PaperTimeClausesModel.total schedule \u2227\n      PaperAffineHash.mean runCost\u226427670116110564327424*\n        (PaperTimeClausesModel.graphSize E V+PaperTimeClausesModel.total schedule+1)*PaperAffineHash.samples width"
+      ]
+    }
+  }
+}

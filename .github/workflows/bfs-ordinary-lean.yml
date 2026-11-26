@@ -1,0 +1,79 @@
+name: Ordinary BFS clean Lean proof replay
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bfs/formal/ordinary/**'
+      - 'bfs/formal/paper/deps/**'
+      - 'bfs/formal/lean-toolchain'
+      - 'bfs/formal/resource_limits.py'
+      - '.github/workflows/bfs-ordinary-lean.yml'
+  pull_request:
+    paths:
+      - 'bfs/formal/ordinary/**'
+      - 'bfs/formal/paper/deps/**'
+      - 'bfs/formal/lean-toolchain'
+      - 'bfs/formal/resource_limits.py'
+      - '.github/workflows/bfs-ordinary-lean.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfs-ordinary-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-ordinary-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            bfs/formal/ordinary
+            bfs/formal/paper/deps
+      - name: Verify frozen ordinary BFS inputs
+        run: python3 -B bfs/formal/ordinary/replay.py --inputs-only
+      - name: Prepare Elan setup workspace
+        run: |
+          mkdir -p tmp/ordinary-bfs-toolchain
+          cp bfs/formal/lean-toolchain tmp/ordinary-bfs-toolchain/lean-toolchain
+          printf 'name = "ordinaryBfsReplay"\n' > tmp/ordinary-bfs-toolchain/lakefile.toml
+          printf '%s\n' '{"version":"1.3.0","packagesDir":".lake/packages","packages":[],"name":"ordinaryBfsReplay","lakeDir":".lake","fixedToolchain":false}' > tmp/ordinary-bfs-toolchain/lake-manifest.json
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          lake-package-directory: tmp/ordinary-bfs-toolchain
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Rebuild and freshly check the imported kernel
+        shell: bash
+        run: |
+          elan toolchain install "$(cat bfs/formal/lean-toolchain)"
+          sudo systemd-run --wait --pipe --collect --service-type=exec \
+            --unit="bfs-ordinary-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" --working-directory="$GITHUB_WORKSPACE" \
+            --setenv="HOME=$HOME" --setenv="PATH=$PATH" --setenv="LC_ALL=C.UTF-8" \
+            --property=MemoryMax=8000000000 --property=MemorySwapMax=0 \
+            --property=TasksMax=64 --property=RuntimeMaxSec=6600 \
+            /usr/bin/python3 -B bfs/formal/ordinary/replay.py --ci-output tmp/ordinary-bfs-ci
+      - name: Preserve the replay evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ordinary-bfs-proof-${{ github.sha }}
+          path: |
+            tmp/ordinary-bfs-ci/replay.json
+            tmp/ordinary-bfs-ci/receipt.json
+            tmp/ordinary-bfs-ci/sources.json
+            tmp/ordinary-bfs-ci/build/OrdinaryBFSAudit.lean
+            tmp/ordinary-bfs-ci/compile_OrdinaryBFSAudit.log
+            tmp/ordinary-bfs-ci/kernel.log
+          if-no-files-found: warn
+          retention-days: 30

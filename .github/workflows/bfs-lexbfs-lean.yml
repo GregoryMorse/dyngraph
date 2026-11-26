@@ -1,0 +1,90 @@
+name: LexBFS clean Lean proof replay
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'bfs/formal/paper/*.lean'
+      - 'bfs/formal/paper/deps/**'
+      - 'bfs/formal/paper/WHOLE_SPACE_TARGETS.json'
+      - 'bfs/formal/paper/lean-toolchain'
+      - 'bfs/formal/paper/replay.py'
+      - 'bfs/formal/paper/evidence/fresh_replay_166/receipt.json'
+      - '.github/workflows/bfs-lexbfs-lean.yml'
+  pull_request:
+    paths:
+      - 'bfs/formal/paper/*.lean'
+      - 'bfs/formal/paper/deps/**'
+      - 'bfs/formal/paper/WHOLE_SPACE_TARGETS.json'
+      - 'bfs/formal/paper/lean-toolchain'
+      - 'bfs/formal/paper/replay.py'
+      - 'bfs/formal/paper/evidence/fresh_replay_166/receipt.json'
+      - '.github/workflows/bfs-lexbfs-lean.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bfs-lexbfs-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fresh-lexbfs-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bfs/formal/paper/*.lean
+            /bfs/formal/paper/deps/*.lean
+            /bfs/formal/paper/lean-toolchain
+            /bfs/formal/paper/WHOLE_SPACE_TARGETS.json
+            /bfs/formal/paper/replay.py
+            /bfs/formal/paper/evidence/fresh_replay_166/receipt.json
+      - name: Prepare the exact LexBFS source closure
+        run: |
+          mkdir -p tmp
+          python3 -B bfs/formal/paper/replay.py prepare \
+            bfs/formal/paper bfs/formal/paper/LexBFSCompleteAudit.lean tmp/lexbfs-input.zip
+      - name: Prepare Elan setup workspace
+        run: |
+          mkdir -p tmp/lexbfs-toolchain
+          cp bfs/formal/paper/lean-toolchain tmp/lexbfs-toolchain/lean-toolchain
+          printf 'name = "lexbfsReplay"\n' > tmp/lexbfs-toolchain/lakefile.toml
+          printf '%s\n' '{"version":"1.3.0","packagesDir":".lake/packages","packages":[],"name":"lexbfsReplay","lakeDir":".lake","fixedToolchain":false}' > tmp/lexbfs-toolchain/lake-manifest.json
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          lake-package-directory: tmp/lexbfs-toolchain
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Freshly rebuild the closure and check the imported kernel
+        shell: bash
+        run: |
+          elan toolchain install "$(cat bfs/formal/paper/lean-toolchain)"
+          sudo systemd-run --wait --pipe --collect --service-type=exec \
+            --unit="codex-bfs-lex-replay-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" --working-directory="$GITHUB_WORKSPACE" \
+            --setenv="HOME=$HOME" --setenv="PATH=$PATH" --setenv="LC_ALL=C.UTF-8" \
+            --property=MemoryMax=8000000000 --property=MemorySwapMax=0 \
+            --property=TasksMax=64 --property=RuntimeMaxSec=4200 \
+            /usr/bin/python3 -B bfs/formal/paper/replay.py replay tmp/lexbfs-input.zip tmp/lexbfs-ci \
+            --expected bfs/formal/paper/evidence/fresh_replay_166/receipt.json
+      - name: Retain the replay receipt, printed types and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lexbfs-proof-${{ github.sha }}
+          path: |
+            tmp/lexbfs-ci/receipt.json
+            tmp/lexbfs-ci/sources.json
+            tmp/lexbfs-ci/*.lean
+            tmp/lexbfs-ci/*.log
+          if-no-files-found: warn
+          retention-days: 30

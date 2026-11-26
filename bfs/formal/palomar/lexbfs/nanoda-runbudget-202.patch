@@ -1,0 +1,61 @@
+--- a/bfs/formal/paper/PaperFirstHitPass.lean
++++ b/bfs/formal/paper/PaperFirstHitPass.lean
+@@ -118,23 +118,49 @@
+     volume graph (p::ps)=(neighbors graph p).length+1+volume graph ps := by
+   simp only [volume,mass,List.length_cons];omega
+ 
+-theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
+-    (rows : α → List Nat) (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
+-    units (run r position T graph xs state)≤1048576*(volume graph xs+1) := by
+-  induction xs generalizing state with
+-  | nil => exact by change 64≤1048576;decide
++def runBudget (graph : CircularIndex.State α α) : List α → Nat
++  | [] => 64
++  | p :: ps => 193 + 8192 * ((neighbors graph p).length + 1) +
++      262144 * ((neighbors graph p).length + 1) + runBudget graph ps
++
++theorem run_le_budget (r : α) (position : PositionStore.Store α) (T : Nat)
++    (graph : CircularIndex.State α α) (rows : α → List Nat)
++    (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
++    units (run r position T graph xs state) ≤ runBudget graph xs := by
++  induction xs generalizing state with
++  | nil => exact by change 64 ≤ 64; decide
+   | cons p ps ih =>
+     let initial : State α := ⟨state.fields,(PaperPrefixView.mark state.marked p).value⟩
+     have hr := PaperGraphRead.row_correct_bound graph rows hm p
+-    have hrb : units (PaperGraphRead.row graph p)≤8192*((neighbors graph p).length+1) := by
+-      rw [neighbors,hr.1];exact hr.2
++    have hrb : units (PaperGraphRead.row graph p) ≤
++        8192 * ((neighbors graph p).length + 1) := by
++      rw [neighbors,hr.1]
++      exact hr.2
+     have hf := (row_correct r position T p (neighbors graph p) initial).2.2
+     have ht := ih (row r position T p (neighbors graph p) initial).value
+     dsimp only [initial,neighbors,PaperPrefixView.mark] at hrb hf ht
+-    rw [volume_cons]
+-    simp only [run,units,PaperPrefixView.mark,neighbors]
++    simp only [run,units,PaperPrefixView.mark,neighbors,runBudget]
+     simp only [units] at hrb hf ht
+     omega
++
++omit [DecidableEq α] in
++theorem runBudget_bound (graph : CircularIndex.State α α) (xs : List α) :
++    runBudget graph xs ≤ 1048576 * (volume graph xs + 1) := by
++  induction xs with
++  | nil => exact by change 64 ≤ 1048576; decide
++  | cons p ps ih =>
++    rw [volume_cons]
++    simp only [runBudget]
++    omega
++
++theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat)
++    (graph : CircularIndex.State α α) (rows : α → List Nat)
++    (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
++    units (run r position T graph xs state) ≤
++      1048576 * (volume graph xs + 1) := by
++  have h₁ := run_le_budget r position T graph rows hm xs state
++  have h₂ := runBudget_bound graph xs
++  omega
+ 
+ theorem candidate_hit_frame (r : α) (position : PositionStore.Store α) (T : Nat) (p v w : α)
+     (state : State α) (hw : w≠v) : (candidate r position T p v state).value.fields.hit w=state.fields.hit w := by

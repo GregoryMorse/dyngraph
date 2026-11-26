@@ -1,0 +1,57 @@
+{
+  "status": "local_review_candidate_passed_clean_windows_and_linux_replays",
+  "date": "2026-11-25",
+  "archive": "artifacts/dynlexbfs_code_candidate.zip",
+  "archive_sha256": "3ffa1ee28f1de9a6a5d659866458912cfdad509aa357cb0d6b917469d5bf9758",
+  "archive_bytes": 2693714,
+  "archive_status": "LOCAL REVIEW CANDIDATE; NOT PUBLICLY PINNED",
+  "source_commit": "95643784cc4869ea3e835e7bfdc3ba32fe4c84a9",
+  "members": 498,
+  "source_files_total": 54,
+  "raw_benchmark_records": 443,
+  "runtime_retimed": false,
+  "all_five_table_hashes_match_current_manuscript_zip": true,
+  "current_manuscript_zip_sha256": "20ecfa0f7c7754628994f92a241a2fda6563943f1e6f58c11cb76277135f34b8",
+  "exhaustive_receipt": "bfs/verification/exhaustive_214_run.json",
+  "fringe": {
+    "operations": 48400,
+    "calls": 22043,
+    "adversarial_calls": 400,
+    "normalized_lean_charge_ratios": {
+      "config": "ALL",
+      "calls": 22043,
+      "minimum": 0.375,
+      "median": 0.6655643738977073,
+      "maximum": 0.7913607542132488
+    },
+    "max_visit_ratio": 1.4996245306633291,
+    "max_selected_primitive_ratio": 9.49712140175219,
+    "existing_work_proxies_reproduced": true,
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "guard_commit_limit_bytes": 1250000000,
+    "peak_committed_bytes": 98230272
+  },
+  "publication_status": "private staging candidate",
+  "isolated_empirical_check": "python -B bfs/replay_public_supplement.py",
+  "extracted_replay": {
+    "windows": "Python 3.14.5. Archive, privacy and exact checkout sources verified before replay.",
+    "linux": "Python 3.9.25. Clean extraction replay with a 2 GB cgroup and swap disabled.",
+    "archive_manifest_hashes": "passed",
+    "exhaustive_checkpoint_coverage": "passed",
+    "fresh_boundary_updates": 94184,
+    "fresh_boundary_comparisons": 45156,
+    "archived_fringe_calls_checked": 22043,
+    "raw_records": 443,
+    "table_hashes_reproduced": 5,
+    "analysis_json_preserved": true
+  },
+  "cross_version_replay_fixes": [
+    "Write UTF-8 report and table bytes directly.",
+    "Use math.fsum for workload timing totals.",
+    "Verify the archived analysis JSON before emitting the two derived tables."
+  ],
+  "replay_logs": {
+    "private_zip": "bfs_paper/palomar_review_metadata/submission_audit_2026-11-25/lexbfs-code-replay-214-logs.zip",
+    "sha256": "56fa3dd9999c4320d65b390d0d1ab61c51e17a904b92f9b1f70f98ee583093c4"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "card": "storedregistration",
+  "date": "2026-11-13",
+  "status": "accepted_stored_registration_under_explicit_old_cache_invariant",
+  "obligation_ids": [
+    "S02.correct",
+    "S02.termination"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:registration",
+    "LEX:thm:correct",
+    "LEX:extra:mixed_sequences"
+  ],
+  "entry_evidence": "bfs/formal/paper/evidence/registration_03/result.json",
+  "target": "PaperStoredRegistration.grow_correct: the same concrete cached registration preserves the enlarged-universe entire graph model and the cache, for both end-cell and singleton-root cases.",
+  "old_cache_input": "Cache relates the old physical certificate and cached handle to its rightmost cell, with a positive partition-cell handle, or to the entire singleton done leaf. This is an OLD representation invariant, not an assumed desired output. Its initialization and preservation by active updates remain explicitly open and prevent whole-pipeline closure.",
+  "program": "One cached node read; indexed member append and, if empty, outer-cell append. The singleton-root case allocates the two recorded root children and updates actual cell/done maps. Increment registered count while retaining order indices, tree, levels and boundaries.",
+  "exit_checks": [
+    "Both cached-end cases execute these stored edits and preserve member/outer order, certificate representation/exact footprint, cell and done indices, ghost fringe equality and visited flags.",
+    "Fresh endpoint absence and new history are derived from the old model and canonical registration; no desired next invariant is an input.",
+    "The full same-program graph result has the enlarged-universe joint invariant and valid new cache, with unchanged selected order, parent/level fields and boundaries.",
+    "The actual branch's bounded selected charge is disclosed separately from complete RAM accounting and dictionary expected time.",
+    "Source-bound type/axiom/imported-kernel audit includes every new module and generated audit root."
+  ],
+  "still_open": [
+    "Actual cache initialization and active suffix-sensitive repair",
+    "Growing-universe mixed dispatcher histories",
+    "Complete operation/expected-time/model-space bounds",
+    "Corrected ordinary BFS and final whole-paper acceptance"
+  ],
+  "excluded": [
+    "Python syntax/interpreter behavior",
+    "ABI/compiler output",
+    "host packaging",
+    "concrete runtime allocation"
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Preserve diagnostics and review the proof approach without weakening the mathematical target.",
+  "whole_paper_verified": false,
+  "attempts_used": 4,
+  "source_bound_modules": 304,
+  "newly_compiled_modules": 17,
+  "source_and_object_hash_checked_reused_modules": 287,
+  "audited_theorem_statements": 1602,
+  "new_card_declarations": 18,
+  "result_path": "bfs/formal/paper/evidence/storedregistration_04/result.json",
+  "result_sha256": "42b913404d298fa4746a4de75ef5166bf5f2ba36480ec5fcfcdf0cd5efdeed44",
+  "cache_initialization_verified": false,
+  "active_cache_repair_verified": false,
+  "full_paper_claim_closed": false
+}

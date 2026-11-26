@@ -1,0 +1,284 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperFirstHitSuffixSource": {
+      "Logical": [
+        "structure",
+        "structure Logical where\n  tree : CircularTree.State Nat\n  marked : Nat \u2192 Bool\n  hit : Nat \u2192 Bool"
+      ],
+      "neighbors": [
+        "def",
+        "def neighbors (graph : CircularIndex.State Nat Nat) (p : Nat) := (PaperGraphRead.row graph p).value"
+      ],
+      "degree": [
+        "def",
+        "def degree (graph : CircularIndex.State Nat Nat) (p : Nat) := (neighbors graph p).length"
+      ],
+      "volume": [
+        "def",
+        "def volume (graph : CircularIndex.State Nat Nat) (xs : List Nat) := mass (degree graph) xs+xs.length"
+      ],
+      "budget": [
+        "def",
+        "def budget (graph : CircularIndex.State Nat Nat) (xs : List Nat) := 48*volume graph xs"
+      ],
+      "fields": [
+        "def",
+        "def fields (r : Nat) (state : Logical) := CircularFirstHit.project r \u27e8state.tree,state.hit\u27e9"
+      ],
+      "project": [
+        "def",
+        "def project (position : PositionStore.Store Nat) (T : Nat) (state : Logical) : CircularFirstHitResume.State Nat :=\n  \u27e8\u27e8state.tree,state.hit\u27e9,PaperPrefixView.view position T state.marked\u27e9"
+      ],
+      "step": [
+        "def",
+        "def step (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat) (p : Nat) (state : Logical) : Logical :=\n  let marked := IndexedReach.mark state.marked p\n  let out := PaperFirstHitRowSource.row r position T marked state.hit p (neighbors graph p) state.tree\n  \u27e8out.tree,marked,out.hit\u27e9"
+      ],
+      "nextReference": [
+        "def",
+        "def nextReference (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (p : Nat) (state : Logical) (reference : VirtualTree.State Nat) :=\n  (PaperFirstHitRowSource.referenceRow r position T (IndexedReach.mark state.marked p) state.hit p (neighbors graph p) reference).tree"
+      ],
+      "run": [
+        "def",
+        "def run (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat) : List Nat \u2192 Logical \u2192 Logical\n  | [],state => state\n  | p::ps,state => run r position T graph ps (step r position T graph p state)"
+      ],
+      "Ready": [
+        "structure",
+        "structure Ready (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V pre suffix : List Nat) (d : Nat \u2192 Nat)\n    (position : PositionStore.Store Nat) (T : Nat) (state : Logical) (reference : VirtualTree.State Nat) : Prop where\n  rooted : RootedOrder E r V (pre++suffix)\n  shortest : ShortestOn E r (pre++suffix) d\n  root : r\u2208pre\n  seen : IndexedReach.Seen (PaperPrefixView.view position T state.marked) pre\n  marked : FirstHitStore.Marked (fields r state)\n  view : FirstHitStore.view position T (fields r state)=ParentState.first E r pre\n  levels : SettledLevels.Ready r (FirstHitStore.view position T (fields r state)) (fields r state).fields d\n  related : CircularTree.Related r state.tree reference\n  valid : VirtualTree.Model r reference"
+      ],
+      "mark_view": [
+        "theorem",
+        "theorem mark_view (position : PositionStore.Store Nat) (T : Nat) (marked : Nat \u2192 Bool) (p : Nat) :\n    PaperPrefixView.view position T (IndexedReach.mark marked p)=IndexedReach.mark (PaperPrefixView.view position T marked) p"
+      ],
+      "row_edges": [
+        "theorem",
+        "theorem row_edges (graph : CircularIndex.State Nat Nat) (E : Nat \u2192 Nat \u2192 Bool) (hg : PaperGraphIndex.Rows graph E) :\n    \u2200 p v,v\u2208neighbors graph p \u2194 E p v=true"
+      ],
+      "popped": [
+        "theorem",
+        "theorem popped (E : Nat \u2192 Nat \u2192 Bool) (r p : Nat) (V pre ps : List Nat) (d : Nat \u2192 Nat)\n    (position : PositionStore.Store Nat) (T : Nat) (state : Logical) (reference : VirtualTree.State Nat)\n    (h : Ready E r V pre (p::ps) d position T state reference) :\n    p\u2260r \u2227 state.tree.level p=some (d p) \u2227 reference.present p=true \u2227\n      IndexedReach.Seen (PaperPrefixView.view position T (IndexedReach.mark state.marked p)) (pre++[p])"
+      ],
+      "advance": [
+        "theorem",
+        "theorem advance (E : Nat \u2192 Nat \u2192 Bool) (r p : Nat) (V pre ps : List Nat) (d : Nat \u2192 Nat)\n    (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (state : Logical) (reference : VirtualTree.State Nat)\n    (hr : r\u2208V) (hn : V.Nodup) (hg : PaperGraphIndex.Rows graph E)\n    (hcut : PrefixVisited.prefixFlag position T r=true)\n    (h : Ready E r V pre (p::ps) d position T state reference) :\n    Ready E r V (pre++[p]) ps d position T (step r position T graph p state)\n      (nextReference r position T graph p state reference)"
+      ],
+      "run_equiv": [
+        "theorem",
+        "theorem run_equiv (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (state : Logical) :\n    project position T (run r position T graph xs state)=\n      (PaperFirstHit.run r position T (neighbors graph) xs (project position T state)).value"
+      ],
+      "row_frontier": [
+        "theorem",
+        "theorem row_frontier (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (marked hit : Nat \u2192 Bool)\n    (p : Nat) (xs : List Nat) (tree : CircularTree.State Nat) :\n    (PaperFirstHitRowSource.row r position T marked hit p xs tree).tree.children.nextId\u2264tree.children.nextId+4*xs.length \u2227\n      (PaperFirstHitRowSource.row r position T marked hit p xs tree).tree.roots.nextId\u2264tree.roots.nextId+2*xs.length"
+      ]
+    },
+    "PaperFirstHitSuffixState": {
+      "State": [
+        "structure",
+        "structure State where\n  replay : PaperFirstHitWordState.State\n  graph : PaperLinearDictionary.State\n  graphNative : PaperRowWordModel.Native"
+      ],
+      "Post": [
+        "structure",
+        "structure Post {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions : List Entry)\n    (graphRecords : List Entry) (gc : Cursor) (out : State) (graph : CircularIndex.State Nat Nat)\n    (tree : CircularTree.State Nat) (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat) : Prop where\n  replay : PaperFirstHitWordState.Post bits seed records c pc positions out.replay tree marked hit bounds\n  graph : PaperLinearDictionary.Model seed out.graph graphRecords\n  graph_control : out.graph.cursor=gc\n  graph_native : out.graphNative=PaperRowWordModel.native graph"
+      ],
+      "withReplay": [
+        "def",
+        "def withReplay (old : State) (replay : PaperFirstHitWordState.State) : State := \u27e8replay,old.graph,old.graphNative\u27e9"
+      ],
+      "mark": [
+        "def",
+        "def mark {width : Nat} (bits : Nat) (visit flag : Bool) (p : Nat) (seed : PaperAffineHash.Seed width) (old : State) :\n    PaperVerifierMeter.Result State :=\n  let out := PaperFirstHitFlagsWord.mark bits visit flag p seed old.replay\n  \u27e8withReplay old out.value,PaperVerifierMeter.units out+128,0\u27e9"
+      ],
+      "mark_correct_mean": [
+        "theorem",
+        "theorem mark_correct_mean {width : Nat} (bits : Nat) (visit flag : Bool) (p : Nat)\n    (graph : CircularIndex.State Nat Nat) (tree : CircularTree.State Nat)\n    (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions graphRecords : List Entry) (gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree marked hit bounds)\n    (hc : PaperTreeWordState.Closed bits tree marked hit bounds)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hp : p<2^bits) (hroom : Room width records 1) :\n    \u2203 nextRecords nc,\n      Growth records nextRecords 1 \u2227\n      PaperTreeWordState.Closed bits tree (PaperFirstHitFlagsWord.nextMarked visit flag marked p)\n        (PaperFirstHitFlagsWord.nextHit visit flag hit p) bounds \u2227\n      (\u2200 seed,Post bits seed nextRecords nc pc positions graphRecords gc (mark bits visit flag p seed (old seed)).value\n        graph tree (PaperFirstHitFlagsWord.nextMarked visit flag marked p) (PaperFirstHitFlagsWord.nextHit visit flag hit p) bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (mark bits visit flag p seed (old seed)))\u2264\n        8388608*PaperAffineHash.samples width"
+      ],
+      "read": [
+        "def",
+        "def read {width : Nat} (bits p : Nat) (seed : PaperAffineHash.Seed width) (old : State) :\n    PaperVerifierMeter.Result (List Nat\u00d7State) :=\n  let out := run seed (PaperRowReadWord.program width bits p old.graphNative) old.graph\n  \u27e8(out.value.1,\u27e8old.replay,out.value.2,old.graphNative\u27e9),PaperVerifierMeter.units out+128,0\u27e9"
+      ],
+      "read_correct_mean": [
+        "theorem",
+        "theorem read_correct_mean {width : Nat} (bits p : Nat)\n    (graph : CircularIndex.State Nat Nat) (rows : Nat \u2192 List Nat) (tree : CircularTree.State Nat)\n    (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions graphRecords : List Entry) (gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree marked hit bounds)\n    (hm : PaperRowWordModel.Rep bits graphRecords graph) (hc : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hw : 2*bits+2\u2264width) (hp : p<2^bits)\n    (hroom : graphRecords.length+2<2^(width-2)) :\n    \u2203 ngc,\n      (\u2200 seed,Post bits seed records c pc positions graphRecords ngc (read bits p seed (old seed)).value.2\n        graph tree marked hit bounds \u2227 (read bits p seed (old seed)).value.1=(PaperGraphRead.row graph p).value) \u2227\n      (\u2200 v,v\u2208(PaperGraphRead.row graph p).value \u2192 v<2^bits) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (read bits p seed (old seed)))\u2264\n        4194304*((PaperGraphRead.row graph p).value.length+1)*PaperAffineHash.samples width"
+      ],
+      "row": [
+        "def",
+        "def row {width : Nat} (bits r T p : Nat) (xs : List Nat) (seed : PaperAffineHash.Seed width) (old : State) :\n    PaperVerifierMeter.Result State :=\n  let out := PaperFirstHitRowWord.row bits r T p xs seed old.replay\n  \u27e8withReplay old out.value,PaperVerifierMeter.units out+128,0\u27e9"
+      ],
+      "row_correct_mean": [
+        "theorem",
+        "theorem row_correct_mean {width : Nat} (bits r T p : Nat) (xs : List Nat)\n    (graph : CircularIndex.State Nat Nat) (tree : CircularTree.State Nat) (reference : VirtualTree.State Nat)\n    (position : PositionStore.Store Nat) (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions graphRecords : List Entry) (gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree marked hit bounds)\n    (hm : PaperPositionWordModel.Rep bits positions position) (hc : PaperTreeWordState.Closed bits tree marked hit bounds)\n    (hr : CircularTree.Related r tree reference) (htree : VirtualTree.Model r reference)\n    (hseen : PaperPrefixView.view position T marked p=true) (hpr : p\u2260r)\n    (hcut : PrefixVisited.prefixFlag position T r=true) (hactive : reference.present p=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (hp : p<2^bits) (ht : T<2^width)\n    (hx : \u2200 v,v\u2208xs \u2192 v<2^bits)\n    (hnextChild : tree.children.nextId+4*xs.length<2^bits) (hnextRoot : tree.roots.nextId+2*xs.length<2^bits)\n    (hlevel : (tree.level p).getD 0+1<2^bits) (hroom : Room width records (40*xs.length+1))\n    (proom : positions.length+1<2^(width-2)) :\n    let changed := PaperFirstHitRowSource.row r position T marked hit p xs tree\n    \u2203 nr nc npc,\n      Growth records nr (40*xs.length) \u2227 PaperTreeWordState.Closed bits changed.tree marked changed.hit bounds \u2227\n      PaperFirstHitRowSource.RowCorrect r position T marked hit p xs tree reference \u2227\n      changed.tree.level p=tree.level p \u2227\n      (\u2200 seed,Post bits seed nr nc npc positions graphRecords gc (row bits r T p xs seed (old seed)).value\n        graph changed.tree marked changed.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (row bits r T p xs seed (old seed)))\u2264\n        2147483648*(xs.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperFirstHitSuffixFlags": {
+      "eraseKeys": [
+        "def",
+        "def eraseKeys (hit : Nat \u2192 Bool) (xs : List Nat) := xs.foldl (fun old v => VirtualTree.writeFlag old v false) hit"
+      ],
+      "Touched": [
+        "def",
+        "def Touched (graph : CircularIndex.State Nat Nat) (xs : List Nat) (v : Nat) : Prop :=\n  \u2203 p,p\u2208xs \u2227 v\u2208neighbors graph p"
+      ],
+      "volume_cons": [
+        "theorem",
+        "theorem volume_cons (graph : CircularIndex.State Nat Nat) (p : Nat) (ps : List Nat) :\n    volume graph (p::ps)=degree graph p+1+volume graph ps"
+      ],
+      "budget_cons": [
+        "theorem",
+        "theorem budget_cons (graph : CircularIndex.State Nat Nat) (p : Nat) (ps : List Nat) :\n    budget graph (p::ps)=48*(degree graph p+1)+budget graph ps"
+      ],
+      "eraseKeys_value": [
+        "theorem",
+        "theorem eraseKeys_value (hit : Nat \u2192 Bool) (xs : List Nat) (v : Nat) :\n    eraseKeys hit xs v=if v\u2208xs then false else hit v"
+      ],
+      "step_hit_frame": [
+        "theorem",
+        "theorem step_hit_frame (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (marked hit : Nat \u2192 Bool)\n    (p v w : Nat) (tree : CircularTree.State Nat) (hw : w\u2260v) :\n    (PaperFirstHitRowSource.source r position T marked hit p v tree).hit w=hit w"
+      ],
+      "row_hit_frame": [
+        "theorem",
+        "theorem row_hit_frame (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (marked hit : Nat \u2192 Bool)\n    (p : Nat) (xs : List Nat) (tree : CircularTree.State Nat) (v : Nat) (hv : v\u2209xs) :\n    (PaperFirstHitRowSource.row r position T marked hit p xs tree).hit v=hit v"
+      ],
+      "run_marked_frame": [
+        "theorem",
+        "theorem run_marked_frame (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (state : Logical) (v : Nat) (hv : v\u2209xs) :\n    (PaperFirstHitSuffixSource.run r position T graph xs state).marked v=state.marked v"
+      ],
+      "run_hit_frame": [
+        "theorem",
+        "theorem run_hit_frame (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (state : Logical) (v : Nat) (hv : \u00acTouched graph xs v) :\n    (PaperFirstHitSuffixSource.run r position T graph xs state).hit v=state.hit v"
+      ],
+      "clearStep": [
+        "def",
+        "def clearStep (graph : CircularIndex.State Nat Nat) (p : Nat) (state : Logical) : Logical :=\n  \u27e8state.tree,VirtualTree.writeFlag state.marked p false,eraseKeys state.hit (neighbors graph p)\u27e9"
+      ],
+      "clearSource": [
+        "def",
+        "def clearSource (graph : CircularIndex.State Nat Nat) : List Nat \u2192 Logical \u2192 Logical\n  | [],state => state\n  | p::ps,state => clearSource graph ps (clearStep graph p state)"
+      ],
+      "clear_tree": [
+        "theorem",
+        "theorem clear_tree (graph : CircularIndex.State Nat Nat) (xs : List Nat) (state : Logical) :\n    (clearSource graph xs state).tree=state.tree"
+      ],
+      "clear_marked": [
+        "theorem",
+        "theorem clear_marked (graph : CircularIndex.State Nat Nat) (xs : List Nat) (state : Logical) (v : Nat) :\n    (clearSource graph xs state).marked v=if v\u2208xs then false else state.marked v"
+      ],
+      "clear_hit": [
+        "theorem",
+        "theorem clear_hit (graph : CircularIndex.State Nat Nat) (xs : List Nat) (state : Logical) (v : Nat) :\n    (clearSource graph xs state).hit v=if Touched graph xs v then false else state.hit v"
+      ],
+      "fresh_flags": [
+        "theorem",
+        "theorem fresh_flags (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (tree : CircularTree.State Nat) :\n    let out := clearSource graph xs (PaperFirstHitSuffixSource.run r position T graph xs \u27e8tree,fun _ => false,fun _ => false\u27e9)\n    out.marked=(fun _ => false) \u2227 out.hit=(fun _ => false)"
+      ],
+      "clearFlags": [
+        "def",
+        "def clearFlags {width : Nat} (bits : Nat) : List Nat \u2192 PaperAffineHash.Seed width \u2192 State \u2192 PaperVerifierMeter.Result State\n  | [],_,old => \u27e8old,64,0\u27e9\n  | v::vs,seed,old =>\n    let next := PaperFirstHitSuffixState.mark bits false false v seed old\n    let rest := clearFlags bits vs seed next.value\n    \u27e8rest.value,PaperVerifierMeter.units next+PaperVerifierMeter.units rest+64,0\u27e9"
+      ],
+      "clearFlags_correct_mean": [
+        "theorem",
+        "theorem clearFlags_correct_mean {width : Nat} (bits : Nat) (xs : List Nat)\n    (graph : CircularIndex.State Nat Nat) (tree : CircularTree.State Nat)\n    (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions graphRecords : List Entry) (gc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree marked hit bounds)\n    (hc : PaperTreeWordState.Closed bits tree marked hit bounds)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hx : \u2200 v,v\u2208xs \u2192 v<2^bits) (hroom : Room width records (xs.length+1)) :\n    \u2203 nr nc,\n      Growth records nr xs.length \u2227 PaperTreeWordState.Closed bits tree marked (eraseKeys hit xs) bounds \u2227\n      (\u2200 seed,Post bits seed nr nc pc positions graphRecords gc (clearFlags bits xs seed (old seed)).value\n        graph tree marked (eraseKeys hit xs) bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (clearFlags bits xs seed (old seed)))\u2264\n        16777216*(xs.length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperSuffixMeanProgram": {
+      "step": [
+        "def",
+        "def step {width : Nat} (bits r T p : Nat) (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let marked := mark bits true true p seed old\n  let adjacent := read bits p seed marked.value\n  let changed := row bits r T p adjacent.value.1 seed adjacent.value.2\n  \u27e8changed.value,units marked+units adjacent+units changed+128,0\u27e9"
+      ],
+      "run": [
+        "def",
+        "def run {width : Nat} (bits r T : Nat) : List Nat \u2192 PaperAffineHash.Seed width \u2192 State \u2192 Result State\n  | [],_,old => \u27e8old,64,0\u27e9\n  | p::ps,seed,old =>\n    let first := step bits r T p seed old\n    let rest := run bits r T ps seed first.value\n    \u27e8rest.value,units first+units rest+128,0\u27e9"
+      ],
+      "clearStep": [
+        "def",
+        "def clearStep {width : Nat} (bits p : Nat) (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let marked := mark bits true false p seed old\n  let adjacent := read bits p seed marked.value\n  let changed := PaperFirstHitSuffixFlags.clearFlags bits adjacent.value.1 seed adjacent.value.2\n  \u27e8changed.value,units marked+units adjacent+units changed+128,0\u27e9"
+      ],
+      "clear": [
+        "def",
+        "def clear {width : Nat} (bits : Nat) : List Nat \u2192 PaperAffineHash.Seed width \u2192 State \u2192 Result State\n  | [],_,old => \u27e8old,64,0\u27e9\n  | p::ps,seed,old =>\n    let first := clearStep bits p seed old\n    let rest := clear bits ps seed first.value\n    \u27e8rest.value,units first+units rest+128,0\u27e9"
+      ],
+      "finish": [
+        "def",
+        "def finish {width : Nat} (bits r T : Nat) (xs : List Nat) (seed : PaperAffineHash.Seed width) (old : State) : Result State :=\n  let first := run bits r T xs seed old\n  let reset := clear bits xs seed first.value\n  \u27e8reset.value,units first+units reset+128,0\u27e9"
+      ],
+      "toPass": [
+        "def",
+        "def toPass (state : Logical) : PaperFirstHitPass.State Nat := \u27e8\u27e8state.tree,state.hit\u27e9,state.marked\u27e9"
+      ],
+      "source_pass": [
+        "theorem",
+        "theorem source_pass (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (state : Logical) :\n    toPass (PaperFirstHitSuffixSource.run r position T graph xs state)=\n      (PaperFirstHitPass.run r position T graph xs (toPass state)).value"
+      ],
+      "source_clear": [
+        "theorem",
+        "theorem source_clear (graph : CircularIndex.State Nat Nat) (xs : List Nat) (state : Logical) :\n    toPass (PaperFirstHitSuffixFlags.clearSource graph xs state)=\n      (PaperFirstHitReset.run graph xs (toPass state)).value"
+      ],
+      "source_finish": [
+        "theorem",
+        "theorem source_finish (r : Nat) (position : PositionStore.Store Nat) (T : Nat) (graph : CircularIndex.State Nat Nat)\n    (xs : List Nat) (tree : CircularTree.State Nat) :\n    toPass (PaperFirstHitSuffixFlags.clearSource graph xs\n      (PaperFirstHitSuffixSource.run r position T graph xs \u27e8tree,fun _ => false,fun _ => false\u27e9))=\n      (PaperFirstHitFinish.run r position T graph xs tree).value"
+      ]
+    },
+    "PaperSuffixStepMean": {
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r T p : Nat) (graph : CircularIndex.State Nat Nat)\n    (rows : Nat \u2192 List Nat) (tree : CircularTree.State Nat) (reference : VirtualTree.State Nat)\n    (position : PositionStore.Store Nat) (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor)\n    (positions graphRecords : List Entry) (gc : Cursor) (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree marked hit bounds)\n    (hm : PaperPositionWordModel.Rep bits positions position) (hc : PaperTreeWordState.Closed bits tree marked hit bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords graph) (hclosed : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hr : CircularTree.Related r tree reference) (htree : VirtualTree.Model r reference)\n    (hpr : p\u2260r) (hcut : PrefixVisited.prefixFlag position T r=true) (hactive : reference.present p=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (hp : p<2^bits) (ht : T<2^width)\n    (hnextChild : tree.children.nextId+4*degree graph p<2^bits)\n    (hnextRoot : tree.roots.nextId+2*degree graph p<2^bits)\n    (hlevel : (tree.level p).getD 0+1<2^bits)\n    (hroom : Room width records (48*(degree graph p+1)))\n    (proom : positions.length+1<2^(width-2)) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := PaperFirstHitSuffixSource.step r position T graph p \u27e8tree,marked,hit\u27e9\n    \u2203 nr nc npc ngc,\n      Growth records nr (48*(degree graph p+1)) \u2227 PaperTreeWordState.Closed bits changed.tree changed.marked changed.hit bounds \u2227\n      (\u2200 seed,Post bits seed nr nc npc positions graphRecords ngc\n        (PaperSuffixMeanProgram.step bits r T p seed (old seed)).value graph changed.tree changed.marked changed.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperSuffixMeanProgram.step bits r T p seed (old seed)))\u2264\n        4294967296*(degree graph p+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperSuffixRunMean": {
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r T : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (V pre xs : List Nat) (d : Nat \u2192 Nat) (graph : CircularIndex.State Nat Nat) (rows : Nat \u2192 List Nat)\n    (state : Logical) (reference : VirtualTree.State Nat) (position : PositionStore.Store Nat) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor)\n    (positions graphRecords : List Entry) (gc : Cursor) (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph state.tree state.marked state.hit bounds)\n    (hready : Ready E r V pre xs d position T state reference)\n    (hm : PaperPositionWordModel.Rep bits positions position) (hc : PaperTreeWordState.Closed bits state.tree state.marked state.hit bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords graph) (hclosed : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hedges : PaperGraphIndex.Rows graph E) (hr : r\u2208V) (hn : V.Nodup)\n    (hcut : PrefixVisited.prefixFlag position T r=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (ht : T<2^width)\n    (hx : \u2200 p,p\u2208xs \u2192 p<2^bits) (hlevels : \u2200 p,p\u2208xs \u2192 d p+1<2^bits)\n    (hnextChild : state.tree.children.nextId+4*IndexedCost.mass (degree graph) xs<2^bits)\n    (hnextRoot : state.tree.roots.nextId+2*IndexedCost.mass (degree graph) xs<2^bits)\n    (hroom : Room width records (budget graph xs+1))\n    (proom : positions.length+1<2^(width-2)) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := PaperFirstHitSuffixSource.run r position T graph xs state\n    \u2203 nr nc npc ngc,\n      Growth records nr (budget graph xs) \u2227 PaperTreeWordState.Closed bits changed.tree changed.marked changed.hit bounds \u2227\n      (\u2203 ref,Ready E r V (pre++xs) [] d position T changed ref) \u2227\n      (\u2200 seed,Post bits seed nr nc npc positions graphRecords ngc\n        (PaperSuffixMeanProgram.run bits r T xs seed (old seed)).value graph changed.tree changed.marked changed.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperSuffixMeanProgram.run bits r T xs seed (old seed)))\u2264\n        8589934592*(volume graph xs+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperSuffixResetMean": {
+      "step_correct_mean": [
+        "theorem",
+        "theorem step_correct_mean {width : Nat} (bits p : Nat) (graph : CircularIndex.State Nat Nat)\n    (rows : Nat \u2192 List Nat) (state : Logical) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor)\n    (positions graphRecords : List Entry) (gc : Cursor) (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph state.tree state.marked state.hit bounds)\n    (hc : PaperTreeWordState.Closed bits state.tree state.marked state.hit bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords graph) (hclosed : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hp : p<2^bits)\n    (hroom : Room width records (4*(degree graph p+1))) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := PaperFirstHitSuffixFlags.clearStep graph p state\n    \u2203 nr nc ngc,\n      Growth records nr (4*(degree graph p+1)) \u2227 PaperTreeWordState.Closed bits changed.tree changed.marked changed.hit bounds \u2227\n      (\u2200 seed,Post bits seed nr nc pc positions graphRecords ngc\n        (PaperSuffixMeanProgram.clearStep bits p seed (old seed)).value graph changed.tree changed.marked changed.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperSuffixMeanProgram.clearStep bits p seed (old seed)))\u2264\n        33554432*(degree graph p+1)*PaperAffineHash.samples width"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (xs : List Nat) (graph : CircularIndex.State Nat Nat)\n    (rows : Nat \u2192 List Nat) (state : Logical) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor)\n    (positions graphRecords : List Entry) (gc : Cursor) (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph state.tree state.marked state.hit bounds)\n    (hc : PaperTreeWordState.Closed bits state.tree state.marked state.hit bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords graph) (hclosed : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (hx : \u2200 p,p\u2208xs \u2192 p<2^bits) (hroom : Room width records (4*volume graph xs+1))\n    (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := PaperFirstHitSuffixFlags.clearSource graph xs state\n    \u2203 nr nc ngc,\n      Growth records nr (4*volume graph xs) \u2227 PaperTreeWordState.Closed bits changed.tree changed.marked changed.hit bounds \u2227\n      (\u2200 seed,Post bits seed nr nc pc positions graphRecords ngc\n        (PaperSuffixMeanProgram.clear bits xs seed (old seed)).value graph changed.tree changed.marked changed.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperSuffixMeanProgram.clear bits xs seed (old seed)))\u2264\n        67108864*(volume graph xs+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperSuffixFinishMean": {
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits r T : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (V pre xs : List Nat) (d : Nat \u2192 Nat) (graph : CircularIndex.State Nat Nat) (rows : Nat \u2192 List Nat)\n    (tree : CircularTree.State Nat) (reference : VirtualTree.State Nat) (position : PositionStore.Store Nat) (bounds : Nat \u2192 Option Nat)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor)\n    (positions graphRecords : List Entry) (gc : Cursor) (old : PaperAffineHash.Seed width \u2192 State)\n    (hold : \u2200 seed,Post bits seed records c pc positions graphRecords gc (old seed) graph tree (fun _ => false) (fun _ => false) bounds)\n    (hready : Ready E r V pre xs d position T \u27e8tree,fun _ => false,fun _ => false\u27e9 reference)\n    (hm : PaperPositionWordModel.Rep bits positions position)\n    (hc : PaperTreeWordState.Closed bits tree (fun _ => false) (fun _ => false) bounds)\n    (hgraph : PaperRowWordModel.Rep bits graphRecords graph) (hclosed : PaperRowWordModel.Closed bits graph)\n    (hg : CircularIndex.Model graph rows) (hedges : PaperGraphIndex.Rows graph E) (hr : r\u2208V) (hn : V.Nodup)\n    (hcut : PrefixVisited.prefixFlag position T r=true)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hroot : r<2^bits) (ht : T<2^width)\n    (hx : \u2200 p,p\u2208xs \u2192 p<2^bits) (hlevels : \u2200 p,p\u2208xs \u2192 d p+1<2^bits)\n    (hnextChild : tree.children.nextId+4*IndexedCost.mass (degree graph) xs<2^bits)\n    (hnextRoot : tree.roots.nextId+2*IndexedCost.mass (degree graph) xs<2^bits)\n    (hroom : Room width records (64*volume graph xs+4))\n    (proom : positions.length+1<2^(width-2)) (groom : graphRecords.length+2<2^(width-2)) :\n    let changed := (PaperFirstHitFinish.run r position T graph xs tree).value\n    \u2203 nr nc npc ngc,\n      Growth records nr (64*volume graph xs) \u2227 PaperTreeWordState.Closed bits changed.fields.tree changed.marked changed.fields.hit bounds \u2227\n      changed.marked=(fun _ => false) \u2227 changed.fields.hit=(fun _ => false) \u2227\n      (\u2200 seed,Post bits seed nr nc npc positions graphRecords ngc\n        (PaperSuffixMeanProgram.finish bits r T xs seed (old seed)).value graph changed.fields.tree changed.marked changed.fields.hit bounds) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (PaperSuffixMeanProgram.finish bits r T xs seed (old seed)))\u2264\n        17179869184*(volume graph xs+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperFirstHitSuffixSource": {
+      "path": "PaperFirstHitSuffixSource.lean",
+      "sha256": "c79a5f55ca3a2c6b89aefcd69c054d4b8e53d3df8afcbf55b62f65f9c8d86b6f"
+    },
+    "PaperFirstHitSuffixState": {
+      "path": "PaperFirstHitSuffixState.lean",
+      "sha256": "eb3adabaa55b699008a3e89ba7286444ee7a1b894e8dfb8de862f649b1edad4a"
+    },
+    "PaperFirstHitSuffixFlags": {
+      "path": "PaperFirstHitSuffixFlags.lean",
+      "sha256": "e1e3def02880248ec5e3123128ffba9b48e74558d5e1a3f7bfd72f8d5a37965b"
+    },
+    "PaperSuffixMeanProgram": {
+      "path": "PaperSuffixMeanProgram.lean",
+      "sha256": "9fbc25a6e5ca599026a3c446ae59d8863ecee36c03a3f1da773162b0f790cab5"
+    },
+    "PaperSuffixStepMean": {
+      "path": "PaperSuffixStepMean.lean",
+      "sha256": "0003cf62275257b554ed11f1b844f35154c88a864ae23143104f0584217a941a"
+    },
+    "PaperSuffixRunMean": {
+      "path": "PaperSuffixRunMean.lean",
+      "sha256": "8e73a16d2a762d294a5199c249db8bffdddc59e595ebd4a9d6cc0bb07e9d0cbb"
+    },
+    "PaperSuffixResetMean": {
+      "path": "PaperSuffixResetMean.lean",
+      "sha256": "4f377910390c5fc6534fd75ebd26f8957996180e8f03e9ba4ae933197e5a0c1d"
+    },
+    "PaperSuffixFinishMean": {
+      "path": "PaperSuffixFinishMean.lean",
+      "sha256": "797a23473a5249a059ba01302acacdf3a69a6836d77e984e20a1dbdcb42ae7a5"
+    }
+  },
+  "card": "suffixmean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

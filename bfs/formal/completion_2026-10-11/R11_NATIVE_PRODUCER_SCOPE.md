@@ -1,0 +1,21 @@
+# Actual native producer
+
+Candidate until complete audit and independent validation.
+
+Actual native register copy/bump/multiply/subtract/shift primitives, bounded operand reads and executed comparisons implement SAME PhysicalProducer.choose, selector, candidate and produce. The selector executes actual79-word caller save, native frame normalization, a fixed decision tree and158-instruction restore. The candidate executes its actual nine instruction forms, actual validity guards, actual output reads and six-register save/restore. The produced seed parameters/capacity come from executed native words, not the reference. The producer passes the actually selected bits into the actual candidate. Runtime stages are explicitly let-bound once. Selected choice budget162 and candidate budget1290 are derived from actual procedures; producer selected allowance is56*save79.length+OwnedFrame.bound+162+56*restore158.length+1290+1. Payload narrowing interprets proved fitting native payload bits; loads and returns are charged. These are selected common-word units, not compiler latency. Host-side finite program-expression construction is outside these literal selected charges, and remains an explicit code-construction/ownership obligation. Target/reservation/birth/metadata frontend, actual full-call argument construction/raw-seed retention and original seed law, SAME full Step/initialized History, encoded higher controls/fuel/continuations, finite code ownership and construction/allocation/deallocation/lifetimes, simultaneous TOTAL RAM, graph binding/fixed-edit expectation with original exclusions, ordinary BFS and all paper/source/CI/public-artifact/referee/Palomar gates remain open. 85 CPU words are not total RAM. No Python or timing changes.
+
+The payload-narrowing identity is proved once over arbitrary word widths and then instantiated at the concrete layout. This additional proof statement changes no runtime procedure, bound or assumption.
+
+An additional Boolean congruence proof is separated from its concrete native instantiation to bound proof checking. Runtime definitions, original theorem statements, assumptions and bounds are unchanged.
+
+An additional Boolean congruence proof is separated from its concrete native instantiation to bound proof checking. Runtime definitions, original theorem statements, assumptions and bounds are unchanged.
+
+An additional Boolean congruence proof is separated from its concrete native instantiation to bound proof checking. Runtime definitions, original theorem statements, assumptions and bounds are unchanged.
+
+Tuple assembly is factored through generic join functions with checked projection equations. All actual backend calls, explicit single-execution data stages, branch behavior, original statements and charge formulas are preserved. No bound or resource limit is increased.
+
+Candidate conditional assembly is factored through a generic branch function with a proved postcondition/cost composition rule. Its concrete instantiation supplies only the actual executed preparation, guard and body results. The accepted/rejected branches, executed primitive calls and original bound248 are preserved; no desired-result contract is a runtime input. Selector elaboration treats already-proved stage implementations as locally irreducible; full kernel replay remains required.
+
+The candidate save/compute/restore result is assembled through a generic join with checked field equations. Its three actual executed stage expressions, single-execution lets, output value, cost sum and original1290 bound are unchanged. The two added lemmas isolate tuple projections from concrete native execution during proof checking. No future result or cost is a runtime input.
+
+The final producer dispatch is factored through a generic Option bind with a checked branch-postcondition/cost rule. It receives the actual native selector result and calls the actual candidate only for its returned bits. Both branches, raw word, output state/value, single-execution lets and original selected allowance are preserved. Its proof supplies only already-proved actual executions; no desired result or cost is a runtime input. Physical-reference comparison explicitly reduces only let and match binders.

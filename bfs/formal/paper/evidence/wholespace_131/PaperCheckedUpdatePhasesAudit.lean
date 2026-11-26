@@ -1,0 +1,91 @@
+module
+public import PaperWholeSpaceActiveFinish
+public import PaperWholeSpaceBoundaryResume
+public import PaperWholeSpaceCacheMaintenance
+public import PaperWholeSpaceCertificateDomain
+public import PaperWholeSpaceCertificateEdits
+public import PaperWholeSpaceCertificateKeys
+public import PaperWholeSpaceEntryOccupancy
+public import PaperWholeSpaceGroupingDomain
+public import PaperWholeSpaceInertEntry
+public import PaperWholeSpaceInstalledDomain
+public import PaperWholeSpacePartitionDomain
+public import PaperWholeSpaceRegisterDomain
+public import PaperWholeSpaceRegisterPart
+public import PaperWholeSpaceRegisterResident
+public import PaperWholeSpaceRegisterRoot
+public import PaperWholeSpaceRegisterTip
+public import PaperWholeSpaceRowFrame
+public import PaperWholeSpaceSeedDomain
+public import PaperWholeSpaceStoredAdvance
+public import PaperWholeSpaceStoredFinishMean
+public import PaperWholeSpaceStoredFinishWord
+public import PaperWholeSpaceStoredPop
+public import PaperWholeSpaceSweepLoop
+public import PaperWholeSpaceSweepRefine
+
+@[expose] public section
+
+set_option format.width 160
+#check @DynamicLexBFS.PaperWholeSpaceActiveFinish.run_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceActiveFinish.run_returns
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_with_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_with_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.register_part_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.register_part_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.register_root_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.register_root_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.certificate_frame_refl
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.certificate_frame_refl
+#check @DynamicLexBFS.PaperWholeSpaceEntry.member_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.member_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.outer_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.outer_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.keeps_certificate_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.keeps_certificate_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.certificate_length
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.certificate_length
+#check @DynamicLexBFS.PaperWholeSpaceEntry.occupied_banks
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.occupied_banks
+#check @DynamicLexBFS.PaperWholeSpaceEntry.group_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.group_domain
+#check @DynamicLexBFS.PaperWholeSpaceInertEntry.execute_with_certificate
+#print axioms DynamicLexBFS.PaperWholeSpaceInertEntry.execute_with_certificate
+#check @DynamicLexBFS.PaperWholeSpaceEntry.installed_pop_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.installed_pop_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.installed_split_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.installed_split_domain
+#check @DynamicLexBFS.PaperWholeSpaceEntry.member_program_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.member_program_domain
+#check @DynamicLexBFS.PaperWholeSpaceRegister.entry_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceRegister.entry_domain
+#check @DynamicLexBFS.PaperWholeSpaceRegister.part
+#print axioms DynamicLexBFS.PaperWholeSpaceRegister.part
+#check @DynamicLexBFS.PaperWholeSpaceRegistration.block_peak
+#print axioms DynamicLexBFS.PaperWholeSpaceRegistration.block_peak
+#check @DynamicLexBFS.PaperWholeSpaceRegister.root_footprint
+#print axioms DynamicLexBFS.PaperWholeSpaceRegister.root_footprint
+#check @DynamicLexBFS.PaperWholeSpaceRegister.branch_footprint
+#print axioms DynamicLexBFS.PaperWholeSpaceRegister.branch_footprint
+#check @DynamicLexBFS.PaperWholeSpaceRegister.fresh_footprint
+#print axioms DynamicLexBFS.PaperWholeSpaceRegister.fresh_footprint
+#check @DynamicLexBFS.PaperWholeSpaceRowFrame.finish
+#print axioms DynamicLexBFS.PaperWholeSpaceRowFrame.finish
+#check @DynamicLexBFS.PaperWholeSpaceRowFrame.initial_search
+#print axioms DynamicLexBFS.PaperWholeSpaceRowFrame.initial_search
+#check @DynamicLexBFS.PaperWholeSpaceEntry.initial_bank_domain
+#print axioms DynamicLexBFS.PaperWholeSpaceEntry.initial_bank_domain
+#check @DynamicLexBFS.PaperWholeSpaceStoredStep.advance_correct_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredStep.advance_correct_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_expected_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_expected_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_correct_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredFinish.finish_correct_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceStoredStep.pop_correct_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceStoredStep.pop_correct_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceSweep.loop_correct_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceSweep.loop_correct_with_domains
+#check @DynamicLexBFS.PaperWholeSpaceSweep.refine_correct_with_domains
+#print axioms DynamicLexBFS.PaperWholeSpaceSweep.refine_correct_with_domains

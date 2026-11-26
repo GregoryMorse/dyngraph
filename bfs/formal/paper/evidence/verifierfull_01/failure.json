@@ -1,0 +1,16 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperVerifierReplayFields",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperVerifierReplayFields"
+  ],
+  "skipped_dependent_modules": [
+    "PaperVerifierRecordedDomain",
+    "PaperVerifierRecordedFinish",
+    "PaperVerifierRecordedWord",
+    "PaperVerifierRecordedMean",
+    "PaperVerifierRecordedAcceptance"
+  ],
+  "diagnostics": "compile_PaperVerifierReplayFields:\nPaperVerifierReplayFields.lean:25:28: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nbits p t : Nat\nA : Nat \u2192 Bool\nhp : p < 2 ^ bits\nht : t < 2 ^ bits\nC : List Nat\nhf : Fits bits (Tree.cell C)\nh\u271d : \u00acList.filter A C = []\n\u22a2 (\u2200 (v : Nat), v \u2208 [] \u2192 v < 2 ^ bits) \u2227\n    Fits bits (Tree.cell (List.filter A C)) \u2227 Fits bits (Tree.cell (List.filter (fun v => !A v) C))\nPaperVerifierReplayFields.lean:38:30: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nbits v t : Nat\nhv : v < 2 ^ bits\nht : t < 2 ^ bits\nC : List Nat\nhf : Fits bits (Tree.cell C)\nh\u271d\u00b9 : v \u2208 C\nh\u271d : \u00acC.erase v = []\n\u22a2 (\u2200 (v : Nat), v \u2208 [] \u2192 v < 2 ^ bits) \u2227 Fits bits (Tree.done v t) \u2227 Fits bits (Tree.cell (C.erase v))\nPaperVerifierReplayFields.lean:59:20: error: unexpected identifier; expected '\u27e9'\nPaperVerifierReplayFields.lean:57:52: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nbits r : Nat\nV : List Nat\nhr : r \u2208 V\nhv : \u2200 (v : Nat), v \u2208 V \u2192 v < 2 ^ bits\nh\u271d : \u00acV.erase r = []\n\u22a2 (\u2200 (v : Nat), v \u2208 [] \u2192 v < 2 ^ bits) \u2227 Fits bits (Tree.cell [r]) \u2227 Fits bits (Tree.cell (V.erase r))\n"
+}

@@ -1,0 +1,120 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperInitialSearchFacts": {
+      "volume": [
+        "def",
+        "def volume (graph : PaperGraphIndex.State Nat) (V : List Nat) : Nat :=\n  PaperLexCore.initialWork (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) V"
+      ],
+      "positive": [
+        "theorem",
+        "theorem positive (graph : PaperGraphIndex.State Nat) (V : List Nat) : 1\u2264volume graph V"
+      ],
+      "count_bound": [
+        "theorem",
+        "theorem count_bound (graph : PaperGraphIndex.State Nat) (V : List Nat) : V.length+1\u2264volume graph V"
+      ],
+      "root_degree": [
+        "theorem",
+        "theorem root_degree (graph : PaperGraphIndex.State Nat) (r : Nat) (V : List Nat) (hr : r\u2208V) :\n    (PaperFirstHitPass.neighbors graph.outgoing r).length+1\u2264volume graph V"
+      ],
+      "neighbor_labels": [
+        "theorem",
+        "theorem neighbor_labels (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (graph : PaperGraphIndex.State Nat) (V : List Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v) :\n    \u2200 p v,v\u2208PaperFirstHitPass.neighbors graph.outgoing p \u2192 PaperMemberWordModel.Vertex bits v"
+      ],
+      "seed_done": [
+        "theorem",
+        "theorem seed_done (r : Nat) (V : List Nat) : (InitialState.start r V).done=(fun _ => none)"
+      ],
+      "seed_visited": [
+        "theorem",
+        "theorem seed_visited (r : Nat) (V : List Nat) :\n    (InitialState.start r V).visited=(fun v => ((InitialState.start r V).done v).isSome)"
+      ],
+      "seed_counters": [
+        "theorem",
+        "theorem seed_counters (r : Nat) (V : List Nat) :\n    (InitialState.start r V).base.certificate.next\u22644 \u2227 (InitialState.start r V).base.nextSlot\u22643"
+      ],
+      "root_ready": [
+        "theorem",
+        "theorem root_ready (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (hr : r\u2208V) (hn : V.Nodup) (source : Nat)\n    (peek : (IndexedFront.peek (InitialState.start r V).base.partition).1=some (source,r)) :\n    let next := (LeafMachine.advance (PaperFirstHitPass.neighbors graph.outgoing) (InitialState.start r V) source r 1).1\n    Ready E r V [r] (History.step E r 1 (Size.initial r V)) \u2227\n      LeafMachine.Model next [r] (History.step E r 1 (Size.initial r V))"
+      ],
+      "tail_bound": [
+        "theorem",
+        "theorem tail_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (hr : r\u2208V) (hn : V.Nodup) (source : Nat)\n    (peek : (IndexedFront.peek (InitialState.start r V).base.partition).1=some (source,r)) :\n    PaperStoredSearchWork.work (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V.length 2\n      (LeafMachine.advance (PaperFirstHitPass.neighbors graph.outgoing) (InitialState.start r V) source r 1).1\u2264volume graph V"
+      ],
+      "output": [
+        "theorem",
+        "theorem output (graph : PaperGraphIndex.State Nat) (r : Nat) (V : List Nat) (source : Nat)\n    (peek : IndexedFront.peek (InitialState.start r V).base.partition=(some (source,r),4)) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let pred := PaperFirstHitPass.neighbors graph.incoming\n    let next := (LeafMachine.advance succ (InitialState.start r V) source r 1).1\n    let final := LeafCompletion.finish succ pred r V.length 2 next\n    (InitialSearch.search succ pred r V).suffix=r::final.suffix \u2227\n      (InitialSearch.search succ pred r V).state=final.state"
+      ],
+      "semantic": [
+        "theorem",
+        "theorem semantic (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V) (hr : r\u2208V) (hn : V.Nodup) :\n    let out := InitialSearch.search (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V\n    RootedOrder E r V out.suffix \u2227 Terminal E r out.suffix (History.run E 1 out.suffix (Size.initial r V)) \u2227\n      LeafMachine.Model out.state out.suffix (History.run E 1 out.suffix (Size.initial r V))"
+      ]
+    },
+    "PaperInitialSearchSeed": {
+      "stores": [
+        "def",
+        "def stores (fresh : Table) (old : Stores) : Stores\n  | .certificate | .done => (PaperLinearHistory.create fresh).value\n  | .outgoing => old .outgoing\n  | .incoming => old .incoming"
+      ],
+      "records": [
+        "def",
+        "def records (old : Records) : Records\n  | .certificate | .done => []\n  | .outgoing => old .outgoing\n  | .incoming => old .incoming"
+      ],
+      "cursors": [
+        "def",
+        "def cursors (old : Cursors) : Cursors\n  | .certificate | .done => \u27e80,0\u27e9\n  | .outgoing => old .outgoing\n  | .incoming => old .incoming"
+      ],
+      "models": [
+        "theorem",
+        "theorem models {width : Nat} (fresh : Table) (old : PaperAffineHash.Seed width \u2192 Stores) (input : Records) (control : Cursors)\n    (given : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (input bank) \u2227 (old seed bank).cursor=control bank) :\n    \u2200 seed,Models seed (stores fresh (old seed)) (records input) (cursors control)"
+      ],
+      "program": [
+        "def",
+        "def program (width bits r : Nat) (V : List Nat) : Program width (Nat \u00d7 Nat) :=\n  lift .certificate (PaperRecordingWordSeed.create width bits r V)"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (input : Records) (control : Cursors) (emptyCert : input .certificate=[]) (emptyDone : input .done=[])\n    (outRep : PaperRowWordModel.Rep bits (input .outgoing) graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (input .incoming) graph.incoming)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hr : PaperMemberWordModel.Vertex bits r)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v) :\n    let view := meaning (program width bits r V) input control\n    PaperStoredSearchRead.Post bits view.records (InitialState.start r V) graph \u2227\n      view.answer=((InitialState.start r V).base.certificate.next,(InitialState.start r V).base.nextSlot) \u2227\n      view.words\u2264131072*(V.length+1) \u2227 view.calls\u226416384*(V.length+1)"
+      ]
+    },
+    "PaperInitialSearchRun": {
+      "program": [
+        "def",
+        "def program (width bits r : Nat) (V : List Nat) (outgoing incoming : PaperRowWordModel.Native) :\n    Program width (List Nat \u00d7 (Nat \u00d7 Nat)) :=\n  let counted := PaperRecordingRecord.count V\n  charge (counted.words+128) (bind (PaperInitialSearchSeed.program width bits r V) (fun regs =>\n    bind (PaperStoredSearchRead.peek width bits) (fun found =>\n      match found with\n      | none => .halt ([],regs) 64\n      | some (source,v) => bind (PaperStoredSearchAdvance.advance width bits regs.1 regs.2 source v 1 outgoing) (fun next =>\n          bind (PaperStoredSearchWord.finish width bits r outgoing incoming counted.value 2 next.1 next.2)\n            (fun tail => .halt (v::tail.1,tail.2) 128)))))"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat)\n    (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (emptyCert : records .certificate=[]) (emptyDone : records .done=[])\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing) (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming) (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (16*PaperInitialSearchFacts.volume graph V+64)) :\n    let source := InitialSearch.search (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming) r V\n    let view := meaning (program width bits r V (PaperRowWordModel.native graph.outgoing) (PaperRowWordModel.native graph.incoming)) records cursors\n    PaperStoredSearchRead.Post bits view.records source.state graph \u2227\n      view.answer=(source.suffix,source.state.base.certificate.next,source.state.base.nextSlot) \u2227\n      view.words\u226467108864*PaperInitialSearchFacts.volume graph V \u2227 view.calls\u226432768*PaperInitialSearchFacts.volume graph V"
+      ]
+    },
+    "PaperInitialSearchMean": {
+      "execute": [
+        "def",
+        "def execute {width : Nat} (bits r : Nat) (V : List Nat) (outgoing incoming : PaperRowWordModel.Native)\n    (fresh : Table) (seed : PaperAffineHash.Seed width) (old : Stores) :\n    Result ((List Nat \u00d7 (Nat \u00d7 Nat)) \u00d7 Stores) :=\n  let begun := PaperInitialSearchSeed.stores fresh old\n  let out := run seed (PaperInitialSearchRun.program width bits r V outgoing incoming) begun\n  \u27e8out.value,units out+2*units (PaperLinearHistory.create fresh)+128,0\u27e9"
+      ],
+      "correct_mean": [
+        "theorem",
+        "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (given : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (16*PaperInitialSearchFacts.volume graph V+64))\n    (dictionaryRoom : Room width (PaperInitialSearchSeed.records records) (32768*PaperInitialSearchFacts.volume graph V)) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let pred := PaperFirstHitPass.neighbors graph.incoming\n    let source := InitialSearch.search succ pred r V\n    let p := PaperInitialSearchRun.program width bits r V (PaperRowWordModel.native graph.outgoing) (PaperRowWordModel.native graph.incoming)\n    let spec := meaning p (PaperInitialSearchSeed.records records) (PaperInitialSearchSeed.cursors cursors)\n    let call := fun seed => execute bits r V (PaperRowWordModel.native graph.outgoing) (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    RootedOrder E r V source.suffix \u2227\n      Terminal E r source.suffix (History.run E 1 source.suffix (Size.initial r V)) \u2227\n      LeafMachine.Model source.state source.suffix (History.run E 1 source.suffix (Size.initial r V)) \u2227\n      PaperStoredSearchRead.Post bits spec.records source.state graph \u2227\n      (\u2200 seed,Models seed (call seed).value.2 spec.records spec.cursors \u2227\n        (call seed).value.1=(source.suffix,source.state.base.certificate.next,source.state.base.nextSlot)) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(PaperInitialSearchSeed.records records bank).length+32768*PaperInitialSearchFacts.volume graph V) \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        34359738368*PaperInitialSearchFacts.volume graph V*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperInitialSearchFacts": {
+      "path": "PaperInitialSearchFacts.lean",
+      "sha256": "8fc0bf72f684f348b360e9687d4f24523c3196b1aac924fde18013c981dc930f"
+    },
+    "PaperInitialSearchSeed": {
+      "path": "PaperInitialSearchSeed.lean",
+      "sha256": "f872a3bd5bbb2d5b09407cacf71b329788b80439bf3063667d7c8808ff16f256"
+    },
+    "PaperInitialSearchRun": {
+      "path": "PaperInitialSearchRun.lean",
+      "sha256": "7ffb9c2ee1c1a5f26bfdc39d8058efca35aec24b41016b8d194b0882b6e5b398"
+    },
+    "PaperInitialSearchMean": {
+      "path": "PaperInitialSearchMean.lean",
+      "sha256": "0fc5fb63225744381fd6efe7f2e389de2179097b38cb89779fef4730e74f7fe0"
+    }
+  },
+  "card": "initialsearch",
+  "maximum_submissions_per_unchanged_approach": 6
+}

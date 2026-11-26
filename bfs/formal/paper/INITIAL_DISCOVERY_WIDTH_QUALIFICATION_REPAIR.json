@@ -1,0 +1,18 @@
+{
+  "card": "initialdiscovery",
+  "kind": "explicit_existing_implicit_width",
+  "module": "PaperInitialDiscoverySeed",
+  "declaration": "correct_mean",
+  "before": "theorem correct_mean {width : Nat} (bits r : Nat) (fresh : Table)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hr : r<2^bits) (room : 2<2^(width-2)) :\n    \u2203 records cursors,\n      records.children=[] \u2227 records.roots=[] \u2227 records.scalar.length\u22642 \u2227\n      Closed bits (CircularTree.initial r).1 (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      (\u2200 seed,Post bits seed records cursors (execute bits r fresh seed).value (CircularTree.initial r).1\n        (fun _ => false) (fun _ => false) (fun _ => none)) \u2227\n      PaperAffineHash.mean (fun seed => units (execute bits r fresh seed))\u22642097152*PaperAffineHash.samples width",
+  "after": "theorem correct_mean {width : Nat} (bits r : Nat) (fresh : Table)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits) (hr : r<2^bits) (room : 2<2^(width-2)) :\n    \u2203 records cursors,\n      records.children=[] \u2227 records.roots=[] \u2227 records.scalar.length\u22642 \u2227\n      Closed bits (CircularTree.initial r).1 (fun _ => false) (fun _ => false) (fun _ => none) \u2227\n      (\u2200 seed,Post bits seed records cursors (execute (width:=width) bits r fresh seed).value (CircularTree.initial r).1\n        (fun _ => false) (fun _ => false) (fun _ => none)) \u2227\n      PaperAffineHash.mean (fun seed => units (execute (width:=width) bits r fresh seed))\u22642097152*PaperAffineHash.samples width",
+  "before_sha256": "bc90e9e817954837996b45d3c352bcd0f121e8ac7d4ddd85c95878ed4bcd889f",
+  "after_sha256": "719d1b122e613e4ff11960cb5e01747cd5ed8371d3f51780cea0ac348c4940c9",
+  "failed_log": "bfs/formal/paper/evidence/initialdiscovery_04/compile_PaperInitialDiscoverySeed.log",
+  "failed_log_sha256": "1113042acf94cda07f3b71caeadf1d90f09b432827f78cdc426dc09df8cf31cc",
+  "failed_input_sha256": "2256b6fbfc71bfd580fb67d09c7211862071def187e6d5c3279102b25ea9082a",
+  "first_input_sha256": "74e7c76cd88a0f198c0e36001b626703c4ab3767a17937a03797c6517ecffc68",
+  "algorithm_definitions_changed": false,
+  "intended_mathematical_target_changed": false,
+  "old_header_was_not_elaborated": true,
+  "fresh_final_type_axiom_kernel_audit_required": true
+}

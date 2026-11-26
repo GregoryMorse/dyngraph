@@ -1,0 +1,15 @@
+{
+  "paper_claim_ids_or_necessary_dependency_for": ["LEX:complexity:certificate_space", "LEX:thm:complexity"],
+  "obligation_ids": ["S04.space", "S03.maintenance", "S01.model"],
+  "pseudocode_definition": "The existing PaperLinearDictionary.step: PaperLinearRequest.request lookup/copy/write followed by PaperLinearPolicy.repair split/merge/no-change; then the actual reply-driven PaperRequestProgram.loop.",
+  "computational_model_and_hypotheses": "Reuse the existing separate-chaining word-RAM dictionary and cursor policy. Count original resident storage, lookup/copy frames, old/new chain overlap, post-request table, resize heads/frames/output and returned table. Input Model and finite-word room are explicit; all post-request and final models/counts are derived. No host allocator, new hash implementation, CPU or ABI proof.",
+  "target_statement": "Every full get/put/erase request+repair observation is <=128*(old occupied keys+1), for every seed. For a reply-driven dictionary client, derive every dictionary-internal observation <=128*(initial keys + its actual meaning.calls+1), with word room derived along the same replies. Caller-owned answers and continuation storage are separate.",
+  "invariant_and_termination_measure_if_applicable": "Follow actual lookup/erase recursion and resize branches; reuse step_correct for returned models and replies. Induct on the actual finite client syntax, deriving each next model, key-count change and room from the old input.",
+  "cost_or_space_measure_if_applicable": "PaperWholeSpaceDictionary.requestPoints/repairPoints/stepPoints/programPoints. Preserve the accepted dictionaryWords, splitPoints and mergePoints measures. Derive intermediate Rows mass without assuming cap_eq for the changed key count.",
+  "specific_missing_proof": "Accepted resize space laws require Model.cap_eq, which is false in the real post-request/pre-repair state when occupancy changes. Generalize the occupancy/resize argument to actual Rows under the OLD cursor; compose lookup/copy/request/repair overlap. Existing time/expectation laws alone cannot supply this fact.",
+  "existing_laws_reused": ["PaperCertificateSpaceDictionary.mass_eq", "PaperCertificateSpaceDictionary.row_bound", "PaperCertificateSpaceCounts.partition_frames", "PaperCertificateSpaceCounts.append_frames", "PaperLinearDictionary.step_correct", "PaperRowCounter.after_one"],
+  "acceptance_evidence": "Freeze actual observation definitions before proofs. Use submission 18, then a source-bound review before 19. Development diagnostics add no partial acceptance or mathematical claim closure. The full initialized SpaceTree remains the acceptance root.",
+  "new_major_obligations": 0,
+  "partial_acceptance_allowed": false,
+  "whole_paper_verified": false
+}

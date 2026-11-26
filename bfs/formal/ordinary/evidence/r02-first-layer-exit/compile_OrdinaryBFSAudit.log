@@ -1,0 +1,1953 @@
+@DynamicLexBFS.ArxivBFSBridge.lex_three_point : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V order : List α),
+  r ∈ V → V.Nodup → DynamicLexBFS.Completion.RootedOrder E r V order → DynamicLexBFS.ArxivBFSBridge.ThreePoint E r order
+'DynamicLexBFS.ArxivBFSBridge.lex_three_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.lex_to_bfs : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V order : List α),
+  r ∈ V → V.Nodup → DynamicLexBFS.Completion.RootedOrder E r V order → DynamicLexBFS.ArxivBFSBridge.BFSOrder E r order
+'DynamicLexBFS.ArxivBFSBridge.lex_to_bfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.first_edges : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r v p : α)
+  (order : List α), DynamicLexBFS.ParentState.first E r order v = some p → p ∈ order ∧ E p v = true
+'DynamicLexBFS.ArxivBFSBridge.first_edges' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSBridge.first_outside : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V order : List α),
+  DynamicLexBFS.Completion.RootedOrder E r V order →
+    ∀ (v : α), ¬v ∈ order → DynamicLexBFS.ParentState.first E r order v = none
+'DynamicLexBFS.ArxivBFSBridge.first_outside' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSBridge.lex_view : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V order : List α),
+  r ∈ V →
+    V.Nodup →
+      DynamicLexBFS.Completion.RootedOrder E r V order →
+        ∃ level, DynamicLexBFS.ArxivBFSBridge.ValidView E r order (DynamicLexBFS.ParentState.first E r order) level
+'DynamicLexBFS.ArxivBFSBridge.lex_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.edge_relaxation : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (u v : α), u ∈ order → E u v = true → v ∈ order ∧ level v ≤ level u + 1
+'DynamicLexBFS.ArxivBFSBridge.edge_relaxation' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSBridge.parent_decreases : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (v p : α), v ∈ order → v ≠ r → parent v = some p → level p < level v
+'DynamicLexBFS.ArxivBFSBridge.parent_decreases' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.zero_only_root : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level → ∀ (v : α), v ∈ order → level v = 0 → v = r
+'DynamicLexBFS.ArxivBFSBridge.zero_only_root' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSBridge.parent_chain : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (v : α), v ∈ order → DynamicLexBFS.ArxivBFSBridge.ParentWalk parent r v (level v)
+'DynamicLexBFS.ArxivBFSBridge.parent_chain' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.level_blocks : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (i j k : Nat),
+      i ≤ j →
+        j ≤ k →
+          k < order.length →
+            level (DynamicLexBFS.Relabel.position order r i) = level (DynamicLexBFS.Relabel.position order r k) →
+              level (DynamicLexBFS.Relabel.position order r j) = level (DynamicLexBFS.Relabel.position order r i)
+'DynamicLexBFS.ArxivBFSBridge.level_blocks' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.no_skipping_edge : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (u v : α), u ∈ order → level u + 2 ≤ level v → E u v = false
+'DynamicLexBFS.ArxivBFSBridge.no_skipping_edge' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.parent_minimal : ∀ {α : Type} (E : α → α → Bool) (r : α) (order : List α)
+  (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (v p z : α), v ∈ order → v ≠ r → parent v = some p → z ∈ order → E z v = true → level p ≤ level z
+'DynamicLexBFS.ArxivBFSBridge.parent_minimal' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSBridge.static_view : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α) (V : List α),
+  DynamicLexBFS.Completion.Closed E V →
+    r ∈ V →
+      V.Nodup →
+        ∃ level,
+          DynamicLexBFS.ArxivBFSBridge.ValidView E r (DynamicLexBFS.Completion.search E r V)
+            (DynamicLexBFS.ParentState.first E r (DynamicLexBFS.Completion.search E r V)) level
+'DynamicLexBFS.ArxivBFSBridge.static_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+DynamicLexBFS.ArxivBFSBridge.nonunique_parent_choices : ∃ E V W,
+  DynamicLexBFS.Completion.RootedOrder E 0 V (DynamicLexBFS.Completion.search E 0 V) ∧
+    DynamicLexBFS.Completion.RootedOrder E 0 W (DynamicLexBFS.Completion.search E 0 W) ∧
+      DynamicLexBFS.ParentState.first E 0 (DynamicLexBFS.Completion.search E 0 V) 3 ≠
+        DynamicLexBFS.ParentState.first E 0 (DynamicLexBFS.Completion.search E 0 W) 3
+'DynamicLexBFS.ArxivBFSBridge.nonunique_parent_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.ArxivBFSMonotonic.walk_mono : ∀ {α : Type} (E F : α → α → Bool),
+  DynamicLexBFS.ArxivBFSMonotonic.Includes E F →
+    ∀ (r v : α) (k : Nat), DynamicLexBFS.Metric.Walk E r v k → DynamicLexBFS.Metric.Walk F r v k
+'DynamicLexBFS.ArxivBFSMonotonic.walk_mono' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.reach_mono : ∀ {α : Type} (E F : α → α → Bool),
+  DynamicLexBFS.ArxivBFSMonotonic.Includes E F →
+    ∀ (r v : α), DynamicLexBFS.Completion.Reachable E r v → DynamicLexBFS.Completion.Reachable F r v
+'DynamicLexBFS.ArxivBFSMonotonic.reach_mono' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.insert_includes : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (x y : α),
+  DynamicLexBFS.ArxivBFSMonotonic.Includes E (DynamicLexBFS.Dynamic.update true E x y)
+'DynamicLexBFS.ArxivBFSMonotonic.insert_includes' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.delete_included : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (x y : α),
+  DynamicLexBFS.ArxivBFSMonotonic.Includes (DynamicLexBFS.Dynamic.update false E x y) E
+'DynamicLexBFS.ArxivBFSMonotonic.delete_included' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.insertion_reach : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y v : α),
+  DynamicLexBFS.Completion.Reachable E r v →
+    DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update true E x y) r v
+'DynamicLexBFS.ArxivBFSMonotonic.insertion_reach' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.deletion_reach : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y v : α),
+  DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update false E x y) r v →
+    DynamicLexBFS.Completion.Reachable E r v
+'DynamicLexBFS.ArxivBFSMonotonic.deletion_reach' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.common_distance_le : ∀ {α : Type} (E F : α → α → Bool),
+  DynamicLexBFS.ArxivBFSMonotonic.Includes E F →
+    ∀ (r : α) (oldOrder newOrder : List α) (oldLevel newLevel : α → Nat),
+      DynamicLexBFS.ActualDistances.ShortestOn E r oldOrder oldLevel →
+        DynamicLexBFS.ActualDistances.ShortestOn F r newOrder newLevel →
+          ∀ (v : α), v ∈ oldOrder → v ∈ newOrder → newLevel v ≤ oldLevel v
+'DynamicLexBFS.ArxivBFSMonotonic.common_distance_le' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.insertion_distances : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (oldOrder newOrder : List α) (oldLevel newLevel : α → Nat),
+  DynamicLexBFS.ActualDistances.ShortestOn E r oldOrder oldLevel →
+    DynamicLexBFS.ActualDistances.ShortestOn (DynamicLexBFS.Dynamic.update true E x y) r newOrder newLevel →
+      ∀ (v : α), v ∈ oldOrder → v ∈ newOrder → newLevel v ≤ oldLevel v
+'DynamicLexBFS.ArxivBFSMonotonic.insertion_distances' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSMonotonic.deletion_distances : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y : α)
+  (oldOrder newOrder : List α) (oldLevel newLevel : α → Nat),
+  DynamicLexBFS.ActualDistances.ShortestOn E r oldOrder oldLevel →
+    DynamicLexBFS.ActualDistances.ShortestOn (DynamicLexBFS.Dynamic.update false E x y) r newOrder newLevel →
+      ∀ (v : α), v ∈ oldOrder → v ∈ newOrder → oldLevel v ≤ newLevel v
+'DynamicLexBFS.ArxivBFSMonotonic.deletion_distances' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_edge_preserved : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (x y u v : α), ¬(u = x ∧ v = y) → DynamicLexBFS.Dynamic.update false E x y u v = E u v
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_edge_preserved' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.find_preserved : ∀ {α : Type} (L : List α) (A B : α → Bool),
+  (∀ (v : α), B v = true → A v = true) →
+    (∀ (v : α), List.find? A L = some v → B v = true) → List.find? B L = List.find? A L
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.find_preserved' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.first_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α),
+  DynamicLexBFS.ParentState.first E r order y ≠ some x →
+    DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update false E x y) r order =
+      DynamicLexBFS.ParentState.first E r order
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.first_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_edges_retained : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent y ≠ some x → ∀ (v p : α), parent v = some p → DynamicLexBFS.Dynamic.update false E x y p v = true
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_edges_retained' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_walk_survives : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent y ≠ some x →
+      ∀ (v : α) (k : Nat),
+        DynamicLexBFS.ArxivBFSBridge.ParentWalk parent r v k →
+          DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update false E x y) r v k
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.parent_walk_survives' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.reach_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent y ≠ some x →
+      ∀ (v : α),
+        DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update false E x y) r v ↔
+          DynamicLexBFS.Completion.Reachable E r v
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.reach_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.shortest_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent y ≠ some x →
+      DynamicLexBFS.ActualDistances.ShortestOn (DynamicLexBFS.Dynamic.update false E x y) r order level
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.shortest_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.deleted_edge_identified : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (x y u v : α), E u v = true → DynamicLexBFS.Dynamic.update false E x y u v = false → u = x ∧ v = y
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.deleted_edge_identified' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.find_prefix : ∀ {α : Type} (order : List α) (A : α → Bool) (i : Nat) (p : α),
+  List.find? A (List.take i order) = some p → List.find? A order = some p
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.find_prefix' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.find_at : ∀ {α : Type} (order : List α) (r : α) (A : α → Bool) (i : Nat),
+  i < order.length →
+    List.find? A (List.take i order) = none →
+      A (DynamicLexBFS.Relabel.position order r i) = true →
+        List.find? A order = some (DynamicLexBFS.Relabel.position order r i)
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.find_at' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.prefix_witness : ∀ {α : Type} (order : List α) (r : α) (A B : α → Bool) (i : Nat)
+  (p : α),
+  List.find? B order = List.find? A order →
+    List.find? A (List.take i order) = some p → ∃ q, q < i ∧ B (DynamicLexBFS.Relabel.position order r q) = true
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.prefix_witness' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.three_point_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α),
+  DynamicLexBFS.ArxivBFSBridge.BFSOrder E r order →
+    DynamicLexBFS.ParentState.first E r order y ≠ some x →
+      DynamicLexBFS.ArxivBFSBridge.ThreePoint (DynamicLexBFS.Dynamic.update false E x y) r order
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.three_point_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_nontree_correct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent = DynamicLexBFS.ParentState.first E r order →
+      parent y ≠ some x →
+        DynamicLexBFS.ArxivBFSBridge.ValidView (DynamicLexBFS.Dynamic.update false E x y) r order parent level ∧
+          parent = DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update false E x y) r order
+'DynamicLexBFS.ArxivBFSNonTreeDeletion.delete_nontree_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSInsertionGuard.new_head : ∀ {α : Type} (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α)
+  (x y : α) (lx : Nat),
+  state.level x = some lx →
+    state.level y = none →
+      DynamicLexBFS.ArxivBFSInsertionGuard.start state x y = DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep (lx + 1)
+'DynamicLexBFS.ArxivBFSInsertionGuard.new_head' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSInsertionGuard.started_level : ∀ {α : Type}
+  (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α) (x y : α) (k : Nat),
+  DynamicLexBFS.ArxivBFSInsertionGuard.start state x y = DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep k →
+    ∃ lx, state.level x = some lx ∧ k = lx + 1 ∧ (state.level y = none ∨ ∃ ly, state.level y = some ly ∧ lx + 1 ≤ ly)
+'DynamicLexBFS.ArxivBFSInsertionGuard.started_level' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSInsertionGuard.old_expression_agrees : ∀ {α : Type}
+  (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α) (x y : α) (k ly : Nat),
+  DynamicLexBFS.ArxivBFSInsertionGuard.start state x y = DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep k →
+    state.level y = some ly → ∃ lx, state.level x = some lx ∧ k = lx + if ly ≠ lx then 1 else 0
+'DynamicLexBFS.ArxivBFSInsertionGuard.old_expression_agrees' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSInsertionGuard.no_missing : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y : α)
+  (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ∀ (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α),
+      (∀ (v : α), state.level v = if v ∈ order then some (level v) else none) →
+        state.parent = parent →
+          (∀ (v : α), v ∈ order → ∃ i, state.index v = some i) →
+            DynamicLexBFS.ArxivBFSInsertionGuard.start state x y ≠ DynamicLexBFS.ArxivBFSInsertionGuard.Start.missing
+'DynamicLexBFS.ArxivBFSInsertionGuard.no_missing' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.edge_same : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (x y u v : α), u ≠ x → DynamicLexBFS.Dynamic.update true E x y u v = E u v
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.edge_same' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.reach_back : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y v : α),
+  ¬DynamicLexBFS.Completion.Reachable E r x →
+    DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update true E x y) r v →
+      DynamicLexBFS.Completion.Reachable E r v
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.reach_back' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.walk_back : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y v : α) (k : Nat),
+  ¬DynamicLexBFS.Completion.Reachable E r x →
+    DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update true E x y) r v k → DynamicLexBFS.Metric.Walk E r v k
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.walk_back' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.find_same : ∀ {α : Type} (L : List α) (A B : α → Bool),
+  (∀ (v : α), v ∈ L → A v = B v) → List.find? A L = List.find? B L
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.find_same' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.first_same : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α),
+  ¬x ∈ order →
+    DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update true E x y) r order =
+      DynamicLexBFS.ParentState.first E r order
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.first_same' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.insertion_correct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    ¬x ∈ order → DynamicLexBFS.ArxivBFSBridge.ValidView (DynamicLexBFS.Dynamic.update true E x y) r order parent level
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.insertion_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnreachableInsertion.first_return_correct : ∀ {α : Type} [inst : DecidableEq α]
+  (E : α → α → Bool) (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent = DynamicLexBFS.ParentState.first E r order →
+      ∀ (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α),
+        (∀ (v : α), state.level v = if v ∈ order then some (level v) else none) →
+          state.level x = none →
+            DynamicLexBFS.ArxivBFSInsertionGuard.start state x y =
+                DynamicLexBFS.ArxivBFSInsertionGuard.Start.unchanged ∧
+              DynamicLexBFS.ArxivBFSBridge.ValidView (DynamicLexBFS.Dynamic.update true E x y) r order parent level ∧
+                parent = DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update true E x y) r order
+'DynamicLexBFS.ArxivBFSUnreachableInsertion.first_return_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.changed_edge : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (x y u v : α), E u v = false → DynamicLexBFS.Dynamic.update true E x y u v = true → u = x ∧ v = y
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.changed_edge' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.miss_old : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (x y u v : α), DynamicLexBFS.Dynamic.update true E x y u v = false → E u v = false
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.miss_old' does not depend on any axioms
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.position_at_idx : ∀ {α : Type} [inst : DecidableEq α] (order : List α)
+  (r v : α), v ∈ order → DynamicLexBFS.Relabel.position order r (List.idxOf v order) = v
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.position_at_idx' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.find_insert_first : ∀ {α : Type} [inst : DecidableEq α] (order : List α)
+  (A : α → Bool) (x p : α),
+  List.find? A order = some p →
+    List.idxOf p order ≤ List.idxOf x order → List.find? (fun u => if u = x then true else A u) order = some p
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.find_insert_first' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.first_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α),
+  DynamicLexBFS.ArxivBFSUnchangedInsertion.Kept E r x y order →
+    DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update true E x y) r order =
+      DynamicLexBFS.ParentState.first E r order
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.first_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.three_point : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α),
+  DynamicLexBFS.ArxivBFSBridge.BFSOrder E r order →
+    DynamicLexBFS.ArxivBFSUnchangedInsertion.Kept E r x y order →
+      DynamicLexBFS.ArxivBFSBridge.ThreePoint (DynamicLexBFS.Dynamic.update true E x y) r order
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.three_point' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.relaxation : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    y ∈ order →
+      level y ≤ level x + 1 →
+        ∀ (u v : α), u ∈ order → DynamicLexBFS.Dynamic.update true E x y u v = true → v ∈ order ∧ level v ≤ level u + 1
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.relaxation' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.reach_inside : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    y ∈ order →
+      level y ≤ level x + 1 →
+        ∀ (v : α), DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update true E x y) r v → v ∈ order
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.reach_inside' depends on axioms: [propext]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.walk_lower : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    y ∈ order →
+      level y ≤ level x + 1 →
+        ∀ (v : α) (k : Nat),
+          DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update true E x y) r v k → v ∈ order ∧ level v ≤ k
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.walk_lower' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.insertion_correct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    y ∈ order →
+      level y ≤ level x + 1 →
+        DynamicLexBFS.ArxivBFSUnchangedInsertion.Kept E r x y order →
+          DynamicLexBFS.ArxivBFSBridge.ValidView (DynamicLexBFS.Dynamic.update true E x y) r order parent level
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.insertion_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.guard_conditions : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent = DynamicLexBFS.ParentState.first E r order →
+      ∀ (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α),
+        (∀ (v : α), state.level v = if v ∈ order then some (level v) else none) →
+          state.parent = parent →
+            (∀ (v : α), v ∈ order → state.index v = some (List.idxOf v order)) →
+              x ∈ order →
+                DynamicLexBFS.ArxivBFSInsertionGuard.start state x y =
+                    DynamicLexBFS.ArxivBFSInsertionGuard.Start.unchanged →
+                  y ∈ order ∧ level y ≤ level x + 1 ∧ DynamicLexBFS.ArxivBFSUnchangedInsertion.Kept E r x y order
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.guard_conditions' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.ArxivBFSUnchangedInsertion.unchanged_correct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent = DynamicLexBFS.ParentState.first E r order →
+      ∀ (state : DynamicLexBFS.ArxivBFSInsertionGuard.State α),
+        (∀ (v : α), state.level v = if v ∈ order then some (level v) else none) →
+          state.parent = parent →
+            (∀ (v : α), v ∈ order → state.index v = some (List.idxOf v order)) →
+              DynamicLexBFS.ArxivBFSInsertionGuard.start state x y =
+                  DynamicLexBFS.ArxivBFSInsertionGuard.Start.unchanged →
+                DynamicLexBFS.ArxivBFSBridge.ValidView (DynamicLexBFS.Dynamic.update true E x y) r order parent level ∧
+                  parent = DynamicLexBFS.ParentState.first (DynamicLexBFS.Dynamic.update true E x y) r order
+'DynamicLexBFS.ArxivBFSUnchangedInsertion.unchanged_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.materialize_valid : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (order : List α) (parent : α → Option α) (level : α → Nat),
+  DynamicLexBFS.ArxivBFSBridge.ValidView E r order parent level →
+    parent = DynamicLexBFS.ParentState.first E r order →
+      DynamicLexBFS.OrdinaryBFSState.Valid E r (DynamicLexBFS.OrdinaryBFSState.materialize order parent level)
+'DynamicLexBFS.OrdinaryBFSState.materialize_valid' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.initial_view : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V : List α),
+  DynamicLexBFS.Completion.Closed E V →
+    r ∈ V →
+      V.Nodup →
+        have order := DynamicLexBFS.Completion.search E r V;
+        ∃ levels,
+          DynamicLexBFS.OrdinaryBFSState.Valid E r
+            (DynamicLexBFS.OrdinaryBFSState.materialize order (DynamicLexBFS.ParentState.first E r order) levels)
+'DynamicLexBFS.OrdinaryBFSState.initial_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.at_index : ∀ {α : Type} [inst : DecidableEq α] (order : List α) (r v : α),
+  v ∈ order → DynamicLexBFS.Relabel.position order r (List.idxOf v order) = v
+'DynamicLexBFS.OrdinaryBFSState.at_index' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.inverse : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    (∀ (v : α) (i : Nat),
+        s.index v = some i → 0 < i ∧ i ≤ s.order.length ∧ DynamicLexBFS.Relabel.position s.order r (i - 1) = v) ∧
+      ∀ (j : Nat), j < s.order.length → s.index (DynamicLexBFS.Relabel.position s.order r j) = some (j + 1)
+'DynamicLexBFS.OrdinaryBFSState.inverse' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.level_end : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (level i : Nat),
+      s.ends level = some i →
+        0 < i ∧
+          i ≤ s.order.length ∧
+            s.level (DynamicLexBFS.Relabel.position s.order r (i - 1)) = level ∧
+              ∀ (j : Nat), j < s.order.length → (s.level (DynamicLexBFS.Relabel.position s.order r j) ≤ level ↔ j < i)
+'DynamicLexBFS.OrdinaryBFSState.level_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.earlier_parent : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (u p : α), u ∈ s.order → u ≠ r → s.parent u = some p → p ∈ s.order ∧ List.idxOf p s.order < List.idxOf u s.order
+'DynamicLexBFS.OrdinaryBFSState.earlier_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.earliest_le : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (order : List α) (v p w : α),
+  order.Nodup →
+    v ≠ r →
+      DynamicLexBFS.ParentState.first E r order v = some p →
+        w ∈ order → E w v = true → List.idxOf p order ≤ List.idxOf w order
+'DynamicLexBFS.OrdinaryBFSState.earliest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.parent_order : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (u v p q : α),
+      u ∈ s.order →
+        v ∈ s.order →
+          u ≠ r →
+            v ≠ r →
+              s.parent u = some p →
+                s.parent v = some q →
+                  List.idxOf u s.order < List.idxOf v s.order → List.idxOf p s.order ≤ List.idxOf q s.order
+'DynamicLexBFS.OrdinaryBFSState.parent_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.delete_non_tree : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    s.parent y ≠ some x → DynamicLexBFS.OrdinaryBFSState.Valid (DynamicLexBFS.Dynamic.update false E x y) r s
+'DynamicLexBFS.OrdinaryBFSState.delete_non_tree' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSState.insert_unchanged : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r x y : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState s) x y =
+        DynamicLexBFS.ArxivBFSInsertionGuard.Start.unchanged →
+      DynamicLexBFS.OrdinaryBFSState.Valid (DynamicLexBFS.Dynamic.update true E x y) r s
+'DynamicLexBFS.OrdinaryBFSState.insert_unchanged' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueue.seen : ∀ {α : Type} [inst : DecidableEq α] (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSQueue.Stored s → ∀ (v : α), (s.index v).isSome = true ↔ v ∈ s.order
+'DynamicLexBFS.OrdinaryBFSQueue.seen' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueue.seed_stored : ∀ {α : Type} [inst : DecidableEq α] (r : α),
+  DynamicLexBFS.OrdinaryBFSQueue.Stored (DynamicLexBFS.OrdinaryBFSQueue.seed r)
+'DynamicLexBFS.OrdinaryBFSQueue.seed_stored' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueue.push_stored : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSQueue.Stored s →
+    ∀ (p v : α) (depth : Nat),
+      ¬v ∈ s.order →
+        (∀ (w : α), w ∈ s.order → s.level w ≤ depth) →
+          DynamicLexBFS.OrdinaryBFSQueue.Stored (DynamicLexBFS.OrdinaryBFSQueue.push s p v depth)
+'DynamicLexBFS.OrdinaryBFSQueue.push_stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueue.scan_spec : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSQueue.Stored s →
+    ∀ (p : α) (depth : Nat) (xs : List α),
+      (∀ (w : α), w ∈ s.order → s.level w ≤ depth) →
+        ∃ tail, DynamicLexBFS.OrdinaryBFSQueue.Row s (DynamicLexBFS.OrdinaryBFSQueue.scan p depth xs s) p depth xs tail
+'DynamicLexBFS.OrdinaryBFSQueue.scan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.head_mem : ∀ {α : Type} (xs : List α) (r : α), xs.head? = some r → r ∈ xs
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.head_mem' does not depend on any axioms
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.prefix_pos : ∀ {α : Type} (r : α) (xs ys : List α) (i : Nat),
+  i < xs.length → DynamicLexBFS.Relabel.position (xs ++ ys) r i = DynamicLexBFS.Relabel.position xs r i
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.prefix_pos' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.suffix_pos : ∀ {α : Type} (r : α) (xs ys : List α) (i : Nat),
+  xs.length ≤ i → i < (xs ++ ys).length → DynamicLexBFS.Relabel.position (xs ++ ys) r i ∈ ys
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.suffix_pos' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.head_pos : ∀ {α : Type} (r u : α) (done pending : List α),
+  DynamicLexBFS.Relabel.position (done ++ u :: pending) r done.length = u
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.head_pos' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.sorted_indices : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSQueue.Stored s →
+    ∀ (r : α) (i j : Nat),
+      i ≤ j →
+        j < s.order.length →
+          s.level (DynamicLexBFS.Relabel.position s.order r i) ≤ s.level (DynamicLexBFS.Relabel.position s.order r j)
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.sorted_indices' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.seed_frontier : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V : List α),
+  r ∈ V → DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V (DynamicLexBFS.OrdinaryBFSQueue.seed r) [] [r]
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.seed_frontier' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.step_triple : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V : List α) (s t : DynamicLexBFS.OrdinaryBFSState.State α) (done pending : List α) (u : α) (adj extra : List α),
+  DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V s done (u :: pending) →
+    DynamicLexBFS.OrdinaryBFSQueue.Row s t u (s.level u + 1) adj extra →
+      (∀ (v : α), v ∈ adj ↔ E u v = true) →
+        DynamicLexBFS.OrdinaryBFSQueueInvariant.ThreePointPrefix E r t.order (done ++ [u]).length
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.step_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSQueueInvariant.step_frontier : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V : List α) (s : DynamicLexBFS.OrdinaryBFSState.State α) (done pending : List α) (u : α) (adj : List α),
+  DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V s done (u :: pending) →
+    DynamicLexBFS.Completion.Closed E V →
+      (∀ (v : α), v ∈ adj ↔ E u v = true) →
+        ∃ extra,
+          DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V
+            (DynamicLexBFS.OrdinaryBFSQueue.scan u (s.level u + 1) adj s) (done ++ [u]) (pending ++ extra)
+'DynamicLexBFS.OrdinaryBFSQueueInvariant.step_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialize.finished : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (V : List α) (s : DynamicLexBFS.OrdinaryBFSState.State α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V s done [] → DynamicLexBFS.OrdinaryBFSState.Valid E r s
+'DynamicLexBFS.OrdinaryBFSInitialize.finished' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialize.run_spec : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (V : List α),
+  DynamicLexBFS.Completion.Closed E V →
+    (∀ (u v : α), v ∈ succ u ↔ E u v = true) →
+      ∀ (fuel : Nat) (s : DynamicLexBFS.OrdinaryBFSState.State α) (done pending : List α),
+        DynamicLexBFS.OrdinaryBFSQueueInvariant.Frontier E r V s done pending →
+          V.length ≤ done.length + fuel →
+            have out := DynamicLexBFS.OrdinaryBFSInitialize.run succ fuel done.length s;
+            DynamicLexBFS.OrdinaryBFSState.Valid E r out.state ∧
+              out.read = out.state.order.length ∧
+                out.state.order ⊆ V ∧
+                  (List.map (fun v => (succ v).length) done).sum + out.adjacencyVisits =
+                    (List.map (fun v => (succ v).length) out.state.order).sum
+'DynamicLexBFS.OrdinaryBFSInitialize.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialize.initialize_correct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (vertices : List α),
+  r ∈ vertices →
+    DynamicLexBFS.Completion.Closed E vertices →
+      (∀ (u v : α), v ∈ succ u ↔ E u v = true) →
+        have out := DynamicLexBFS.OrdinaryBFSInitialize.initializeBFS succ r vertices;
+        DynamicLexBFS.OrdinaryBFSState.Valid E r out.state ∧
+          out.read = out.state.order.length ∧
+            out.state.order ⊆ vertices ∧ out.adjacencyVisits = (List.map (fun v => (succ v).length) out.state.order).sum
+'DynamicLexBFS.OrdinaryBFSInitialize.initialize_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionWindow.end_exists : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s → ∀ (v : α), v ∈ s.order → ∃ i, s.ends (s.level v) = some i
+'DynamicLexBFS.OrdinaryBFSInsertionWindow.end_exists' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionWindow.parent_window : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (x : α),
+      x ∈ s.order →
+        ∃ w,
+          DynamicLexBFS.OrdinaryBFSInsertionWindow.window s r x (s.level x + 1) = some w ∧
+            0 < w.first ∧
+              w.first ≤ w.last ∧
+                w.last ≤ s.order.length ∧
+                  w.write = w.last + 1 ∧
+                    ∀ (j : Nat),
+                      j < s.order.length →
+                        (w.first ≤ j + 1 ∧ j + 1 ≤ w.last ↔
+                          s.level (DynamicLexBFS.Relabel.position s.order r j) = s.level x)
+'DynamicLexBFS.OrdinaryBFSInsertionWindow.parent_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionWindow.active_window : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (x y : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState s) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∃ w,
+          DynamicLexBFS.OrdinaryBFSInsertionWindow.window s r x target = some w ∧
+            target = s.level x + 1 ∧
+              0 < w.first ∧
+                w.first ≤ List.idxOf x s.order + 1 ∧
+                  List.idxOf x s.order + 1 ≤ w.last ∧
+                    w.last ≤ s.order.length ∧
+                      w.write = w.last + 1 ∧
+                        ∀ (j : Nat),
+                          j < s.order.length →
+                            (w.first ≤ j + 1 ∧ j + 1 ≤ w.last ↔
+                              s.level (DynamicLexBFS.Relabel.position s.order r j) = s.level x)
+'DynamicLexBFS.OrdinaryBFSInsertionWindow.active_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionWindow.guard_defined : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (x y : α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState s) x y ≠
+        DynamicLexBFS.ArxivBFSInsertionGuard.Start.missing
+'DynamicLexBFS.OrdinaryBFSInsertionWindow.guard_defined' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSChildBlock.parent_between : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (p : α) (i j k : Nat),
+      i < j →
+        j < k →
+          k < s.order.length →
+            s.parent (DynamicLexBFS.Relabel.position s.order r i) = some p →
+              s.parent (DynamicLexBFS.Relabel.position s.order r k) = some p →
+                s.parent (DynamicLexBFS.Relabel.position s.order r j) = some p
+'DynamicLexBFS.OrdinaryBFSChildBlock.parent_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSChildBlock.child_interval : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (p : α) (i j k : Nat),
+      i ≤ j →
+        j ≤ k →
+          k < s.order.length →
+            DynamicLexBFS.Relabel.position s.order r i ∈ s.children p →
+              DynamicLexBFS.Relabel.position s.order r k ∈ s.children p →
+                DynamicLexBFS.Relabel.position s.order r j ∈ s.children p
+'DynamicLexBFS.OrdinaryBFSChildBlock.child_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_outside : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r y : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s → y ≠ r → ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y r
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_outside' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.edge_of_parent : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s → ∀ (v p : α), s.parent v = some p → E p v = true
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.edge_of_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_walk : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (v : α) (k : Nat),
+      DynamicLexBFS.ArxivBFSBridge.ParentWalk s.parent r v k →
+        ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y v →
+          DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update false E x y) r v k
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_shortest : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y v : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    v ∈ s.order →
+      ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y v →
+        DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update false E x y) r v (s.level v) ∧
+          ∀ (n : Nat), DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update false E x y) r v n → s.level v ≤ n
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.outside_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.first_crossing : ∀ {α : Type} (F : α → α → Bool) (r y v : α)
+  (parent : α → Option α) (k : Nat),
+  DynamicLexBFS.Metric.Walk F r v k →
+    ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below parent y r →
+      DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below parent y v →
+        ∃ a b,
+          DynamicLexBFS.Completion.Reachable F r a ∧
+            ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below parent y a ∧
+              DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below parent y b ∧
+                F a b = true ∧
+                  DynamicLexBFS.OrdinaryBFSDeletionPrescan.InsidePath F
+                    (DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below parent y) b v
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.predecessor_scan_complete : ∀ {α : Type} [inst : DecidableEq α]
+  (E : α → α → Bool) (r x y v : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    s.parent y = some x →
+      ∀ (predecessors : α → List α),
+        (∀ (b a : α), a ∈ predecessors b ↔ DynamicLexBFS.Dynamic.update false E x y a b = true) →
+          DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y v →
+            DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update false E x y) r v →
+              ∃ a b,
+                a ∈ s.order ∧
+                  ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y a ∧
+                    DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y b ∧
+                      a ∈ predecessors b ∧
+                        DynamicLexBFS.OrdinaryBFSDeletionPrescan.InsidePath (DynamicLexBFS.Dynamic.update false E x y)
+                          (DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y) b v
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.predecessor_scan_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_edge_is_parent : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r v : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s → v ≠ r → E r v = true → s.parent v = some r
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.root_edge_is_parent' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSDeletionPrescan.admitted_candidate : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y v : α) (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    s.parent y = some x →
+      ∀ (predecessors : α → List α),
+        (∀ (b a : α), a ∈ predecessors b ↔ DynamicLexBFS.Dynamic.update false E x y a b = true) →
+          DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y v →
+            DynamicLexBFS.Completion.Reachable (DynamicLexBFS.Dynamic.update false E x y) r v →
+              ∃ a b p,
+                s.parent a = some p ∧
+                  a ≠ b ∧
+                    ¬DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y a ∧
+                      DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y b ∧
+                        a ∈ predecessors b ∧
+                          DynamicLexBFS.OrdinaryBFSDeletionPrescan.InsidePath (DynamicLexBFS.Dynamic.update false E x y)
+                            (DynamicLexBFS.OrdinaryBFSDeletionPrescan.Below s.parent y) b v
+'DynamicLexBFS.OrdinaryBFSDeletionPrescan.admitted_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.base_inverse : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (next : Nat),
+      (∀ (v : α) (i : Nat),
+          (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState s next).index v = some i →
+            0 < i ∧ (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState s next).read i = some v) ∧
+        ∀ (j : Nat) (v : α),
+          s.order[j]? = some v → (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState s next).index v = some (j + 1)
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.base_inverse' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.begin_prefix : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r s →
+    ∀ (k : Nat),
+      k ≤ s.order.length →
+        DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState s (k + 1))
+          (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState s (k + 1)) (List.take k s.order)
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.begin_prefix' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.place_prefix : ∀ {α : Type} [inst : DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    ∀ (v : α),
+      ¬v ∈ done →
+        DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base (DynamicLexBFS.OrdinaryBFSNumberingSweep.place s v)
+          (done ++ [v])
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.place_prefix' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_prefix : ∀ {α : Type} [inst : DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done xs : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    (done ++ xs).Nodup →
+      DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base (DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s xs)
+        (done ++ xs)
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_prefix' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.live_done : ∀ {α : Type} [inst : DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    ∀ (v : α), v ∈ done → DynamicLexBFS.OrdinaryBFSNumberingSweep.live s v = true
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.live_done' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.live_unwritten : ∀ {α : Type} [inst : DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    ∀ (v : α),
+      ¬v ∈ done →
+        (∀ (i : Nat), base.index v = some i → 0 < i ∧ base.read i = some v) →
+          (DynamicLexBFS.OrdinaryBFSNumberingSweep.live s v = true ↔ ∃ i, base.index v = some i ∧ s.next ≤ i)
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.live_unwritten' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.numbered_in_prefix : ∀ {α : Type} [DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    ∀ (v : α) (i : Nat), s.index v = some i → 0 < i → (s.read i = some v ∧ i < s.next ↔ v ∈ done)
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.numbered_in_prefix' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.stale_or_after_last_write : ∀ {α : Type} [inst : DecidableEq α]
+  (base s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base s done →
+    ∀ (v parent : α),
+      ¬v ∈ done →
+        ∀ (i : Nat),
+          0 < i →
+            (DynamicLexBFS.OrdinaryBFSNumberingSweep.place s v).index parent = some i →
+              ((DynamicLexBFS.OrdinaryBFSNumberingSweep.place s v).read i ≠ some parent ∨ s.next < i ↔
+                ¬parent ∈ done ++ [v])
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.stale_or_after_last_write' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_aligned : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (xs : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned s xs →
+    DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s xs = DynamicLexBFS.OrdinaryBFSNumberingSweep.advance s xs.length
+'DynamicLexBFS.OrdinaryBFSNumberingSweep.emit_aligned' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.start_marked : ∀ {α : Type} [inst : DecidableEq α] (x y : α),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked (DynamicLexBFS.OrdinaryBFSInsertionQueues.start x y)
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.start_marked' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.rotate_marked : ∀ {α : Type}
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked s →
+    DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked (DynamicLexBFS.OrdinaryBFSInsertionQueues.rotate s)
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.rotate_marked' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_marks : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (p v : α) (lvl : Nat) (depth : Option Nat) (same : Bool),
+  (DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s p v lvl depth same).exclude =
+    DynamicLexBFS.OrdinaryBFSInsertionQueues.mark s.exclude v
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_marks' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_preserves : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked s →
+    ∀ (p v : α) (lvl : Nat) (depth : Option Nat) (same : Bool),
+      DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked
+        (DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s p v lvl depth same)
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule_preserves' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.monitor_enables_next : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (p v : α) (lvl : Nat) (depth : Option Nat),
+  depth ≠ some lvl →
+    (DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s p v lvl depth true).later p =
+        some (DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.later p) ∧
+      (DynamicLexBFS.OrdinaryBFSInsertionQueues.rotate
+                (DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s p v lvl depth true)).here
+            p =
+          some (DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.later p) ∧
+        (DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s p v lvl depth true).monitor v = true
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.monitor_enables_next' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_repeated : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v : α) (lvl : Nat),
+  s.exclude v = true → DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some s
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_repeated' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_preserves : ∀ {α : Type} [inst : DecidableEq α]
+  (s t : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked s →
+    ∀ (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (depth : α → Option Nat) (parent : α → Option α)
+      (owner q v : α) (lvl : Nat),
+      DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t →
+        DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked t ∧
+          (∀ (w : α), s.exclude w = true → t.exclude w = true) ∧ (t = s ∨ t.exclude v = true)
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.offer_preserves' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionQueues.choose_after_write : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α)
+  (base before : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α),
+  DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix base before done →
+    ∀ (owner p q : α),
+      ¬q ∈ done →
+        ∀ (i : Nat),
+          0 < i →
+            (DynamicLexBFS.OrdinaryBFSNumberingSweep.place before q).index p = some i →
+              DynamicLexBFS.OrdinaryBFSInsertionQueues.choose s (DynamicLexBFS.OrdinaryBFSNumberingSweep.place before q)
+                  owner p q =
+                some (decide (¬p ∈ done ++ [q] ∨ p ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.here owner))
+'DynamicLexBFS.OrdinaryBFSInsertionQueues.choose_after_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionScan.offer_defined : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v : α) (lvl j : Nat),
+  n.index q = some j →
+    (depth v = some (lvl + 1) → ∃ p i, parent v = some p ∧ n.index p = some i) →
+      ∃ t, DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t
+'DynamicLexBFS.OrdinaryBFSInsertionScan.offer_defined' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionScan.scan_correct : ∀ {α : Type} [inst : DecidableEq α]
+  (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (depth : α → Option Nat) (parent : α → Option α)
+  (owner q : α) (lvl : Nat) (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (row : List α),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.Marked s →
+    ∀ (j : Nat),
+      n.index q = some j →
+        (∀ (v : α), v ∈ row → depth v = some (lvl + 1) → ∃ p i, parent v = some p ∧ n.index p = some i) →
+          ∃ out,
+            DynamicLexBFS.OrdinaryBFSInsertionScan.scanRow n depth parent owner q lvl s row = some out ∧
+              DynamicLexBFS.OrdinaryBFSInsertionScan.Scanned s row out
+'DynamicLexBFS.OrdinaryBFSInsertionScan.scan_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSChildEdit.edit_correct : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.VirtualTree.State α) (owner v : α) (lvl : Nat) (promoted monitored : Bool),
+  DynamicLexBFS.VirtualTree.Model r s →
+    v ≠ r →
+      owner ≠ v →
+        s.present owner = true →
+          s.present v = true ∨ promoted = true ∧ monitored = false →
+            DynamicLexBFS.OrdinaryBFSChildEdit.Edited r s v
+              (DynamicLexBFS.OrdinaryBFSChildEdit.edit r s owner v lvl promoted monitored)
+'DynamicLexBFS.OrdinaryBFSChildEdit.edit_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSChildEdit.edit_promoted : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.VirtualTree.State α) (owner v : α) (lvl : Nat),
+  DynamicLexBFS.VirtualTree.Model r s →
+    v ≠ r →
+      owner ≠ v →
+        s.present owner = true →
+          (s.level owner).getD 0 + 1 = lvl →
+            s.parent v ≠ some owner ∨ s.parent v = some r →
+              have out := (DynamicLexBFS.OrdinaryBFSChildEdit.edit r s owner v lvl true false).fst;
+              out.parent v = some owner ∧ out.level v = some lvl
+'DynamicLexBFS.OrdinaryBFSChildEdit.edit_promoted' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_outcome : ∀ {α : Type} [inst : DecidableEq α]
+  (s t : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v : α) (lvl : Nat),
+  DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t →
+    t = s ∨ t = DynamicLexBFS.OrdinaryBFSInsertionQueues.schedule s q v lvl (depth v) (decide (parent v = some q))
+'DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_outcome' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_frame : ∀ {α : Type} [inst : DecidableEq α]
+  (s t : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v : α) (lvl : Nat) (known : α → Prop),
+  DynamicLexBFS.OrdinaryBFSInsertionScanFrame.MonitorKnown s known →
+    (∀ (w p : α), parent w = some p → known w) →
+      owner ≠ q →
+        DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t →
+          t.here owner = s.here owner ∧ DynamicLexBFS.OrdinaryBFSInsertionScanFrame.MonitorKnown t known
+'DynamicLexBFS.OrdinaryBFSInsertionScanFrame.offer_frame' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInsertionScanFrame.scan_frame : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (out : DynamicLexBFS.OrdinaryBFSInsertionScan.ScanResult α)
+  (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (depth : α → Option Nat) (parent : α → Option α)
+  (owner q : α) (lvl : Nat) (row : List α) (known : α → Prop),
+  DynamicLexBFS.OrdinaryBFSInsertionScanFrame.MonitorKnown s known →
+    (∀ (w p : α), parent w = some p → known w) →
+      owner ≠ q →
+        DynamicLexBFS.OrdinaryBFSInsertionScan.scanRow n depth parent owner q lvl s row = some out →
+          out.queues.here owner = s.here owner ∧
+            DynamicLexBFS.OrdinaryBFSInsertionScanFrame.MonitorKnown out.queues known
+'DynamicLexBFS.OrdinaryBFSInsertionScanFrame.scan_frame' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSParentBody.emit_child : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner v : α) (lvl : Nat),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      ¬v ∈ done →
+        s.tree.present v = true ∨ v ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner →
+          ∃ out,
+            DynamicLexBFS.OrdinaryBFSParentBody.emitChild succ r owner v lvl s = some out ∧
+              DynamicLexBFS.OrdinaryBFSParentBody.Emission r base done s owner v (succ v) out
+'DynamicLexBFS.OrdinaryBFSParentBody.emit_child' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSParentLoop.run_children : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl : Nat) (xs : List α),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      (done ++ xs).Nodup →
+        (∀ (v : α),
+            v ∈ xs →
+              s.tree.present v = true ∨ v ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner) →
+          ∃ out,
+            DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl s xs = some out ∧
+              DynamicLexBFS.OrdinaryBFSParentLoop.Traversed r base done s owner xs succ out
+'DynamicLexBFS.OrdinaryBFSParentLoop.run_children' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSParentLoop.child_row_present : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.VirtualTree.Model r s →
+    ∀ (owner : α) (row : List α),
+      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s owner row → ∀ (v : α), v ∈ row → s.present v = true
+'DynamicLexBFS.OrdinaryBFSParentLoop.child_row_present' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSParentLoop.run_parent : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl : Nat) (row : List α),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner row →
+        (done ++ (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner)).Nodup →
+          (DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+              DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned s.numbering row) →
+            ∃ out,
+              DynamicLexBFS.OrdinaryBFSParentLoop.runParent succ r owner lvl s row = some out ∧
+                DynamicLexBFS.OrdinaryBFSParentBody.Ready r base
+                    (done ++ (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner)) out.state ∧
+                  out.state.queues.here owner = s.queues.here owner ∧
+                    (DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+                        out.childVisits = 0 ∧ out.adjacencyVisits = 0 ∧ out.treeUnits = 0) ∧
+                      (¬DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+                        out.childVisits =
+                            (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner).length ∧
+                          out.treeUnits ≤ 36 * out.childVisits)
+'DynamicLexBFS.OrdinaryBFSParentLoop.run_parent' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSParentEntry.first_link : ∀ {α : Type} (heap : DynamicLexBFS.OwnedChildLists.Heap α)
+  (owner : α) (row : List α),
+  DynamicLexBFS.IndexedLinks.Rep heap (DynamicLexBFS.OwnedChildLists.sentinel owner)
+      (List.map (DynamicLexBFS.OwnedChildLists.member owner) row) →
+    DynamicLexBFS.OrdinaryBFSParentEntry.firstLink heap owner = row.head?
+'DynamicLexBFS.OrdinaryBFSParentEntry.first_link' does not depend on any axioms
+@DynamicLexBFS.OrdinaryBFSParentEntry.first_child : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.VirtualTree.State α) (owner : α) (row : List α),
+  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s owner row →
+    DynamicLexBFS.OrdinaryBFSParentEntry.firstChild r s owner = row.head?
+'DynamicLexBFS.OrdinaryBFSParentEntry.first_child' does not depend on any axioms
+@DynamicLexBFS.OrdinaryBFSParentEntry.start_ready : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.VirtualTree.Model r tree →
+      (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+        ∀ (k : Nat),
+          0 < k →
+            k ≤ old.order.length →
+              ∀ (x y : α),
+                DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                  (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old (k + 1)) (List.take k old.order)
+                  (DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree (k + 1) x y)
+'DynamicLexBFS.OrdinaryBFSParentEntry.start_ready' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSParentEntry.enter_active : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.VirtualTree.Model r tree →
+      (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+        ∀ (x y : α) (target : Nat),
+          DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+              DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+            ∃ w,
+              DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w ∧
+                DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                  (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old w.write) (List.take w.last old.order)
+                  (DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y)
+'DynamicLexBFS.OrdinaryBFSParentEntry.enter_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSLiveChildChain.existing_child_links : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α)
+  (r owner v : α) (lvl : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α)
+  (out : DynamicLexBFS.OrdinaryBFSParentBody.Result α),
+  ¬v ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner →
+    DynamicLexBFS.OrdinaryBFSParentBody.emitChild succ r owner v lvl s = some out →
+      out.state.tree.roots = s.tree.roots ∧ out.state.tree.children = s.tree.children
+'DynamicLexBFS.OrdinaryBFSLiveChildChain.existing_child_links' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSLiveChildChain.row_path : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (row : List α),
+  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner row →
+    DynamicLexBFS.IndexedLinks.Path (DynamicLexBFS.OrdinaryBFSLiveChildChain.heapFor r s owner).next
+      (DynamicLexBFS.OwnedChildLists.sentinel owner) (List.map (DynamicLexBFS.OwnedChildLists.member owner) row)
+      (DynamicLexBFS.OwnedChildLists.sentinel owner)
+'DynamicLexBFS.OrdinaryBFSLiveChildChain.row_path' does not depend on any axioms
+@DynamicLexBFS.OrdinaryBFSLiveChildChain.walk_links : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl : Nat)
+  (previous : DynamicLexBFS.OwnedChildLists.Address α) (row : List α),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      (done ++ row).Nodup →
+        (∀ (v : α), v ∈ row → s.tree.present v = true) →
+          (∀ (v : α), v ∈ row → ¬v ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner) →
+            DynamicLexBFS.IndexedLinks.Path (DynamicLexBFS.OrdinaryBFSLiveChildChain.heapFor r s owner).next previous
+                (List.map (DynamicLexBFS.OwnedChildLists.member owner) row)
+                (DynamicLexBFS.OwnedChildLists.sentinel owner) →
+              ∃ out,
+                DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl s row = some out ∧
+                  DynamicLexBFS.OrdinaryBFSLiveChildChain.walkLinks succ r owner lvl row.length s previous =
+                    some { body := out, linkReads := row.length + 1 }
+'DynamicLexBFS.OrdinaryBFSLiveChildChain.walk_links' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSLiveChildChain.append_run : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α)
+  (r owner : α) (lvl : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (xs ys : List α)
+  (left right : DynamicLexBFS.OrdinaryBFSParentBody.Result α),
+  DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl s xs = some left →
+    DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl left.state ys = some right →
+      DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl s (xs ++ ys) =
+        some (DynamicLexBFS.OrdinaryBFSLiveChildChain.combine left right)
+'DynamicLexBFS.OrdinaryBFSLiveChildChain.append_run' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSLiveParent.live_fast_iff : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (row : List α) (count : Nat),
+  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner row →
+    count = row.length →
+      (DynamicLexBFS.OrdinaryBFSLiveParent.liveFast r s owner count ↔
+        DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row)
+'DynamicLexBFS.OrdinaryBFSLiveParent.live_fast_iff' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSLiveParent.live_refines : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl : Nat) (row : List α) (count : Nat),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner row →
+        count = row.length →
+          (done ++ (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner)).Nodup →
+            ∃ out,
+              DynamicLexBFS.OrdinaryBFSParentLoop.runParent succ r owner lvl s row = some out ∧
+                DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r owner lvl s count =
+                  some
+                    { body := out,
+                      linkReads :=
+                        DynamicLexBFS.OrdinaryBFSLiveParent.guardReads s owner count +
+                          if DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row then 0 else row.length + 1 }
+'DynamicLexBFS.OrdinaryBFSLiveParent.live_refines' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSLiveParent.live_correct : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α) (r : α)
+  (base : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α)
+  (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl : Nat) (row : List α) (count : Nat),
+  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base done s →
+    owner ∈ done →
+      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner row →
+        count = row.length →
+          (done ++ (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner)).Nodup →
+            (DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+                DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned s.numbering row) →
+              ∃ out,
+                DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r owner lvl s count = some out ∧
+                  DynamicLexBFS.OrdinaryBFSParentBody.Ready r base
+                      (done ++ (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner))
+                      out.body.state ∧
+                    out.body.state.queues.here owner = s.queues.here owner ∧
+                      (out.linkReads =
+                          DynamicLexBFS.OrdinaryBFSLiveParent.guardReads s owner count +
+                            if DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row then 0 else row.length + 1) ∧
+                        (DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+                            out.body.childVisits = 0 ∧ out.body.adjacencyVisits = 0 ∧ out.body.treeUnits = 0) ∧
+                          (¬DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row →
+                            out.body.childVisits =
+                                (row ++ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner).length ∧
+                              out.body.treeUnits ≤ 36 * out.body.childVisits)
+'DynamicLexBFS.OrdinaryBFSLiveParent.live_correct' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialParent.child_depth : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (owner v : α),
+      v ∈ old.children owner → v ∈ old.order ∧ old.parent v = some owner ∧ old.level v = old.level owner + 1
+'DynamicLexBFS.OrdinaryBFSInitialParent.child_depth' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialParent.last_read : ∀ {α : Type} [inst : DecidableEq α]
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (r x : α) (target : Nat)
+  (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+  DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w → old.ends (target - 1) = some w.last
+'DynamicLexBFS.OrdinaryBFSInitialParent.last_read' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialParent.prefix_depth : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (level last : Nat), old.ends level = some last → ∀ (v : α), v ∈ List.take last old.order → old.level v ≤ level
+'DynamicLexBFS.OrdinaryBFSInitialParent.prefix_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialParent.initially_distinct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+          (List.take w.last old.order ++ (old.children x ++ [y])).Nodup
+'DynamicLexBFS.OrdinaryBFSInitialParent.initially_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialParent.run_tail_when_first : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.VirtualTree.Model r tree →
+        (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+          ∀ (succ : α → List α) (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window)
+            (count : Nat),
+            DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+              DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                w.first = List.idxOf x old.order + 1 →
+                  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r tree x (old.children x) →
+                    count = (old.children x).length →
+                      have initial := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                      ∃ out,
+                        initial.numbering.read w.first = some x ∧
+                          DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r x target initial count = some out ∧
+                            DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                                (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old w.write)
+                                (List.take w.last old.order ++ (old.children x ++ [y])) out.body.state ∧
+                              out.body.childVisits = count + 1 ∧ out.linkReads = count + 1
+'DynamicLexBFS.OrdinaryBFSInitialParent.run_tail_when_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.consecutive_ranks : ∀ {α : Type} (rank : α → Nat) (first : α) (rest : List α),
+  List.Pairwise (fun u v => rank u < rank v) (first :: rest) →
+    (∀ (u : α),
+        u ∈ first :: rest →
+          ∀ (v : α), v ∈ first :: rest → ∀ (k : Nat), rank u < k → k < rank v → ∃ w, w ∈ first :: rest ∧ rank w = k) →
+      ∀ (j : Nat) (v : α), (first :: rest)[j]? = some v → rank v = rank first + j
+'DynamicLexBFS.OrdinaryBFSFastAlignment.consecutive_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.old_ranks_ordered : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    List.Pairwise (fun u v => List.idxOf u old.order < List.idxOf v old.order) old.order
+'DynamicLexBFS.OrdinaryBFSFastAlignment.old_ranks_ordered' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.rank_of_take : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (cut : Nat) (v : α), v ∈ List.take cut old.order → List.idxOf v old.order < cut
+'DynamicLexBFS.OrdinaryBFSFastAlignment.rank_of_take' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.before_first_child : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (owner first v : α) (rest : List α),
+      old.children owner = first :: rest →
+        v ∈ old.order →
+          (List.idxOf v old.order < List.idxOf first old.order ↔
+            old.level v ≤ old.level owner ∨
+              ∃ p,
+                old.parent v = some p ∧
+                  old.level v = old.level owner + 1 ∧ List.idxOf p old.order < List.idxOf owner old.order)
+'DynamicLexBFS.OrdinaryBFSFastAlignment.before_first_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.covered_prefix : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (done : List α) (cut : Nat),
+      cut ≤ old.order.length → done.length = cut → List.take cut old.order ⊆ done → done ⊆ List.take cut old.order
+'DynamicLexBFS.OrdinaryBFSFastAlignment.covered_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFastAlignment.retained_aligned : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (baseNext : Nat) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (done : List α) (owner first : α)
+      (rest : List α),
+      DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext) n
+          done →
+        DynamicLexBFS.OrdinaryBFSFastAlignment.retained old owner done = first :: rest →
+          n.index first = some n.next →
+            List.take (List.idxOf first old.order) old.order ⊆ done →
+              DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned n (first :: rest)
+'DynamicLexBFS.OrdinaryBFSFastAlignment.retained_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstDispatch.initial_aligned : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α) (x y owner : α) (cut : Nat),
+      cut ≤ old.order.length →
+        (∀ (v : α), v ∈ old.children owner → ¬v ∈ List.take cut old.order) →
+          DynamicLexBFS.OrdinaryBFSParentLoop.fast
+              (DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree (cut + 1) x y) owner (old.children owner) →
+            DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned
+              (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old (cut + 1)) (old.children owner)
+'DynamicLexBFS.OrdinaryBFSFirstDispatch.initial_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstDispatch.run_first_parent : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.VirtualTree.Model r tree →
+        (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+          ∀ (succ : α → List α) (x y owner : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window)
+            (count : Nat),
+            DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+              DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                owner = DynamicLexBFS.Relabel.position old.order r (w.first - 1) →
+                  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r tree owner (old.children owner) →
+                    count = (old.children owner).length →
+                      have s := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                      ∃ out,
+                        s.numbering.read w.first = some owner ∧
+                          DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r owner target s count = some out ∧
+                            DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                                (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old w.write)
+                                (List.take w.last old.order ++
+                                  (old.children owner ++
+                                    DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner))
+                                out.body.state ∧
+                              out.linkReads =
+                                DynamicLexBFS.OrdinaryBFSLiveParent.guardReads s owner count +
+                                  if DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner (old.children owner) then 0
+                                  else count + 1
+'DynamicLexBFS.OrdinaryBFSFirstDispatch.run_first_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPreTail.first_cut : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (w.first - 1) (List.take w.last old.order)
+'DynamicLexBFS.OrdinaryBFSPreTail.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPreTail.cut_step : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (lvl : Nat) (owner : α) (done : List α),
+      owner ∈ old.order →
+        old.level owner = lvl →
+          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl (List.idxOf owner old.order) done →
+            (∀ (v : α), v ∈ old.children owner → ¬v ∈ done) ∧
+              DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl (List.idxOf owner old.order + 1)
+                (done ++ old.children owner)
+'DynamicLexBFS.OrdinaryBFSPreTail.cut_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPreTail.skip_unchanged_parent : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (baseNext : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (owner : α) (lvl count : Nat) (done : List α),
+      DynamicLexBFS.OrdinaryBFSParentBody.Ready r (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext) done
+          s →
+        owner ∈ old.order →
+          old.level owner = lvl →
+            DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl (List.idxOf owner old.order) done →
+              s.numbering.index = old.index →
+                s.queues.here owner = none →
+                  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner (old.children owner) →
+                    count = (old.children owner).length →
+                      have after :=
+                        { tree := s.tree,
+                          numbering := DynamicLexBFS.OrdinaryBFSNumberingSweep.advance s.numbering count,
+                          queues := s.queues };
+                      DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r owner (lvl + 1) s count =
+                          some
+                            { body := { state := after, childVisits := 0, adjacencyVisits := 0, treeUnits := 0 },
+                              linkReads := DynamicLexBFS.OrdinaryBFSLiveParent.guardReads s owner count } ∧
+                        DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                            (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext)
+                            (done ++ old.children owner) after ∧
+                          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl (List.idxOf owner old.order + 1)
+                            (done ++ old.children owner)
+'DynamicLexBFS.OrdinaryBFSPreTail.skip_unchanged_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPreTailLoop.run_range : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (baseNext lvl : Nat) (sizes : α → Nat) (fuel i : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α)
+      (done : List α),
+      DynamicLexBFS.OrdinaryBFSParentBody.Ready r (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext) done
+          s →
+        DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl i done →
+          s.numbering.index = old.index →
+            s.numbering.read = (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext).read →
+              (∀ (p : α), DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree p (old.children p)) →
+                (∀ (p : α), sizes p = (old.children p).length) →
+                  (∀ (j : Nat),
+                      i ≤ j →
+                        j < i + fuel →
+                          j < old.order.length ∧
+                            old.level (DynamicLexBFS.Relabel.position old.order r j) = lvl ∧
+                              s.queues.here (DynamicLexBFS.Relabel.position old.order r j) = none) →
+                    ∃ out nextDone,
+                      DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r lvl sizes fuel i s = some out ∧
+                        DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                            (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext) nextDone out.body.state ∧
+                          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old lvl (i + fuel) nextDone ∧
+                            DynamicLexBFS.OrdinaryBFSPreTailLoop.Unchanged s out.body.state ∧
+                              out.body.childVisits = 0 ∧
+                                out.body.adjacencyVisits = 0 ∧ out.body.treeUnits = 0 ∧ out.linkReads ≤ fuel
+'DynamicLexBFS.OrdinaryBFSPreTailLoop.run_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPreTailLoop.run_to_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.VirtualTree.Model r tree →
+        (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+          ∀ (sizes : α → Nat),
+            (∀ (p : α), DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r tree p (old.children p)) →
+              (∀ (p : α), sizes p = (old.children p).length) →
+                ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+                  DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                      DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                    DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                      have start := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                      have i := w.first - 1;
+                      have fuel := List.idxOf x old.order - i;
+                      ∃ out done,
+                        DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i start =
+                            some out ∧
+                          DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                              (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old w.write) done out.body.state ∧
+                            DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done ∧
+                              DynamicLexBFS.OrdinaryBFSPreTailLoop.Unchanged start out.body.state ∧
+                                out.body.state.numbering.read (List.idxOf x old.order + 1) = some x ∧
+                                  out.body.childVisits = 0 ∧
+                                    out.body.adjacencyVisits = 0 ∧ out.body.treeUnits = 0 ∧ out.linkReads ≤ fuel
+'DynamicLexBFS.OrdinaryBFSPreTailLoop.run_to_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialTailRun.tail_row_distinct : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window) (done : List α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+          done.Nodup →
+            DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done →
+              (done ++ (old.children x ++ [y])).Nodup
+'DynamicLexBFS.OrdinaryBFSInitialTailRun.tail_row_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSInitialTailRun.run_through_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.VirtualTree.Model r tree →
+        (∀ (v : α), tree.present v = true ↔ v ∈ old.order) →
+          ∀ (sizes : α → Nat),
+            (∀ (p : α), DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r tree p (old.children p)) →
+              (∀ (p : α), sizes p = (old.children p).length) →
+                ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+                  DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                      DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                    DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                      have start := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                      have i := w.first - 1;
+                      have fuel := List.idxOf x old.order - i;
+                      ∃ lead moved done,
+                        DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i start =
+                            some lead ∧
+                          lead.body.state.numbering.read (List.idxOf x old.order + 1) = some x ∧
+                            DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r x target lead.body.state
+                                  (sizes x) =
+                                some moved ∧
+                              DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                                  (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old w.write)
+                                  (done ++ (old.children x ++ [y])) moved.body.state ∧
+                                lead.body.childVisits = 0 ∧
+                                  lead.body.adjacencyVisits = 0 ∧
+                                    lead.body.treeUnits = 0 ∧
+                                      lead.linkReads ≤ fuel ∧
+                                        moved.body.childVisits = sizes x + 1 ∧ moved.linkReads = sizes x + 1
+'DynamicLexBFS.OrdinaryBFSInitialTailRun.run_through_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerMetric.active_bounds : ∀ {α : Type} [inst : DecidableEq α]
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (x y : α) (target : Nat),
+  DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+      DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+    x ∈ old.order ∧ target = old.level x + 1 ∧ (y ∈ old.order → target ≤ old.level y)
+'DynamicLexBFS.OrdinaryBFSFirstLayerMetric.active_bounds' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerMetric.short_walk : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r x y : α) (d : Nat),
+  (∀ (m : Nat), DynamicLexBFS.Metric.Walk E r x m → d ≤ m) →
+    ∀ (v : α) (n : Nat),
+      DynamicLexBFS.Metric.Walk (DynamicLexBFS.Dynamic.update true E x y) r v n →
+        n ≤ d + 1 → DynamicLexBFS.Metric.Walk E r v n ∨ v = y ∧ n = d + 1
+'DynamicLexBFS.OrdinaryBFSFirstLayerMetric.short_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerMetric.first_distances : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∀ (v : α) (n : Nat),
+          n ≤ target →
+            (DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance (DynamicLexBFS.Dynamic.update true E x y) r v n ↔
+              v = y ∧ n = target ∨ v ≠ y ∧ v ∈ old.order ∧ old.level v = n)
+'DynamicLexBFS.OrdinaryBFSFirstLayerMetric.first_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerParents.no_edge_before_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∀ (q : α), q ∈ old.order → List.idxOf q old.order < List.idxOf x old.order → E q y = false
+'DynamicLexBFS.OrdinaryBFSFirstLayerParents.no_edge_before_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerParents.first_parent_head : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest (DynamicLexBFS.Dynamic.update true E x y) old.order x y
+'DynamicLexBFS.OrdinaryBFSFirstLayerParents.first_parent_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerParents.earlier_parent_preserved : ∀ {α : Type} [inst : DecidableEq α]
+  (E : α → α → Bool) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y v p : α),
+      v ≠ y →
+        v ∈ old.order →
+          v ≠ r →
+            old.parent v = some p →
+              DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest (DynamicLexBFS.Dynamic.update true E x y) old.order p
+                v
+'DynamicLexBFS.OrdinaryBFSFirstLayerParents.earlier_parent_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerParents.semantic_prefix : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∀ (done : List α),
+          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done →
+            ∀ (v : α),
+              v ∈ done ++ (old.children x ++ [y]) →
+                DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance (DynamicLexBFS.Dynamic.update true E x y) r v
+                    (DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedLevel old y target v) ∧
+                  (v ≠ r →
+                    ∃ p,
+                      DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedParent old x y v = some p ∧
+                        DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest (DynamicLexBFS.Dynamic.update true E x y)
+                          old.order p v)
+'DynamicLexBFS.OrdinaryBFSFirstLayerParents.semantic_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_presence : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree → ∀ (v : α), tree.present v = true ↔ v ∈ old.order
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_presence' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.row_parent : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.VirtualTree.Model r tree →
+    ∀ (p v : α) (row : List α),
+      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r tree p row →
+        (v ∈ row ↔ DynamicLexBFS.VirtualTree.parent r tree v = some p)
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.row_parent' depends on axioms: [propext]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_fields : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+      DynamicLexBFS.VirtualTree.fields r tree = DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.linked_fields' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_nonroot : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+      ∀ (x y : α) (target : Nat),
+        DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+            DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+          y ≠ r
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_nonroot' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_reparents : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+      ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+        DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+            DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+          DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+            DynamicLexBFS.OrdinaryBFSChildEdit.edit r tree x y target true false =
+              DynamicLexBFS.VirtualReparent.reparent r tree x y
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_reparents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_edit : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+      ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+        DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+            DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+          DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+            DynamicLexBFS.VirtualTree.fields r
+                (DynamicLexBFS.OrdinaryBFSChildEdit.edit r tree x y target true false).fst =
+              DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                (some target)
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.head_edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerTree.no_child_of_head_at_target : ∀ {α : Type} [inst : DecidableEq α]
+  (E : α → α → Bool) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (x y : α) (target : Nat),
+          DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+              DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+            ∀ (after : DynamicLexBFS.VirtualTree.State α),
+              DynamicLexBFS.VirtualTree.fields r after =
+                  DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                    (some target) →
+                ∀ (v : α), after.level v = some target → after.parent v ≠ some y
+'DynamicLexBFS.OrdinaryBFSFirstLayerTree.no_child_of_head_at_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_here : ∀ {α : Type} [inst : DecidableEq α]
+  (s t : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v : α) (lvl : Nat),
+  (depth v = some lvl → parent v ≠ some q) →
+    DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t → t.here = s.here
+'DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_here' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_here : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q : α) (lvl : Nat) (row : List α)
+  (out : DynamicLexBFS.OrdinaryBFSInsertionScan.ScanResult α),
+  (∀ (v : α), v ∈ row → depth v = some lvl → parent v ≠ some q) →
+    DynamicLexBFS.OrdinaryBFSInsertionScan.scanRow n depth parent owner q lvl s row = some out →
+      out.queues.here = s.here
+'DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_here' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_monitor : ∀ {α : Type} [inst : DecidableEq α]
+  (s t : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q v w : α) (lvl : Nat),
+  parent w ≠ some q →
+    DynamicLexBFS.OrdinaryBFSInsertionQueues.offer s n depth parent owner q v lvl = some t → t.monitor w = s.monitor w
+'DynamicLexBFS.OrdinaryBFSPostTailScan.offer_keeps_monitor' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_monitor : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSInsertionQueues.Queues α) (n : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α)
+  (depth : α → Option Nat) (parent : α → Option α) (owner q w : α) (lvl : Nat) (row : List α)
+  (out : DynamicLexBFS.OrdinaryBFSInsertionScan.ScanResult α),
+  parent w ≠ some q →
+    DynamicLexBFS.OrdinaryBFSInsertionScan.scanRow n depth parent owner q lvl s row = some out →
+      out.queues.monitor w = s.monitor w
+'DynamicLexBFS.OrdinaryBFSPostTailScan.scan_keeps_monitor' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.quiet_children : ∀ {α : Type} [inst : DecidableEq α] (succ : α → List α)
+  (r owner : α) (lvl : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α) (row : List α),
+  (∀ (v : α),
+      v ∈ row → ¬v ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here owner ∧ s.queues.monitor v = false) →
+    DynamicLexBFS.OrdinaryBFSParentLoop.runChildren succ r owner lvl s row =
+      some
+        {
+          state :=
+            { tree := s.tree, numbering := DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s.numbering row,
+              queues := s.queues },
+          childVisits := row.length, adjacencyVisits := 0, treeUnits := 0 }
+'DynamicLexBFS.OrdinaryBFSPostTailScan.quiet_children' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission_trace : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old s.tree →
+        ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+          DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+              DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+            DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+              y ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here x →
+                s.queues.monitor y = false →
+                  ∀ (out : DynamicLexBFS.OrdinaryBFSParentBody.Result α),
+                    DynamicLexBFS.OrdinaryBFSParentBody.emitChild succ r x y target s = some out →
+                      DynamicLexBFS.VirtualTree.fields r out.state.tree =
+                          DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                            (some target) ∧
+                        out.state.queues.here = s.queues.here ∧
+                          out.state.tree =
+                              (DynamicLexBFS.OrdinaryBFSChildEdit.edit r s.tree x y target true false).fst ∧
+                            out.state.numbering = DynamicLexBFS.OrdinaryBFSNumberingSweep.place s.numbering y ∧
+                              ∀ (v : α),
+                                out.state.tree.level v = some target → out.state.queues.monitor v = s.queues.monitor v
+'DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old s.tree →
+        ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+          DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+              DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+            DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+              y ∈ DynamicLexBFS.OrdinaryBFSInsertionQueues.bucket s.queues.here x →
+                s.queues.monitor y = false →
+                  ∀ (out : DynamicLexBFS.OrdinaryBFSParentBody.Result α),
+                    DynamicLexBFS.OrdinaryBFSParentBody.emitChild succ r x y target s = some out →
+                      DynamicLexBFS.VirtualTree.fields r out.state.tree =
+                          DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                            (some target) ∧
+                        out.state.queues.here = s.queues.here
+'DynamicLexBFS.OrdinaryBFSPostTailScan.head_emission' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTail.interpret_prefix : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target write : Nat) (done : List α) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSParentBody.Ready r (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old write)
+            (done ++ (old.children x ++ [y])) s →
+          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done →
+            DynamicLexBFS.VirtualTree.fields r s.tree =
+                DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                  (some target) →
+              s.queues.here = (DynamicLexBFS.OrdinaryBFSInsertionQueues.start x y).here →
+                DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target write done s
+'DynamicLexBFS.OrdinaryBFSPostTail.interpret_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail_trace : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (sizes : α → Nat),
+          (∀ (p : α), sizes p = (old.children p).length) →
+            ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+              DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                  DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                  have start := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                  have i := w.first - 1;
+                  have fuel := List.idxOf x old.order - i;
+                  ∃ lead moved done,
+                    DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i start = some lead ∧
+                      lead.body.state.numbering.read (List.idxOf x old.order + 1) = some x ∧
+                        DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r x target lead.body.state (sizes x) =
+                            some moved ∧
+                          DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target w.write done moved.body.state ∧
+                            moved.body.adjacencyVisits = (succ y).length ∧
+                              DynamicLexBFS.OrdinaryBFSPostTail.TailFrame r old tree x y target w.write lead.body.state
+                                moved.body.state
+'DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (sizes : α → Nat),
+          (∀ (p : α), sizes p = (old.children p).length) →
+            ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+              DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                  DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                  have start := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                  have i := w.first - 1;
+                  have fuel := List.idxOf x old.order - i;
+                  ∃ lead moved done,
+                    DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i start = some lead ∧
+                      lead.body.state.numbering.read (List.idxOf x old.order + 1) = some x ∧
+                        DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r x target lead.body.state (sizes x) =
+                            some moved ∧
+                          DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target w.write done moved.body.state ∧
+                            moved.body.adjacencyVisits = (succ y).length
+'DynamicLexBFS.OrdinaryBFSPostTail.run_post_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerCut.through_tail_membership : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y v : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∀ (done : List α),
+          DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done →
+            (v ∈ done ++ (old.children x ++ [y]) ↔
+              v = y ∨
+                v ∈ old.order ∧
+                  (old.level v ≤ old.level x ∨
+                    ∃ p,
+                      old.parent v = some p ∧ old.level v = target ∧ List.idxOf p old.order ≤ List.idxOf x old.order))
+'DynamicLexBFS.OrdinaryBFSFirstLayerCut.through_tail_membership' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerCut.post_tail_exact : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y v : α) (target write : Nat) (done : List α) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target write done s →
+          (v ∈ done ++ (old.children x ++ [y]) ↔
+            ∃ k,
+              k ≤ target ∧
+                DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance (DynamicLexBFS.Dynamic.update true E x y) r v k ∧
+                  (k < target ∨
+                    ∃ p,
+                      DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest (DynamicLexBFS.Dynamic.update true E x y)
+                          old.order p v ∧
+                        List.idxOf p old.order ≤ List.idxOf x old.order))
+'DynamicLexBFS.OrdinaryBFSFirstLayerCut.post_tail_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.old_owner : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y p : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        old.parent y = some p →
+          y ∈ old.children p ∧
+            (old.level x < old.level p ∨ old.level x = old.level p ∧ List.idxOf x old.order < List.idxOf p old.order)
+'DynamicLexBFS.OrdinaryBFSPostTailRows.old_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.read_rows : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (s : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old s →
+    ∃ rows,
+      DynamicLexBFS.VirtualOrderedEdges.Represented s rows ∧
+        DynamicLexBFS.VirtualOrderedEdges.Rows.real r rows = old.children
+'DynamicLexBFS.OrdinaryBFSPostTailRows.read_rows' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.write_rows : ∀ {α : Type} [inst : DecidableEq α] (r : α)
+  (s : DynamicLexBFS.VirtualTree.State α),
+  DynamicLexBFS.VirtualTree.Model r s →
+    ∀ (rows : DynamicLexBFS.VirtualOrderedEdges.Rows α),
+      DynamicLexBFS.VirtualOrderedEdges.Represented s rows →
+        ∀ (p : α),
+          DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s p (DynamicLexBFS.VirtualOrderedEdges.Rows.real r rows p)
+'DynamicLexBFS.OrdinaryBFSPostTailRows.write_rows' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.row_formula : ∀ {α : Type} [inst : DecidableEq α]
+  (old : DynamicLexBFS.OrdinaryBFSState.State α) (x y : α),
+  old.parent y ≠ some x →
+    DynamicLexBFS.OwnedChildOrder.appendAt
+        (DynamicLexBFS.VirtualOrderedReparent.removePrevious old.children (old.parent y) y) x y =
+      DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y
+'DynamicLexBFS.OrdinaryBFSPostTailRows.row_formula' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.edit_rows : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+          DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+              DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+            DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+              ∀ (out : DynamicLexBFS.VirtualTree.State α),
+                out = (DynamicLexBFS.OrdinaryBFSChildEdit.edit r tree x y target true false).fst →
+                  DynamicLexBFS.VirtualTree.Model r out →
+                    ∀ (p : α),
+                      DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r out p
+                        (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p)
+'DynamicLexBFS.OrdinaryBFSPostTailRows.edit_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.size_formula : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y p : α) (target : Nat),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        ∀ (sizes : α → Nat),
+          (∀ (q : α), sizes q = (old.children q).length) →
+            DynamicLexBFS.OrdinaryBFSPostTailRows.afterSizes sizes x (old.parent y) p =
+              (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p).length
+'DynamicLexBFS.OrdinaryBFSPostTailRows.size_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.later_row : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y p : α),
+      p ≠ x →
+        DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p =
+          List.filter (fun v => decide (v ≠ y)) (old.children p)
+'DynamicLexBFS.OrdinaryBFSPostTailRows.later_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSPostTailRows.run_with_rows : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (sizes : α → Nat),
+          (∀ (p : α), sizes p = (old.children p).length) →
+            ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window),
+              DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                  DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+                  have start := DynamicLexBFS.OrdinaryBFSParentEntry.startBody old tree w.write x y;
+                  have i := w.first - 1;
+                  have fuel := List.idxOf x old.order - i;
+                  ∃ lead moved done,
+                    DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i start = some lead ∧
+                      DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r x target lead.body.state (sizes x) =
+                          some moved ∧
+                        DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target w.write done moved.body.state ∧
+                          DynamicLexBFS.OrdinaryBFSPostTail.TailFrame r old tree x y target w.write lead.body.state
+                              moved.body.state ∧
+                            (∀ (p : α),
+                                DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r moved.body.state.tree p
+                                  (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p)) ∧
+                              ∀ (p : α),
+                                DynamicLexBFS.OrdinaryBFSPostTailRows.afterSizes sizes x (old.parent y) p =
+                                  (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p).length
+'DynamicLexBFS.OrdinaryBFSPostTailRows.run_with_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSAfterTailCut.start_cut : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat) (done : List α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSPreTail.CoveredAt old (old.level x) (List.idxOf x old.order) done →
+          DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf x old.order + 1)
+            (done ++ (old.children x ++ [y]))
+'DynamicLexBFS.OrdinaryBFSAfterTailCut.start_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSAfterTailCut.later_mem : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner v : α),
+      owner ≠ x → (v ∈ DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner ↔ v ∈ old.children owner ∧ v ≠ y)
+'DynamicLexBFS.OrdinaryBFSAfterTailCut.later_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSAfterTailCut.plus_step : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner : α) (done : List α),
+      owner ≠ x →
+        owner ∈ old.order →
+          old.level owner = old.level x →
+            DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf owner old.order) done →
+              (∀ (v : α), v ∈ DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner → ¬v ∈ done) ∧
+                DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf owner old.order + 1)
+                  (done ++ DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner)
+'DynamicLexBFS.OrdinaryBFSAfterTailCut.plus_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSAfterTailCut.before_retained : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner first : α) (rest done : List α),
+      owner ≠ x →
+        old.level owner = old.level x →
+          DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner = first :: rest →
+            DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf owner old.order) done →
+              List.take (List.idxOf first old.order) old.order ⊆ done
+'DynamicLexBFS.OrdinaryBFSAfterTailCut.before_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSAfterTailCut.later_aligned : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner : α) (baseNext : Nat) (done : List α) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      owner ≠ x →
+        owner ∈ old.order →
+          old.level owner = old.level x →
+            DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf owner old.order) done →
+              DynamicLexBFS.OrdinaryBFSNumberingSweep.Prefix
+                  (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old baseNext) s.numbering done →
+                DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner
+                    (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner) →
+                  DynamicLexBFS.OrdinaryBFSNumberingSweep.Aligned s.numbering
+                    (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner)
+'DynamicLexBFS.OrdinaryBFSAfterTailCut.later_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingParent.emit_keeps_early : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (row : List α) (i : Nat),
+  i < s.next → (DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s row).read i = s.read i
+'DynamicLexBFS.OrdinaryBFSRemainingParent.emit_keeps_early' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingParent.retained_level : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner v : α) (target : Nat) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        old.level owner = old.level x →
+          v ∈ old.children owner →
+            DynamicLexBFS.VirtualTree.fields r s.tree =
+                DynamicLexBFS.AuxFields.put (DynamicLexBFS.OrdinaryBFSFirstLayerTree.oldFields old) y (some x)
+                  (some target) →
+              s.tree.level v = some target
+'DynamicLexBFS.OrdinaryBFSRemainingParent.retained_level' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingParent.dispatch : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y owner : α) (target write : Nat) (done : List α) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      old.level owner = old.level x →
+        owner ∈ old.order →
+          owner ≠ x →
+            DynamicLexBFS.OrdinaryBFSParentBody.Ready r (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old write)
+                done s →
+              DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y (List.idxOf owner old.order) done →
+                DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r s.tree owner
+                    (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner) →
+                  ∀ (count : Nat),
+                    count = (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner).length →
+                      s.queues.here owner = none →
+                        (∀ (v : α),
+                            v ∈ DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner →
+                              s.queues.monitor v = false) →
+                          have row := DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y owner;
+                          ∃ result,
+                            DynamicLexBFS.OrdinaryBFSLiveParent.runLiveParent succ r owner target s count =
+                                some result ∧
+                              result.body.state =
+                                  { tree := s.tree,
+                                    numbering := DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s.numbering row,
+                                    queues := s.queues } ∧
+                                DynamicLexBFS.OrdinaryBFSParentBody.Ready r
+                                    (DynamicLexBFS.OrdinaryBFSNumberingSweep.fromState old write) (done ++ row)
+                                    result.body.state ∧
+                                  DynamicLexBFS.OrdinaryBFSAfterTailCut.CoveredPlus old x y
+                                      (List.idxOf owner old.order + 1) (done ++ row) ∧
+                                    result.body.adjacencyVisits = 0 ∧
+                                      result.body.treeUnits = 0 ∧
+                                        (result.body.childVisits =
+                                            if DynamicLexBFS.OrdinaryBFSParentLoop.fast s owner row then 0
+                                            else row.length) ∧
+                                          result.linkReads ≤ result.body.childVisits + 2
+'DynamicLexBFS.OrdinaryBFSRemainingParent.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingLayer.emit_next : ∀ {α : Type} [inst : DecidableEq α]
+  (s : DynamicLexBFS.OrdinaryBFSNumberingSweep.Numbering α) (row : List α),
+  (DynamicLexBFS.OrdinaryBFSNumberingSweep.emit s row).next = s.next + row.length
+'DynamicLexBFS.OrdinaryBFSRemainingLayer.emit_next' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingLayer.initial_cut : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α) (x y : α) (target : Nat)
+      (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window) (done : List α)
+      (lead moved : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+          DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target w.write done moved →
+            DynamicLexBFS.OrdinaryBFSPostTail.TailFrame r old tree x y target w.write lead moved →
+              (∀ (p : α),
+                  DynamicLexBFS.OrdinaryBFSParentLoop.ChildRow r moved.tree p
+                    (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p)) →
+                DynamicLexBFS.OrdinaryBFSRemainingLayer.AtCut r old x y target w (List.idxOf x old.order + 1)
+                  (done ++ (old.children x ++ [y])) moved
+'DynamicLexBFS.OrdinaryBFSRemainingLayer.initial_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSRemainingLayer.run_remaining : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (sizes : α → Nat) (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window) (i fuel : Nat)
+      (done : List α) (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      (∀ (p : α), sizes p = (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p).length) →
+        DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+            DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+          DynamicLexBFS.OrdinaryBFSRemainingLayer.AtCut r old x y target w i done s →
+            List.idxOf x old.order < i →
+              (∀ (j : Nat),
+                  i ≤ j →
+                    j < i + fuel →
+                      j < old.order.length ∧
+                        j < w.last ∧ old.level (DynamicLexBFS.Relabel.position old.order r j) = old.level x) →
+                ∃ result output,
+                  DynamicLexBFS.OrdinaryBFSPreTailLoop.runRange succ r (old.level x) sizes fuel i s = some result ∧
+                    DynamicLexBFS.OrdinaryBFSRemainingLayer.AtCut r old x y target w (i + fuel) output
+                        result.body.state ∧
+                      output = done ++ DynamicLexBFS.OrdinaryBFSRemainingLayer.suffixRows r old x y fuel i ∧
+                        result.body.state.tree = s.tree ∧
+                          result.body.state.queues = s.queues ∧
+                            result.body.childVisits + done.length ≤ output.length ∧
+                              result.body.adjacencyVisits = 0 ∧
+                                result.body.treeUnits = 0 ∧ result.linkReads ≤ result.body.childVisits + 2 * fuel
+'DynamicLexBFS.OrdinaryBFSRemainingLayer.run_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerExit.old_cut_at_end : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool) (r : α)
+  (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x v : α) (last : Nat),
+      old.ends (old.level x) = some last →
+        (DynamicLexBFS.OrdinaryBFSAfterTailCut.OldCut old (old.level x) last v ↔
+          v ∈ old.order ∧ old.level v ≤ old.level x + 1)
+'DynamicLexBFS.OrdinaryBFSFirstLayerExit.old_cut_at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerExit.cursor_before_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α) (x y : α)
+  (target write : Nat) (prior : List α) (lead moved : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+  DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target write prior moved →
+    DynamicLexBFS.OrdinaryBFSPostTail.TailFrame r old tree x y target write lead moved →
+      lead.numbering.next = prior.length + 1
+'DynamicLexBFS.OrdinaryBFSFirstLayerExit.cursor_before_tail' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerExit.prefix_before_tail : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α) (tree : DynamicLexBFS.VirtualTree.State α) (x y : α)
+  (target write : Nat) (prior : List α) (lead moved : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+  DynamicLexBFS.OrdinaryBFSPostTail.AfterTail E r old x y target write prior moved →
+    DynamicLexBFS.OrdinaryBFSPostTail.TailFrame r old tree x y target write lead moved →
+      prior = List.take prior.length old.order
+'DynamicLexBFS.OrdinaryBFSFirstLayerExit.prefix_before_tail' depends on axioms: [propext, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerExit.layer_semantics : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (x y : α) (target : Nat) (w : DynamicLexBFS.OrdinaryBFSInsertionWindow.Window) (done : List α)
+      (s : DynamicLexBFS.OrdinaryBFSParentBody.State α),
+      DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+          DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+        DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w →
+          DynamicLexBFS.OrdinaryBFSRemainingLayer.AtCut r old x y target w w.last done s →
+            (∀ (v : α),
+                v ∈ done ↔
+                  ∃ d,
+                    d ≤ target ∧
+                      DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance (DynamicLexBFS.Dynamic.update true E x y) r v
+                        d) ∧
+              ∀ (v : α),
+                v ∈ done →
+                  s.tree.level v = some (DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedLevel old y target v) ∧
+                    DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance (DynamicLexBFS.Dynamic.update true E x y) r v
+                        (DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedLevel old y target v) ∧
+                      (v ≠ r →
+                        ∃ p,
+                          DynamicLexBFS.VirtualTree.parent r s.tree v = some p ∧
+                            DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest
+                              (DynamicLexBFS.Dynamic.update true E x y) old.order p v)
+'DynamicLexBFS.OrdinaryBFSFirstLayerExit.layer_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DynamicLexBFS.OrdinaryBFSFirstLayerExit.run_first_layer : ∀ {α : Type} [inst : DecidableEq α] (E : α → α → Bool)
+  (succ : α → List α) (r : α) (old : DynamicLexBFS.OrdinaryBFSState.State α),
+  DynamicLexBFS.OrdinaryBFSState.Valid E r old →
+    ∀ (tree : DynamicLexBFS.VirtualTree.State α),
+      DynamicLexBFS.OrdinaryBFSFirstLayerTree.Linked r old tree →
+        ∀ (sizes : α → Nat),
+          (∀ (p : α), sizes p = (old.children p).length) →
+            ∀ (x y : α) (target : Nat),
+              DynamicLexBFS.ArxivBFSInsertionGuard.start (DynamicLexBFS.OrdinaryBFSState.guardState old) x y =
+                  DynamicLexBFS.ArxivBFSInsertionGuard.Start.sweep target →
+                ∃ w result done,
+                  DynamicLexBFS.OrdinaryBFSInsertionWindow.window old r x target = some w ∧
+                    DynamicLexBFS.OrdinaryBFSFirstLayerExit.runFirstLayer succ r old tree sizes x y target =
+                        some result ∧
+                      DynamicLexBFS.OrdinaryBFSRemainingLayer.AtCut r old x y target w w.last done
+                          result.run.body.state ∧
+                        result.last = done.length ∧
+                          result.run.body.adjacencyVisits = (succ y).length ∧
+                            result.run.body.childVisits + w.last ≤ done.length ∧
+                              result.run.linkReads ≤ result.run.body.childVisits + 2 * (w.last - (w.first - 1)) ∧
+                                (∃ prior,
+                                    prior = List.take prior.length old.order ∧
+                                      done =
+                                        prior ++ (old.children x ++ [y]) ++
+                                          DynamicLexBFS.OrdinaryBFSRemainingLayer.suffixRows r old x y
+                                            (w.last - (List.idxOf x old.order + 1)) (List.idxOf x old.order + 1)) ∧
+                                  (∀ (p : α),
+                                      DynamicLexBFS.OrdinaryBFSPostTailRows.afterSizes sizes x (old.parent y) p =
+                                        (DynamicLexBFS.OrdinaryBFSPostTailRows.afterRows old x y p).length) ∧
+                                    (∀ (v : α),
+                                        v ∈ done ↔
+                                          ∃ d,
+                                            d ≤ target ∧
+                                              DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance
+                                                (DynamicLexBFS.Dynamic.update true E x y) r v d) ∧
+                                      ∀ (v : α),
+                                        v ∈ done →
+                                          result.run.body.state.tree.level v =
+                                              some
+                                                (DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedLevel old y target v) ∧
+                                            DynamicLexBFS.OrdinaryBFSFirstLayerMetric.AtDistance
+                                                (DynamicLexBFS.Dynamic.update true E x y) r v
+                                                (DynamicLexBFS.OrdinaryBFSFirstLayerParents.movedLevel old y target v) ∧
+                                              (v ≠ r →
+                                                ∃ p,
+                                                  DynamicLexBFS.VirtualTree.parent r result.run.body.state.tree v =
+                                                      some p ∧
+                                                    DynamicLexBFS.OrdinaryBFSFirstLayerParents.Earliest
+                                                      (DynamicLexBFS.Dynamic.update true E x y) old.order p v)
+'DynamicLexBFS.OrdinaryBFSFirstLayerExit.run_first_layer' depends on axioms: [propext, Classical.choice, Quot.sound]

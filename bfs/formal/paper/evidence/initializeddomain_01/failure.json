@@ -1,0 +1,14 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperInitializedDomainSource",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperInitializedDomainSource"
+  ],
+  "skipped_dependent_modules": [
+    "PaperInitializedDomainWord",
+    "PaperInitializedDomainBounds",
+    "PaperInitializedDomainMean"
+  ],
+  "diagnostics": "compile_PaperInitializedDomainSource:\nPaperInitializedDomainSource.lean:18:75: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  d \u2265 0\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b - c - d - e \u2265 1\nwhere\n a := \u2191[].length\n b := \u2191graph.outgoing.nextId\n c := \u2191graph.incoming.nextId\n d := \u2191(records Bank.outgoing).length\n e := \u2191(records Bank.incoming).length\nPaperInitializedDomainSource.lean:18:75: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  d \u2265 0\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b - c - d - e \u2265 1\nwhere\n a := \u2191[].length\n b := \u2191graph.outgoing.nextId\n c := \u2191graph.incoming.nextId\n d := \u2191(records Bank.outgoing).length\n e := \u2191(records Bank.incoming).length\nPaperInitializedDomainSource.lean:78:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  d \u2265 0\n  c \u2265 0\n  b \u2265 0\n  a \u2265 0\n  a - b \u2265 0\n  a - c - d - e \u2265 2\nwhere\n a := \u2191(mass (fun v => (succ v).length) V)\n b := \u2191(mass (fun v => (succ v).length) selected)\n c := \u2191V.length\n d := \u2191(mass (fun v => (PaperFirstHitPass.neighbors graph.outgoing v).length) V)\n e := \u2191(mass (fun v => (PaperFirstHitPass.neighbors graph.incoming v).length) V)\n"
+}

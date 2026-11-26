@@ -1,0 +1,18 @@
+{
+  "card": "cleanuptail",
+  "kind": "failed_record_update_layout",
+  "module": "PaperCleanupTailMean",
+  "declaration": "run",
+  "whitespace_only": true,
+  "mathematical_statements_changed": false,
+  "fresh_final_type_axiom_kernel_audit_required": true,
+  "before_definition": "def run {width : Nat} (bits r T oldCount registered : Nat) (seed : PaperAffineHash.Seed width)\n    (old : PaperActiveJoinHead.State) : Result (List Nat \u00d7 PaperActiveJoinHead.State) :=\n  let residue := PaperRequestProgram.run seed (PaperLiveEnumeration.residue width bits (registered+1)) (old.banks .certificate)\n  let buckets := PaperCleanupBucketsMean.build bits T (oldCount-T) residue.value.1 seed old.position\n  let cleaned := PaperCleanupRunMean.run bits r buckets.value.1 seed \u27e8old.tree,old.banks .done\u27e9\n  let cleared := PaperRequestProgram.run seed (PaperPositionWordProgram.clears width bits buckets.value.1) buckets.value.2\n  \u27e8(buckets.value.1,{old with tree := cleaned.value.tree,position := cleared.value.2,\n      banks := PaperBankProgram.put (PaperBankProgram.put old.banks .certificate residue.value.2) .done cleaned.value.done}),\n    units residue+units buckets+units cleaned+units cleared+256,0\u27e9",
+  "after_definition": "def run {width : Nat} (bits r T oldCount registered : Nat) (seed : PaperAffineHash.Seed width)\n    (old : PaperActiveJoinHead.State) : Result (List Nat \u00d7 PaperActiveJoinHead.State) :=\n  let residue := PaperRequestProgram.run seed (PaperLiveEnumeration.residue width bits (registered+1)) (old.banks .certificate)\n  let buckets := PaperCleanupBucketsMean.build bits T (oldCount-T) residue.value.1 seed old.position\n  let cleaned := PaperCleanupRunMean.run bits r buckets.value.1 seed \u27e8old.tree,old.banks .done\u27e9\n  let cleared := PaperRequestProgram.run seed (PaperPositionWordProgram.clears width bits buckets.value.1) buckets.value.2\n  \u27e8(buckets.value.1,{old with\n      tree := cleaned.value.tree,\n      position := cleared.value.2,\n      banks := PaperBankProgram.put (PaperBankProgram.put old.banks .certificate residue.value.2) .done cleaned.value.done}),\n    units residue+units buckets+units cleaned+units cleared+256,0\u27e9",
+  "before_sha256": "510fe8d1dd54ce99f9f73e34226e87c9a8d469d8ec49529806fc9fe7eac1242c",
+  "after_sha256": "784b52b9894769ff7825635af39bc1bf36561a7226316a057f85ce191a6d99a1",
+  "first_input_sha256": "33b5121466d4b9f55f5416b31a70eabd486c45924abc1dd1e2a0c9cf9ae5fa14",
+  "failed_input_sha256": "3dde23ec041d19c2e7d472a7cf992474b0e61d05d83255699d1b238d4c5b3ed4",
+  "failed_log": "bfs/formal/paper/evidence/cleanuptail_08/compile_PaperCleanupTailMean.log",
+  "failed_log_sha256": "6e9b1f7aa4858f5860875592aa1233778062481ad5fd6344219630259afdff88",
+  "explanation": "The first record field was inline but following fields were outdented; Lean rejected the record update. Put each unchanged field on its own equally indented line. Preserve the failed first freeze; do not describe algorithm text bytes as unchanged."
+}

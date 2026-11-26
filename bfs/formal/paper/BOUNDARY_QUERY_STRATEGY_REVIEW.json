@@ -1,0 +1,99 @@
+{
+  "card": "boundaryquery",
+  "after_submission": 6,
+  "next_approach_submissions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counter_reset": false,
+  "targets_weakened": false,
+  "resource_caps_unchanged": true,
+  "original_driver_sha256": "23a8a4de999ee21a6ff9c25e37b0a803167b48b22c5efbd08141f8207405e41a",
+  "frozen_targets_sha256": "9c9307d979d190422a4510b0f84545a645d4170881b256cb4895fb66d345b00d",
+  "terminal_failures": [
+    {
+      "attempt": 1,
+      "failed_modules": [
+        "compile_PaperBoundaryQuery"
+      ],
+      "compiled_modules": 547,
+      "failure_sha256": "70d0e4acb3418633777a0e05cfc6fb62c1ab641b38e9c3ddbf37371a63287367",
+      "input_sha256": "810ae653e2a41048f9d613c692b2d4b2b8a388b6c6d765d7ea8c5e70f106237c",
+      "source_manifest_sha256": "8edef6325fabd9cb256974be9cfec5f846d1d82cb4a0dfe05b7c080760792b41"
+    },
+    {
+      "attempt": 2,
+      "failed_modules": [
+        "compile_PaperBoundaryQuery"
+      ],
+      "compiled_modules": 547,
+      "failure_sha256": "1a2504bf82d5674fa9518a79c76e6b20d79b7bff6379278d575774707f2d45a2",
+      "input_sha256": "5cab364e2309710a542cbb60c3a49c505219adecfb5f6238372d911a5d85206b",
+      "source_manifest_sha256": "a11406ae42e0c19037a77d0d863562fbe0af4ad6d3f4fb18787f12b71ad2fe04"
+    },
+    {
+      "attempt": 3,
+      "failed_modules": [
+        "compile_PaperBoundaryQueryCorrect"
+      ],
+      "compiled_modules": 548,
+      "failure_sha256": "f7873ce7eba9d51a6c04a84a198e9b1639bbbed48a2b8190d55e9f65de394eca",
+      "input_sha256": "e78d3e8ecf2aa8d0df81cbbc35ae062089e09459e910e30e6f0db83cbd7088af",
+      "source_manifest_sha256": "dc8f38176203dd222714dbffec148e235c16edff7296bc22c8417854d1edaf05"
+    },
+    {
+      "attempt": 4,
+      "failed_modules": [
+        "compile_PaperBoundaryQueryCorrect"
+      ],
+      "compiled_modules": 548,
+      "failure_sha256": "c93e95a5a03b182cd8a05929e2dbbf4bf52d0302a96400954db70b65e3ea8026",
+      "input_sha256": "37ca7d0ef870d908032643cb8cb9d1857193bd282b5456e570ddb8af9faa088e",
+      "source_manifest_sha256": "fc4d79157387d334cd466f0cf4c0ea6e4fab28254fb6b81005166708276f9f4f"
+    },
+    {
+      "attempt": 5,
+      "failed_modules": [
+        "compile_PaperBoundaryQueryMean"
+      ],
+      "compiled_modules": 549,
+      "failure_sha256": "cb7a981627a89f125c92e25a37cd004f51a1fdae922e4901436d0890fe22dbcc",
+      "input_sha256": "66dd26edea8043c9a5db16aa25ff36d2c4471697085d1af1ccded4b79ac34eab",
+      "source_manifest_sha256": "79822b8446a6ba39c72f1deba47a45d540debd89813e0494e67f49102d63490d"
+    },
+    {
+      "attempt": 6,
+      "failed_modules": [
+        "compile_PaperPreparedBoundary"
+      ],
+      "compiled_modules": 550,
+      "failure_sha256": "1cdfa017142d308458385d679f5c83e17a868b54ff71b029c220ef473698f8aa",
+      "input_sha256": "439eb03b22f2095b850bf35b8415ac3d7fe47f1eeb9b8f20aff4edf513f834f0",
+      "source_manifest_sha256": "c52e3d31b8ab565b1b5b0dca467e3a80c2a02e97e20956bf347b7379b77aad4e"
+    }
+  ],
+  "new_strategy_id": "typed_phase_interfaces_and_induction_context_cleanup",
+  "strategy_sources_path": "bfs/formal/paper/BOUNDARY_QUERY_STRATEGY_SOURCES.json",
+  "strategy_sources_sha256": "d6ed8b15bcea446f161ba0bc980a98a35581ba529a1ea5a47310b23d2d415592",
+  "namespace_repair_path": "bfs/formal/paper/BOUNDARY_QUERY_NAMESPACE_REPAIR.json",
+  "namespace_repair_sha256": "67e6d3a7b00c079a53f1149d87d8e4fecd6a618913a091481ae3aa17c2ed9d06",
+  "all_original_algorithm_definition_bytes_preserved": true,
+  "original_statement_text_qualification_disclosed": true,
+  "paper_claim_ids": [
+    "LEX:lem:correction",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability"
+  ],
+  "review": [
+    "Audits 1-2 exposed reducible View/meaning fields, a local Unicode proof edit and non-definitionally-equal Boolean matchers. Explicit semantic cases fixed these; the first new primitive module has since passed unchanged.",
+    "Audits 3-4 exposed arithmetic over unreduced halt terms, followed by two redundant simplifications. Explicit terminal costs and direct inequalities fixed these; all target/event/slot/locate/query correctness results now compile.",
+    "Audit 5 exposed a local slots-name collision and separate atoms for definitionally identical p/spec costs. One exact namespace qualification is disclosed and pinned; typed semantic cost interfaces fixed the mean proof.",
+    "Audit 6 compiled 550 modules, including all three new query correctness/expectation modules. The sole failing module is the composed preparation caller. Its row induction captured avoidable state-dependent node/slot hypotheses; RootedOrder lacked its Completion open; the local cut witness shadowed History.cut; the factor inequality used an untyped source alias.",
+    "The revised approach freezes the same fourteen mathematical targets. Prove the row-count induction before introducing dependent counter facts. Elaborate the canonical algorithm namespace. Use qualified History.cut only inside the proof. State the common source-row bound with an explicit type before arithmetic. Retain phase equality/model interfaces, rather than asking omega to identify unrelated syntactic atoms.",
+    "No new encoding, backend, theorem premise, desired target, output, invariant, termination or total-cost assumption is added. No primitive, probability, scan, space, toolchain, audit-root, resource or line-size check is weakened. Full source/type/axiom/imported-kernel replay remains mandatory. The submission counter continues at seven."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "card": "initialsearch",
+  "source": "bfs/formal/paper/PaperInitialSearchMean.lean",
+  "source_sha256": "0fc5fb63225744381fd6efe7f2e389de2179097b38cb89779fef4730e74f7fe0",
+  "targets": {
+    "execute": [
+      "def",
+      "def execute {width : Nat} (bits r : Nat) (V : List Nat) (outgoing incoming : PaperRowWordModel.Native)\n    (fresh : Table) (seed : PaperAffineHash.Seed width) (old : Stores) :\n    Result ((List Nat \u00d7 (Nat \u00d7 Nat)) \u00d7 Stores) :=\n  let begun := PaperInitialSearchSeed.stores fresh old\n  let out := run seed (PaperInitialSearchRun.program width bits r V outgoing incoming) begun\n  \u27e8out.value,units out+2*units (PaperLinearHistory.create fresh)+128,0\u27e9"
+    ],
+    "correct_mean": [
+      "theorem",
+      "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (hg : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (given : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (wordRoom : PaperMemberWordModel.Cell bits (16*PaperInitialSearchFacts.volume graph V+64))\n    (dictionaryRoom : Room width (PaperInitialSearchSeed.records records) (32768*PaperInitialSearchFacts.volume graph V)) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let pred := PaperFirstHitPass.neighbors graph.incoming\n    let source := InitialSearch.search succ pred r V\n    let p := PaperInitialSearchRun.program width bits r V (PaperRowWordModel.native graph.outgoing) (PaperRowWordModel.native graph.incoming)\n    let spec := meaning p (PaperInitialSearchSeed.records records) (PaperInitialSearchSeed.cursors cursors)\n    let call := fun seed => execute bits r V (PaperRowWordModel.native graph.outgoing) (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    RootedOrder E r V source.suffix \u2227\n      Terminal E r source.suffix (History.run E 1 source.suffix (Size.initial r V)) \u2227\n      LeafMachine.Model source.state source.suffix (History.run E 1 source.suffix (Size.initial r V)) \u2227\n      PaperStoredSearchRead.Post bits spec.records source.state graph \u2227\n      (\u2200 seed,Models seed (call seed).value.2 spec.records spec.cursors \u2227\n        (call seed).value.1=(source.suffix,source.state.base.certificate.next,source.state.base.nextSlot)) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(PaperInitialSearchSeed.records records bank).length+32768*PaperInitialSearchFacts.volume graph V) \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        34359738368*PaperInitialSearchFacts.volume graph V*PaperAffineHash.samples width"
+    ]
+  },
+  "frozen_before_supporting_modules": true,
+  "paper_claim_ids": [
+    "LEX:extra:setup",
+    "LEX:thm:complexity",
+    "LEX:thm:correct",
+    "LEX:complexity:probability"
+  ],
+  "remaining": "Remaining initializer indexing/tree/boundary/cache and scratch composition, all-entry/history and global model-space/domain obligations; no new field encoding or backend gate."
+}

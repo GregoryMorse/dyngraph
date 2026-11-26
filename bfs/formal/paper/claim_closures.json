@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "LEX:extra:cache",
+      "theorem": "DynamicLexBFS.PaperCachedRepair.update_cache_bound",
+      "source": "bfs/formal/paper/PaperCachedRepair.lean",
+      "source_sha256": "681dd347f4d85adfa0c6af1e2100cb98727d83a3ac220050ee9de3a4a70fbc9f",
+      "conclusion": "The actual ascend-before-edit / SAME stored update / descend-after-resume / normalization returns the full new cached graph model and has total walk reads at most 2*remaining(V,pre++[pivot]).length+4.",
+      "model": "Stored parent/birth/child handles and actual procedure read counters; old cached graph invariant and valid graph/adjacency inputs. Initialization is separately derived by PaperCachedInitialize.create_correct.",
+      "type_log": "bfs/formal/paper/evidence/cacherepair_06/PaperTypes.log",
+      "type_log_sha256": "715117abcc6972ad697239ccfcd03e23a3c05ee460481d862c7cf00a6408e2c4",
+      "kernel_result": "bfs/formal/paper/evidence/cacherepair_06/result.json",
+      "kernel_result_sha256": "e9b978bf0df64c041dcf2d25bcb2da68cd3b64d6285028b78561880368f989c9",
+      "exclusions": [
+        "Full RAM operation bound",
+        "Expected dictionary time",
+        "Simultaneous modeled space",
+        "Arbitrary growing-history composition"
+      ]
+    },
+    {
+      "id": "LEX:extra:mixed_sequences",
+      "theorem": "DynamicLexBFS.PaperGrowingSequence.initialized_run",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperGrowingSequence.initialized_run",
+        "DynamicLexBFS.PaperGrowingSequence.run_sound",
+        "DynamicLexBFS.PaperGrowingSequence.step_correct"
+      ],
+      "source": "bfs/formal/paper/PaperGrowingSequence.lean",
+      "source_sha256": "47babce0f76855974eddd593678e8e2772e6f6b213d68d300691339dd09d7022",
+      "conclusion": "Actual computed initialization followed by arbitrary finite registration/insertion/deletion actions has a unique actual execution and every execution has the derived full cached graph model, enlarged tracked universe and graph support.",
+      "model": "Finite directed graph with every arc endpoint in the tracked set; original vertex labels; actual owner/cell/done membership lookup, stored registration and SAME cached active update. Adjacency input laws describe only current graph data; no desired next-state invariant or run is supplied.",
+      "type_log": "bfs/formal/paper/evidence/growing_04/PaperTypes.log",
+      "type_log_sha256": "4e7171e9ed52b89a7404191ab91511c1d66aa3957a60e7ea035b11f54063cd64",
+      "kernel_result": "bfs/formal/paper/evidence/growing_04/result.json",
+      "kernel_result_sha256": "4c76211b5e9c30e025fd4971b0e0c15def93ec0f79d90540e68a107a6d55f5e2",
+      "exclusions": [
+        "Full RAM operation bound",
+        "Expected dictionary time",
+        "Simultaneous modeled space",
+        "Separate verifier/component/query interface claims"
+      ]
+    },
+    {
+      "id": "LEX:lem:correction",
+      "theorem": "DynamicLexBFS.PaperStoredComposition.boundary_correct_client_bound",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperStoredComposition.correct_refines",
+        "DynamicLexBFS.PaperBoundaryRows.edit_refines",
+        "DynamicLexBFS.BoundaryLists.edit_correct_cost",
+        "DynamicLexBFS.MemberLists.insertion_list_correct",
+        "DynamicLexBFS.MemberLists.deletion_list_correct",
+        "DynamicLexBFS.CellUpdate.corrected_equiv_prefix",
+        "DynamicLexBFS.BoundarySeed.recorded_rebuild_correct_cost"
+      ],
+      "source": "bfs/formal/paper/PaperStoredComposition.lean",
+      "source_sha256": "c1127a5bc13005ed7dd48737017772360474ec54327221fce66e9cccc944e0d3",
+      "conclusion": "The actual computed stored boundary correction has the joint certificate/partition model, exact amended history and ordered live fringe of the common new-graph partial replay. Structural history equivalence preserves event kind/time, ordered hit/miss children and empty children; only within-cell member permutations are ignored, matching the manuscript set-valued cells. All four displayed rules are the actual costed list edit, with no supplied corrected state.",
+      "model": "Old valid finite rooted order/replay and joint stored certificate/done representation; registered edited head outside the retained prefix, opposite old arc status, actual old suffix/residue enumeration. The theorem derives the old cut membership and the new partial-replay equivalence. No desired output, new invariant, group or total-cost contract is assumed.",
+      "type_log": "bfs/formal/paper/evidence/storedcomposition_06/PaperTypes.log",
+      "type_log_sha256": "8519ce41a29385a4107384e403578ee85def3187a22f83e6d2bdaf713ebbd7c8",
+      "kernel_result": "bfs/formal/paper/evidence/storedcomposition_06/result.json",
+      "kernel_result_sha256": "fff5c20a7745086b1c00bb72ed0759d54dabab4af7369f05cbf1fe9b384511ad",
+      "exclusions": [
+        "Whole graph operation composition",
+        "Dictionary internal expected time",
+        "Global finite-word/address convention",
+        "Covered simultaneous modeled space"
+      ]
+    },
+    {
+      "id": "LEX:lem:undirected",
+      "theorem": "DynamicLexBFS.PaperProjection.component_concatenation",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperProjection.arbitrary_component_order"
+      ],
+      "source": "bfs/formal/paper/PaperProjection.lean",
+      "source_sha256": "0badeb0ce8dde8dc8045edfc06ae395c24281347c30094c2579db7f1d9b3d9c9",
+      "conclusion": "On every finite closed symmetric graph, a classical LexBFS permutation is exactly a concatenation of rooted replay-valid component orders; any component permutation is valid. The empty graph is included.",
+      "model": "Boolean adjacency on a finite duplicate-free vertex list; symmetric and closed. Each rooted block covers precisely its reachable component.",
+      "type_log": "bfs/formal/paper/evidence/interfaces_04/PaperTypes.log",
+      "type_log_sha256": "7be40a17261c4298c05a92acb5607b7d5996ded64c2061308c02e97638f2f0dd",
+      "kernel_result": "bfs/formal/paper/evidence/interfaces_04/result.json",
+      "kernel_result_sha256": "56d50b3701845a5f24aedec9176affeb49d791b74b870ced34fba6b14cb997af",
+      "exclusions": [
+        "Full dynamic-update RAM and expected-time bound",
+        "Full verifier RAM normalization",
+        "Component discovery/rebuilding within the rooted suffix budget",
+        "Whole-paper verification"
+      ]
+    },
+    {
+      "id": "LEX:prop:proj",
+      "theorem": "DynamicLexBFS.PaperProjection.projection_correct_words",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperProjectionMachine.project_same",
+        "DynamicLexBFS.PaperProjectionMachine.project_words",
+        "DynamicLexBFS.ProjectionCost.recorded_projection",
+        "DynamicLexBFS.StarEnumeration.enumeration_correct_cost"
+      ],
+      "source": "bfs/formal/paper/PaperProjection.lean",
+      "source_sha256": "0badeb0ce8dde8dc8045edfc06ae395c24281347c30094c2579db7f1d9b3d9c9",
+      "conclusion": "The actual costed annotation/selection/erasure returns the exact implicit slice hierarchy (root, interval membership, ordered nearest-inclusion children), in at most 384 times the input certificate node count fixed-field record operations. The actual rooted-star materialization has exact quadratic output/work.",
+      "model": "Shared input-tree references; fixed-size tagged records; bounded scalar, field, constructor, call/return operations. The root form and pop validity are derived from canonical replay equivalence, not supplied as desired output or cost contracts.",
+      "type_log": "bfs/formal/paper/evidence/interfaces_04/PaperTypes.log",
+      "type_log_sha256": "7be40a17261c4298c05a92acb5607b7d5996ded64c2061308c02e97638f2f0dd",
+      "kernel_result": "bfs/formal/paper/evidence/interfaces_04/result.json",
+      "kernel_result_sha256": "56d50b3701845a5f24aedec9176affeb49d791b74b870ced34fba6b14cb997af",
+      "exclusions": [
+        "Full dynamic-update RAM and expected-time bound",
+        "Full verifier RAM normalization",
+        "Component discovery/rebuilding within the rooted suffix budget",
+        "Whole-paper verification"
+      ]
+    },
+    {
+      "id": "LEX:prop:verify",
+      "theorem": "DynamicLexBFS.PaperVerifierRecordedAcceptance.fresh_acceptance",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperVerifierRecordedWord.check_correct",
+        "DynamicLexBFS.PaperVerifierRecordedMean.check_fresh_mean",
+        "DynamicLexBFS.PaperVerifierRecordedMean.promised_mean",
+        "DynamicLexBFS.PaperVerifierRecordedAcceptance.fresh_recoveries",
+        "DynamicLexBFS.PaperVerifierRecordedDomain.room_from_margin",
+        "DynamicLexBFS.PaperPartitionOutput.prefix_mass",
+        "DynamicLexBFS.PaperPartitionOutput.total_mass",
+        "DynamicLexBFS.PaperPartitionOutput.actual_witness"
+      ],
+      "source": "bfs/formal/paper/PaperVerifierRecordedAcceptance.lean",
+      "source_sha256": "3c7e6b1ec951b5cae2d7bc95464ef61578b5957eb76ab75bf40aee8117bf1052",
+      "conclusion": "The SAME actual initialized recorder/conversion/comparison/complete identity-map-null-residue verifier accepts exactly the canonical history with valid caches for every retained seed. Its complete expected word cost is linear in graph volume under the promised linear candidate size; accepted certificates have the checked linear reachable-order, specified-time fringe and slice recoveries. Actual intermediate partitions on the checked rooted star family have n(n+1)/2 member occurrences and quadratic full output-word bounds.",
+      "model": "Supplied replay-valid root-first order covering exactly reachable vertices, finite closed tracked graph and exact adjacency input; standard bounded-word record/dictionary model with explicit input fields, bits>=10, width>=2*bits+4 and 64*input-volume<2^bits. Dictionary room is derived from that input-format margin; concrete one-bucket initialization and one fresh uniform retained affine seed instantiate the proved operation/history mean law. The fixed K linear-size promise includes tree and supplied cache storage. No desired output, invariant, scan multiplicity or total-cost premise. Python/interpreter/ABI/compiler behavior is outside this mathematical claim.",
+      "type_log": "bfs/formal/paper/evidence/partitionoutput_02/PaperTypes.log",
+      "type_log_sha256": "d2e60faabea35fc8868fb447b45d8fae016b48b9f749f5f9fb8f44eba1bc6f13",
+      "kernel_result": "bfs/formal/paper/evidence/partitionoutput_02/result.json",
+      "kernel_result_sha256": "f4c50e202f1e3bbec29349b49b08be86e1621f246b1aebc5f1a8414578ac4670",
+      "exclusions": [
+        "Dynamic update expected runtime",
+        "Global dynamic-history finite-word/address and simultaneous model-space bounds",
+        "Corrected component-update accounting",
+        "Ordinary BFS claims",
+        "Host-runtime conformance",
+        "Whole-paper verification"
+      ]
+    },
+    {
+      "id": "LEX:thm:correct",
+      "theorem": "DynamicLexBFS.PaperGrowingSequence.initialized_correct",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperGrowingSequence.initialized_run",
+        "DynamicLexBFS.PaperGrowingSequence.run_sound",
+        "DynamicLexBFS.PaperGrowingSequence.step_correct"
+      ],
+      "source": "bfs/formal/paper/PaperGrowingSequence.lean",
+      "source_sha256": "47babce0f76855974eddd593678e8e2772e6f6b213d68d300691339dd09d7022",
+      "conclusion": "Actual computed initialization followed by arbitrary finite registration/insertion/deletion actions has a unique actual execution and every execution has the derived full cached graph model, enlarged tracked universe and graph support.",
+      "model": "Finite directed graph with every arc endpoint in the tracked set; original vertex labels; actual owner/cell/done membership lookup, stored registration and SAME cached active update. Adjacency input laws describe only current graph data; no desired next-state invariant or run is supplied.",
+      "type_log": "bfs/formal/paper/evidence/growing_04/PaperTypes.log",
+      "type_log_sha256": "4e7171e9ed52b89a7404191ab91511c1d66aa3957a60e7ea035b11f54063cd64",
+      "kernel_result": "bfs/formal/paper/evidence/growing_04/result.json",
+      "kernel_result_sha256": "4c76211b5e9c30e025fd4971b0e0c15def93ec0f79d90540e68a107a6d55f5e2",
+      "exclusions": [
+        "Full RAM operation bound",
+        "Expected dictionary time",
+        "Simultaneous modeled space",
+        "Separate verifier/component/query interface claims"
+      ]
+    },
+    {
+      "id": "LEX:complexity:active",
+      "theorem": "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperTimeClausesBounds.active_positive",
+        "DynamicLexBFS.PaperTimeClausesBounds.step_bound",
+        "DynamicLexBFS.PaperTimeClausesHistory.calls"
+      ],
+      "source": "bfs/formal/paper/PaperTimeClausesMean.lean",
+      "source_sha256": "977e5b7cb2e083f348e19b4459e36218b81b0d7d1d915b5ed90a5f9e68849a1c",
+      "conclusion": "Expected O(s+edited incoming/outgoing degree mass) for the SAME actual non-inert raw API call, including endpoint registration; active suffix positivity is derived.",
+      "model": "Corrected initialized LexBFS pseudocode on the explicit word-RAM/indexed-list/dictionary model. Initial graph/row ADT representations, word-sized labels and a finite fixed hash-independent action sequence are inputs. Numeric margins, actual states, invariants, visits and unconditional retained-seed means are derived; no future cost/space contract.",
+      "type_log": "bfs/formal/paper/evidence/timeclausesfinal_08/PaperTypes.log",
+      "type_log_sha256": "c711f2f06d266921e1a027a23f19abd3571df245e1288e90d2210726a5a4bd62",
+      "kernel_result": "bfs/formal/paper/evidence/timeclausesfinal_08/result.json",
+      "kernel_result_sha256": "ea8cc4bfa5e4fbea48fd969e64bbeb93ed67a7b9232fb15571792cf5cf69101f",
+      "accepted_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "exclusions": [
+        "Simultaneous certificate/model workspace space",
+        "Whole LEX:thm:complexity including its space clause",
+        "Ordinary BFS S05-S07",
+        "Adaptive inputs observing hashes or prior costs",
+        "Python/interpreter/ABI/compiler/concrete runtime allocation"
+      ]
+    },
+    {
+      "id": "LEX:complexity:inert",
+      "theorem": "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperTimeClausesBounds.step_bound",
+        "DynamicLexBFS.PaperTimeClausesHistory.calls"
+      ],
+      "source": "bfs/formal/paper/PaperTimeClausesMean.lean",
+      "source_sha256": "977e5b7cb2e083f348e19b4459e36218b81b0d7d1d915b5ed90a5f9e68849a1c",
+      "conclusion": "Expected O(1) for the SAME actual inert raw API call including registration, guard and graph edits, without assuming a reachable tail or defined active cutoff.",
+      "model": "Corrected initialized LexBFS pseudocode on the explicit word-RAM/indexed-list/dictionary model. Initial graph/row ADT representations, word-sized labels and a finite fixed hash-independent action sequence are inputs. Numeric margins, actual states, invariants, visits and unconditional retained-seed means are derived; no future cost/space contract.",
+      "type_log": "bfs/formal/paper/evidence/timeclausesfinal_08/PaperTypes.log",
+      "type_log_sha256": "c711f2f06d266921e1a027a23f19abd3571df245e1288e90d2210726a5a4bd62",
+      "kernel_result": "bfs/formal/paper/evidence/timeclausesfinal_08/result.json",
+      "kernel_result_sha256": "ea8cc4bfa5e4fbea48fd969e64bbeb93ed67a7b9232fb15571792cf5cf69101f",
+      "accepted_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "exclusions": [
+        "Simultaneous certificate/model workspace space",
+        "Whole LEX:thm:complexity including its space clause",
+        "Ordinary BFS S05-S07",
+        "Adaptive inputs observing hashes or prior costs",
+        "Python/interpreter/ABI/compiler/concrete runtime allocation"
+      ]
+    },
+    {
+      "id": "LEX:complexity:blocks",
+      "theorem": "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperTimeClausesHistory.registration_total",
+        "DynamicLexBFS.PaperTimeClausesHistory.run_mean",
+        "DynamicLexBFS.PaperTimeClausesHistory.registration_mean"
+      ],
+      "source": "bfs/formal/paper/PaperTimeClausesMean.lean",
+      "source_sha256": "977e5b7cb2e083f348e19b4459e36218b81b0d7d1d915b5ed90a5f9e68849a1c",
+      "conclusion": "Actual raw-history registration blocks, including duplicates and paid loop control, have expected O(k) for k>0 and O(1) empty-block setup; the complete initialized theorem derives the per-call premise on the same states.",
+      "model": "Corrected initialized LexBFS pseudocode on the explicit word-RAM/indexed-list/dictionary model. Initial graph/row ADT representations, word-sized labels and a finite fixed hash-independent action sequence are inputs. Numeric margins, actual states, invariants, visits and unconditional retained-seed means are derived; no future cost/space contract.",
+      "type_log": "bfs/formal/paper/evidence/timeclausesfinal_08/PaperTypes.log",
+      "type_log_sha256": "c711f2f06d266921e1a027a23f19abd3571df245e1288e90d2210726a5a4bd62",
+      "kernel_result": "bfs/formal/paper/evidence/timeclausesfinal_08/result.json",
+      "kernel_result_sha256": "ea8cc4bfa5e4fbea48fd969e64bbeb93ed67a7b9232fb15571792cf5cf69101f",
+      "accepted_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "exclusions": [
+        "Simultaneous certificate/model workspace space",
+        "Whole LEX:thm:complexity including its space clause",
+        "Ordinary BFS S05-S07",
+        "Adaptive inputs observing hashes or prior costs",
+        "Python/interpreter/ABI/compiler/concrete runtime allocation"
+      ]
+    },
+    {
+      "id": "LEX:complexity:global",
+      "theorem": "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperTimeClausesDegrees.row_masses",
+        "DynamicLexBFS.PaperTimeClausesDegrees.arcs_swap",
+        "DynamicLexBFS.PaperTimeClausesDegrees.volume_global",
+        "DynamicLexBFS.PaperTimeClausesDegrees.initial_volume",
+        "DynamicLexBFS.PaperTimeClausesBounds.global_bound"
+      ],
+      "source": "bfs/formal/paper/PaperTimeClausesMean.lean",
+      "source_sha256": "977e5b7cb2e083f348e19b4459e36218b81b0d7d1d915b5ed90a5f9e68849a1c",
+      "conclusion": "Every actual update has expected O(n+m) using the edited graph/enlarged universe. Initialization is O(n_initial+m_initial), and the complete initialized finite-history expectation uses the sum of actual branch-exact measures.",
+      "model": "Corrected initialized LexBFS pseudocode on the explicit word-RAM/indexed-list/dictionary model. Initial graph/row ADT representations, word-sized labels and a finite fixed hash-independent action sequence are inputs. Numeric margins, actual states, invariants, visits and unconditional retained-seed means are derived; no future cost/space contract.",
+      "type_log": "bfs/formal/paper/evidence/timeclausesfinal_08/PaperTypes.log",
+      "type_log_sha256": "c711f2f06d266921e1a027a23f19abd3571df245e1288e90d2210726a5a4bd62",
+      "kernel_result": "bfs/formal/paper/evidence/timeclausesfinal_08/result.json",
+      "kernel_result_sha256": "ea8cc4bfa5e4fbea48fd969e64bbeb93ed67a7b9232fb15571792cf5cf69101f",
+      "accepted_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "exclusions": [
+        "Simultaneous certificate/model workspace space",
+        "Whole LEX:thm:complexity including its space clause",
+        "Ordinary BFS S05-S07",
+        "Adaptive inputs observing hashes or prior costs",
+        "Python/interpreter/ABI/compiler/concrete runtime allocation"
+      ]
+    },
+    {
+      "id": "LEX:complexity:probability",
+      "theorem": "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+      "supporting_theorems": [
+        "DynamicLexBFS.PaperRawHistoryMean.initialized_correct_mean",
+        "DynamicLexBFS.PaperRawEntryMean.correct_mean",
+        "DynamicLexBFS.PaperTimeClausesHistory.calls",
+        "DynamicLexBFS.PaperTimeClausesHistory.run_mean"
+      ],
+      "source": "bfs/formal/paper/PaperTimeClausesMean.lean",
+      "source_sha256": "977e5b7cb2e083f348e19b4459e36218b81b0d7d1d915b5ed90a5f9e68849a1c",
+      "conclusion": "The SAME initialized execution retains one uniformly sampled affine seed; actual dictionary collision/load/resizing laws and input-derived finite domains justify every unconditional per-call and history mean for fixed hash-independent inputs.",
+      "model": "Corrected initialized LexBFS pseudocode on the explicit word-RAM/indexed-list/dictionary model. Initial graph/row ADT representations, word-sized labels and a finite fixed hash-independent action sequence are inputs. Numeric margins, actual states, invariants, visits and unconditional retained-seed means are derived; no future cost/space contract.",
+      "type_log": "bfs/formal/paper/evidence/timeclausesfinal_08/PaperTypes.log",
+      "type_log_sha256": "c711f2f06d266921e1a027a23f19abd3571df245e1288e90d2210726a5a4bd62",
+      "kernel_result": "bfs/formal/paper/evidence/timeclausesfinal_08/result.json",
+      "kernel_result_sha256": "ea8cc4bfa5e4fbea48fd969e64bbeb93ed67a7b9232fb15571792cf5cf69101f",
+      "accepted_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "exclusions": [
+        "Simultaneous certificate/model workspace space",
+        "Whole LEX:thm:complexity including its space clause",
+        "Ordinary BFS S05-S07",
+        "Adaptive inputs observing hashes or prior costs",
+        "Python/interpreter/ABI/compiler/concrete runtime allocation"
+      ]
+    }
+  ]
+}

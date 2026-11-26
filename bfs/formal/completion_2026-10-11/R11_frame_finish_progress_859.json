@@ -1,0 +1,153 @@
+{
+  "status": "actual_CPU_frame_capture_dual_finish_and_single_erase_checked",
+  "check": 859,
+  "previous_goal_turn": "progress",
+  "new_statements": 20,
+  "baseline_named_statements": 902,
+  "named_statements": 922,
+  "named_modules": 193,
+  "closure_modules": 948,
+  "itemized_progress": [
+    {
+      "obligation": "Actual incoming-to-owned copies",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedCopiesRuntime"
+      ],
+      "check": 859,
+      "new_statements": 4
+    },
+    {
+      "obligation": "Current-register source reads and complete capture",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedCapture"
+      ],
+      "check": 859,
+      "new_statements": 2
+    },
+    {
+      "obligation": "Actual frame preparation,19 load moves and all three callbacks",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedFramePrepared",
+        "WordHashCommonBackendCPUOwnedFrame"
+      ],
+      "check": 859,
+      "new_statements": 6
+    },
+    {
+      "obligation": "Frame installation followed by capture of its actual result",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedFrameFinish"
+      ],
+      "check": 859,
+      "new_statements": 2
+    },
+    {
+      "obligation": "Dual installation/capture, normalization/capture and direct stored core/frame",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedFinishDual"
+      ],
+      "check": 859,
+      "new_statements": 3
+    },
+    {
+      "obligation": "Complete single erase, frame finishing, saved input and acceptance",
+      "modules": [
+        "WordHashCommonBackendCPUOwnedSingleErase"
+      ],
+      "check": 859,
+      "new_statements": 3
+    }
+  ],
+  "runtime_inventory": [
+    {
+      "module": "WordHashCommonBackendCPUOwnedCopiesRuntime",
+      "definition": "raw",
+      "source_sha256": "fb7e14ed381dabcf956c6b708b07b42fc4d8ddc37b83b54665bb5376ed3ba040",
+      "declaration_sha256": "84837e4fdddf3a5dbc41ac67ea6c758cfcb2dc111bbff9d6d787c5e2f3dbb0a1"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedCopiesRuntime",
+      "definition": "run",
+      "source_sha256": "fb7e14ed381dabcf956c6b708b07b42fc4d8ddc37b83b54665bb5376ed3ba040",
+      "declaration_sha256": "c5a1ce3a508b35759d3faa7cf901a7be749ee9f9e6548233283078f714ac391b"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedCapture",
+      "definition": "run",
+      "source_sha256": "8b337b74392d4a3b3afd6019800255fabfff8174678e03724b4d67407d4d7e87",
+      "declaration_sha256": "eba58efaf0b1826b3a370ba1494ad8b684a5895a9b5157e96106067e8624b870"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFramePrepared",
+      "definition": "prepare",
+      "source_sha256": "168364599559cc86490472dc6273ec57c4308b7b8f8fe1c66a348f48b6faa6f6",
+      "declaration_sha256": "9c4c6192fc8d3ef720abb856453cd00fb8515ea0f4d14f10d6ce8c84fb019d90"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFramePrepared",
+      "definition": "entered",
+      "source_sha256": "168364599559cc86490472dc6273ec57c4308b7b8f8fe1c66a348f48b6faa6f6",
+      "declaration_sha256": "6b2079bf017401648c9c6fefb705589870b54c6e98a28093da8f1c2faa8b976c"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFrame",
+      "definition": "run",
+      "source_sha256": "1959c4feb2b2bf6e6e73a31843a97d5149c4cd404f4633ed27d0fd8af69dbd51",
+      "declaration_sha256": "f388d0ae81bbce2e59274024cde3656c3c8051bf641d6f3a7074bdbce3c5fdd6"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFrameFinish",
+      "definition": "run",
+      "source_sha256": "58875aa84783e22674f74cbf6922ce2a5085a097c7e0aefb1a1b299f459b0491",
+      "declaration_sha256": "20b85bd10d74b7aa371393e81f6452d7bb781c2b5ca7394752a179d3cc77eca3"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedFinishDual",
+      "definition": "run",
+      "source_sha256": "8bc8e9d52e8d4e266225b023ca064b93114044867d91c099d62b82149088f382",
+      "declaration_sha256": "458d10f23bd6745453726d6eab5c1d6e2ff3bea236c37df747f59a5b92ce50fc"
+    },
+    {
+      "module": "WordHashCommonBackendCPUOwnedSingleErase",
+      "definition": "run",
+      "source_sha256": "b3873f6547749d0ad63e78dee1dbc5835b43ee221fb572c81be047f31d9548d1",
+      "declaration_sha256": "289c785091016f449058206d958522e469a64c0b14eeb48d4c9c98690126afc8"
+    }
+  ],
+  "source_sha256": "e631e58b313d5b30a84226e8122d04b11cd0612d5be44817125093f8d757e614",
+  "results_sha256": "a34ffc54acf82f48b463fa77b0e3ccfc2a749cc6096005a4818b25ba31e91e0f",
+  "validation_sha256": "a5e028fd68d44907d697fd9cde67c1ab8bc5ca127168850c3e0b87ec9cdd06d5",
+  "actual_29_current_register_reads_then_29_owned_copies": true,
+  "captured_input_matches_actual_core_not_old_input": true,
+  "all_three_original_frame_actions": true,
+  "actual_dual_capture_normalize_capture_sequence": true,
+  "complete_single_erase_and_acceptance": true,
+  "direct_original_finishDual_and_finishErase_stored_core_and_frame": true,
+  "actual_incoming_and_intermediate_Valid_constructed": true,
+  "runtime_selects_semantic_input_or_reference": false,
+  "future_desired_output_cost_preservation_contract": false,
+  "selected_bounds": {
+    "copies": 232,
+    "capture": 1624,
+    "frame": "A+1960",
+    "frame_capture": "A+3584",
+    "dual_finish": "2*A+7168",
+    "single_erase": "ControlErase.bound(false,retainedKey,initial)+A+3584"
+  },
+  "exact_parentheses_review": "bfs/formal/completion_2026-10-11/R11_native_cpu_frame_finish_drafts_2026-11-04/REVIEW_858.json",
+  "proposition_types_and_costs_preserved": true,
+  "primitive_scope": "Selected executed CPU reads/writes and callbacks. Host dispatch/Boolean packaging, code/source construction, allocation and latency excluded.",
+  "remaining": [
+    "Compose actual owned raw/control put and single/dual acceptance with the checked frame finishes, then the same Core/Step/initialized History.",
+    "Instantiate initial physical bank/bootstrap and reachable representation.",
+    "Finish finite stored controller/code/source ownership and count host dispatch, Boolean result packaging and source/AST construction.",
+    "Prove allocation, lifetimes and simultaneous allocated RAM.",
+    "Close graph expected time, ordinary BFS and both corrected manuscript claim ledgers.",
+    "Run fresh whole-source/imported-kernel audit and reproducible CI; prepare public artifact, referee and Palomar submission."
+  ],
+  "no_Python_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

@@ -1,0 +1,132 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperBoundaryQuery": {
+      "Reads": [
+        "structure",
+        "structure Reads {\u03b1 : Type} (records : List Entry) (view : View \u03b1)\n    (answer : \u03b1) (words calls : Nat) : Prop where\n  answer_eq : view.answer=answer\n  records_eq : view.records=records\n  words_le : view.words\u2264words\n  calls_le : view.calls\u2264calls"
+      ],
+      "boundary": [
+        "def",
+        "def boundary (pivot time : Nat) : Option (Node Nat) \u2192 Bool\n  | some \u27e8_,_,.branch kind t _ _\u27e9 => decide (kind=.hit pivot \u2227 t=time)\n  | _ => false"
+      ],
+      "target": [
+        "def",
+        "def target (width bits pivot time slot : Nat) : Program width (Option Nat) :=\n  charge 64 (bind (PaperCellMapWord.read width bits slot) (fun leaf =>\n    match leaf with\n    | none => .halt none 0\n    | some leaf => bind (PaperCertificateWord.read width bits leaf) (fun node =>\n      match node with\n      | none => .halt none 0\n      | some node => bind (PaperCertificateWord.read width bits node.parent) (fun parent =>\n        .halt (if boundary pivot time parent then some node.parent else some leaf) 64))))"
+      ],
+      "event": [
+        "def",
+        "def event (width bits : Nat) (rows : List (Nat \u00d7 List Nat)) (handle : Nat) :\n    Program width (Option (MemberLists.CellEvent Nat)) :=\n  charge 64 (bind (PaperCertificateWord.read width bits handle) (fun node =>\n    match node with\n    | none => .halt none 0\n    | some node => match node.data with\n      | .done _ _ => .halt none 0\n      | .cell slot =>\n        let row := PaperBoundaryRows.get slot rows\n        .halt (some (.unsplit row.value)) row.words\n      | .branch _ _ left right =>\n        bind (PaperCertificateWord.read width bits left) (fun l =>\n          bind (PaperCertificateWord.read width bits right) (fun r =>\n            match l,r with\n            | some \u27e8_,_,.cell c\u27e9,some \u27e8_,_,.cell d\u27e9 =>\n              let hit := PaperBoundaryRows.get c rows\n              let miss := PaperBoundaryRows.get d rows\n              .halt (some (.split hit.value miss.value)) (hit.words+miss.words)\n            | _,_ => .halt none 0))))"
+      ],
+      "slots": [
+        "def",
+        "def slots (width bits handle : Nat) : Program width (List Nat) :=\n  charge 64 (bind (PaperCertificateWord.read width bits handle) (fun node =>\n    match node with\n    | none => .halt [] 0\n    | some node => match node.data with\n      | .done _ _ => .halt [] 0\n      | .cell c => .halt [c] 0\n      | .branch _ _ left right =>\n        bind (PaperCertificateWord.read width bits left) (fun l =>\n          bind (PaperCertificateWord.read width bits right) (fun r =>\n            match l,r with\n            | some \u27e8_,_,.cell c\u27e9,some \u27e8_,_,.cell d\u27e9 => .halt [c,d] 0\n            | _,_ => .halt [] 0))))"
+      ],
+      "locate": [
+        "def",
+        "def locate (width bits : Nat) (rows : List (Nat \u00d7 List Nat)) (pivot y time : Nat) :\n    Program width (Option (Nat \u00d7 MemberLists.CellEvent Nat)) :=\n  let found := PaperBoundaryRows.seek y rows\n  charge (found.words+64) (match found.value with\n    | none => .halt none 0\n    | some row => bind (target width bits pivot time row.1) (fun picked =>\n      match picked with\n      | none => .halt none 0\n      | some handle => bind (event width bits rows handle) (fun e => .halt (e.map (fun e => (handle,e))) 64)))"
+      ],
+      "query": [
+        "def",
+        "def query (width bits : Nat) (rows : List (Nat \u00d7 List Nat)) (pivot y time : Nat) :\n    Program width (Option ((Nat \u00d7 MemberLists.CellEvent Nat) \u00d7 List Nat)) :=\n  charge 64 (bind (locate width bits rows pivot y time) (fun found =>\n    match found with\n    | none => .halt none 0\n    | some (handle,e) => bind (slots width bits handle) (fun oldSlots => .halt (some ((handle,e),oldSlots)) 64)))"
+      ],
+      "source": [
+        "def",
+        "def source (state : CollapseView.State Nat) (rows : List (Nat \u00d7 List Nat)) (pivot y time : Nat) :=\n  ((PaperBoundaryLocate.locate state rows pivot y time).value).map\n    (fun pair => (pair,(PaperBoundaryLocate.slots state pair.1).value))"
+      ],
+      "row_get_words": [
+        "theorem",
+        "theorem row_get_words (slot : Nat) (rows : List (Nat \u00d7 List Nat)) :\n    (PaperBoundaryRows.get slot rows).words\u2264256*(rows.length+1)"
+      ],
+      "row_seek_words": [
+        "theorem",
+        "theorem row_seek_words (y : Nat) (rows : List (Nat \u00d7 List Nat)) :\n    (PaperBoundaryRows.seek y rows).words\u22641024*((rows.map Prod.snd).flatten.length+rows.length+1)"
+      ],
+      "target_correct": [
+        "theorem",
+        "theorem target_correct {width : Nat} (bits pivot time slot : Nat) (state : CollapseView.State Nat)\n    (records : List Entry) (c : Cursor) (hm : PaperCertificateWord.Rep bits records state.stores.heap)\n    (hmap : PaperCellMapWord.Rep bits records state.stores.cell)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap) (hmclosed : PaperCellMapWord.Closed bits state.stores.cell)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hs : slot<2^bits) :\n    Reads records (meaning (target width bits pivot time slot) c records)\n      (PaperBoundaryLocate.target state pivot time slot).value 4096 15 \u2227\n    (\u2200 handle,(PaperBoundaryLocate.target state pivot time slot).value=some handle \u2192 handle<2^bits)"
+      ]
+    },
+    "PaperBoundaryQueryCorrect": {
+      "event_correct": [
+        "theorem",
+        "theorem event_correct {width : Nat} (bits handle : Nat) (rows : List (Nat \u00d7 List Nat))\n    (state : CollapseView.State Nat) (records : List Entry) (c : Cursor)\n    (hm : PaperCertificateWord.Rep bits records state.stores.heap)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hh : handle<2^bits) :\n    Reads records (meaning (event width bits rows handle) c records)\n      (PaperBoundaryLocate.readEvent state rows handle).value (8192*(rows.length+1)) 21"
+      ],
+      "slots_correct": [
+        "theorem",
+        "theorem slots_correct {width : Nat} (bits handle : Nat) (state : CollapseView.State Nat)\n    (records : List Entry) (c : Cursor) (hm : PaperCertificateWord.Rep bits records state.stores.heap)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hh : handle<2^bits) :\n    Reads records (meaning (slots width bits handle) c records)\n      (PaperBoundaryLocate.slots state handle).value 4096 21"
+      ],
+      "locate_correct": [
+        "theorem",
+        "theorem locate_correct {width : Nat} (bits pivot y time : Nat) (rows : List (Nat \u00d7 List Nat))\n    (state : CollapseView.State Nat) (records : List Entry) (c : Cursor)\n    (hm : PaperCertificateWord.Rep bits records state.stores.heap)\n    (hmap : PaperCellMapWord.Rep bits records state.stores.cell)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap) (hmclosed : PaperCellMapWord.Closed bits state.stores.cell)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hrows : \u2200 row,row\u2208rows \u2192 row.1<2^bits) :\n    Reads records (meaning (locate width bits rows pivot y time) c records)\n      (PaperBoundaryLocate.locate state rows pivot y time).value\n      (16384*((rows.map Prod.snd).flatten.length+rows.length+1)) 36 \u2227\n    (\u2200 handle e,(PaperBoundaryLocate.locate state rows pivot y time).value=some (handle,e) \u2192 handle<2^bits)"
+      ],
+      "query_correct": [
+        "theorem",
+        "theorem query_correct {width : Nat} (bits pivot y time : Nat) (rows : List (Nat \u00d7 List Nat))\n    (state : CollapseView.State Nat) (records : List Entry) (c : Cursor)\n    (hm : PaperCertificateWord.Rep bits records state.stores.heap)\n    (hmap : PaperCellMapWord.Rep bits records state.stores.cell)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap) (hmclosed : PaperCellMapWord.Closed bits state.stores.cell)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hrows : \u2200 row,row\u2208rows \u2192 row.1<2^bits) :\n    Reads records (meaning (query width bits rows pivot y time) c records) (source state rows pivot y time)\n      (32768*((rows.map Prod.snd).flatten.length+rows.length+1)) 57"
+      ]
+    },
+    "PaperBoundaryQueryMean": {
+      "model_cell_closed": [
+        "theorem",
+        "theorem model_cell_closed (bits : Nat) (state : CollapseView.State Nat) (cells : Nat \u2192 List Nat)\n    (shape : Shape Nat) (hm : CollapseView.Model state cells shape) (hn : state.nextNode<2^bits) :\n    PaperCellMapWord.Closed bits state.stores.cell"
+      ],
+      "model_row_keys": [
+        "theorem",
+        "theorem model_row_keys (bits : Nat) (state : CollapseView.State Nat) (cells : Nat \u2192 List Nat)\n    (shape : Shape Nat) (hm : CollapseView.Model state cells shape) (hs : state.nextSlot<2^bits) :\n    \u2200 row,row\u2208CutContext.liveCells cells shape \u2192 row.1<2^bits"
+      ],
+      "discover": [
+        "def",
+        "def discover {width : Nat} (bits : Nat) (rows : List (Nat \u00d7 List Nat)) (pivot y time : Nat)\n    (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result (Option ((Nat \u00d7 MemberLists.CellEvent Nat) \u00d7 List Nat) \u00d7 Banks) :=\n  let out := run seed (query width bits rows pivot y time) old.certificate\n  \u27e8(out.value.1,\u27e8out.value.2,old.done\u27e9),PaperVerifierMeter.units out+64,0\u27e9"
+      ],
+      "query_mean": [
+        "theorem",
+        "theorem query_mean {width : Nat} (bits pivot y time : Nat) (rows : List (Nat \u00d7 List Nat))\n    (state : CollapseView.State Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : PaperReclaimMeanBase.Rep bits records doneRecords state.stores)\n    (hc : PaperCertificateWord.Closed bits state.stores.heap) (hmclosed : PaperCellMapWord.Closed bits state.stores.cell)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hrows : \u2200 row,row\u2208rows \u2192 row.1<2^bits)\n    (hroom : records.length+57<2^(width-2)) :\n    \u2203 nc,\n      (\u2200 seed,Models seed records doneRecords nc dc (discover bits rows pivot y time seed (old seed)).value.2 \u2227\n        (discover bits rows pivot y time seed (old seed)).value.1=source state rows pivot y time) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (discover bits rows pivot y time seed (old seed)))\u2264\n        33554432*((rows.map Prod.snd).flatten.length+rows.length+1)*PaperAffineHash.samples width"
+      ],
+      "recorded_source": [
+        "theorem",
+        "theorem recorded_source (state : CollapseView.State Nat) (cells : Nat \u2192 List Nat) (shape : Shape Nat)\n    (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre suffix : List Nat) (stored : Tree Nat)\n    (hm : CollapseView.Model state cells shape)\n    (hold : Equiv stored (History.run E 1 (pre++pivot::suffix) (Size.initial r V)))\n    (hcut : interpret cells shape=cut (pre.length+1) stored)\n    (hy : y\u2208(fringe (cut (pre.length+1) stored)).flatten) :\n    \u2203 ctx fragment e,shape=plug ctx fragment \u2227 interpret cells fragment=embed pivot (pre.length+1) e \u2227\n      BoundaryClassified.Event (E pivot) e \u2227 y\u2208MemberLists.contents e \u2227\n      BoundaryContext.Separated pivot (pre.length+1) ctx \u2227\n      source state (CutContext.liveCells cells shape) pivot y (pre.length+1)=some ((root fragment,e),slots fragment)"
+      ]
+    },
+    "PaperPreparedBoundary": {
+      "Output": [
+        "structure",
+        "structure Output where\n  rows : List (Nat \u00d7 List Nat)\n  nextSlot : Nat\n  found : Option ((Nat \u00d7 MemberLists.CellEvent Nat) \u00d7 List Nat)\n  banks : Banks"
+      ],
+      "prepareLocate": [
+        "def",
+        "def prepareLocate {width : Nat} (bits T nextNode nextSlot : Nat) (input : List Nat) (pivot y : Nat)\n    (seed : PaperAffineHash.Seed width) (old : Banks) : PaperVerifierMeter.Result Output :=\n  let prepared := PaperPrepareMean.prepare bits T nextNode nextSlot input seed old\n  let found := PaperBoundaryQuery.discover bits prepared.value.rows pivot y T seed prepared.value.banks\n  \u27e8\u27e8prepared.value.rows,prepared.value.nextSlot,found.value.1,found.value.2\u27e9,\n    PaperVerifierMeter.units prepared+PaperVerifierMeter.units found+128,0\u27e9"
+      ],
+      "collection_counters": [
+        "theorem",
+        "theorem collection_counters (groups : List (Nat \u00d7 List Nat)) (state : CollapseView.State Nat) :\n    (CutCollect.execute groups state).rows.length=groups.length \u2227\n    (CutCollect.execute groups state).state.nextNode=state.nextNode \u2227\n    (CutCollect.execute groups state).state.nextSlot=state.nextSlot+groups.length"
+      ],
+      "pending_domains": [
+        "theorem",
+        "theorem pending_domains (bits T : Nat) (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (hs : StoredExecutable.Supported state) (input : List Nat) (cells : Nat \u2192 List Nat) (shape : Shape Nat)\n    (old : Tree Nat) (hr : CutPending.Result old T input (StoredExecutable.prepare state done T hs input) cells shape)\n    (hnode : state.certificate.next<2^bits) (hslot : state.nextSlot+input.length<2^bits) :\n    let source := StoredExecutable.prepare state done T hs input\n    PaperCellMapWord.Closed bits source.view.stores.cell \u2227\n      (\u2200 row,row\u2208source.rows \u2192 row.1<2^bits) \u2227 source.rows.length\u2264input.length"
+      ],
+      "prepared_discovery_mean": [
+        "theorem",
+        "theorem prepared_discovery_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat)\n    (V pre suffix input : List Nat) (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (cells : Nat \u2192 List Nat) (order : List Nat) (shape : Shape Nat)\n    (hm : CertificateMachine.Model state cells order shape) (hd : CertificateLeafMap.Rep done shape)\n    (hr : r\u2208V) (hn : V.Nodup) (hy : y\u2208V) (hkeep : y\u2209pre++[pivot])\n    (ho : RootedOrder E r V (pre++pivot::suffix))\n    (he : Equiv (interpret cells shape) (History.run E 1 (pre++pivot::suffix) (Size.initial r V)))\n    (hi : input=suffix++(fringe (interpret cells shape)).flatten)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hrep : PaperMachineWord.Rep bits records state) (hc : PaperMachineWord.Closed bits state)\n    (hdone : PaperPositionWordModel.Rep bits doneRecords done) (doneClosed : PaperFringeMean.Closed bits done)\n    (hmem : PaperPositionWordModel.Rep bits records (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : pre.length+1<2^bits)\n    (hx : \u2200 v,v\u2208input \u2192 v<2^bits) (hinput : input.length<2^bits)\n    (hslot : state.nextSlot+input.length<2^bits)\n    (hroom : records.length+1024*(input.length+EventCharge.laterEvents (pre.length+1) (interpret cells shape)+1)<2^(width-2))\n    (droom : doneRecords.length+16<2^(width-2)) :\n    let hs : StoredExecutable.Supported state := \u27e8shape,hm.certificate,hm.footprint\u27e9\n    let source := StoredExecutable.prepare state done (pre.length+1) hs input\n    let envelope := input.length+EventCharge.laterEvents (pre.length+1) (interpret cells shape)+1\n    \u2203 nr dr nc nd newCells newShape ctx fragment e,\n      (\u2200 seed,Models seed nr dr nc nd\n          (prepareLocate bits (pre.length+1) state.certificate.next state.nextSlot input pivot y seed (old seed)).value.banks \u2227\n        (prepareLocate bits (pre.length+1) state.certificate.next state.nextSlot input pivot y seed (old seed)).value.rows=source.rows \u2227\n        (prepareLocate bits (pre.length+1) state.certificate.next state.nextSlot input pivot y seed (old seed)).value.nextSlot=source.view.nextSlot \u2227\n        (prepareLocate bits (pre.length+1) state.certificate.next state.nextSlot input pivot y seed (old seed)).value.found=\n          some ((root fragment,e),slots fragment)) \u2227\n      PaperPrepareMean.Post bits records doneRecords nr dr envelope source \u2227\n      CutPending.Result (interpret cells shape) (pre.length+1) input source newCells newShape \u2227\n      newShape=plug ctx fragment \u2227 interpret newCells fragment=embed pivot (pre.length+1) e \u2227\n      BoundaryClassified.Event (E pivot) e \u2227 y\u2208MemberLists.contents e \u2227 BoundaryContext.Separated pivot (pre.length+1) ctx \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units\n        (prepareLocate bits (pre.length+1) state.certificate.next state.nextSlot input pivot y seed (old seed)))\u2264\n        4398046511104*envelope*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperBoundaryQuery": {
+      "path": "PaperBoundaryQuery.lean",
+      "sha256": "f5b808a0ade66aa74064cf16ab43ad1da09ec24207777bc215265dde1ec83c0f"
+    },
+    "PaperBoundaryQueryCorrect": {
+      "path": "PaperBoundaryQueryCorrect.lean",
+      "sha256": "6676d44fab6d982b0e06f1c7e2c7fd6c41daf845d66dfe81ee62a98393a84617"
+    },
+    "PaperBoundaryQueryMean": {
+      "path": "PaperBoundaryQueryMean.lean",
+      "sha256": "054332ae08cafdfb7a6745b6de5eb30a473925becc421d2437f5954687fb8ecd"
+    },
+    "PaperPreparedBoundary": {
+      "path": "PaperPreparedBoundary.lean",
+      "sha256": "df7bb599c8d383466024ac72f3b9b1baf1c1fc8f3508059470367f511e547f3e"
+    }
+  },
+  "card": "boundaryquery",
+  "maximum_submissions_per_unchanged_approach": 6
+}

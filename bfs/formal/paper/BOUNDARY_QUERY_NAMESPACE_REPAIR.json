@@ -1,0 +1,19 @@
+{
+  "kind": "required_namespace_qualification",
+  "card": "boundaryquery",
+  "module": "PaperBoundaryQueryMean",
+  "declaration": "recorded_source",
+  "identifier": "slots",
+  "qualification": "CertificateHeap.slots",
+  "before": "theorem recorded_source (state : CollapseView.State Nat) (cells : Nat \u2192 List Nat) (shape : Shape Nat)\n    (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre suffix : List Nat) (stored : Tree Nat)\n    (hm : CollapseView.Model state cells shape)\n    (hold : Equiv stored (History.run E 1 (pre++pivot::suffix) (Size.initial r V)))\n    (hcut : interpret cells shape=cut (pre.length+1) stored)\n    (hy : y\u2208(fringe (cut (pre.length+1) stored)).flatten) :\n    \u2203 ctx fragment e,shape=plug ctx fragment \u2227 interpret cells fragment=embed pivot (pre.length+1) e \u2227\n      BoundaryClassified.Event (E pivot) e \u2227 y\u2208MemberLists.contents e \u2227\n      BoundaryContext.Separated pivot (pre.length+1) ctx \u2227\n      source state (CutContext.liveCells cells shape) pivot y (pre.length+1)=some ((root fragment,e),slots fragment)",
+  "after": "theorem recorded_source (state : CollapseView.State Nat) (cells : Nat \u2192 List Nat) (shape : Shape Nat)\n    (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre suffix : List Nat) (stored : Tree Nat)\n    (hm : CollapseView.Model state cells shape)\n    (hold : Equiv stored (History.run E 1 (pre++pivot::suffix) (Size.initial r V)))\n    (hcut : interpret cells shape=cut (pre.length+1) stored)\n    (hy : y\u2208(fringe (cut (pre.length+1) stored)).flatten) :\n    \u2203 ctx fragment e,shape=plug ctx fragment \u2227 interpret cells fragment=embed pivot (pre.length+1) e \u2227\n      BoundaryClassified.Event (E pivot) e \u2227 y\u2208MemberLists.contents e \u2227\n      BoundaryContext.Separated pivot (pre.length+1) ctx \u2227\n      source state (CutContext.liveCells cells shape) pivot y (pre.length+1)=some ((root fragment,e),CertificateHeap.slots fragment)",
+  "before_sha256": "ab32801fcb1c896339b0a0b0312457a45a80a4983736ee8dfdc726d6e685c68e",
+  "after_sha256": "583372820b0ef068698ca21170aee2d294c4f9ee9163125de03c58bde8b0b81f",
+  "failed_log": "bfs/formal/paper/evidence/boundaryquery_05/compile_PaperBoundaryQueryMean.log",
+  "failed_log_sha256": "65fdd53cde4aea7cdba74fd78503c4de14c31604ae4a4ca338b292b11c046a13",
+  "failed_input_sha256": "66dd26edea8043c9a5db16aa25ff36d2c4471697085d1af1ccded4b79ac34eab",
+  "first_input_sha256": "810ae653e2a41048f9d613c692b2d4b2b8a388b6c6d765d7ea8c5e70f106237c",
+  "mathematical_target_changed": false,
+  "fresh_final_type_axiom_kernel_audit_required": true,
+  "reason": "The failed draft resolves slots to the request-program constructor; the conclusion intends the certificate Shape slot list. Only that constant is qualified; every binder, hypothesis and conclusion relation is preserved."
+}

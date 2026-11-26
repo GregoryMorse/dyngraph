@@ -1,0 +1,66 @@
+{
+  "card": "verifier",
+  "date": "2026-11-14",
+  "status": "accepted_surrounding_word_request_and_checked_recovery_dependency",
+  "obligation_ids": [
+    "S01.model",
+    "S02.interfaces",
+    "S03.cost"
+  ],
+  "paper_claim_ids": [
+    "LEX:prop:verify",
+    "LEX:thm:complexity"
+  ],
+  "entry_evidence": "bfs/formal/paper/evidence/interfaces_04/result.json",
+  "necessary_dependency": "Complete the record/dictionary-client cost of every certificate-verifier stage outside canonical graph recording; recover order and a specified-time fringe with full record-machine costs. The remaining indexed recording/replay cost is shared with S03, not a separate backend obligation.",
+  "pseudocode_definitions": [
+    "PaperVerifierCompare",
+    "PaperVerifierMaps",
+    "PaperVerifierCandidate",
+    "PaperVerifierRecovery",
+    "PaperVerifierSurface"
+  ],
+  "computational_model": "Fixed-field record machine with bounded-word labels/handles/scalars and finite dictionary ADTs. Charge every executed get/set request separately from scalar/control/record allowances. Extensional function maps give mathematical ADT semantics; their Lean or host evaluation is not the runtime model.",
+  "targets": [
+    "Prove exact Boolean/output refinement of bag, tree, finite-map, ID, expected-map and residue validation, including malformed candidates; prove all list traversals and recursive calls have linear word/request volume.",
+    "Prove exact order recovery and specified-time partition query with complete record-operation allowances and no repeated growing-list append.",
+    "Compose the acceptance semantics with the actual NamedVerifier.record result and derive a linear surrounding-work bound for the paper's promised candidate size, without assuming a desired cost or output."
+  ],
+  "termination": "Structural recursion on the actual finite input lists and trees; no terminating-run contract.",
+  "cost_measure": "Result.words plus Result.requests gives a deterministic client-volume bound, counting a request as one token. Dictionary internal expected time is a separate unresolved theorem, not discharged by this sum.",
+  "specific_missing_proof_after_this_card": "The actual canonical recording/search/replay must get its complete operation count through the same indexed primitives needed by S03; compose it with these surrounding costs, then instantiate/lift the standard dictionary law. No full LEX:prop:verify closure is claimed by this card alone.",
+  "maximum_attempts_on_unchanged_design": 6,
+  "excluded": [
+    "Python/interpreter/ABI/compiler verification",
+    "Concrete host allocation",
+    "Independent recognition of an alleged valid order",
+    "Full verifier or dynamic expected-time claim from selected counters"
+  ],
+  "whole_paper_verified": false,
+  "attempts_used": 4,
+  "acceptance_evidence": "bfs/formal/paper/evidence/verifier_04/result.json",
+  "acceptance_evidence_sha256": "80d7ab2b2d3933748c9e31458dd5d416535a752083d46043e0f31bfb90728832",
+  "new_declarations": 39,
+  "whole_claim_closures_added": 0,
+  "checked_subclauses": [
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "Exact acceptance of candidate tree, identities, complete leaf/rest maps (including nulls) and residue multiplicities",
+      "theorem": "DynamicLexBFS.PaperVerifierSurface.same_acceptance"
+    },
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "All work outside canonical graph recording has linear scalar/control/record word and dictionary-request volume under the promised candidate size",
+      "theorem": "DynamicLexBFS.PaperVerifierSurface.acceptance_and_surrounding_budget",
+      "excludes": [
+        "Canonical recording work",
+        "Dictionary internal time"
+      ]
+    },
+    {
+      "claim_id": "LEX:prop:verify",
+      "clause": "Acceptance directly supplies correct order, any-time fringe and exact slice hierarchy with complete record-operation recovery bounds; order/fringe request counts are zero",
+      "theorem": "DynamicLexBFS.PaperVerifierSurface.checked_recoveries"
+    }
+  ]
+}

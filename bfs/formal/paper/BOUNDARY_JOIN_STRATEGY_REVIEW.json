@@ -1,0 +1,79 @@
+{
+  "card": "boundaryjoin",
+  "after_submission": 6,
+  "next_approach_submissions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counter_reset": false,
+  "targets_weakened": false,
+  "resource_caps_unchanged": true,
+  "original_driver_sha256": "23a8a4de999ee21a6ff9c25e37b0a803167b48b22c5efbd08141f8207405e41a",
+  "frozen_targets_sha256": "9f27b6820e7961d406ee6c0e6aa8d8ae261a5f8cdd0bd74970fead9b1a993c11",
+  "new_strategy_id": "local_phase_abstraction_with_explicit_result_transport",
+  "terminal_failures": [
+    {
+      "attempt": 1,
+      "failure_sha256": "36f7a7155797ffb6b53472453fc4b81552bf387b2d2604677963550643cd3d9e",
+      "input_sha256": "02c50a4498ccf81dc37e4a8945507ddb36b689025883cb58637babf720ca23a4",
+      "source_manifest_sha256": "63cb7cf572d6d257ea7afed98927ef4380536cba2d92d73e6f9bbbee5ec29d81"
+    },
+    {
+      "attempt": 2,
+      "failure_sha256": "08385e1ed5af120d1b4e431d047b0527dbf951550c7c0542c3132801aec76da4",
+      "input_sha256": "bcf463fe0094733fd219e0890b03b8b04302192e2b69364900fa6d0750868d60",
+      "source_manifest_sha256": "f87e0fcbd106ff2ffbb9c6bc1a17bab80f83c53310c0a581fd9b72883ae301aa"
+    },
+    {
+      "attempt": 3,
+      "failure_sha256": "f78e144c6e6a989a08f50c98a75da6c119ed0c5d3bdf34892ebe390c214d8ad9",
+      "input_sha256": "dcd267b403836e3895eb8e3f74509789ed9e2e24580b7783c49ad7dd4e5bf33b",
+      "source_manifest_sha256": "9759662d8e5649a98ef77568ba342db8c8fb470931b38a0e1e6689f1df4ee743"
+    },
+    {
+      "attempt": 4,
+      "failure_sha256": "8545a13f574ff75896ad95b5c0cf94e8485539585fd26185b5086bab48aad514",
+      "input_sha256": "44b0fff5cc538504d3de801313be134e7e479ec26c6782421b6e155fb384267e",
+      "source_manifest_sha256": "ec458b60be3ba129c4372eb0f1022f93adada585bb7248f3518ff1c1f16ab92e"
+    },
+    {
+      "attempt": 5,
+      "failure_sha256": "fe1dca2777a05d8ad0793c57b6b95d18f8057b4b9268445977349d1a8d6dafb4",
+      "input_sha256": "432ae02a4a990a498cdd1c3ebf8e5242477a7a41ac7c622dbc480a75dceb3047",
+      "source_manifest_sha256": "e82379902632143d3434f3d31a5fb6082069338e0935760d7c34f94147ab4d05"
+    },
+    {
+      "attempt": 6,
+      "failure_sha256": "8545a13f574ff75896ad95b5c0cf94e8485539585fd26185b5086bab48aad514",
+      "input_sha256": "38aabc307a07474e9e67ded2cb8968b030f1a89542ba86b2c26cf0c93941ceb0",
+      "source_manifest_sha256": "cb13680b12d40c9fe838f805452fdfd84a50424ae0d755f87d2cb2728760cef8"
+    }
+  ],
+  "strategy_sources_path": "bfs/formal/paper/BOUNDARY_JOIN_STRATEGY_SOURCES.json",
+  "strategy_sources_sha256": "c8b5ec60046890f0ee47fb120258b5acf33d9cc5f3d25b6284adb3ba5093fa74",
+  "elaboration_diagnostic_path": "bfs/formal/paper/evidence/boundaryjoin_05/compile_PaperBoundaryJoinSource.log",
+  "elaboration_diagnostic_sha256": "ccb93c95d6cf168d7f41d1bcbf2e7abacc36ea6b9ec2412c2bd45f1c78818fe6",
+  "all_original_statement_and_algorithm_bytes_preserved": true,
+  "max_rec_depth_unchanged": 2048,
+  "max_heartbeats_unchanged": 1000000,
+  "paper_claim_ids": [
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:lem:levels"
+  ],
+  "review": [
+    "The scope remains mathematical boundary maintenance and its SAME-state expected-cost composition. The nine first algorithm/statement interfaces are immutable; no Python/backend, new encoding, future invariant, supplied level list, scan budget or total cost is added.",
+    "Submission 1 exposed projection-through-branch and proof-local alias issues. The repaired complete level-driven fill now compiles: exact output, native branch/control allowance, count growth, two actual level reads per suffix vertex and its retained-seed mean. Its correctness is not being replaced by a contract.",
+    "Submissions 2-3 established the exact source-tree bridge and old-state suffix/trim bounds, while the source model transport hit the fixed heartbeat limit. Submission 4 replaced whole-model rewriting by existing result equalities and typed projections, preserving the actual final model target.",
+    "Submission 5 explicitly locates the expensive inference after the combined result equality, before the suffix projection. The diagnostic records 450212 PaperActiveRead.read unfoldings and 100048 PaperActiveOrder.suffix unfoldings. Submission 6 confirms that merely adding an untyped congrArg intermediate does not prevent this eager traversal normalization.",
+    "New strategy: make the existing rank, stored bucket and boundary-run phases locally irreducible during source-model transport. Their accepted result equalities, not evaluation of variable-work traversals, justify every projection. The algorithm definitions and kernel terms remain available and unchanged. Use explicit equalities to transport source correctness, then maintain narrow reply/cursor interfaces in the final caller rather than normalize its complete state.",
+    "The three local irreducibility attributes occur only after the exact source-tree lemma. They change proof elaboration transparency, not the pseudocode, mathematical statement, charged work, proof axiom set, checker, heartbeat/recursion allowance or resource caps. Fresh final imported-kernel replay remains required.",
+    "Continue numbering at 7, with six submissions 7-12 for this reviewed approach. Diagnostic compilation still uses only the source/object-hash-verified, freshly kernel-accepted cleanuptail_11 cache, consumes a normal submission number and gives no acceptance credit. Final acceptance still uses the unchanged request-v2 driver and original wordclients_06 cache anchor.",
+    "Before proceeding, preserve first/latest source freezes and verify complete source recovery, then retire only terminal failed object caches. Keep all proof sources and logs. Cache composition, initialized histories, global domains/simultaneous space, ordinary BFS and final reconciliation remain unchanged exits."
+  ]
+}

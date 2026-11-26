@@ -1,0 +1,109 @@
+{
+  "status": "constructed_RAM_ROM_CPU_empty_stack_and_resident_initialized_History_checked",
+  "check": 915,
+  "previous_goal_turn": "progress",
+  "new_statements": 18,
+  "baseline_named_statements": 1271,
+  "named_statements": 1289,
+  "named_modules": 327,
+  "closure_modules": 1082,
+  "itemized_progress": [
+    {
+      "obligation": "Pointwise resident input encoding and zero scratch/PC typed RAM",
+      "modules": [
+        "WordHashCommonInputMemory"
+      ],
+      "new_statements": 4
+    },
+    {
+      "obligation": "Original ROM image/directory and derived initial core/Cache/control/ownership",
+      "modules": [
+        "WordHashCommonBackendCPUInitialView"
+      ],
+      "new_statements": 5
+    },
+    {
+      "obligation": "Constructed85-word CPU bank and derived Result/Ready/Valid",
+      "modules": [
+        "WordHashCommonBackendCPUConstructedState"
+      ],
+      "new_statements": 4
+    },
+    {
+      "obligation": "Actual initialized History from constructed RAM/ROM/CPU",
+      "modules": [
+        "WordHashCommonBackendCPUColdHistory"
+      ],
+      "new_statements": 2
+    },
+    {
+      "obligation": "Constructed empty physical stack/source input and resident-input History",
+      "modules": [
+        "WordHashCommonBackendCPUResidentHistory"
+      ],
+      "new_statements": 3
+    }
+  ],
+  "construction_and_runtime_inventory": [
+    {
+      "module": "WordHashCommonInputMemory",
+      "definition": "memory",
+      "source_sha256": "26dc00448443c2987078c8db45e675d064cb80963d34a8d0a210013901ec4eac",
+      "declaration_sha256": "a5e5cbaad6519205abcdf8ff9928489e325570fcca1af7d027b84ebc15d3bb72"
+    },
+    {
+      "module": "WordHashCommonBackendCPUInitialView",
+      "definition": "native",
+      "source_sha256": "ddf086a3c8dd2426545bf5b26a76402aacd61724e3ac3c02f9c716f1f3f6a155",
+      "declaration_sha256": "c4fd76ee9a064f8d9ae4e23ca7aa290fc67be8cce091c9b617f39a4f97662929"
+    },
+    {
+      "module": "WordHashCommonBackendCPUConstructedState",
+      "definition": "construct",
+      "source_sha256": "0964d3cd1bdeadfa8373806cc12b8712aea3549087365598f725864a8d8106b3",
+      "declaration_sha256": "e92af457caa55e0ab39da1e2a701c1e9d527ca701b3293bf6e3d3752fba58a2f"
+    },
+    {
+      "module": "WordHashCommonBackendCPUColdHistory",
+      "definition": "run",
+      "source_sha256": "5a18bc3426d6cc86c76305fa93bc1d9538f7b1cd83e5ce7e0e462c2248e14f3b",
+      "declaration_sha256": "fe897f97a2cc199c3069a3246dc3af0c031c4d30deaecd57410eff1dcb3da58c"
+    },
+    {
+      "module": "WordHashCommonBackendCPUResidentHistory",
+      "definition": "run",
+      "source_sha256": "01caa2a8239e2f53daf64a0e60c12770186fdc1730c1f5b10cbb5fbf2cc552f0",
+      "declaration_sha256": "483d49878e8ed670594f82400db25fb511000ecc664c8af2153ac31a34fcfa7e"
+    }
+  ],
+  "source_sha256": "f9b6cce0d2d8c9ddc481231c88ca4a5c8177d3b88acf0e73f8f3ef7528c42245",
+  "results_sha256": "0bc617c67bf4efce2b900e6b7ec66630140c789792f1b7375fa5f84596fefc14",
+  "validation_sha256": "cff1c8e1ab73a436c9465ef6676c43b9847815b0f9a249b3cf088031db962e7e",
+  "explicit_pointwise_input_memory_typed_representation": true,
+  "original_ROM_image_and_directory_constructed": true,
+  "CPU_bank_core_control_ROMCache_owned_Ready_Valid_constructed": true,
+  "empty_physical_stack_and_source_input_constructed": true,
+  "actual_resident_history_matches_Interior_and_Physical_start": true,
+  "CPU_RAM_ROMCache_or_physicalStack_representation_is_supplied": false,
+  "initialized_Sound_is_supplied": false,
+  "future_desired_output_cost_contract": false,
+  "semantic_executor_used_for_initialization_or_updates": false,
+  "pointwise_input_encoding_not_costed_graph_loader": true,
+  "no_new_selected_runtime_bound_claimed": true,
+  "literal_executed_constructor_cost_proved": false,
+  "graph_to_resident_input_finite_loading_cost_proved": false,
+  "allocated_space_proved": false,
+  "remaining": [
+    "Connect the graph to the resident-input heap encoding and prove its actual loading/construction costs.",
+    "Finish whole-History cost and finite stored controller/code/source ownership;count host dispatch,RAM observations/decoding,packaging and source construction.",
+    "Prove allocation,lifetimes and simultaneous allocated RAM,including initial input/ROM/CPU construction.",
+    "Close graph expected time and ordinary BFS.",
+    "Reconcile both corrected manuscript claim ledgers and regenerate performance tables if implementation changes.",
+    "Run fresh whole-source/imported-kernel audit and reproducible CI;prepare public artifact,referee and Palomar submission."
+  ],
+  "no_Python_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

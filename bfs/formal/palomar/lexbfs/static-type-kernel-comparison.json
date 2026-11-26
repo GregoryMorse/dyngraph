@@ -1,0 +1,125 @@
+{
+  "toolchain": "Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "limits": {
+    "aggregate_committed_limit_bytes": 1249996800,
+    "per_process_committed_limit_bytes": 1249996800,
+    "maximum_child_processes": 4,
+    "current_process_hard_working_set_bytes": 349999104,
+    "lean_memory_option_megabytes": 2048,
+    "lean_threads": 1,
+    "actual_inherited_limits_verified": true
+  },
+  "sources": {
+    "Challenge": "8f477aae0ab2a2bf3b4e7909107c4d39e26b5c194caa1f9320aea6c4300122db",
+    "StaticStatementAudit": "dfc61b522a7b58101f6c3f05d8bbe8f0ba6a3d4da628fbc5337f8d4ac842ed5b",
+    "Boundary": "b19306c1baa127125d16031fc0cec25ae7de7fdc6b20e9154fbef4fc8eec34be",
+    "MemberLists": "a8553da9ede47e512c076354d2fc4367f308eac6c6f5e542bea9bf83d4478e85",
+    "History": "858d1c780a0fb2e5fe3591baf03155890a66fd0937dbf1df19886af95f482d43",
+    "Dynamic": "6b58b9b8ed80106952e32134d1606f2baf5bd8caa9ca3a2574161de46b27b28f",
+    "Order": "48deb9802b85849a48372748efc39c45ed77bf1cba1a44835999174b165e0923",
+    "Size": "805b599648bc922322f1da759842bf6e7aa2c2abeef3548cb60efea59a5d5fbe",
+    "Partition": "29629a46916864cf9e27021900d6379579260251f4a4941d25c1c4a3b0b646cb",
+    "Execution": "3618c794435cea07e73f03c63f144347d2acf7a0c2da0259432e2f8982664d24",
+    "Reachability": "d62fd45bd0d31a4d06080d18ad4784601341a24b41446765bdcecd52aa0b4ae1",
+    "Completion": "7b87c4c15626938f2dfff29ff13b8b51f704fb5e02867a97bf0b9d28b605eed2",
+    "Relabel": "180c969d573c44b6a317592db07d4a4b3c52ff062580373b4a170224fa2b6487",
+    "ClassicalLabels": "8652ff073a8b7c99b72dee39600e2474667a2fcc38e43658f0c3438ce1e89423",
+    "RootedLabels": "4b2164eb50b8884be0755178f703d2639df14631f98f5893114f3a12ed2f6cb1",
+    "PaperReplayCharacterization": "1d688bb3a17aea5398e98b18f6878907acf4f6da171c7ea4068b78401480f749",
+    "Metric": "d4ff9131ba178f0305403978ce6f5ba95fc97d8bc23957ab85b9f1562b9163dc",
+    "Instability": "5dda7de1f1d7dde31fe64410913a34ac5db1a2ba5ecf72a7c11d5a7da3519ee3",
+    "Writes": "311e80c604301d67c6b8bf61b86bdfa9259963a754dbdf7cc001100f6aaa86f6",
+    "Solution": "8b3de70c13e16e1e592e50a71559292d2030c79088eeeddb0e1e870ec4405f66",
+    "StaticSolutionAudit": "d81d37b9426299d744e23ecb54a82bb8ffcbeb1fd168eb0dad0d375e607167c4"
+  },
+  "compile": {
+    "Challenge": {
+      "code": 0,
+      "output": "Challenge.lean:52:8: warning: declaration uses `sorry`\nChallenge.lean:66:8: warning: declaration uses `sorry`\nChallenge.lean:79:8: warning: declaration uses `sorry`\n"
+    },
+    "StaticStatementAudit": {
+      "code": 0,
+      "output": "@DynamicLexSearch.replay_iff_four_point : \u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1)\n  (V order : List \u03b1),\n  r \u2208 V \u2192\n    V.Nodup \u2192\n      DynamicLexSearch.Closed E V \u2192\n        order.head? = some r \u2192\n          order.Nodup \u2192\n            (\u2200 (v : \u03b1), DynamicLexSearch.Reachable E r v \u2194 v \u2208 order) \u2192\n              (DynamicLexSearch.RootedOrder E r V order \u2194\n                DynamicLexSearch.FourPoint (DynamicLexSearch.atPosition E r order) order.length)\nDynamicLexSearch.directed_instability : \u2200 (n : Nat),\n  5 \u2264 n \u2192\n    (\u2203 old, DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old) \u2227\n      (\u2203 new, DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new) \u2227\n        \u2200 (old new : List Nat),\n          DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old \u2192\n            DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new \u2192\n              n - 3 \u2264 DynamicLexSearch.hamming old new \u2227 n - 3 \u2264 DynamicLexSearch.hamming new old\nDynamicLexSearch.materialized_writes : \u2200 (n : Nat),\n  5 \u2264 n \u2192\n    \u2200 (old new : List Nat),\n      DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old \u2192\n        DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new \u2192\n          \u2200 (forward reverse : List (Nat \u00d7 Nat)),\n            (\u2200 (i : Nat),\n                i < old.length \u2192 DynamicLexSearch.applyWrites (fun j => old.getD j 0) forward i = new.getD i 0) \u2192\n              (\u2200 (i : Nat),\n                  i < new.length \u2192 DynamicLexSearch.applyWrites (fun j => new.getD j 0) reverse i = old.getD i 0) \u2192\n                n - 3 \u2264 forward.length \u2227 n - 3 \u2264 reverse.length\n"
+    },
+    "Boundary": {
+      "code": 0,
+      "output": "'DynamicLexBFS.insert_boundary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.delete_boundary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.hit_all_keeps_empty_miss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.hit_none_records_no_event' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.singleton_hit_is_recorded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DynamicLexBFS.residue_has_no_reachable_predecessor' does not depend on any axioms\n'DynamicLexBFS.residue_no_prefix_predecessor_after_insert' does not depend on any axioms\n'DynamicLexBFS.residue_no_prefix_predecessor_after_delete' does not depend on any axioms\n'DynamicLexBFS.firstHit_exact' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "MemberLists": {
+      "code": 0,
+      "output": ""
+    },
+    "History": {
+      "code": 0,
+      "output": ""
+    },
+    "Dynamic": {
+      "code": 0,
+      "output": ""
+    },
+    "Order": {
+      "code": 0,
+      "output": ""
+    },
+    "Size": {
+      "code": 0,
+      "output": ""
+    },
+    "Partition": {
+      "code": 0,
+      "output": ""
+    },
+    "Execution": {
+      "code": 0,
+      "output": ""
+    },
+    "Reachability": {
+      "code": 0,
+      "output": ""
+    },
+    "Completion": {
+      "code": 0,
+      "output": ""
+    },
+    "Relabel": {
+      "code": 0,
+      "output": ""
+    },
+    "ClassicalLabels": {
+      "code": 0,
+      "output": ""
+    },
+    "RootedLabels": {
+      "code": 0,
+      "output": ""
+    },
+    "PaperReplayCharacterization": {
+      "code": 0,
+      "output": ""
+    },
+    "Metric": {
+      "code": 0,
+      "output": ""
+    },
+    "Instability": {
+      "code": 0,
+      "output": ""
+    },
+    "Writes": {
+      "code": 0,
+      "output": ""
+    },
+    "Solution": {
+      "code": 0,
+      "output": ""
+    },
+    "StaticSolutionAudit": {
+      "code": 0,
+      "output": "@DynamicLexSearch.replay_iff_four_point : \u2200 {\u03b1 : Type} [inst : DecidableEq \u03b1] (E : \u03b1 \u2192 \u03b1 \u2192 Bool) (r : \u03b1)\n  (V order : List \u03b1),\n  r \u2208 V \u2192\n    V.Nodup \u2192\n      DynamicLexSearch.Closed E V \u2192\n        order.head? = some r \u2192\n          order.Nodup \u2192\n            (\u2200 (v : \u03b1), DynamicLexSearch.Reachable E r v \u2194 v \u2208 order) \u2192\n              (DynamicLexSearch.RootedOrder E r V order \u2194\n                DynamicLexSearch.FourPoint (DynamicLexSearch.atPosition E r order) order.length)\n'DynamicLexSearch.replay_iff_four_point' depends on axioms: [propext, Classical.choice, Quot.sound]\nDynamicLexSearch.directed_instability : \u2200 (n : Nat),\n  5 \u2264 n \u2192\n    (\u2203 old, DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old) \u2227\n      (\u2203 new, DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new) \u2227\n        \u2200 (old new : List Nat),\n          DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old \u2192\n            DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new \u2192\n              n - 3 \u2264 DynamicLexSearch.hamming old new \u2227 n - 3 \u2264 DynamicLexSearch.hamming new old\n'DynamicLexSearch.directed_instability' depends on axioms: [propext, Classical.choice, Quot.sound]\nDynamicLexSearch.materialized_writes : \u2200 (n : Nat),\n  5 \u2264 n \u2192\n    \u2200 (old new : List Nat),\n      DynamicLexSearch.RootedOrder (DynamicLexSearch.path n) 0 (List.range n) old \u2192\n        DynamicLexSearch.RootedOrder (DynamicLexSearch.shortcut n) 0 (List.range n) new \u2192\n          \u2200 (forward reverse : List (Nat \u00d7 Nat)),\n            (\u2200 (i : Nat),\n                i < old.length \u2192 DynamicLexSearch.applyWrites (fun j => old.getD j 0) forward i = new.getD i 0) \u2192\n              (\u2200 (i : Nat),\n                  i < new.length \u2192 DynamicLexSearch.applyWrites (fun j => new.getD j 0) reverse i = old.getD i 0) \u2192\n                n - 3 \u2264 forward.length \u2227 n - 3 \u2264 reverse.length\n'DynamicLexSearch.materialized_writes' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  },
+  "kernel": {
+    "code": 0,
+    "output": ""
+  }
+}

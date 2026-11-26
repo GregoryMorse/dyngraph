@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "closures": [
+    {
+      "id": "S02.correct",
+      "required_conclusion": "Prove the pseudocode update returns precisely the paper order, certificate event history, reachable BFS tree, levels and boundaries. Cover all four boundary cases, residue entrants, registration, inert and non-inert cases.",
+      "paper_claim_ids": [
+        "LEX:thm:correct",
+        "LEX:lem:correction",
+        "LEX:lem:aux"
+      ],
+      "component_evidence": {
+        "path": "bfs/formal/paper/HISTORY_MATH_ACCEPTED.json",
+        "sha256": "47a90494070898d80f97f476cb452b77a12b5f017b53f450236832172106996f"
+      },
+      "theorems": [
+        "DynamicLexBFS.PaperGrowingStored.step_correct_bound",
+        "DynamicLexBFS.PaperStoredHistory.initialized_run"
+      ],
+      "model_mapping": {
+        "path": "bfs/formal/paper/HISTORY_MATH_MODEL.md",
+        "sha256": "57cf277d936fc6aa33d14ff644717a1e9f22a06ad394091e9e10734d26df5822"
+      },
+      "inherited_final_model_mapping": {
+        "path": "bfs/formal/paper/GROWING_HISTORY_MODEL.md",
+        "sha256": "10db4e01545d49eb749cdeb9e9bb517d38ace78103ae7ec26746784a855e87fa"
+      },
+      "scope": "The same initialized graph/API pipeline derives the complete final graph/order/certificate/parent/level/boundary/cache model; existing model-field mapping covers all paper correctness clauses, including boundary/residue cases.",
+      "closes_full_paper_claim": false
+    },
+    {
+      "id": "S02.termination",
+      "required_conclusion": "Derive well-founded measures for every loop/recursion and preservation from initialization through arbitrary finite valid edit sequences; do not assume a terminating call or a correct next state.",
+      "paper_claim_ids": [
+        "LEX:thm:correct",
+        "LEX:extra:mixed_sequences"
+      ],
+      "component_evidence": {
+        "path": "bfs/formal/paper/HISTORY_MATH_ACCEPTED.json",
+        "sha256": "47a90494070898d80f97f476cb452b77a12b5f017b53f450236832172106996f"
+      },
+      "theorems": [
+        "DynamicLexBFS.PaperStoredHistory.run_exists",
+        "DynamicLexBFS.PaperStoredHistory.run_unique",
+        "DynamicLexBFS.PaperStoredHistory.initialized_run"
+      ],
+      "model_mapping": {
+        "path": "bfs/formal/paper/HISTORY_MATH_MODEL.md",
+        "sha256": "57cf277d936fc6aa33d14ff644717a1e9f22a06ad394091e9e10734d26df5822"
+      },
+      "inherited_final_model_mapping": {
+        "path": "bfs/formal/paper/GROWING_HISTORY_MODEL.md",
+        "sha256": "10db4e01545d49eb749cdeb9e9bb517d38ace78103ae7ec26746784a855e87fa"
+      },
+      "scope": "Every finite raw API action list has an actual initialized execution and a unique returned state. Step clients are total with represented-row/fuel completeness; no terminating run or future invariant is an input.",
+      "closes_full_paper_claim": false
+    },
+    {
+      "id": "S03.cost",
+      "required_conclusion": "For the same costed pseudocode, prove all non-dictionary work and dictionary-request multiplicities are bounded by the exact suffix/degree expression. Compose reconstructed fringe with the actual resumed update; no scanning reference may inherit the efficient bound.",
+      "paper_claim_ids": [
+        "LEX:lem:fringe",
+        "LEX:lem:events",
+        "LEX:thm:complexity"
+      ],
+      "component_evidence": {
+        "path": "bfs/formal/paper/HISTORY_MATH_ACCEPTED.json",
+        "sha256": "47a90494070898d80f97f476cb452b77a12b5f017b53f450236832172106996f"
+      },
+      "theorems": [
+        "DynamicLexBFS.PaperActiveStored.update_correct_bound",
+        "DynamicLexBFS.PaperGrowingStored.arc_correct_bound",
+        "DynamicLexBFS.PaperGrowingStored.step_correct_bound",
+        "DynamicLexBFS.PaperStoredHistory.run_sound_cost",
+        "DynamicLexBFS.PaperStoredHistory.initialized_run"
+      ],
+      "model_mapping": {
+        "path": "bfs/formal/paper/HISTORY_MATH_MODEL.md",
+        "sha256": "57cf277d936fc6aa33d14ff644717a1e9f22a06ad394091e9e10734d26df5822"
+      },
+      "inherited_final_model_mapping": {
+        "path": "bfs/formal/paper/GROWING_HISTORY_MODEL.md",
+        "sha256": "10db4e01545d49eb749cdeb9e9bb517d38ace78103ae7ec26746784a855e87fa"
+      },
+      "scope": "Complete non-dictionary scalar/control/field work and plain-request multiplicities are composed for the same initialized program; per-step suffix/edited-degree budgets and summed counts are derived. This closes operation counting only, not hashing expectation, global word-domain instantiation, reclamation/reuse or simultaneous space.",
+      "closes_full_paper_claim": false
+    },
+    {
+      "id": "S04.expectation",
+      "required_conclusion": "Derive the expected active, inert, registration-block and global bounds from the same operation trace and the explicit standard dictionary model. State seed/client/conditioning, load and per-call versus amortized quantifiers; prove or instantiate the required mathematical law. A deterministic unit-dictionary count alone is not the expected-time theorem.",
+      "paper_claim_ids": [
+        "LEX:thm:complexity",
+        "LEX:complexity:probability"
+      ],
+      "component_evidence": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_ACCEPTED.json",
+        "sha256": "b4891583af7417e580609074e4edd2380dfa73a1de16471ac86a5ec35e99ea56"
+      },
+      "theorems": [
+        "DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean",
+        "DynamicLexBFS.PaperTimeClausesHistory.calls",
+        "DynamicLexBFS.PaperTimeClausesHistory.run_mean",
+        "DynamicLexBFS.PaperTimeClausesHistory.registration_mean",
+        "DynamicLexBFS.PaperTimeClausesDegrees.initial_volume",
+        "DynamicLexBFS.PaperTimeClausesBounds.global_bound"
+      ],
+      "model_mapping": {
+        "path": "bfs/formal/paper/TIME_CLAUSES_MODEL.md",
+        "sha256": "bff2a480d53c80feeab224699f14f0212048abb4cc8de86c9ff9766f3f9e3ac1"
+      },
+      "inherited_final_model_mapping": {
+        "path": "bfs/formal/paper/HISTORY_MATH_MODEL.md",
+        "sha256": "57cf277d936fc6aa33d14ff644717a1e9f22a06ad394091e9e10734d26df5822"
+      },
+      "scope": "All corrected LexBFS expected-time clauses on the SAME initialized finite execution, with explicit retained-seed/fixed-input/unconditional quantifiers and derived numeric legality. Exact pseudocode phasing is corrected privately. Simultaneous space and the entire complexity theorem remain open.",
+      "closes_full_paper_claim": false
+    }
+  ],
+  "whole_paper_verified": false
+}

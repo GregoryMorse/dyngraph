@@ -1,0 +1,43 @@
+{
+  "card": "callscratch",
+  "prefix": "CALL_SCRATCH",
+  "new_modules": [
+    "PaperCallScratchBase",
+    "PaperCallScratchDrain",
+    "PaperCallScratchPrepare",
+    "PaperCallScratchFork",
+    "PaperCallScratchSurgery",
+    "PaperCallScratchApply",
+    "PaperCallScratchCorrect",
+    "PaperCallScratchResume",
+    "PaperCallScratchActive",
+    "PaperCallScratchCleanup",
+    "PaperCallScratchBoundary",
+    "PaperCallScratchCache"
+  ],
+  "paper_claim_ids": [
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:extra:mixed_sequences"
+  ],
+  "obligation_ids": [
+    "S03.maintenance",
+    "S04.expectation"
+  ],
+  "task": "Next-call scratch invariant of the SAME cached active update, including paid reset, correction, continuation and cache normalization. Required by raw API finite-history composition; not a new major obligation.",
+  "remaining": "Raw API registration/inert/active dispatch and initialized histories, D4 global finite domains and simultaneous model space, corrected components, ordinary BFS S05-S07 and final S08.",
+  "prehelper_target_freeze": {
+    "path": "bfs/formal/paper/CALL_SCRATCH_TARGETS.json",
+    "sha256": "267ff1343bff2eb1578fe710479126a9463084a08aba279d8361b8a89fc5e764"
+  },
+  "supplemental_dependency_receipts": [
+    {
+      "path": "bfs/formal/paper/INITIALIZER_JOIN_ACCEPTED.json",
+      "sha256": "a489479a1d20eabc2c80fed4aed989498d26bcfa748392f711ccc4940990916d"
+    },
+    {
+      "path": "bfs/formal/paper/CACHE_JOIN_ACCEPTED.json",
+      "sha256": "8bfeed15d2b5b319408417c7baf73fbe3e2a06d81a25b0ad789fede5670272db"
+    }
+  ]
+}

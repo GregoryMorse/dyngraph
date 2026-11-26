@@ -1,0 +1,26 @@
+{
+  "paper_claim_ids_or_necessary_dependency_for": [
+    "LEX:complexity:certificate_space",
+    "LEX:extra:reclamation"
+  ],
+  "obligation_ids": ["S04.space", "S03.maintenance", "S01.model"],
+  "pseudocode_definition": "StoredExecutable.prepare: actual fringe reconstruction, IndexedDrain.drain, CutCollect.execute and CollapseView.collapse; NamedSeed.append continuation frames are a later correction-stage dependency.",
+  "computational_model_and_hypotheses": "Existing word-RAM mutable list/record and sparse dictionary ADTs. Eight words per algorithmic continuation frame, conservative row/member copies and constant local fields. Persistent records and dictionary caller overlap are separate terms of the unchanged full SpaceTree target. No Python or compiler stack claim.",
+  "target_statement": "Every actual preparation scratch observation is bounded by 4096*(input length + allocated old certificate nodes + 1) + 16*(actual collect charge), then by 8192*(input length + allocated old certificate nodes + later events + 1) for a represented recorded replay. Derive the collect-charge bound from the executed procedure, not a supplied total-space or allocation contract.",
+  "invariant_and_termination_measure_if_applicable": "Induct on actual input/group lists and clear fuel; follow returned states. Reuse accepted clear-frame, fringe and preparation correctness/cost results. Preserve original procedure definitions and observations before proving their bounds.",
+  "cost_or_space_measure_if_applicable": "PaperWholeSpacePrepare.points and collectWords; include simultaneous retained input/held/output rows and actual nested clear frames. Returned rows survive the leave point; private local frames and discarded old row headers do not.",
+  "specific_missing_proof": "Compose the actual clear recursion with every cut-collection continuation, drain continuation and held/output row count; connect the deterministic executed charge to the proved recorded-replay input/event bound. This is not an inference from expected time.",
+  "existing_laws_reused": [
+    "PaperWholeSpaceOwnedClear.clear_frames",
+    "PaperWholeSpaceFringeBound.bound",
+    "CutCollect.rows_values",
+    "CutCollect.rows_length",
+    "CutPending.prepare_correct_cost",
+    "PaperPointerOps.erase_correct_words"
+  ],
+  "reason_for_new_lemmas": "Time laws alone do not bound pending recursive frames or simultaneous held/output row buffers. Prove these footprints on the existing procedures; do not implement another field store.",
+  "acceptance_evidence": "Bounded source-matched Lean 4.35.0-rc3 compile diagnostics are development evidence only. The sole next acceptance remains the complete initialized whole-call SpaceTree target with exact types, allowed axioms and fresh imported-kernel replay.",
+  "new_major_obligations": 0,
+  "partial_acceptance_allowed": false,
+  "whole_paper_verified": false
+}

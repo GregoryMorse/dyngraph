@@ -1,0 +1,138 @@
+{
+  "status": "executed_metadata_ROM_CPU_startup_exact_selected_charge_in_actual_initialized_History_checked",
+  "check": 921,
+  "previous_goal_turn": "progress",
+  "new_statements": 28,
+  "baseline_named_statements": 1289,
+  "named_statements": 1317,
+  "named_modules": 334,
+  "closure_modules": 1089,
+  "itemized_progress": [
+    {
+      "obligation": "Finite repeated metadata program,full-state loop equivalence and source nodes",
+      "modules": [
+        "WordHashCommonColdRuntime"
+      ],
+      "new_statements": 6
+    },
+    {
+      "obligation": "Actual metadata/primitive loader programs and exact instruction count",
+      "modules": [
+        "WordHashCommonLoaderRuntime"
+      ],
+      "new_statements": 4
+    },
+    {
+      "obligation": "Original ROM and directory execution,preservation,Cache and exact charge",
+      "modules": [
+        "WordHashCommonROMSetupRuntime"
+      ],
+      "new_statements": 5
+    },
+    {
+      "obligation": "Literal RAM-write programs and exact three-operation count per word",
+      "modules": [
+        "WordHashCommonLiteralWrites"
+      ],
+      "new_statements": 4
+    },
+    {
+      "obligation": "Source view from executed metadata and complete counted CPU startup",
+      "modules": [
+        "WordHashCommonBackendCPUStartupView",
+        "WordHashCommonBackendCPUCostedStart"
+      ],
+      "new_statements": 7
+    },
+    {
+      "obligation": "Actual counted startup composed directly into initialized resident History",
+      "modules": [
+        "WordHashCommonBackendCPUCostedHistory"
+      ],
+      "new_statements": 2
+    }
+  ],
+  "runtime_inventory": [
+    {
+      "module": "WordHashCommonColdRuntime",
+      "definition": "run",
+      "source_sha256": "4612523c297262ca98456d9d597c6415973f6e5b2a46d0f53107acb156c396bb",
+      "declaration_sha256": "295c5a81f95fc36cdbf302b51fc8292ba11e7fc55495a8046b339b93b3c21564"
+    },
+    {
+      "module": "WordHashCommonLoaderRuntime",
+      "definition": "run",
+      "source_sha256": "ebf0a00d4b1d2e419d9d13d050bddf5ca8d25f5c374cc61ccb9d82b77423da66",
+      "declaration_sha256": "b9d24ce18f7cfb158865223ab08c5414856e53fde17199afdda5283a3c59bc81"
+    },
+    {
+      "module": "WordHashCommonROMSetupRuntime",
+      "definition": "run",
+      "source_sha256": "51df266bd4b05f2338094f584815e3ed0fe8091aa02c3870b0279a3e992e5f00",
+      "declaration_sha256": "f0c7305e87bba68d5042bce2dedce3ab2480822434339e472bf5607d7a0a685e"
+    },
+    {
+      "module": "WordHashCommonLiteralWrites",
+      "definition": "run",
+      "source_sha256": "4d7c38c96145bf87be3603886665340579797dc6a388db143e453df23cdb3c6c",
+      "declaration_sha256": "26472510691690e266f54211256f061abebbc9f05138f9b33d4d0bd7336bde7f"
+    },
+    {
+      "module": "WordHashCommonBackendCPUStartupView",
+      "definition": "view",
+      "source_sha256": "86e955e1b27993539c68846191937c06f16b6b197482f7487e27bec998605fa3",
+      "declaration_sha256": "dfe75e8915046759235662f5e74286c33683dc732f2438745b0dfa93ed0ff9db"
+    },
+    {
+      "module": "WordHashCommonBackendCPUCostedStart",
+      "definition": "raw",
+      "source_sha256": "d38e752a240d81019dbd2911cfd3a7dcd667ab02f225738ee7f3477cfb0525bc",
+      "declaration_sha256": "fb44992b6bf5d2ad7ffa0a28131a2bd2af7a598a9c99c67d2af3475bd79d26f0"
+    },
+    {
+      "module": "WordHashCommonBackendCPUCostedHistory",
+      "definition": "run",
+      "source_sha256": "4238ece569c5703cc545d60214c26cc873d23b95f03f973412ee758e3d4a2ec7",
+      "declaration_sha256": "82e1ed0e54b99ace725335a0e2fe9e8b22782c3b6b3cfbda87afabfeda2473b8"
+    }
+  ],
+  "source_sha256": "8bbc373800e9427e9cdb90e62de69442bf6999d64a3ca7aaba33bd0b727be4a1",
+  "results_sha256": "f30454b460cedba707c7034943097ca96347c62b464a6cc31fe13e6a21173020",
+  "validation_sha256": "ded413b00754b8adc5d35ab55452d42f0e40dfe07efeef5d0d0ef4e3468af931",
+  "finite_metadata_program_full_state_equivalence_to_original_loop": true,
+  "metadata_values_installed_from_actual_executed_state": true,
+  "actual_loader_and_RAM_write_programs": true,
+  "all85_CPU_words_installed_by_executed_operations": true,
+  "initial_bank_control_Cache_ownership_Ready_Valid_derived": true,
+  "actual_initialized_history_uses_counted_startup": true,
+  "final_history_semantics_and_startup_charge_proved_together": true,
+  "selected_executed_startup_count_proved": true,
+  "selected_counts": {
+    "metadata": "5*d+7",
+    "ROM_directory": "30*N+490",
+    "CPU_words": 255,
+    "total": "5*d+30*N+752"
+  },
+  "metadata_primitive_source_nodes": "10*d+13",
+  "width_dependent_source_size_disclosed": true,
+  "CPU_RAM_ROMCache_or_initialized_Sound_is_supplied": false,
+  "future_desired_output_cost_contract": false,
+  "runtime_uses_cost_writer_or_semantic_executor": false,
+  "source_AST_construction_or_total_init_runtime_proved": false,
+  "all_construction_source_nodes_proved": false,
+  "stored_code_space_proved": false,
+  "allocated_RAM_proved": false,
+  "remaining": [
+    "Connect the graph to the resident-input heap and prove graph loading and source/AST construction costs.",
+    "Finish whole-History cost and finite stored outer controller/code/source ownership,including host observations,decoding,packaging and dispatch.",
+    "Prove allocation,lifetimes and simultaneous allocated RAM,including startup code and input construction.",
+    "Close graph expected time and ordinary BFS.",
+    "Reconcile both corrected manuscript claim ledgers and regenerate performance tables if implementation changes.",
+    "Run fresh whole-source/imported-kernel audit and reproducible CI;prepare public artifact,referee and Palomar submission."
+  ],
+  "no_Python_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

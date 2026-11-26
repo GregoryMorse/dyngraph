@@ -1,0 +1,135 @@
+{
+  "status": "C02_1_actual_initialized_History_selected_charge_and_derived_core_reference_trace_checked",
+  "delivery_obligation": "C02.1",
+  "check": 925,
+  "previous_goal_turn": "progress",
+  "new_statements": 10,
+  "baseline_named_statements": 1317,
+  "named_statements": 1327,
+  "named_modules": 338,
+  "closure_modules": 1093,
+  "itemized_progress": [
+    {
+      "obligation": "Measurement erasure to unchanged actual recursive History and preserved validity",
+      "modules": [
+        "WordHashCommonBackendCPUHistoryProfile"
+      ],
+      "new_statements": 2
+    },
+    {
+      "obligation": "Actual intermediate-state budget derivation,core-reference Trace and exact edit count",
+      "modules": [
+        "WordHashCommonBackendCPUHistoryBudget"
+      ],
+      "new_statements": 2
+    },
+    {
+      "obligation": "Actual initializer composed into measured History with derived cost and representation",
+      "modules": [
+        "WordHashCommonBackendCPUInitializedProfile"
+      ],
+      "new_statements": 3
+    },
+    {
+      "obligation": "Resident startup plus initializer plus History,measurement erasure and final semantic/cost composition",
+      "modules": [
+        "WordHashCommonBackendCPUResidentProfile"
+      ],
+      "new_statements": 3
+    }
+  ],
+  "source_inventory": [
+    {
+      "module": "WordHashCommonBackendCPUHistoryProfile",
+      "source_sha256": "95212b93a27291e124e4ec4acbebb45f9f6a3dab46e9d7890b573dd9a777650d",
+      "entire_theorem_header_sha256": [
+        "c2c9972bd5162722f3f3704d4608667729af01f87f96ea0ce20a67d46bd1c793",
+        "71661c27a3b9dae6ad072af00ea21ffac2dcff7327ed0b23ecb5b07372ca4f17"
+      ],
+      "definitions": {
+        "profile": "104adc5f9bc4da9a7c8bbe585f70bdec3be936718d4f1ecc9de353824e180d3c"
+      }
+    },
+    {
+      "module": "WordHashCommonBackendCPUHistoryBudget",
+      "source_sha256": "3f4a15a37e4eb60422d59075caed8845e03a1d4ba4cb9ed8b7041840475e98e1",
+      "entire_theorem_header_sha256": [
+        "f172f7b53d09a4bc7717af584a9fce0cd7227dd4865239736b9a654a87461cc2",
+        "29e0e09ea0dc75b5a23d6d04eb7b130cdf47a4b5fc4e3bd20daad0366f35d5c0"
+      ],
+      "definitions": {
+        "Trace": "8f381a233f0d021f258aeb5213adb942b1e21209b65f4744e789f95f33eda14a"
+      }
+    },
+    {
+      "module": "WordHashCommonBackendCPUInitializedProfile",
+      "source_sha256": "85b36fd61269db935512ce4ab3709c16b68a76184742cff6373af99ee9489a79",
+      "entire_theorem_header_sha256": [
+        "ee4821ab3cfcf60999d996638bea46ad1f250b355d8ec1c152e90e20392bcc37",
+        "2760160c9bf642c2d5f3b0742e982752f7a22f9a67af91c61f3a96d29cabae54",
+        "6333141eee52822003acb9533e9be6b18b2f1d5ff5004ec01fe36294a2dab9a4"
+      ],
+      "definitions": {
+        "run": "49d80f33d9a55e7e863b5d6742df1da3b46b3874521d9887c0a4e086814eb58c"
+      }
+    },
+    {
+      "module": "WordHashCommonBackendCPUResidentProfile",
+      "source_sha256": "e49b0e9247d7896441a8405cbc640e7a267330902dba0eab815705fa7d185c1d",
+      "entire_theorem_header_sha256": [
+        "47e8afcd1f53f876e70f7e9af65d61673900f21300844caae3d96f60dc8b70f8",
+        "3bbde07f72d63bc2a1f69b90f58b4b24c4eab58ea53ffadea7f9a3ec8a202b4c",
+        "c32db864766207689bcbad1934d8ec5c8ada972f2eeb212ae935aaadfb78f8a3"
+      ],
+      "definitions": {
+        "run": "664150a71ad0b049148cd515d0caab0b32daeee3326c2b0864763b6d5e96fd64",
+        "Report": "024197f3097d41a9ffc299267cac1c6a9af8d11a28ca766792f4842567baecbf"
+      }
+    }
+  ],
+  "concluding_types": {
+    "DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.erasure": "DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.erasure : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth) (hword : 7 < 2 ^ dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state),\n  (DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.profile dataWidth base limit scratch hword frame inputs state\n        valid).fst =\n    DynamicLexBFS.WordHashCommonBackendCPUCompleteHistory.run dataWidth base limit scratch hword frame inputs state\n      valid",
+    "DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.valid_after": "DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.valid_after : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth) (hword : 7 < 2 ^ dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state),\n  DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth\n    (DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.profile dataWidth base limit scratch hword frame inputs state\n          valid).fst.fst",
+    "DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.trace_length": "DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.trace_length : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (physical : DynamicLexBFS.WordHashPhysicalControl.State dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (last : DynamicLexBFS.WordHashPhysicalControl.State dataWidth)\n  (lastFrame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth) (budgets : List Nat),\n  DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.Trace dataWidth base limit scratch frame physical inputs last\n      lastFrame budgets \u2192\n    budgets.length = inputs.length",
+    "DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.correct_cost": "DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.correct_cost : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth) (hword : 7 < 2 ^ dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state)\n  (view : DynamicLexBFS.WordHashCommonBackendOwnedCaller.State dataWidth)\n  (input : DynamicLexBFS.WordHashCallerIngress.Input dataWidth)\n  (physical : DynamicLexBFS.WordHashPhysicalControl.State dataWidth),\n  DynamicLexBFS.WordHashCommonBackendCPUInstructions.Rep dataWidth state.val.core.memory view \u2192\n    DynamicLexBFS.WordHashCommonBackendControlState.Rep view.current.control physical \u2192\n      DynamicLexBFS.WordHashCommonBackendRepresentation.Cache dataWidth\n          (DynamicLexBFS.WordHashCommonBackendCPUFields.backend dataWidth view) \u2192\n        DynamicLexBFS.WordHashCommonBackendOwnedCaller.OwnedRep view input \u2192\n          have actual :=\n            DynamicLexBFS.WordHashCommonBackendCPUHistoryProfile.profile dataWidth base limit scratch hword frame inputs\n              state valid;\n          \u2203 output last budgets,\n            DynamicLexBFS.WordHashCommonBackendCPUOwnedFrames.Result dataWidth actual.fst.fst output last \u2227\n              DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.Trace dataWidth base limit scratch frame physical\n                  inputs last actual.fst.snd budgets \u2227\n                actual.snd \u2264 budgets.sum",
+    "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.erasure": "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.erasure : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state) (hword : 7 < 2 ^ dataWidth),\n  (DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.run dataWidth base limit frame scratch draw inputs state\n        valid hword).fst =\n    DynamicLexBFS.WordHashCommonBackendCPUInitializedHistory.run dataWidth base limit frame scratch draw inputs state\n      valid hword",
+    "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.valid_after": "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.valid_after : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state) (hword : 7 < 2 ^ dataWidth),\n  DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth\n    (DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.run dataWidth base limit frame scratch draw inputs state\n          valid hword).fst.fst",
+    "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.correct_cost": "DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.correct_cost : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth))\n  (state : DynamicLexBFS.WordHashCommonBackendCPULookupRound.Live dataWidth)\n  (valid : DynamicLexBFS.WordHashCommonBackendCPUInputRuntime.Valid dataWidth state) (hword : 7 < 2 ^ dataWidth)\n  (view : DynamicLexBFS.WordHashCommonBackendOwnedCaller.State dataWidth)\n  (input : DynamicLexBFS.WordHashCallerIngress.Input dataWidth)\n  (physical : DynamicLexBFS.WordHashPhysicalControl.State dataWidth),\n  DynamicLexBFS.WordHashCommonBackendCPUInstructions.Rep dataWidth state.val.core.memory view \u2192\n    DynamicLexBFS.WordHashCommonBackendControlState.Rep view.current.control physical \u2192\n      DynamicLexBFS.WordHashCommonBackendRepresentation.Cache dataWidth\n          (DynamicLexBFS.WordHashCommonBackendCPUFields.backend dataWidth view) \u2192\n        DynamicLexBFS.WordHashCommonBackendOwnedCaller.OwnedRep view input \u2192\n          have actual :=\n            DynamicLexBFS.WordHashCommonBackendCPUInitializedProfile.run dataWidth base limit frame scratch draw inputs\n              state valid hword;\n          have initialized :=\n            DynamicLexBFS.WordHashCommonBackendCPUInitializeFull.run dataWidth base limit frame scratch draw state\n              valid;\n          have reference :=\n            (DynamicLexBFS.WordHashCommonBackendOwnedInitializeFull.reference base limit frame scratch draw input\n                physical).fst;\n          \u2203 output last budgets,\n            DynamicLexBFS.WordHashCommonBackendCPUOwnedFrames.Result dataWidth actual.fst.fst output last \u2227\n              DynamicLexBFS.WordHashCommonBackendCPUHistoryBudget.Trace dataWidth base limit scratch initialized.snd\n                  reference inputs last actual.fst.snd budgets \u2227\n                actual.snd \u2264 DynamicLexBFS.WordHashCommonBackendCPUInitializeFull.bound + budgets.sum",
+    "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.erasure": "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.erasure : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (heap : DynamicLexBFS.WordHashLookupPacket.Word dataWidth \u2192 DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth)) (hword : 7 < 2 ^ dataWidth),\n  (DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.run dataWidth base limit frame heap scratch draw inputs\n        hword).fst =\n    DynamicLexBFS.WordHashCommonBackendCPUCostedHistory.run dataWidth base limit frame heap scratch draw inputs hword",
+    "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.correct_cost": "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.correct_cost : \u2200 (dataWidth : Nat)\n  (base limit : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (heap : DynamicLexBFS.WordHashLookupPacket.Word dataWidth \u2192 DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth)) (hword : 7 < 2 ^ dataWidth),\n  DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.Report dataWidth base limit frame heap scratch draw inputs\n    (DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.run dataWidth base limit frame heap scratch draw inputs\n      hword)",
+    "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.run_refines": "DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.run_refines : \u2200 (dataWidth : Nat)\n  (base : DynamicLexBFS.WordHashLookupPacket.Word dataWidth) (capacity : Nat)\n  (limit draw : DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (frame : DynamicLexBFS.WordHashFlatControl.Frame dataWidth)\n  (heap : DynamicLexBFS.WordHashLookupPacket.Word dataWidth \u2192 DynamicLexBFS.WordHashLookupPacket.Word dataWidth)\n  (scratch : DynamicLexBFS.WordHashLookupPacket.Packet dataWidth)\n  (inputs : List (DynamicLexBFS.WordHashSeedProducerHistory.Input dataWidth)) (hword : 7 < 2 ^ dataWidth),\n  DynamicLexBFS.WordHashPhysicalHistory.Layout (\u2191base) capacity limit \u2192\n    4 \u2264 \u2191limit \u2192\n      79 + 8 + 4 * (\u2191limit + 1) \u2264 capacity \u2192\n        have actual :=\n          DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.run dataWidth base limit frame heap scratch draw inputs\n            hword;\n        have expected := DynamicLexBFS.WordHashInteriorHistory.start limit heap draw frame scratch inputs;\n        (\u2203 output last,\n            DynamicLexBFS.WordHashCommonBackendCPUOwnedFrames.Result dataWidth actual.fst.fst output last \u2227\n              last.core.sp = base \u2227\n                actual.fst.snd = expected.frame \u2227\n                  \u2200 (a : DynamicLexBFS.WordHashLookupPacket.Word dataWidth),\n                    DynamicLexBFS.WordHashPhysicalStack.outside (\u2191base) capacity a \u2192\n                      last.core.store.heap a = expected.heap a) \u2227\n          DynamicLexBFS.WordHashCommonBackendCPUResidentProfile.Report dataWidth base limit frame heap scratch draw\n            inputs actual"
+  },
+  "type_log_entry": "PublicTypes.log",
+  "axiom_log_entry": "PublicAxioms.log",
+  "source_sha256": "e59d9f210b2c06d9a98eeba9b854f37ac178b4663df1a67ef4dc0791082ed5fc",
+  "results_sha256": "74a7cf676fba29db80c355b562c9b839d69c57b003699ced4f03a7e218ccadf4",
+  "validation_sha256": "ef27daf78215f6d84d1173256090328931fa7debe1a0d5a283d7f06f82b0db9b",
+  "actual_state_only_History_unchanged": true,
+  "measurement_erasure_to_same_runtime": true,
+  "complete_theorem_headers_including_let_conclusions_equal_to_first_source": true,
+  "actual_intermediate_call_states_and_selected_charges_threaded": true,
+  "every_budget_derived_from_actual_call_correct_cost": true,
+  "exact_one_reference_budget_per_edit": true,
+  "actual_initializer_and_executed_startup_composed": true,
+  "resident_starting_representation_derived": true,
+  "final_semantics_and_selected_charge_report_proved_together": true,
+  "selected_bound": "5*d+30*N+752+CPUInitializeFull.bound+budgets.sum",
+  "trace_reference_core_and_frame_constrained": true,
+  "trace_auxiliary_control_fields_fixed": false,
+  "deterministic_ABI_history_work_domination_proved": false,
+  "complete_controller_source_host_cost_proved": false,
+  "graph_expected_time_proved": false,
+  "allocated_RAM_proved": false,
+  "future_desired_output_cost_or_budget_trace_premise": false,
+  "no_Python_or_manuscript_change": true,
+  "remaining": [
+    "C02.3: Bound the derived core-reference Trace sum by deterministic interior/ABI history work;discharge invariance or stronger refinement for auxiliary physical-control fields.",
+    "C02.2: Implement,cost or eliminate source/controller construction and host observation/decoding/packaging/dispatch in the manuscript RAM model.",
+    "C03-C09: Concrete graph loading/call binding,resize/registration,full expected graph time,allocated RAM and distinct ordinary-BFS algorithms and bounds.",
+    "C10: Both corrected manuscripts,affected performance tables if code changes,fresh whole-source/imported-kernel audit,GitHub CI,public pin,referee and Palomar submission."
+  ],
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

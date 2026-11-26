@@ -1,0 +1,13 @@
+{
+  "kind": "shadowed_structure_parameter",
+  "module": "PaperFirstHitSuffixState",
+  "declaration": "Post",
+  "before": "structure Post {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions : List Entry)\n    (graphRecords : List Entry) (gc : Cursor) (out : State) (graph : CircularIndex.State Nat Nat)\n    (tree : CircularTree.State Nat) (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat) : Prop where\n  replay : PaperFirstHitWordState.Post bits seed records c pc positions out.replay tree marked hit bounds\n  graph : PaperLinearDictionary.Model seed out.graph graphRecords\n  graph_control : out.graph.cursor=gc\n  graph_native : out.graphNative=PaperRowWordModel.native graph",
+  "after": "structure Post {width : Nat} (bits : Nat) (seed : PaperAffineHash.Seed width)\n    (records : PaperTreeWordState.Records) (c : PaperTreeWordState.Cursors) (pc : Cursor) (positions : List Entry)\n    (graphRecords : List Entry) (gc : Cursor) (out : State) (logicalGraph : CircularIndex.State Nat Nat)\n    (tree : CircularTree.State Nat) (marked hit : Nat \u2192 Bool) (bounds : Nat \u2192 Option Nat) : Prop where\n  replay : PaperFirstHitWordState.Post bits seed records c pc positions out.replay tree marked hit bounds\n  graph : PaperLinearDictionary.Model seed out.graph graphRecords\n  graph_control : out.graph.cursor=gc\n  graph_native : out.graphNative=PaperRowWordModel.native logicalGraph",
+  "before_sha256": "508bf308f45c105f926e6634b4a61fece0b14714c56cce67bd7186e9e39df81b",
+  "after_sha256": "acd742c2676a1bcb7ac9c285e2130bd6492fefd6807bae2ed2931cf73d13f569",
+  "failed_log": "bfs/formal/paper/evidence/suffixmean_01/compile_PaperFirstHitSuffixState.log",
+  "failed_log_sha256": "6e539d0d09124206ca123e8ffc6c7343e0c449f26a3906792fce2a4fdfeca973",
+  "failed_input_sha256": "ce25dd45fe079b2bd7fd7e31b1ad4850a606551f5ec60fc473a3d9c03e7ef9e5",
+  "scope": "Only rename the old graph parameter so the graph-model proof field cannot shadow it; preserve all theorem statements, algorithm definitions, bounds and hypotheses."
+}

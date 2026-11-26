@@ -1,0 +1,14 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperFrontWordRead",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperFrontWordRead"
+  ],
+  "skipped_dependent_modules": [
+    "PaperFrontWordPop",
+    "PaperFrontWordFocus",
+    "PaperFrontWordCost"
+  ],
+  "diagnostics": "compile_PaperFrontWordRead:\nPaperFrontWordRead.lean:40:2: error: unsolved goals\ncase neg\nwidth bits : Nat\nrecords : List Entry\nstate : IndexedRefinement.State Nat\nc : Cursor\nhm : PaperOuterWordModel.Rep bits records state\nhw : 2 * bits + 3 \u2264 width\nhrow : 1 < 2 ^ bits\nhr : Cells bits state.outer\nhz : \u00acstate.outer.next 0 = 0\n\u22a2 {\n      answer :=\n        match state.members.links.next (IndexedCells.sentinel (state.outer.next 0)) with\n        | Sum.inl val => none\n        | Sum.inr v => some (state.outer.next 0, v),\n      records := records, cursor := PaperLinearPolicy.choose (PaperLinearPolicy.choose c records.length) records.length,\n      words := 0 + (0 + 0) + 64, calls := 1 + (1 + 0) } =\n    {\n      answer :=\n        (match state.members.links.next (IndexedCells.sentinel (state.outer.next 0)) with\n          | Sum.inl val => { value := none, words := 64, requests := 2 }\n          | Sum.inr v => { value := some (state.outer.next 0, v), words := 64, requests := 2 }).value,\n      records := records, cursor := PaperLinearPolicy.choose (PaperLinearPolicy.choose c records.length) records.length,\n      words :=\n        (match state.members.links.next (IndexedCells.sentinel (state.outer.next 0)) with\n          | Sum.inl val => { value := none, words := 64, requests := 2 }\n          | Sum.inr v => { value := some (state.outer.next 0, v), words := 64, requests := 2 }).words,\n      calls :=\n        (match state.members.links.next (IndexedCells.sentinel (state.outer.next 0)) with\n          | Sum.inl val => { value := none, words := 64, requests := 2 }\n          | Sum.inr v => { value := some (state.outer.next 0, v), words := 64, requests := 2 }).requests }\n"
+}

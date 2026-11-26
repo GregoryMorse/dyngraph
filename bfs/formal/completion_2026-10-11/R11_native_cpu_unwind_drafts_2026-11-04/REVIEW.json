@@ -1,0 +1,27 @@
+{
+  "status": "reviewed_new_component_source_check_only",
+  "predecessor": 808,
+  "new_statements": 18,
+  "new_modules": ["WordHashCommonBackendCPUUnwindDomain", "WordHashCommonBackendCPUUnwindStep", "WordHashCommonBackendCPUUnwind", "WordHashCommonBackendCPUUnlink"],
+  "source_identity": "Original initialized descent followed by original depth-test/down/resume unwind, including the terminal test. Refines SAME WordHashPhysicalLoops.unlink; both resume branches retained.",
+  "representation": "Typed phase is constructed from checked initialized descent, not assumed at the enclosing input. Actual RAM depth supplies termination. Every intermediate full-bank/CoreRep/Cache, typed-depth and outer-frame premise is derived.",
+  "targets": "Unwind step A+6934 from test12/down30/resumeA+6892. Unwind(A+6934)*(depth+1). Initialized descent plus unwind(3*A+9682)*WordHashUnlinkMachine.visits+7. State-only runtime erases separate measurement.",
+  "reviewed_measurement_output": {
+    "attempt": 815,
+    "module": "WordHashCommonBackendCPUUnlink",
+    "definition": "profile",
+    "old": "(returned.1.val,\n",
+    "intermediate_new": "((WordHashCommonBackendCPUUnwind.run dataWidth base descended).val,\n",
+    "new": "(run dataWidth base state,\n",
+    "direct_runtime_name_attempt": 816,
+    "runtime_run_unchanged": true,
+    "all_cost_expressions_and_theorem_headers_unchanged": true,
+    "justification": "Replace only the measurement pair's state component by the state-only unwind result, using the already proved Unwind.erasure identity on the same typed phase input. No change to the executable runtime or measured count; every counted unwind operation is still from Unwind.profile on the actual initialized-descent state. The outer erasure statement becomes definitional; the nontrivial loop erasure remains checked in CPUUnwind."
+  },
+  "excluded": "Outer original clear/prefix/suffix and complete PhysicalBank.unlink, enclosing Core/Step/initialized History, initial physical-bank/input construction, finite stored controller/code/source ownership, allocation/lifetimes/simultaneous RAM, graph expectation, ordinary BFS, both manuscripts and final source/imported-kernel/CI/public artifact/referee/Palomar remain.",
+  "no_Python_runtime_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

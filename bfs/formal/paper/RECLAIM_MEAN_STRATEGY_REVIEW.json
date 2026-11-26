@@ -1,0 +1,69 @@
+{
+  "card": "reclaimmean",
+  "after_submission": 6,
+  "next_approach_submissions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counter_reset": false,
+  "targets_weakened": false,
+  "frozen_targets_sha256": "82e0f652351141a49baebfaf5ba396c25e5f485afeb0d5783a3d92e5a24acf39",
+  "new_strategy_id": "canonical_source_state_and_operation_cost_views",
+  "terminal_failures": [
+    {
+      "attempt": 1,
+      "input_sha256": "02b9a7726431c01f03845e2db3bd75d0ed17472cbddd7e1441d338a94c8690ec",
+      "failure_sha256": "7a3046b3b67c6190b6776b2e7e033f9c2ce0f58b730c8f6b69f3a478b4243f67",
+      "source_manifest_sha256": "cf4c594a6d570ac0c84595d7e385e78251646c46198ee5be785f783830b6ea0a"
+    },
+    {
+      "attempt": 2,
+      "input_sha256": "833f11124b090781ebff1a41122a9a47cbe6d0c4934a8372f88371a4d8847e89",
+      "failure_sha256": "29b9be4b01d45de4f85bb6bd9f6170471fcd93a6481b7f798cbc35c186de5409",
+      "source_manifest_sha256": "12f6fbd17cc148e6d2f94660a8d6109435702b4b7b4e8cbd1fe6b758c17f04c2"
+    },
+    {
+      "attempt": 3,
+      "input_sha256": "3410e7743329e175628ca90c9884d9c6be23da1e9e9d8d83a0e948c88f2d0666",
+      "failure_sha256": "35b1bb970b23c54065ded252c59c54162b877494d17a46c3bad6ccb19d89d4de",
+      "source_manifest_sha256": "04bdb225872a4f621e16fcb921a5107cf16c59d2de9b2379f55fac83521b23d9"
+    },
+    {
+      "attempt": 4,
+      "input_sha256": "6e9dc99d1b53d43b644dc9199c35ebe015f4db914bab22a52d02224b21c02a85",
+      "failure_sha256": "1c8e5d666d2c7f73e6914176b75a2c2e1da6f046492d59a7b353d63b4985703a",
+      "source_manifest_sha256": "99d20c28ffc652a43d2e44b2cfe149ce5046675cd0d84bcbc0081637682cdae1"
+    },
+    {
+      "attempt": 5,
+      "input_sha256": "43a66b3cfe877f10696a68f5500c0c2cfb6fbf152c51e4e9b7bd5ec5034fb033",
+      "failure_sha256": "075fe6693a5e613db7c91d8f107060129405c00b4e31ce21e0f9cd3661a246f9",
+      "source_manifest_sha256": "278816023b2635b5fe4fb0ddf6d7975a8cb1c37d6aaa92dbdf44aac007f8ed7d"
+    },
+    {
+      "attempt": 6,
+      "input_sha256": "8d37c1bc3e199126b78a8f78654feacc13243abea6c771bebb381685dd761092",
+      "failure_sha256": "5edf255c36ea83ce1d0d961153784163e986ae38a1bb20c7d23f914f18c36b18",
+      "source_manifest_sha256": "cb329d10af04db8b8c209e57557a8d8a7ab60b0d11bce2ec9604bd178924266c"
+    }
+  ],
+  "strategy_sources_path": "bfs/formal/paper/RECLAIM_MEAN_STRATEGY_SOURCES.json",
+  "strategy_sources_sha256": "5286c808a5dfe5e6773a0ff378523b276afe029800fa230177c14c17af5532cb",
+  "source_findings": [
+    "All old dependencies and the new base module compile at submission six. The complete recursion is checked except its last source-cost arithmetic and one unused public parameter; collapse is not yet compiled.",
+    "The induction right-charge expression uses the local lstate alias, while the final source expression contains (CertificateReclaim.clear fuel left state).1. Arithmetic abstracted them into different atoms.",
+    "The initial failure sequence mixed namespace issues, view elaboration, constant projections, and unreduced match binders. Repeating isolated rewrites is not the new strategy."
+  ],
+  "new_strategy": [
+    "Keep all algorithm definitions and seventeen theorem statements byte-identical; no binder renaming, axiom, missing-proof placeholder or weakened claim.",
+    "Canonicalize source-state aliases, match reductions and cost projections before arithmetic or post-state comparison. Apply this review to all three new modules, including the not-yet-compiled restoration/collapse chain.",
+    "Retain the frozen unused public precision parameter by proof case analysis. This changes only a proof term and does not add runtime work or a hypothesis.",
+    "Continue full original-module source/type/allowed-axiom/fresh imported-kernel audits with the unchanged request-v2 driver; do not accept a diagnostic or subclosure as the full card."
+  ],
+  "resource_caps_unchanged": true,
+  "original_driver_sha256": "23a8a4de999ee21a6ff9c25e37b0a803167b48b22c5efbd08141f8207405e41a"
+}

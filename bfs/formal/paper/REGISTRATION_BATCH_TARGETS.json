@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "card": "registrationbatch",
+  "source": "bfs/formal/paper/PaperRegistrationBatchMean.lean",
+  "source_sha256": "27af4b566f00a9a5bcd865fbca36acfd586b5dee2258d249e2cd13ba439576e8",
+  "targets": {
+    "correct_mean": [
+      "theorem",
+      "theorem correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (r : Nat) (V order vertices : List Nat) (graph : PaperGraphIndex.State Nat)\n    (state : PaperStoredRegistration.State Nat)\n    (hg : PaperGraphIndex.Model E graph)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r\u2208V) (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors) (old : PaperAffineHash.Seed width \u2192 Stores)\n    (hold : \u2200 seed,Models seed (old seed) records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits)\n    (labels : \u2200 v,v\u2208vertices \u2192 PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2*vertices.length+2<2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+vertices.length+1))\n    (registeredRoom : state.base.base.base.core.registered+vertices.length+1<2^bits)\n    (dictionaryRoom : Room width records (128*vertices.length)) :\n    let final := PaperRegistrationBatchSource.apply state vertices\n    let p := PaperRegistrationBatch.program width bits (PaperRegistrationEntry.payload state) vertices\n    let spec := meaning p records cursors\n    PaperStoredRegistration.Model E r (PaperRegistrationBatchSource.universe V vertices) order final \u2227\n      (\u2203 words requests,PaperHistoryAccounting.Trace r E V \u27e8graph,state\u27e9 (vertices.map Action.register)\n        \u27e8graph,final\u27e9 words requests vertices.length) \u2227\n      PaperRegistrationDomain.outside final=PaperRegistrationDomain.outside state \u2227\n      PaperRegistrationBatch.Post bits records spec final vertices.length \u2227\n      (\u2200 seed,Models seed (run seed p (old seed)).value.2 spec.records spec.cursors \u2227\n        (run seed p (old seed)).value.1=PaperRegistrationEntry.payload final) \u2227\n      (\u2200 bank,(spec.records bank).length\u2264(records bank).length+128*vertices.length) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (run seed p (old seed)))\u2264\n        67108864*(vertices.length+1)*PaperAffineHash.samples width"
+    ],
+    "nonempty_linear": [
+      "theorem",
+      "theorem nonempty_linear {width : Nat} (vertices : List Nat) (cost : PaperAffineHash.Seed width \u2192 Nat)\n    (nonempty : vertices\u2260[]) (bound : PaperAffineHash.mean cost\u226467108864*(vertices.length+1)*PaperAffineHash.samples width) :\n    PaperAffineHash.mean cost\u2264134217728*vertices.length*PaperAffineHash.samples width"
+    ]
+  },
+  "frozen_before_supporting_modules": true,
+  "paper_claim_ids": [
+    "LEX:extra:registration",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability"
+  ],
+  "remaining": "Initialization, inert/active all-case and history composition, global domains/simultaneous model space, corrected components, ordinary BFS and S08 remain."
+}

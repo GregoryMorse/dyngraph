@@ -1,0 +1,48 @@
+{
+  "source_commit": "0f11119acf5abc6a5f408453163824d90a068fc4",
+  "github_actions_dispatched": false,
+  "workflows": {
+    "ordinary": {
+      "workflow_sha256": "321baddf6d7db7bdca54f6ece54341d9e0f0aa3ff7f310a74f4c0662e8f7b0bf",
+      "sparse_checkout_mode": "cone",
+      "checkout_patterns": [
+        "bfs/formal/ordinary",
+        "bfs/formal/paper/deps"
+      ],
+      "actions": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "workflow_input_check": "Verified frozen inputs for 503 modules and 1243 declarations.",
+      "guarded_replay_command_sha256": "5f9c3428932c4ebbd17bb945636085d9599d2e4b80bef31d19851318ba4d38a0",
+      "hosted_replay_verified_here": false,
+      "audited_source_count": 503,
+      "audited_declaration_count": 1243
+    },
+    "lexbfs": {
+      "workflow_sha256": "76588a62e9b2dd3e983dacae90c028d085bae003ac628ca9a3e9fdba680aabd9",
+      "sparse_checkout_mode": "patterns",
+      "checkout_patterns": [
+        "/bfs/formal/paper/*.lean",
+        "/bfs/formal/paper/deps/*.lean",
+        "/bfs/formal/paper/lean-toolchain",
+        "/bfs/formal/paper/WHOLE_SPACE_TARGETS.json",
+        "/bfs/formal/paper/replay.py",
+        "/bfs/formal/paper/evidence/fresh_replay_165/receipt.json"
+      ],
+      "actions": [
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47",
+        "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+      ],
+      "workflow_input_check": "Prepared 1006 source modules and 215 checked declarations",
+      "guarded_replay_command_sha256": "74e422e283bb2861f71be9286d54efa87bd391b5952fd525ad221895c47b22ae",
+      "hosted_replay_verified_here": false,
+      "prepared_archive_sha256": "abe4229f9204c6d335b47268f962fd76948efabfb99977375a0e1e7b28d74487",
+      "audited_source_count": 1006,
+      "audited_declaration_count": 215
+    }
+  },
+  "status": "passed_exact_workflow_input_checks_in_clean_local_sparse_checkouts"
+}

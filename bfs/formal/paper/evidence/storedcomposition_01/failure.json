@@ -1,0 +1,14 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperFringeWalk",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperFringeWalk",
+    "compile_PaperPrefixView"
+  ],
+  "skipped_dependent_modules": [
+    "PaperFringeReconstruct",
+    "PaperStoredComposition"
+  ],
+  "diagnostics": "compile_PaperFringeWalk:\nPaperFringeWalk.lean:35:59: error: Expected type must not contain free variables\n  1 \u2264\n    (match some y with\n      | some y => { answer := y, memo := memo, cost := 2 }\n      | none =>\n        { answer := (FringeProgram.walk F (F.parent x) memo).answer,\n          memo :=\n            MemoWalk.put (FringeProgram.walk F (F.parent x) memo).memo x\n              (FringeProgram.walk F (F.parent x) memo).answer,\n          cost := (FringeProgram.walk F (F.parent x) memo).cost + 4 }).cost\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nPaperFringeWalk.lean:46:47: error: Expected type must not contain free variables\n  1 \u2264 { answer := x, memo := memo, cost := 1 }.cost\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\n\ncompile_PaperPrefixView:\nPaperPrefixView.lean:25:47: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\nPaperPrefixView.lean:25:47: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n"
+}

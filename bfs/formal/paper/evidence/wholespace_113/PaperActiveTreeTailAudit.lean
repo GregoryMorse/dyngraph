@@ -1,0 +1,25 @@
+module
+public import PaperWholeSpaceTreePaid
+public import PaperWholeSpaceInitialSearchMean
+
+@[expose] public section
+
+set_option format.width 160
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_done
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_from_returns_with_done
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_entry_support
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_entry_support
+#check @DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_positioned_entry_support
+#print axioms DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_positioned_entry_support
+#check @DynamicLexBFS.PaperWholeSpaceTreeTail.establish
+#print axioms DynamicLexBFS.PaperWholeSpaceTreeTail.establish
+#check @DynamicLexBFS.PaperWholeSpaceTreeTail.fields_after_cleanup
+#print axioms DynamicLexBFS.PaperWholeSpaceTreeTail.fields_after_cleanup
+#check @DynamicLexBFS.PaperWholeSpaceTreeTail.execute_returns
+#print axioms DynamicLexBFS.PaperWholeSpaceTreeTail.execute_returns
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.initialized_seed_scratch
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.initialized_seed_scratch
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_correct
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_correct
+#check @DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_expected
+#print axioms DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_expected

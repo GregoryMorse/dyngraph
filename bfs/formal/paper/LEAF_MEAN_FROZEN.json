@@ -1,0 +1,66 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperLeafFringeMean": {
+      "Banks": [
+        "structure",
+        "structure Banks where\n  certificate : PaperLinearDictionary.State\n  done : PaperLinearDictionary.State"
+      ],
+      "Models": [
+        "structure",
+        "structure Models {width : Nat} (seed : PaperAffineHash.Seed width)\n    (records doneRecords : List Entry) (cc dc : Cursor) (banks : Banks) : Prop where\n  certificate : PaperLinearDictionary.Model seed banks.certificate records\n  certificate_cursor : banks.certificate.cursor=cc\n  done : PaperLinearDictionary.Model seed banks.done doneRecords\n  done_cursor : banks.done.cursor=dc"
+      ],
+      "head": [
+        "def",
+        "def head (width bits v : Nat) : Program width (Nat \u2295 Option Nat) :=\n  charge 64 (bind (PaperMemberWordModel.readOwner width bits v) (fun owner =>\n    match owner with\n    | none => .halt (.inl v) 64\n    | some cell => bind (PaperCellMapWord.read width bits cell) (fun leaf => .halt (.inr leaf) 64)))"
+      ],
+      "owner_meaning": [
+        "theorem",
+        "theorem owner_meaning {width : Nat} (bits v : Nat) (records : List Entry)\n    (state : IndexedCells.State Nat) (c : Cursor) (hm : PaperMemberWordModel.Rep bits records state)\n    (hw : 2*bits+3\u2264width) (hv : v<2^bits) :\n    meaning (PaperMemberWordModel.readOwner width bits v) c records=\n      \u27e8state.owner v,records,PaperLinearPolicy.choose c records.length,0,1\u27e9"
+      ],
+      "head_meaning": [
+        "theorem",
+        "theorem head_meaning {width : Nat} (bits v : Nat) (records : List Entry) (state : CertificateMachine.State Nat)\n    (c : Cursor) (hm : PaperMachineWord.Rep bits records state) (hc : PaperMachineWord.Closed bits state)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : v<2^bits) :\n    meaning (head width bits v) c records=\n      match state.partition.members.owner v with\n      | none => \u27e8Sum.inl v,records,PaperLinearPolicy.choose c records.length,128,1\u27e9\n      | some cell => \u27e8Sum.inr (state.cellNode cell),records,\n          PaperLinearPolicy.choose (PaperLinearPolicy.choose c records.length) records.length,192,2\u27e9"
+      ],
+      "locate_bound": [
+        "theorem",
+        "theorem locate_bound (bits v : Nat) (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (hc : PaperMachineWord.Closed bits state) (hd : PaperFringeMean.Closed bits done) (hv : v<2^bits) :\n    PaperRowPointerDomain.Pointer bits (PaperCutPreparation.locate state done v).value"
+      ],
+      "source_pairs": [
+        "theorem",
+        "theorem source_pairs (bits : Nat) (input : List Nat) (state : CertificateMachine.State Nat)\n    (done : CertificateLeafMap.Map Nat) (hc : PaperMachineWord.Closed bits state)\n    (hd : PaperFringeMean.Closed bits done) (hx : \u2200 v,v\u2208input \u2192 v<2^bits) :\n    (PaperCutPreparation.leaves state done input).value.length=input.length \u2227\n      \u2200 z,z\u2208(PaperCutPreparation.leaves state done input).value \u2192 z.1<2^bits \u2227 z.2<2^bits"
+      ],
+      "locate": [
+        "def",
+        "def locate {width : Nat} (bits v : Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result (Option Nat \u00d7 Banks) :=\n  let first := run seed (head width bits v) old.certificate\n  match first.value.1 with\n  | .inr leaf => \u27e8(leaf,\u27e8first.value.2,old.done\u27e9),PaperVerifierMeter.units first+128,0\u27e9\n  | .inl key =>\n    let found := run seed (PaperPrefixScanWord.read width bits key) old.done\n    \u27e8(found.value.1,\u27e8first.value.2,found.value.2\u27e9),PaperVerifierMeter.units first+PaperVerifierMeter.units found+128,0\u27e9\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "locate_mean": [
+        "theorem",
+        "theorem locate_mean {width : Nat} (bits v : Nat) (state : CertificateMachine.State Nat)\n    (done : CertificateLeafMap.Map Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : PaperMachineWord.Rep bits records state) (hc : PaperMachineWord.Closed bits state)\n    (hdone : PaperPositionWordModel.Rep bits doneRecords done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hv : v<2^bits)\n    (hroom : records.length+2<2^(width-2)) (droom : doneRecords.length+1<2^(width-2)) :\n    \u2203 nc nd,\n      (\u2200 seed,Models seed records doneRecords nc nd (locate bits v seed (old seed)).value.2 \u2227\n        (locate bits v seed (old seed)).value.1=(PaperCutPreparation.locate state done v).value) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (locate bits v seed (old seed)))\u2264\n        4194304*PaperAffineHash.samples width"
+      ],
+      "leaves": [
+        "def",
+        "def leaves {width : Nat} (bits : Nat) : List Nat \u2192 PaperAffineHash.Seed width \u2192 Banks \u2192\n    PaperVerifierMeter.Result (List (Nat \u00d7 Nat) \u00d7 Banks)\n  | [],_,old => \u27e8([],old),64,0\u27e9\n  | v::vs,seed,old =>\n    let first := locate bits v seed old\n    let rest := leaves bits vs seed first.value.2\n    \u27e8((v,first.value.1.getD 0)::rest.value.1,rest.value.2),\n      PaperVerifierMeter.units first+PaperVerifierMeter.units rest+128,0\u27e9\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "leaves_mean": [
+        "theorem",
+        "theorem leaves_mean {width : Nat} (bits : Nat) (input : List Nat) (state : CertificateMachine.State Nat)\n    (done : CertificateLeafMap.Map Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : PaperMachineWord.Rep bits records state) (hc : PaperMachineWord.Closed bits state)\n    (hdone : PaperPositionWordModel.Rep bits doneRecords done)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hx : \u2200 v,v\u2208input \u2192 v<2^bits)\n    (hroom : records.length+2<2^(width-2)) (droom : doneRecords.length+1<2^(width-2)) :\n    \u2203 nc nd,\n      (\u2200 seed,Models seed records doneRecords nc nd (leaves bits input seed (old seed)).value.2 \u2227\n        (leaves bits input seed (old seed)).value.1=(PaperCutPreparation.leaves state done input).value) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (leaves bits input seed (old seed)))\u2264\n        8388608*(input.length+1)*PaperAffineHash.samples width"
+      ],
+      "reconstruct": [
+        "def",
+        "def reconstruct {width : Nat} (bits T : Nat) (input : List Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result (List (Nat \u00d7 List Nat) \u00d7 Banks) :=\n  let prepared := leaves bits input seed old\n  let fringe := run seed (PaperFringeMean.program width bits T prepared.value.1) prepared.value.2.certificate\n  \u27e8(fringe.value.1,\u27e8fringe.value.2,prepared.value.2.done\u27e9),\n    PaperVerifierMeter.units prepared+PaperVerifierMeter.units fringe+128,0\u27e9\n\n/-! The input is now the actual vertex list of PaperStoredComposition.reconstruct.\nNo prepared leaves, grouped fringe or phase table family is supplied. -/\nset_option maxHeartbeats 1000000 in"
+      ],
+      "reconstruct_mean": [
+        "theorem",
+        "theorem reconstruct_mean {width : Nat} (bits T : Nat) (input : List Nat)\n    (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (shape : Shape Nat) (cells : Nat \u2192 List Nat)\n    (hv : CertificateRecord.Valid state.certificate shape) (he : CertificateFootprint.Exact state.certificate shape)\n    (hs : StoredExecutable.Supported state) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : PaperMachineWord.Rep bits records state) (hc : PaperMachineWord.Closed bits state)\n    (hdone : PaperPositionWordModel.Rep bits doneRecords done) (doneClosed : PaperFringeMean.Closed bits done)\n    (hmem : PaperPositionWordModel.Rep bits records (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : T<2^bits)\n    (hx : \u2200 v,v\u2208input \u2192 v<2^bits) (hn : input.length<2^bits)\n    (hroom : records.length+256*(input.length+EventCharge.laterEvents T (CertificateHeap.interpret cells shape)+1)<2^(width-2))\n    (droom : doneRecords.length+1<2^(width-2)) :\n    \u2203 nr nc nd,\n      (\u2200 seed,Models seed nr doneRecords nc nd (reconstruct bits T input seed (old seed)).value.2 \u2227\n        (reconstruct bits T input seed (old seed)).value.1=(PaperStoredComposition.reconstruct state done T hs input).value) \u2227\n      PaperMachineWord.Rep bits nr state \u2227 PaperPositionWordModel.Rep bits nr (fun _ => none) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (reconstruct bits T input seed (old seed)))\u2264\n        274877906944*(input.length+EventCharge.laterEvents T (CertificateHeap.interpret cells shape)+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperLeafFringeMean": {
+      "path": "PaperLeafFringeMean.lean",
+      "sha256": "8eec0026a442098c8481812b30961a5ed254bd29a9297f82039394f4ef03ba1f"
+    }
+  },
+  "card": "leafmean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

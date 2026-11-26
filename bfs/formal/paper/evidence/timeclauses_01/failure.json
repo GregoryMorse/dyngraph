@@ -1,0 +1,14 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperTimeClausesDegrees",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperTimeClausesDegrees"
+  ],
+  "skipped_dependent_modules": [
+    "PaperTimeClausesBounds",
+    "PaperTimeClausesHistory",
+    "PaperTimeClausesMean"
+  ],
+  "diagnostics": "compile_PaperTimeClausesDegrees:\nPaperTimeClausesDegrees.lean:38:20: error: Type mismatch: After simplification, term\n  congrArg (f x).add ih\n has type\n  @Eq Nat ((f x).add (List.map f xs).sum) ((f x).add (mass f xs))\nbut is expected to have type\n  @Eq Nat (f x + (List.map f xs).sum) (f x + mass f xs)\nPaperTimeClausesDegrees.lean:42:2: error: Type mismatch\n  mass_swap (fun u v => if E v u = true then 1 else 0) V V\nhas type\n  mass (fun x => mass (fun v => if E v x = true then 1 else 0) V) V =\n    mass (fun y => mass (fun x => if E y x = true then 1 else 0) V) V\nbut is expected to have type\n  mass (Size.degree (fun u v => E v u) V) V = mass (Size.degree E V) V\nPaperTimeClausesDegrees.lean:41:35: error: This simp argument is unused:\n  Size.degree\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Size.arcs, weight_mass, filter_mass]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPaperTimeClausesDegrees.lean:41:47: error: This simp argument is unused:\n  filter_mass\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Size.arcs, weight_mass, Size.degree]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPaperTimeClausesDegrees.lean:61:47: error: unexpected token 'prefix'; expected ')'\nPaperTimeClausesDegrees.lean:61:56: error: unexpected identifier; expected prec\nPaperTimeClausesDegrees.lean:63:36: error: unexpected token ')'; expected ':'\nPaperTimeClausesDegrees.lean:68:28: error: unexpected token ')'; expected ':'\nPaperTimeClausesDegrees.lean:69:98: error: unexpected token ')'; expected ':'\nPaperTimeClausesDegrees.lean:70:98: error: unexpected token ')'; expected ':'\n"
+}

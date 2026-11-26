@@ -1,0 +1,1090 @@
+{
+  "status": "diagnostic_only_no_partial_acceptance",
+  "target_sha256": "9f10ef03ce4758f93b30e1eea94784d9aee3db7d75a97198aad5e8b55daaaa18",
+  "declarations": {
+    "PaperWholeSpaceDictionary": {
+      "lookupFrames": [
+        "def",
+        "def lookupFrames (frames : Nat) : List Entry \u2192 Nat \u2192 List Nat\n  | [],_ => [frames]\n  | (key,_)::rest,query => if key=query then [frames]\n    else frames::(lookupFrames (frames+1) rest query++[frames])"
+      ],
+      "eraseFrames": [
+        "def",
+        "def eraseFrames (frames : Nat) : List Entry \u2192 Nat \u2192 List (Nat \u00d7 Nat)\n  | [],_ => [(frames,0)]\n  | entry::rest,query =>\n    (frames,0)::(eraseFrames (frames+1) rest query++\n      [(frames,(PaperHashChain.eraseList (entry::rest) query).value.length)])"
+      ],
+      "middle": [
+        "def",
+        "def middle {width : Nat} (state : PaperLinearDictionary.State) (seed : Seed width) (action : Action width) :\n    PaperLinearDictionary.State :=\n  let out:=PaperLinearRequest.request state.cursor seed state.table state.count action\n  \u27e8state.cursor,out.value.table,out.value.count\u27e9"
+      ],
+      "requestPoints": [
+        "def",
+        "def requestPoints {width : Nat} (state : PaperLinearDictionary.State) (seed : Seed width) (action : Action width) : List Nat :=\n  let row:=state.table (route state.cursor seed (key action))\n  let resident:=dictionaryWords state\n  let looked:=(lookupFrames 0 row (key action)).map (fun frames => resident+8*frames+32)\n  let edited:=(eraseFrames 0 row (key action)).map (fun p => resident+8*p.1+3*p.2+48)\n  let ending:=resident+dictionaryWords (middle state seed action)+32\n  match action with\n  | .get _ => looked++[ending]\n  | .put _ _ | .erase _ => looked++edited++[ending]"
+      ],
+      "repairPoints": [
+        "def",
+        "def repairPoints {width : Nat} (state : PaperLinearDictionary.State) (seed : Seed width) : List Nat :=\n  if capacity state.cursor<state.count then (splitPoints state seed).map (fun words => words+16)\n  else if max 1 state.count<capacity state.cursor then (mergePoints state).map (fun words => words+16)\n  else [dictionaryWords state+16]"
+      ],
+      "stepPoints": [
+        "def",
+        "def stepPoints {width : Nat} (state : PaperLinearDictionary.State) (seed : Seed width) (action : Action width) : List Nat :=\n  let next:=PaperLinearDictionary.step state.cursor seed state.table state.count action\n  requestPoints state seed action++\n    (repairPoints (middle state seed action) seed).map (fun words => dictionaryWords state+words+32)++\n    [dictionaryWords state+dictionaryWords next.value.1+32]"
+      ],
+      "programPoints": [
+        "def",
+        "def programPoints {width : Nat} {\u03b1 : Type} (seed : Seed width) :\n    Program width \u03b1 \u2192 PaperLinearDictionary.State \u2192 List Nat\n  | .halt _ _,state => [dictionaryWords state]\n  | .ask action _ next,state =>\n    let out:=PaperLinearDictionary.step state.cursor seed state.table state.count action\n    stepPoints state seed action++programPoints seed (next out.value.2) out.value.1"
+      ]
+    },
+    "PaperWholeSpacePrepareCore": {
+      "events_nodes": [
+        "theorem",
+        "theorem events_nodes (cells : Nat \u2192 List Nat) (T : Nat) (shape : Shape Nat) :\n    EventCharge.laterEvents T (interpret cells shape)\u2264(handles shape).length"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound (E : Nat \u2192 Nat \u2192 Bool) (r pivot : Nat) (V pre post : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V)\n    (supported : StoredExecutable.Supported source.machine.base) :\n    let cutoff:=(source.globalOrder.position pivot).getD 0\n    let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n    \u2200 point,point\u2208points source.machine.base source.machine.done cutoff supported input \u2192\n      point\u226465536*(PaperTimeClausesModel.graphSize E V+1)"
+      ]
+    },
+    "PaperWholeSpaceGraphBounds": {
+      "one_row": [
+        "theorem",
+        "theorem one_row (f g : Nat \u2192 Nat) (pivot : Nat) (V : List Nat) (unique : V.Nodup)\n    (same : \u2200 v,v\u2260pivot \u2192 f v=g v) (changed : f pivot\u2264g pivot+1) :\n    Size.weight f V\u2264Size.weight g V+1"
+      ],
+      "pivot_degree": [
+        "theorem",
+        "theorem pivot_degree (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (pivot y : Nat) (V : List Nat) (unique : V.Nodup) :\n    Size.degree E V pivot\u2264Size.degree (Dynamic.update ins E pivot y) V pivot+1"
+      ],
+      "old_arcs": [
+        "theorem",
+        "theorem old_arcs (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (pivot y : Nat) (V : List Nat) (unique : V.Nodup) :\n    Size.arcs E V\u2264Size.arcs (Dynamic.update ins E pivot y) V+1"
+      ],
+      "old_graph": [
+        "theorem",
+        "theorem old_graph (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (pivot y : Nat) (V : List Nat) (unique : V.Nodup) :\n    PaperTimeClausesModel.graphSize E V\u2264PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+1"
+      ],
+      "edited_envelope": [
+        "theorem",
+        "theorem edited_envelope (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre post : List Nat)\n    (source : OrderCore.State Nat) (supported : StoredExecutable.Supported source.machine.base)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V)\n    (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (graph : PaperGraphIndex.State Nat) (graphModel : PaperGraphIndex.Model (Dynamic.update ins E pivot y) graph)\n    (support : PaperGraphSupport.Support (Dynamic.update ins E pivot y) V) :\n    let cutoff:=(source.globalOrder.position pivot).getD 0\n    let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n    \u2200 point,point\u2208PaperWholeSpacePrepare.points source.machine.base source.machine.done cutoff supported input \u2192\n      point+PaperWholeSpaceCorrection.words source.machine.base source.machine.done cutoff supported input ins pivot y+\n        PaperWholeSpaceResumeCall.allocated source supported ins pivot y r (PaperFirstHitPass.neighbors graph.outgoing)\n          (PaperFirstHitPass.neighbors graph.incoming)\u2264524288*(PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+1)"
+      ]
+    },
+    "PaperWholeSpaceBoundaryLists": {
+      "member_bound": [
+        "theorem",
+        "theorem member_bound (y : Nat) (xs : List Nat) :\n    memberAlloc y xs\u2264128*((BoundaryRows.member y xs).2+1)"
+      ],
+      "seek_bound": [
+        "theorem",
+        "theorem seek_bound (y : Nat) (rows : Rows) :\n    seekAlloc y rows\u2264128*((BoundaryRows.seek y rows).2+1)"
+      ],
+      "get_bound": [
+        "theorem",
+        "theorem get_bound (slot : Nat) (rows : Rows) :\n    getAlloc slot rows\u2264128*((BoundaryRows.get slot rows).2+1)"
+      ],
+      "erase_bound": [
+        "theorem",
+        "theorem erase_bound (y : Nat) (xs : List Nat) :\n    eraseAlloc y xs\u2264128*((BoundaryLists.erase y xs).2+1)"
+      ],
+      "append_bound": [
+        "theorem",
+        "theorem append_bound {\u03b1 : Type} (left right : List \u03b1) :\n    appendAlloc left\u2264128*((BoundaryLists.append left right).2+1)"
+      ],
+      "edit_bound": [
+        "theorem",
+        "theorem edit_bound (ins : Bool) (y : Nat) (event : MemberLists.CellEvent Nat) :\n    editAlloc ins y event\u2264128*((BoundaryLists.edit ins y event).2+1)"
+      ],
+      "drop_bound": [
+        "theorem",
+        "theorem drop_bound (slots : List Nat) (rows : Rows) :\n    dropAlloc slots rows\u2264128*((BoundarySplice.drop slots rows).2+1)"
+      ],
+      "replace_bound": [
+        "theorem",
+        "theorem replace_bound (slots : List Nat) (fresh rows : Rows) :\n    replaceAlloc slots fresh rows\u2264128*((BoundarySplice.replace slots fresh rows).2+1)"
+      ]
+    },
+    "PaperWholeSpaceBankBound": {
+      "resident_bound": [
+        "theorem",
+        "theorem resident_bound {width : Nat} (seed : Seed width) (stores : Stores)\n    (records : Records) (cursors : Cursors) (hw : 2 \u2264 width)\n    (model : Models seed stores records cursors) (room : Room width records 0)\n    (keys : Nat) (occupancy : \u2200 bank, (records bank).length \u2264 keys) :\n    resident stores \u2264 20 * (keys + 1)"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound {width : Nat} {\u03b1 : Type} (hw : 2 \u2264 width) (seed : Seed width)\n    (program : Program width \u03b1) (stores : Stores) (records : Records) (cursors : Cursors)\n    (model : Models seed stores records cursors)\n    (room : Room width records (meaning program records cursors).calls)\n    (keys : Nat) (occupancy : \u2200 bank, (records bank).length \u2264 keys) :\n    \u2200 point, point \u2208 points seed program stores \u2192\n      point \u2264 148 * (keys + (meaning program records cursors).calls + 1)"
+      ]
+    },
+    "PaperWholeSpacePrepare": {
+      "mass": [
+        "def",
+        "def mass (rows : Rows) : Nat := (rows.map (fun row => row.2.length)).sum"
+      ],
+      "CollectPoint": [
+        "structure",
+        "structure CollectPoint where\n  frames : Nat\n  output : Rows"
+      ],
+      "collectWords": [
+        "def",
+        "def collectWords (point : CollectPoint) : Nat :=\n  8*point.frames+8*point.output.length+8*mass point.output+64"
+      ],
+      "collapseFrames": [
+        "def",
+        "def collapseFrames (state : CollapseView.State Nat) (target : Nat) : List Nat :=\n  match state.stores.heap target with\n  | none => [0]\n  | some _ => clearFrames 0 state.nextNode target state.stores++[0]"
+      ],
+      "collectPoints": [
+        "def",
+        "def collectPoints (frames : Nat) : Rows \u2192 CollapseView.State Nat \u2192 List CollectPoint\n  | [],_ => [\u27e8frames,[]\u27e9]\n  | (target,C)::rest,state =>\n    let next:=(CollapseView.collapse state target).1\n    \u27e8frames,[]\u27e9::((collapseFrames state target).map (fun n => \u27e8frames+1+n,[]\u27e9)++\n      collectPoints (frames+1) rest next++[\u27e8frames,(CutCollect.execute ((target,C)::rest) state).rows\u27e9])"
+      ],
+      "drainFrames": [
+        "def",
+        "def drainFrames (frames : Nat) : List Nat \u2192 IndexedRefinement.State Nat \u2192 List Nat\n  | [],_ => [frames]\n  | _::rest,state =>\n    let popped:=IndexedFront.pop state\n    match popped.1 with\n    | none => [frames]\n    | some _ => frames::(drainFrames (frames+1) rest popped.2.1++[frames])"
+      ],
+      "insertFrames": [
+        "def",
+        "def insertFrames (frames target : Nat) : List Nat \u2192 IndexedCells.State Nat \u2192 List Nat\n  | [],_ => [frames]\n  | v::rest,state =>\n    frames::(insertFrames (frames+1) target rest (IndexedCells.insert state v target).1++[frames])"
+      ],
+      "seedFrames": [
+        "def",
+        "def seedFrames (frames : Nat) : Rows \u2192 IndexedRefinement.State Nat \u2192 List Nat\n  | [],_ => [frames]\n  | (slot,C)::rest,state =>\n    frames::(insertFrames (frames+1) slot C state.members++\n      seedFrames (frames+1) rest (IndexedSeed.appendCell state slot C).1++[frames])\n\n/-- Original input, held fringe rows and fixed caller locals. This does not\ninclude the persistent certificate, which is counted by the caller. -/"
+      ],
+      "retained": [
+        "def",
+        "def retained (input : List Nat) (rows : Rows) : Nat :=\n  16*input.length+16*rows.length+8*mass rows+64"
+      ],
+      "points": [
+        "def",
+        "def points (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) : List Nat :=\n  let found:=(StoredExecutable.reconstruct source done T supported input).cells\n  let view:=CollapseView.ofMachine source done\n  let out:=StoredExecutable.prepare source done T supported input\n  let held:=retained input found\n  (PaperWholeSpaceFringe.points source done T supported input).map\n      (PaperWholeSpaceFringe.words source done T supported input)++\n    (drainFrames 0 input source.partition).map (fun n => held+8*n+64)++\n    (collectPoints 0 found view).map (fun point => held+collectWords point)++\n    [held+16*out.rows.length+8*mass out.rows+64,\n      16*input.length+16*out.rows.length+8*mass out.rows+64]"
+      ]
+    },
+    "PaperWholeSpaceOwnedClear": {
+      "stores_with": [
+        "theorem",
+        "theorem stores_with (source : LeafMachine.State Nat) (out : CertificateReclaim.Stores Nat) :\n    stores (withStores source out)=out"
+      ],
+      "with_same": [
+        "theorem",
+        "theorem with_same (source : LeafMachine.State Nat) : withStores source (stores source)=source"
+      ],
+      "with_with": [
+        "theorem",
+        "theorem with_with (source : LeafMachine.State Nat) (first last : CertificateReclaim.Stores Nat) :\n    withStores (withStores source first) last=withStores source last"
+      ],
+      "pack_node_with": [
+        "theorem",
+        "theorem pack_node_with (source : LeafMachine.State Nat) (out : CertificateReclaim.Stores Nat) (node : Node Nat) :\n    packNode (withStores source out) node=packNode source node"
+      ],
+      "map_put": [
+        "theorem",
+        "theorem map_put {\u03b1 \u03b2 : Type} (f : Nat \u2192 Option \u03b1) (i : Nat) (value : Option \u03b1) (g : \u03b1 \u2192 \u03b2) :\n    (fun j => (put f i value j).map g)=put (fun j => (f j).map g) i (value.map g)"
+      ],
+      "erase_nodes": [
+        "theorem",
+        "theorem erase_nodes (state : State) (i : Nat) (data : Data Nat) :\n    (eraseRoot state i data).nodes=put state.nodes i none"
+      ],
+      "erase_first": [
+        "theorem",
+        "theorem erase_first (state : State) (i : Nat) (data : Data Nat) :\n    (eraseRoot state i data).first=state.first"
+      ],
+      "erase_last": [
+        "theorem",
+        "theorem erase_last (state : State) (i : Nat) (data : Data Nat) :\n    (eraseRoot state i data).last=state.last"
+      ],
+      "source_erase_heap": [
+        "theorem",
+        "theorem source_erase_heap (state : CertificateReclaim.Stores Nat) (i : Nat) (data : Data Nat) :\n    (CertificateReclaim.eraseRoot state i data).heap=CertificateHeap.write state.heap i none"
+      ],
+      "erase_commutes": [
+        "theorem",
+        "theorem erase_commutes (V : List Nat) (source : LeafMachine.State Nat) (i : Nat) (data : Data Nat) :\n    eraseRoot (pack V source) i data=pack V (withStores source (CertificateReclaim.eraseRoot (stores source) i data))"
+      ],
+      "released_node": [
+        "theorem",
+        "theorem released_node (state : State) (i : Nat) (data : Data Nat) : (eraseRoot state i data).nodes i=none"
+      ],
+      "released_cell": [
+        "theorem",
+        "theorem released_cell (state : State) (i c : Nat) : (eraseRoot state i (.cell c)).cell c=none"
+      ],
+      "released_header": [
+        "theorem",
+        "theorem released_header (state : State) (i c : Nat) : cellHeader (eraseRoot state i (.cell c)) c=none"
+      ],
+      "clear_commutes": [
+        "theorem",
+        "theorem clear_commutes (V : List Nat) (fuel i : Nat) (source : LeafMachine.State Nat) :\n    clear fuel i (pack V source)=pack V (withStores source (CertificateReclaim.clear fuel i (stores source)).1)"
+      ],
+      "clear_frames": [
+        "theorem",
+        "theorem clear_frames (frames fuel i : Nat) (source : CertificateReclaim.Stores Nat) :\n    \u2200 point,point\u2208clearFrames frames fuel i source \u2192 point\u2264frames+(CertificateReclaim.clear fuel i source).2+1"
+      ],
+      "clear_frames_nodes": [
+        "theorem",
+        "theorem clear_frames_nodes (source : CertificateReclaim.Stores Nat) (shape : Shape Nat) (parent born fuel : Nat)\n    (represented : CertificateHeap.Rep source.heap parent born shape) (unique : (handles shape).Nodup)\n    (enough : CertificateReclaim.depth shape\u2264fuel) :\n    \u2200 point,point\u2208clearFrames 0 fuel (root shape) source \u2192 point\u22644*(handles shape).length+1"
+      ]
+    },
+    "PaperWholeSpacePrepareBound": {
+      "collect_mass": [
+        "theorem",
+        "theorem collect_mass (rows : Rows) (state : CollapseView.State Nat) :\n    mass (CutCollect.execute rows state).rows=mass rows"
+      ],
+      "collapse_frames": [
+        "theorem",
+        "theorem collapse_frames (state : CollapseView.State Nat) (target : Nat) :\n    \u2200 point,point\u2208collapseFrames state target \u2192 point\u2264(CollapseView.collapse state target).2+1"
+      ],
+      "collect_bound": [
+        "theorem",
+        "theorem collect_bound (frames : Nat) (rows : Rows) (state : CollapseView.State Nat) :\n    \u2200 point,point\u2208collectPoints frames rows state \u2192\n      collectWords point\u22648*frames+16*(rows.length+mass rows+(CutCollect.execute rows state).charge)+64"
+      ],
+      "drain_bound": [
+        "theorem",
+        "theorem drain_bound (frames : Nat) (input : List Nat) (state : IndexedRefinement.State Nat) :\n    \u2200 point,point\u2208drainFrames frames input state \u2192 point\u2264frames+input.length"
+      ],
+      "insert_bound": [
+        "theorem",
+        "theorem insert_bound (frames target : Nat) (input : List Nat) (state : IndexedCells.State Nat) :\n    \u2200 point,point\u2208insertFrames frames target input state \u2192 point\u2264frames+input.length"
+      ],
+      "seed_bound": [
+        "theorem",
+        "theorem seed_bound (frames : Nat) (rows : Rows) (state : IndexedRefinement.State Nat) :\n    \u2200 point,point\u2208seedFrames frames rows state \u2192 point\u2264frames+rows.length+mass rows+1"
+      ],
+      "fringe_counts": [
+        "theorem",
+        "theorem fringe_counts (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) :\n    (StoredExecutable.reconstruct source done T supported input).cells.length\u2264input.length \u2227\n      mass (StoredExecutable.reconstruct source done T supported input).cells=input.length"
+      ],
+      "prepared_counts": [
+        "theorem",
+        "theorem prepared_counts (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) :\n    (StoredExecutable.prepare source done T supported input).rows.length=\n      (StoredExecutable.reconstruct source done T supported input).cells.length \u2227\n    mass (StoredExecutable.prepare source done T supported input).rows=input.length"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) :\n    \u2200 point,point\u2208points source done T supported input \u2192\n      point\u22644096*(input.length+(CertificateFootprint.allocated source.certificate).length+1)+\n        16*(CutCollect.execute (StoredExecutable.reconstruct source done T supported input).cells\n          (CollapseView.ofMachine source done)).charge"
+      ],
+      "recorded_charge": [
+        "theorem",
+        "theorem recorded_charge (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V pre suffix input : List Nat)\n    (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (cells : Nat \u2192 List Nat) (order : List Nat) (shape : Shape Nat)\n    (model : CertificateMachine.Model source cells order shape) (doneRep : CertificateLeafMap.Rep done shape)\n    (root : r\u2208V) (unique : V.Nodup)\n    (valid : Execution.Valid E r [] 1 (pre++suffix) (Size.initial r V))\n    (recorded : Equiv (interpret cells shape) (run E 1 (pre++suffix) (Size.initial r V)))\n    (enumerated : input=suffix++(fringe (interpret cells shape)).flatten)\n    (supported : StoredExecutable.Supported source) :\n    (CutCollect.execute (StoredExecutable.reconstruct source done pre.length supported input).cells\n      (CollapseView.ofMachine source done)).charge\u2264\n        56*input.length+16*EventCharge.laterEvents pre.length (interpret cells shape)+6"
+      ],
+      "recorded_bound": [
+        "theorem",
+        "theorem recorded_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V pre suffix input : List Nat)\n    (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (cells : Nat \u2192 List Nat) (order : List Nat) (shape : Shape Nat)\n    (model : CertificateMachine.Model source cells order shape) (doneRep : CertificateLeafMap.Rep done shape)\n    (root : r\u2208V) (unique : V.Nodup)\n    (valid : Execution.Valid E r [] 1 (pre++suffix) (Size.initial r V))\n    (recorded : Equiv (interpret cells shape) (run E 1 (pre++suffix) (Size.initial r V)))\n    (enumerated : input=suffix++(fringe (interpret cells shape)).flatten)\n    (supported : StoredExecutable.Supported source) :\n    \u2200 point,point\u2208points source done pre.length supported input \u2192\n      point\u22648192*(input.length+(CertificateFootprint.allocated source.certificate).length+\n        EventCharge.laterEvents pre.length (interpret cells shape)+1)"
+      ]
+    },
+    "PaperWholeSpaceDictionaryProgram": {
+      "program_bound": [
+        "theorem",
+        "theorem program_bound {width : Nat} {\u03b1 : Type} (hw : 2\u2264width) (seed : Seed width) (program : Program width \u03b1)\n    (state : PaperLinearDictionary.State) (records : List Entry) (model : Model seed state records)\n    (room : records.length+(meaning program state.cursor records).calls<2^(width-2)) :\n    \u2200 point,point\u2208programPoints seed program state \u2192\n      point\u2264128*(records.length+(meaning program state.cursor records).calls+1)"
+      ],
+      "correct_space": [
+        "theorem",
+        "theorem correct_space {width : Nat} {\u03b1 : Type} (hw : 2\u2264width) (seed : Seed width) (program : Program width \u03b1)\n    (state : PaperLinearDictionary.State) (records : List Entry) (model : Model seed state records)\n    (room : records.length+(meaning program state.cursor records).calls<2^(width-2)) :\n    Model seed (run seed program state).value.2 (meaning program state.cursor records).records \u2227\n      (run seed program state).value.1=(meaning program state.cursor records).answer \u2227\n      \u2200 point,point\u2208programPoints seed program state \u2192\n        point\u2264128*(records.length+(meaning program state.cursor records).calls+1)"
+      ]
+    },
+    "PaperWholeSpaceWalkSafe": {
+      "put_safe": [
+        "theorem",
+        "theorem put_safe (F : MemoWalk.Forest) (memo : MemoWalk.Memo) (x y : Nat)\n    (safe : memoSafe F memo) (later : F.later x=true) : memoSafe F (MemoWalk.put memo x y)"
+      ],
+      "walk_after": [
+        "theorem",
+        "theorem walk_after (F : MemoWalk.Forest) (x : Nat) (memo : MemoWalk.Memo) (safe : memoSafe F memo) :\n    memoSafe F (FringeProgram.walk F x memo).memo"
+      ],
+      "push_safe": [
+        "theorem",
+        "theorem push_safe (F : MemoWalk.Forest) (x : Nat) (stack : List Nat)\n    (safe : stackSafe F stack) (above : higher F x stack) (later : F.later x=true) : stackSafe F (x::stack)"
+      ],
+      "parent_higher": [
+        "theorem",
+        "theorem parent_higher (F : MemoWalk.Forest) (x : Nat) (stack : List Nat)\n    (above : higher F x stack) (later : F.later x=true) : higher F (F.parent x) (x::stack)"
+      ],
+      "walk_memos": [
+        "theorem",
+        "theorem walk_memos (F : MemoWalk.Forest) (x : Nat) (memo : MemoWalk.Memo) (stack : List Nat)\n    (safe : memoSafe F memo) : \u2200 point,point\u2208walkPoints F x memo stack \u2192 memoSafe F point.memo"
+      ],
+      "walk_stacks": [
+        "theorem",
+        "theorem walk_stacks (F : MemoWalk.Forest) (x : Nat) (memo : MemoWalk.Memo) (stack : List Nat)\n    (safe : stackSafe F stack) (above : higher F x stack) :\n    \u2200 point,point\u2208walkPoints F x memo stack \u2192 stackSafe F point.stack"
+      ],
+      "batch_safe": [
+        "theorem",
+        "theorem batch_safe (F : MemoWalk.Forest) (xs : List Nat) (memo : MemoWalk.Memo) (safe : memoSafe F memo) :\n    \u2200 point,point\u2208batchPoints F xs memo \u2192 memoSafe F point.memo \u2227 stackSafe F point.stack"
+      ],
+      "later_present": [
+        "theorem",
+        "theorem later_present (source : CertificateMachine.State Nat) (T : Nat) (supported : StoredExecutable.Supported source)\n    (i : Nat) : (StoredExecutable.forest source T supported).later i=true \u2192 (source.certificate.heap i).isSome=true"
+      ],
+      "point_bound": [
+        "theorem",
+        "theorem point_bound (source : CertificateMachine.State Nat) (T : Nat) (supported : StoredExecutable.Supported source)\n    (point : Point) (memo : memoSafe (StoredExecutable.forest source T supported) point.memo)\n    (stack : stackSafe (StoredExecutable.forest source T supported) point.stack) :\n    walkWords source.certificate.next point\u226464*(CertificateFootprint.allocated source.certificate).length+64 \u2227\n      \u2200 i,source.certificate.next\u2264i \u2192 point.memo i=none"
+      ],
+      "batch_bound": [
+        "theorem",
+        "theorem batch_bound (source : CertificateMachine.State Nat) (T : Nat) (supported : StoredExecutable.Supported source)\n    (starts : List Nat) :\n    \u2200 point,point\u2208batchPoints (StoredExecutable.forest source T supported) starts (fun _ => none) \u2192\n      walkWords source.certificate.next point\u226464*(CertificateFootprint.allocated source.certificate).length+64 \u2227\n        \u2200 i,source.certificate.next\u2264i \u2192 point.memo i=none"
+      ]
+    },
+    "PaperWholeSpaceBoundaryBound": {
+      "read_bound": [
+        "theorem",
+        "theorem read_bound (state : CollapseView.State Nat) (rows : Rows) (handle : Nat) :\n    readAlloc state rows handle\u2264128*((BoundaryLocate.readEvent state rows handle).2+1)"
+      ],
+      "locate_bound": [
+        "theorem",
+        "theorem locate_bound (state : CollapseView.State Nat) (rows : Rows) (pivot y time : Nat) :\n    locateAlloc state rows pivot y time\u2264128*((BoundaryLocate.locate state rows pivot y time).2+1)"
+      ],
+      "clear_bound": [
+        "theorem",
+        "theorem clear_bound (fuel i : Nat) (state : CertificateReclaim.Stores Nat) :\n    clearAlloc fuel i state\u2264128*((CertificateReclaim.clear fuel i state).2+1)"
+      ],
+      "collapse_bound": [
+        "theorem",
+        "theorem collapse_bound (state : CollapseView.State Nat) (target : Nat) :\n    collapseAlloc state target\u2264128*((CollapseView.collapse state target).2+1)"
+      ],
+      "surgery_bound": [
+        "theorem",
+        "theorem surgery_bound (state : CollapseView.State Nat) (target : Nat) (ins : Bool) (pivot y time : Nat)\n    (event : MemberLists.CellEvent Nat) :\n    surgeryAlloc state target ins y event\u2264128*((BoundaryLocal.surgery state target ins pivot y time event).charge+1)"
+      ],
+      "slots_positive": [
+        "theorem",
+        "theorem slots_positive (state : CollapseView.State Nat) (handle : Nat) :\n    1\u2264(BoundarySlots.read state handle).2"
+      ],
+      "assemble_bound": [
+        "theorem",
+        "theorem assemble_bound (state : CollapseView.State Nat) (rows : Rows) (ins : Bool) (pivot y time : Nat) :\n    assembleAlloc state rows ins pivot y time\u2264128*((BoundaryAssemble.assemble state rows ins pivot y time).charge+1)"
+      ],
+      "insert_bound": [
+        "theorem",
+        "theorem insert_bound (target : Nat) (xs : List Nat) (state : IndexedCells.State Nat) :\n    insertAlloc target xs state=128*xs.length+128"
+      ],
+      "seed_size": [
+        "theorem",
+        "theorem seed_size (rows : Rows) (state : IndexedRefinement.State Nat) :\n    seedAlloc rows state\u2264256*(rows.length+mass rows)+128"
+      ],
+      "seed_bound": [
+        "theorem",
+        "theorem seed_bound (rows : Rows) (state : IndexedRefinement.State Nat) :\n    seedAlloc rows state\u2264256*((NamedSeed.append rows state).2+1)"
+      ],
+      "rebuild_bound": [
+        "theorem",
+        "theorem rebuild_bound (state : CollapseView.State Nat) (partition : IndexedRefinement.State Nat) (rows : Rows)\n    (ins : Bool) (pivot y time : Nat) :\n    rebuildAlloc state partition rows ins pivot y time\u2264256*((BoundarySeed.rebuild state partition rows ins pivot y time).charge+1)"
+      ],
+      "reservation_prefix": [
+        "theorem",
+        "theorem reservation_prefix (initial : Arena) (before after : List Nat) :\n    (reserve initial before.sum).words\u2264(reserve initial (before++after).sum).words"
+      ]
+    },
+    "PaperWholeSpaceBank": {
+      "resident": [
+        "def",
+        "def resident (stores : Stores) : Nat :=\n  dictionaryWords (stores .certificate) + dictionaryWords (stores .done) +\n    dictionaryWords (stores .outgoing) + dictionaryWords (stores .incoming)"
+      ],
+      "points": [
+        "def",
+        "def points {width : Nat} {\u03b1 : Type} (seed : PaperAffineHash.Seed width) :\n    Program width \u03b1 \u2192 Stores \u2192 List Nat\n  | .halt _ _, stores => [resident stores]\n  | .call bank client _ next, stores =>\n    let out := PaperRequestProgram.run seed client (stores bank)\n    let returned := put stores bank out.value.2\n    (PaperWholeSpaceDictionary.programPoints seed client (stores bank)).map (resident stores + \u00b7) ++\n      points seed (next out.value.1) returned"
+      ]
+    },
+    "PaperWholeSpaceGroupState": {
+      "valid": [
+        "def",
+        "def valid (state : FringeGrouping.State Nat) : Prop :=\n  state.keys.Nodup \u2227 (\u2200 k,state.seen k=true \u2194 k\u2208state.keys) \u2227\n    \u2200 k,k\u2209state.keys \u2192 state.bucket k=[]"
+      ],
+      "members": [
+        "def",
+        "def members (state : FringeGrouping.State Nat) : Nat :=\n  (state.keys.map (fun k => (state.bucket k).length)).sum"
+      ],
+      "words": [
+        "def",
+        "def words (state : FringeGrouping.State Nat) : Nat :=\n  16*state.keys.length+8*members state+2*PaperCertificateSpaceModel.indexWords state.keys.length+64"
+      ],
+      "labels": [
+        "def",
+        "def labels (F : MemoWalk.Forest) (input : List (Nat \u00d7 Nat)) : List (Nat \u00d7 Nat) :=\n  List.zip (input.map Prod.fst) (FringeProgram.batch F (input.map Prod.snd) (fun _ => none)).answers"
+      ]
+    },
+    "PaperWholeSpaceRegistrationTrace": {
+      "machine": [
+        "def",
+        "def machine (state : PaperStoredRegistration.State Nat) : LeafMachine.State Nat :=\n  state.base.base.base.core.machine"
+      ],
+      "registerPoints": [
+        "def",
+        "def registerPoints (state : LeafMachine.State Nat) (tip : Nat) : List Snapshot :=\n  match state.base.certificate.heap tip with\n  | some \u27e8_, _, .done v time\u27e9 =>\n    fork state.base.certificate tip .root 0 (.done v time) (.cell state.base.nextSlot)\n  | _ => [observe state.base.certificate]"
+      ],
+      "ensurePoints": [
+        "def",
+        "def ensurePoints (state : PaperStoredRegistration.State Nat) (v : Nat) : List Snapshot :=\n  if PaperEndpointRegistration.tracked (machine state) v then [observe (machine state).base.certificate]\n  else registerPoints (machine state) state.tip"
+      ],
+      "points": [
+        "def",
+        "def points : PaperStoredRegistration.State Nat \u2192 List Nat \u2192 List Snapshot\n  | state, [] => [observe (machine state).base.certificate]\n  | state, v::rest =>\n    ensurePoints state v ++ points (PaperEndpointRegistration.ensure state v).1 rest"
+      ]
+    },
+    "PaperWholeSpaceResumeCall": {
+      "allocated": [
+        "def",
+        "def allocated (source : OrderCore.State Nat) (supported : StoredExecutable.Supported source.machine.base)\n    (ins : Bool) (pivot y r : Nat) (succ pred : Nat \u2192 List Nat) : Nat :=\n  let T:=(source.globalOrder.position pivot).getD 0\n  let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n  let repaired:=StoredExecutable.correct source.machine.base source.machine.done T supported input ins pivot y\n  finishAlloc succ pred r source.registered (T+1) (StoredUpdate.start repaired source.globalOrder.position T)"
+      ]
+    },
+    "PaperWholeSpaceOwned": {
+      "Header": [
+        "structure",
+        "structure Header where\n  nextMember : Address\n  prevMember : Address\n  nextCell : Nat\n  prevCell : Nat"
+      ],
+      "NodeBlock": [
+        "structure",
+        "structure NodeBlock where\n  payload : Node Nat\n  header : Option Header"
+      ],
+      "VertexBlock": [
+        "structure",
+        "structure VertexBlock where\n  next : Address\n  prev : Address\n  owner : Option Nat\n  done : Option Nat"
+      ],
+      "State": [
+        "structure",
+        "structure State where\n  nodes : Nat \u2192 Option NodeBlock\n  vertices : Nat \u2192 Option VertexBlock\n  cell : CertificateCellMap.Map\n  first : Nat\n  last : Nat"
+      ],
+      "header": [
+        "def",
+        "def header (source : LeafMachine.State Nat) (c : Nat) : Header :=\n  \u27e8source.base.partition.members.links.next (.inl c),source.base.partition.members.links.prev (.inl c),\n    source.base.partition.outer.next c,source.base.partition.outer.prev c\u27e9"
+      ],
+      "packNode": [
+        "def",
+        "def packNode (source : LeafMachine.State Nat) (node : Node Nat) : NodeBlock :=\n  \u27e8node,match node.data with | .cell c => some (header source c) | _ => none\u27e9"
+      ],
+      "packVertex": [
+        "def",
+        "def packVertex (source : LeafMachine.State Nat) (v : Nat) : VertexBlock :=\n  \u27e8source.base.partition.members.links.next (.inr v),source.base.partition.members.links.prev (.inr v),\n    source.base.partition.members.owner v,source.done v\u27e9"
+      ],
+      "pack": [
+        "def",
+        "def pack (V : List Nat) (source : LeafMachine.State Nat) : State :=\n  \u27e8fun i => (source.base.certificate.heap i).map (packNode source),\n    fun v => if v\u2208V then some (packVertex source v) else none,source.base.cellNode,\n    source.base.partition.outer.next 0,source.base.partition.outer.prev 0\u27e9"
+      ],
+      "node": [
+        "def",
+        "def node (state : State) (i : Nat) : Option (Node Nat) := (state.nodes i).map NodeBlock.payload"
+      ],
+      "cellHeader": [
+        "def",
+        "def cellHeader (state : State) (c : Nat) : Option Header :=\n  (state.cell c).bind (fun i => (state.nodes i).bind NodeBlock.header)"
+      ],
+      "memberNext": [
+        "def",
+        "def memberNext (state : State) : Address \u2192 Option Address\n  | .inl c => (cellHeader state c).map Header.nextMember\n  | .inr v => (state.vertices v).map VertexBlock.next"
+      ],
+      "memberPrev": [
+        "def",
+        "def memberPrev (state : State) : Address \u2192 Option Address\n  | .inl c => (cellHeader state c).map Header.prevMember\n  | .inr v => (state.vertices v).map VertexBlock.prev"
+      ],
+      "outerNext": [
+        "def",
+        "def outerNext (state : State) (c : Nat) : Option Nat :=\n  if c=0 then some state.first else (cellHeader state c).map Header.nextCell"
+      ],
+      "outerPrev": [
+        "def",
+        "def outerPrev (state : State) (c : Nat) : Option Nat :=\n  if c=0 then some state.last else (cellHeader state c).map Header.prevCell"
+      ],
+      "owner": [
+        "def",
+        "def owner (state : State) (v : Nat) : Option Nat := (state.vertices v).bind VertexBlock.owner"
+      ],
+      "done": [
+        "def",
+        "def done (state : State) (v : Nat) : Option Nat := (state.vertices v).bind VertexBlock.done"
+      ],
+      "stores": [
+        "def",
+        "def stores (source : LeafMachine.State Nat) : CertificateReclaim.Stores Nat :=\n  \u27e8source.base.certificate.heap,source.base.cellNode,source.done\u27e9"
+      ],
+      "withStores": [
+        "def",
+        "def withStores (source : LeafMachine.State Nat) (out : CertificateReclaim.Stores Nat) : LeafMachine.State Nat :=\n  \u27e8\u27e8source.base.partition,\u27e8out.heap,source.base.certificate.next\u27e9,out.cell,source.base.nextSlot\u27e9,source.visited,out.done\u27e9"
+      ],
+      "put": [
+        "def",
+        "def put {\u03b1 : Type} (heap : Nat \u2192 Option \u03b1) (i : Nat) (value : Option \u03b1) : Nat \u2192 Option \u03b1 :=\n  fun j => if j=i then value else heap j"
+      ],
+      "eraseRoot": [
+        "def",
+        "def eraseRoot (state : State) (i : Nat) (data : Data Nat) : State :=\n  let removed:={state with nodes:=put state.nodes i none}\n  match data with\n  | .cell c => {removed with cell:=CertificateCellMap.put state.cell c none}\n  | .done v _ => {removed with vertices:=put state.vertices v ((state.vertices v).map (fun vertex => {vertex with done:=none}))}\n  | .branch _ _ _ _ => removed"
+      ],
+      "clear": [
+        "def",
+        "def clear : Nat \u2192 Nat \u2192 State \u2192 State\n  | 0,_,state => state\n  | fuel+1,i,state =>\n    match node state i with\n    | none => state\n    | some old =>\n      match old.data with\n      | .branch _ _ left right => eraseRoot (clear fuel right (clear fuel left state)) i old.data\n      | .cell _ | .done _ _ => eraseRoot state i old.data"
+      ],
+      "clearFrames": [
+        "def",
+        "def clearFrames (frames : Nat) : Nat \u2192 Nat \u2192 CertificateReclaim.Stores Nat \u2192 List Nat\n  | 0,_,_ => [frames]\n  | fuel+1,i,state =>\n    match state.heap i with\n    | none => [frames]\n    | some old =>\n      match old.data with\n      | .branch _ _ left right =>\n        frames::(clearFrames (frames+1) fuel left state++\n          clearFrames (frames+1) fuel right (CertificateReclaim.clear fuel left state).1++[frames])\n      | .cell _ | .done _ _ => [frames]"
+      ],
+      "nodeKeys": [
+        "def",
+        "def nodeKeys (limit : Nat) (state : State) : List Nat :=\n  (List.range limit).filter (fun i => (state.nodes i).isSome)"
+      ],
+      "vertexKeys": [
+        "def",
+        "def vertexKeys (V : List Nat) (state : State) : List Nat := V.filter (fun v => (state.vertices v).isSome)"
+      ],
+      "cellKeys": [
+        "def",
+        "def cellKeys (limit : Nat) (state : State) : List Nat :=\n  (List.range limit).filter (fun c => (state.cell c).isSome)\n\n/-- Fixed 32-word tagged node/vertex blocks, three sparse indices, scalar\nfields. Tagged member addresses use at most two words. Reuse the existing\ndictionary occupancy law; no new per-field bank implementation is required. -/"
+      ],
+      "words": [
+        "def",
+        "def words (nodeLimit slotLimit : Nat) (V : List Nat) (state : State) : Nat :=\n  let nodes:=(nodeKeys nodeLimit state).length\n  let vertices:=(vertexKeys V state).length\n  let cells:=(cellKeys slotLimit state).length\n  32*(nodes+vertices)+PaperCertificateSpaceModel.indexWords nodes+\n    PaperCertificateSpaceModel.indexWords cells+PaperCertificateSpaceModel.indexWords vertices+8"
+      ]
+    },
+    "PaperWholeSpaceResumeBound": {
+      "collect_size": [
+        "theorem",
+        "theorem collect_size (input : List Nat) : collectAlloc input=128*input.length+128"
+      ],
+      "collect_bound": [
+        "theorem",
+        "theorem collect_bound (owner : Nat \u2192 Option Nat) (input : List Nat) :\n    collectAlloc input\u2264128*((NeighborGroups.collect owner input).2+1)"
+      ],
+      "addition_lower": [
+        "theorem",
+        "theorem addition_lower (input : List (Nat \u00d7 Nat)) (state : FringeGrouping.State Nat) :\n    5*input.length\u2264FringeGrouping.additionCost input state"
+      ],
+      "group_bound": [
+        "theorem",
+        "theorem group_bound (input : List (Nat \u00d7 Nat)) :\n    groupAlloc input\u2264128*(FringeGrouping.groupingCost input+3)"
+      ],
+      "move_positive": [
+        "theorem",
+        "theorem move_positive (state : IndexedCells.State Nat) (v target : Nat) :\n    1\u2264(IndexedCells.move state v target).2"
+      ],
+      "transfer_coverage": [
+        "theorem",
+        "theorem transfer_coverage (target : Nat) (input : List Nat) (state : IndexedCells.State Nat) :\n    input.length\u2264(IndexedCells.transfer target input state).2"
+      ],
+      "transfer_size": [
+        "theorem",
+        "theorem transfer_size (target : Nat) (input : List Nat) (state : IndexedCells.State Nat) :\n    transferAlloc target input state=128*input.length+128"
+      ],
+      "split_coverage": [
+        "theorem",
+        "theorem split_coverage (state : CertificateMachine.State Nat) (source : Nat) (hits : List Nat) (pivot time : Nat) :\n    hits.length+8\u2264(CertificateMachine.split state source hits pivot time).2"
+      ],
+      "loop_bound": [
+        "theorem",
+        "theorem loop_bound (rows : Rows) (pivot time : Nat) (state : CertificateMachine.State Nat) :\n    loopAlloc rows pivot time state\u2264128*((CertificateSweep.loop rows pivot time state).2+1)"
+      ],
+      "refine_bound": [
+        "theorem",
+        "theorem refine_bound (state : CertificateMachine.State Nat) (neighbors : List Nat) (pivot time : Nat) :\n    refineAlloc state neighbors pivot time\u2264128*((CertificateSweep.refine state neighbors pivot time).2+6)"
+      ],
+      "pop_positive": [
+        "theorem",
+        "theorem pop_positive (state : CertificateMachine.State Nat) (source v time : Nat) :\n    2\u2264(CertificateMachinePop.pop state source v time).2"
+      ],
+      "advance_bound": [
+        "theorem",
+        "theorem advance_bound (succ : Nat \u2192 List Nat) (state : LeafMachine.State Nat) (source v time : Nat) :\n    advanceAlloc succ state source v time\u2264128*((LeafMachine.advance succ state source v time).2+1)"
+      ],
+      "scan_bound": [
+        "theorem",
+        "theorem scan_bound (seen : Nat \u2192 Bool) (input : List Nat) :\n    scanAlloc seen input\u2264128*((IndexedReach.scan seen input).2+1)"
+      ],
+      "test_bound": [
+        "theorem",
+        "theorem test_bound (pred : Nat \u2192 List Nat) (r : Nat) (seen : Nat \u2192 Bool) (v : Nat) :\n    testAlloc pred r seen v\u2264128*((IndexedReach.test pred r seen v).2+1)"
+      ],
+      "finish_bound": [
+        "theorem",
+        "theorem finish_bound (succ pred : Nat \u2192 List Nat) (r fuel time : Nat) (state : LeafMachine.State Nat) :\n    finishAlloc succ pred r fuel time state\u2264128*((LeafCompletion.finish succ pred r fuel time state).charge+1)"
+      ]
+    },
+    "PaperWholeSpaceGroups": {
+      "keys_reverse": [
+        "theorem",
+        "theorem keys_reverse (xs : List (Nat \u00d7 Nat)) :\n    (FringeGrouping.accumulate xs FringeGrouping.empty).keys.reverse=FringeGrouping.firstKeys (fun _ => false) xs"
+      ],
+      "keys_members": [
+        "theorem",
+        "theorem keys_members (xs : List (Nat \u00d7 Nat)) (k : Nat) :\n    k\u2208(FringeGrouping.accumulate xs FringeGrouping.empty).keys \u2194 k\u2208xs.map Prod.snd"
+      ],
+      "accumulated_valid": [
+        "theorem",
+        "theorem accumulated_valid (xs : List (Nat \u00d7 Nat)) : valid (FringeGrouping.accumulate xs FringeGrouping.empty)"
+      ],
+      "key_count": [
+        "theorem",
+        "theorem key_count (xs : List (Nat \u00d7 Nat)) : (FringeGrouping.accumulate xs FringeGrouping.empty).keys.length\u2264xs.length"
+      ],
+      "member_count": [
+        "theorem",
+        "theorem member_count (xs : List (Nat \u00d7 Nat)) : members (FringeGrouping.accumulate xs FringeGrouping.empty)=xs.length"
+      ],
+      "accumulated_words": [
+        "theorem",
+        "theorem accumulated_words (xs : List (Nat \u00d7 Nat)) : words (FringeGrouping.accumulate xs FringeGrouping.empty)\u226464*xs.length+128"
+      ],
+      "point_prefix": [
+        "theorem",
+        "theorem point_prefix (xs : List (Nat \u00d7 Nat)) (state : FringeGrouping.State Nat) :\n    \u2200 point,point\u2208groupPoints xs state \u2192 \u2203 before after,xs=before++after \u2227 point=FringeGrouping.accumulate before state"
+      ],
+      "points_bound": [
+        "theorem",
+        "theorem points_bound (xs : List (Nat \u00d7 Nat)) :\n    \u2200 point,point\u2208groupPoints xs FringeGrouping.empty \u2192 valid point \u2227 words point\u226464*xs.length+128"
+      ],
+      "batch_length": [
+        "theorem",
+        "theorem batch_length (F : MemoWalk.Forest) (starts : List Nat) (memo : MemoWalk.Memo) :\n    (FringeProgram.batch F starts memo).answers.length=starts.length"
+      ],
+      "labels_length": [
+        "theorem",
+        "theorem labels_length (F : MemoWalk.Forest) (input : List (Nat \u00d7 Nat)) : (labels F input).length=input.length"
+      ],
+      "reconstruct_groups": [
+        "theorem",
+        "theorem reconstruct_groups (F : MemoWalk.Forest) (input : List (Nat \u00d7 Nat)) :\n    (FringeProgram.reconstruct F input).cells=FringeGrouping.groups (labels F input)"
+      ],
+      "reconstruct_points": [
+        "theorem",
+        "theorem reconstruct_points (F : MemoWalk.Forest) (input : List (Nat \u00d7 Nat)) :\n    (FringeProgram.reconstruct F input).cells.length\u2264input.length \u2227\n      (((FringeProgram.reconstruct F input).cells).map (fun g => g.2.length)).sum=input.length \u2227\n      \u2200 point,point\u2208groupPoints (labels F input) FringeGrouping.empty \u2192 valid point \u2227 words point\u226464*input.length+128"
+      ],
+      "leaf_input_length": [
+        "theorem",
+        "theorem leaf_input_length (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (input : List Nat) :\n    (LeafInput.prepare state done input).1.length=input.length"
+      ]
+    },
+    "PaperWholeSpaceResumeCore": {
+      "source_bound": [
+        "theorem",
+        "theorem source_bound (source : OrderCore.State Nat) (supported : StoredExecutable.Supported source.machine.base)\n    (ins : Bool) (pivot y r : Nat) (succ pred : Nat \u2192 List Nat) :\n    allocated source supported ins pivot y r succ pred\u2264128*((OrderUpdate.update source supported ins pivot y r succ pred).charge+1)"
+      ],
+      "normalize_polynomial": [
+        "theorem",
+        "theorem normalize_polynomial (vertices arcs : Nat) :\n    128*(50*arcs+2*arcs+16*arcs+170*vertices+123+1)\u226432768*(vertices+arcs+1)"
+      ],
+      "normalize": [
+        "theorem",
+        "theorem normalize (words charge outgoing incoming oldWeight remaining vertices arcs : Nat)\n    (allocation : words\u2264128*(charge+1))\n    (cost : charge\u226450*outgoing+2*incoming+16*oldWeight+170*remaining+123)\n    (outBound : outgoing\u2264arcs) (inBound : incoming\u2264arcs)\n    (oldBound : oldWeight\u2264outgoing) (count : remaining\u2264vertices) :\n    words\u226432768*(vertices+arcs+1)"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre post : List Nat)\n    (source : OrderCore.State Nat) (supported : StoredExecutable.Supported source.machine.base)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (graph : PaperGraphIndex.State Nat) (graphModel : PaperGraphIndex.Model (Dynamic.update ins E pivot y) graph)\n    (support : PaperGraphSupport.Support (Dynamic.update ins E pivot y) V) :\n    allocated source supported ins pivot y r (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming)\u226432768*(PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+1)"
+      ],
+      "cut_correct_resume": [
+        "theorem",
+        "theorem cut_correct_resume (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre post : List Nat)\n    (source : OrderCore.State Nat) (supported : StoredExecutable.Supported source.machine.base)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V)\n    (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (graph : PaperGraphIndex.State Nat) (graphModel : PaperGraphIndex.Model (Dynamic.update ins E pivot y) graph)\n    (support : PaperGraphSupport.Support (Dynamic.update ins E pivot y) V) :\n    let cutoff:=(source.globalOrder.position pivot).getD 0\n    let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n    \u2200 point,point\u2208PaperWholeSpacePrepare.points source.machine.base source.machine.done cutoff supported input \u2192\n      point+PaperWholeSpaceCorrection.words source.machine.base source.machine.done cutoff supported input ins pivot y+\n        allocated source supported ins pivot y r (PaperFirstHitPass.neighbors graph.outgoing) (PaperFirstHitPass.neighbors graph.incoming)\u2264\n          262144*(PaperTimeClausesModel.graphSize E V+PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+1)"
+      ]
+    },
+    "PaperWholeSpaceCorrection": {
+      "words": [
+        "def",
+        "def words (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) (ins : Bool) (pivot y : Nat) : Nat :=\n  let prepared:=StoredExecutable.prepare source done T supported input\n  retained input prepared.rows+128+\n    rebuildAlloc prepared.view prepared.partition prepared.rows ins pivot y T"
+      ]
+    },
+    "PaperWholeSpaceRegistration": {
+      "bank_space": [
+        "theorem",
+        "theorem bank_space {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool)\n    (r : Nat) (V order vertices : List Nat) (state : PaperStoredRegistration.State Nat)\n    (hm : PaperStoredRegistration.Model E r V order state) (hr : r \u2208 V)\n    (hn : V.Nodup) (hs : Support E V)\n    (records : Records) (cursors : Cursors) (stores : Stores) (seed : Seed width)\n    (model : Models seed stores records cursors)\n    (represented : PaperMachineWord.Rep bits (records .certificate) state.base.base.base.core.machine.base)\n    (closed : PaperMachineWord.Closed bits state.base.base.base.core.machine.base)\n    (done : PaperPositionWordModel.Rep bits (records .done) state.base.base.base.core.machine.done)\n    (doneClosed : PaperFringeMean.Closed bits state.base.base.base.core.machine.done)\n    (memo : PaperPositionWordModel.Rep bits (records .certificate) (fun _ => none))\n    (hw : 2*bits+4 \u2264 width) (hsize : 7 < 2^bits)\n    (labels : \u2200 v, v \u2208 vertices \u2192 PaperMemberWordModel.Vertex bits v)\n    (nodeRoom : state.base.base.base.core.machine.base.certificate.next+2*vertices.length+2 < 2^bits)\n    (slotRoom : PaperMemberWordModel.Cell bits (state.base.base.base.core.machine.base.nextSlot+vertices.length+1))\n    (registeredRoom : state.base.base.base.core.registered+vertices.length+1 < 2^bits)\n    (dictionaryRoom : Room width records (128*vertices.length))\n    (keys : Nat) (occupancy : \u2200 bank, (records bank).length \u2264 keys) :\n    let program := PaperRegistrationBatch.program width bits (PaperRegistrationEntry.payload state) vertices\n    \u2200 point, point \u2208 PaperWholeSpaceBank.points seed program stores \u2192\n      point \u2264 148 * (keys + 128*vertices.length + 1)"
+      ]
+    },
+    "PaperWholeSpaceFringeBound": {
+      "input_frames": [
+        "theorem",
+        "theorem input_frames (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat)\n    (frames : Nat) (input : List Nat) :\n    \u2200 point,point\u2208inputPoints source done frames input \u2192 point.1+point.2\u2264frames+input.length"
+      ],
+      "batch_after": [
+        "theorem",
+        "theorem batch_after (F : MemoWalk.Forest) (starts : List Nat) (memo : MemoWalk.Memo) (safe : memoSafe F memo) :\n    memoSafe F (FringeProgram.batch F starts memo).memo"
+      ],
+      "final_memo": [
+        "theorem",
+        "theorem final_memo (source : CertificateMachine.State Nat) (T : Nat) (supported : StoredExecutable.Supported source)\n    (starts : List Nat) :\n    PaperCertificateSpaceModel.indexWords (memoKeys source.certificate.next\n      (FringeProgram.batch (StoredExecutable.forest source T supported) starts (fun _ => none)).memo).length\u2264\n        64*(CertificateFootprint.allocated source.certificate).length+64"
+      ],
+      "index_lower": [
+        "theorem",
+        "theorem index_lower (keys : Nat) : keys\u2264PaperCertificateSpaceModel.indexWords keys"
+      ],
+      "walk_migration": [
+        "theorem",
+        "theorem walk_migration (limit : Nat) (point : PaperWholeSpaceWalk.Point) :\n    migration (memoKeys limit point.memo).length\u226416*walkWords limit point+48"
+      ],
+      "group_migration": [
+        "theorem",
+        "theorem group_migration (state : FringeGrouping.State Nat) :\n    migration state.keys.length\u2264PaperWholeSpaceGroupState.words state"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) :\n    \u2200 point,point\u2208points source done T supported input \u2192\n      words source done T supported input point\u22642048*(input.length+(CertificateFootprint.allocated source.certificate).length+1)"
+      ],
+      "leave_exports": [
+        "theorem",
+        "theorem leave_exports (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) :\n    let rows:=(StoredExecutable.reconstruct source done T supported input).cells\n    Point.leave rows\u2208points source done T supported input \u2227\n      exported (Point.leave rows)=some rows \u2227 hasMemo (Point.leave rows)=false"
+      ]
+    },
+    "PaperWholeSpaceRegistrationPeak": {
+      "register_below": [
+        "theorem",
+        "theorem register_below (state : LeafMachine.State Nat) (tip v : Nat)\n    (valid : CertificateRecord.StoreBound state.base.certificate) :\n    let before := observe state.base.certificate\n    let after := observe (PaperStoredRegistration.register state tip v).state.base.certificate\n    Growth before after \u2227 Below (registerPoints state tip) after"
+      ],
+      "ensure_below": [
+        "theorem",
+        "theorem ensure_below (state : PaperStoredRegistration.State Nat) (v : Nat)\n    (valid : CertificateRecord.StoreBound (machine state).base.certificate) :\n    let before := observe (machine state).base.certificate\n    let after := observe (machine (PaperEndpointRegistration.ensure state v).1).base.certificate\n    Growth before after \u2227 Below (ensurePoints state v) after"
+      ],
+      "block_below": [
+        "theorem",
+        "theorem block_below (state : PaperStoredRegistration.State Nat) (vertices : List Nat)\n    (valid : CertificateRecord.StoreBound (machine state).base.certificate) :\n    let before := observe (machine state).base.certificate\n    let after := observe (machine (PaperRegistrationBatchSource.apply state vertices)).base.certificate\n    Growth before after \u2227 Below (points state vertices) after"
+      ],
+      "universe_facts": [
+        "theorem",
+        "theorem universe_facts (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V vertices : List Nat)\n    (root : r \u2208 V) (unique : V.Nodup) (support : Support E V) :\n    let grown := PaperRegistrationBatchSource.\u00abuniverse\u00bb V vertices\n    r \u2208 grown \u2227 grown.Nodup \u2227 Support E grown"
+      ],
+      "block_bound": [
+        "theorem",
+        "theorem block_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order vertices : List Nat)\n    (state : PaperStoredRegistration.State Nat) (model : PaperStoredRegistration.Model E r V order state)\n    (root : r \u2208 V) (unique : V.Nodup) (support : Support E V) :\n    let grown := PaperRegistrationBatchSource.\u00abuniverse\u00bb V vertices\n    \u2200 point, point \u2208 points state vertices \u2192\n      bounded point \u2227 nodes point \u2264 2 * PaperTimeClausesModel.graphSize E grown + 3"
+      ],
+      "endpoints_bound": [
+        "theorem",
+        "theorem endpoints_bound (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r x y : Nat) (V order : List Nat)\n    (state : PaperStoredRegistration.State Nat) (model : PaperStoredRegistration.Model E r V order state)\n    (root : r \u2208 V) (unique : V.Nodup) (support : Support E V) :\n    let grown := PaperEndpointRegistration.preparedVertices ins V x y\n    \u2200 point, point \u2208 points state (if ins then [x,y] else []) \u2192\n      bounded point \u2227\n        nodes point \u2264 2 * PaperTimeClausesModel.graphSize (Dynamic.update ins E x y) grown + 5"
+      ]
+    },
+    "PaperWholeSpaceFringe": {
+      "inputPoints": [
+        "def",
+        "def inputPoints (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) :\n    Nat \u2192 List Nat \u2192 List (Nat \u00d7 Nat)\n  | frames,[] => [(frames,0)]\n  | frames,v::vs => (frames,0)::(inputPoints source done (frames+1) vs++\n      [(frames,(LeafInput.prepare source done (v::vs)).1.length)])\n\ninductive Point where\n  | input (frames output : Nat)\n  | walk (point : PaperWholeSpaceWalk.Point)\n  | group (state : FringeGrouping.State Nat)\n  | output (rows : List (Nat \u00d7 List Nat))\n  | leave (rows : List (Nat \u00d7 List Nat))"
+      ],
+      "points": [
+        "def",
+        "def points (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) : List Point :=\n  let prepared:=(LeafInput.prepare source done input).1\n  let F:=StoredExecutable.forest source T supported\n  let rows:=(FringeProgram.reconstruct F prepared).cells\n  (inputPoints source done 0 input).map (fun p => Point.input p.1 p.2)++\n    (batchPoints F (prepared.map Prod.snd) (fun _ => none)).map Point.walk++\n    (groupPoints (PaperWholeSpaceGroupState.labels F prepared) FringeGrouping.empty).map Point.group++\n    [Point.output rows,Point.leave rows]"
+      ],
+      "hasMemo": [
+        "def",
+        "def hasMemo : Point \u2192 Bool\n  | .walk _ | .group _ | .output _ => true\n  | .input _ _ | .leave _ => false"
+      ],
+      "exported": [
+        "def",
+        "def exported : Point \u2192 Option (List (Nat \u00d7 List Nat))\n  | .output rows | .leave rows => some rows\n  | _ => none"
+      ],
+      "migration": [
+        "def",
+        "def migration (keys : Nat) : Nat := 16*(keys+1)+32"
+      ],
+      "words": [
+        "def",
+        "def words (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) : Point \u2192 Nat :=\n  let prepared:=(LeafInput.prepare source done input).1\n  let F:=StoredExecutable.forest source T supported\n  let batch:=FringeProgram.batch F (prepared.map Prod.snd) (fun _ => none)\n  let finalMemo:=(memoKeys source.certificate.next batch.memo).length\n  let labels:=PaperWholeSpaceGroupState.labels F prepared\n  let finalGroup:=FringeGrouping.accumulate labels FringeGrouping.empty\n  fun point => match point with\n  | .input frames output => 16*input.length+8*frames+8*output+64\n  | .walk p => 32*input.length+walkWords source.certificate.next p+\n      migration (memoKeys source.certificate.next p.memo).length\n  | .group state => 32*input.length+PaperCertificateSpaceModel.indexWords finalMemo+\n      PaperWholeSpaceGroupState.words state+migration state.keys.length\n  | .output rows => 32*input.length+PaperCertificateSpaceModel.indexWords finalMemo+\n      PaperWholeSpaceGroupState.words finalGroup+8*rows.length+8*(rows.map (fun row => row.2.length)).sum+\n      migration finalGroup.keys.length+64\n  | .leave rows => 16*input.length+8*rows.length+8*(rows.map (fun row => row.2.length)).sum+64"
+      ]
+    },
+    "PaperWholeSpaceCorrectionCore": {
+      "normalize_polynomial": [
+        "theorem",
+        "theorem normalize_polynomial (size : Nat) :\n    40*size+192+256*(90*size+16*(2*size+3)+93+1)\u226465536*(size+1)"
+      ],
+      "normalize_bound": [
+        "theorem",
+        "theorem normalize_bound (n events charge words graphSize : Nat)\n    (vertices : n\u2264graphSize) (nodes : events\u22642*graphSize+3)\n    (cost : charge\u226490*n+16*events+93) (space : words\u226440*n+192+256*(charge+1)) :\n    words\u226465536*(graphSize+1)"
+      ],
+      "source_bound": [
+        "theorem",
+        "theorem source_bound (source : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported source) (input : List Nat) (ins : Bool) (pivot y : Nat) :\n    PaperWholeSpaceCorrection.words source done T supported input ins pivot y\u2264\n      40*input.length+192+256*((StoredExecutable.correct source done T supported input ins pivot y).charge+1)"
+      ],
+      "bound": [
+        "theorem",
+        "theorem bound (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat) (V pre post : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V)\n    (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (supported : StoredExecutable.Supported source.machine.base) :\n    let cutoff:=(source.globalOrder.position pivot).getD 0\n    let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n    PaperWholeSpaceCorrection.words source.machine.base source.machine.done cutoff supported input ins pivot y\u2264\n      65536*(PaperTimeClausesModel.graphSize E V+1)"
+      ],
+      "preparation_and_correction": [
+        "theorem",
+        "theorem preparation_and_correction (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat)\n    (V pre post : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V (pre++pivot::post) source)\n    (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V)\n    (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (supported : StoredExecutable.Supported source.machine.base) :\n    let cutoff:=(source.globalOrder.position pivot).getD 0\n    let input:=(StoredEnumeration.build source.globalOrder source.machine pivot (source.registered+1)).input\n    \u2200 point,point\u2208PaperWholeSpacePrepare.points source.machine.base source.machine.done cutoff supported input \u2192\n      point+PaperWholeSpaceCorrection.words source.machine.base source.machine.done cutoff supported input ins pivot y\u2264\n        131072*(PaperTimeClausesModel.graphSize E V+1)"
+      ]
+    },
+    "PaperWholeSpaceInitial": {
+      "initializedRows": [
+        "def",
+        "def initializedRows (r : Nat) (V : List Nat) : List (Nat \u00d7 List Nat) :=\n  (InitialView.build r (BoundaryLists.erase r V).1).rows"
+      ],
+      "seedScratch": [
+        "def",
+        "def seedScratch (r : Nat) (V : List Nat) : Nat :=\n  eraseAlloc r V + seedAlloc (initializedRows r V) IndexedSeed.empty + 512"
+      ],
+      "scratch": [
+        "def",
+        "def scratch (succ pred : Nat \u2192 List Nat) (r : Nat) (V : List Nat) : Nat :=\n  let state := InitialState.start r V\n  match (IndexedFront.peek state.base.partition).1 with\n  | none => seedScratch r V + 128\n  | some (source, v) =>\n    let advanced := (LeafMachine.advance succ state source v 1).1\n    seedScratch r V + collectAlloc V + advanceAlloc succ state source v 1 +\n      finishAlloc succ pred r V.length 2 advanced + 256"
+      ]
+    },
+    "PaperWholeSpaceWalk": {
+      "Point": [
+        "structure",
+        "structure Point where\n  memo : MemoWalk.Memo\n  stack : List Nat"
+      ],
+      "memoSafe": [
+        "def",
+        "def memoSafe (F : MemoWalk.Forest) (memo : MemoWalk.Memo) : Prop :=\n  \u2200 x y,memo x=some y \u2192 F.later x=true"
+      ],
+      "stackSafe": [
+        "def",
+        "def stackSafe (F : MemoWalk.Forest) (stack : List Nat) : Prop :=\n  stack.Nodup \u2227 \u2200 x,x\u2208stack \u2192 F.later x=true"
+      ],
+      "higher": [
+        "def",
+        "def higher (F : MemoWalk.Forest) (x : Nat) (stack : List Nat) : Prop :=\n  \u2200 a,a\u2208stack \u2192 F.height x<F.height a"
+      ],
+      "walkPoints": [
+        "def",
+        "def walkPoints (F : MemoWalk.Forest) (x : Nat) (memo : MemoWalk.Memo) (stack : List Nat) : List Point :=\n  if _hp : F.later x then\n    match memo x with\n    | some _ => [\u27e8memo,stack\u27e9]\n    | none =>\n      let out:=FringeProgram.walk F (F.parent x) memo\n      \u27e8memo,x::stack\u27e9::(walkPoints F (F.parent x) memo (x::stack)++\n        [\u27e8out.memo,x::stack\u27e9,\u27e8MemoWalk.put out.memo x out.answer,stack\u27e9])\n  else [\u27e8memo,stack\u27e9]\ntermination_by F.height x\ndecreasing_by exact F.decreases x _hp"
+      ],
+      "batchPoints": [
+        "def",
+        "def batchPoints (F : MemoWalk.Forest) : List Nat \u2192 MemoWalk.Memo \u2192 List Point\n  | [],memo => [\u27e8memo,[]\u27e9]\n  | x::xs,memo => walkPoints F x memo []++batchPoints F xs (FringeProgram.walk F x memo).memo"
+      ],
+      "groupPoints": [
+        "def",
+        "def groupPoints : List (Nat \u00d7 Nat) \u2192 FringeGrouping.State Nat \u2192 List (FringeGrouping.State Nat)\n  | [],state => [state]\n  | z::zs,state => state::groupPoints zs (FringeGrouping.add state z)"
+      ],
+      "memoKeys": [
+        "def",
+        "def memoKeys (limit : Nat) (memo : MemoWalk.Memo) : List Nat :=\n  (List.range limit).filter (fun i => (memo i).isSome)"
+      ],
+      "walkWords": [
+        "def",
+        "def walkWords (limit : Nat) (point : Point) : Nat :=\n  32*point.stack.length+PaperCertificateSpaceModel.indexWords (memoKeys limit point.memo).length+32"
+      ]
+    },
+    "PaperWholeSpaceInitialBound": {
+      "length_walk": [
+        "theorem",
+        "theorem length_walk (V : List Nat) : collectAlloc V = 128 * (V.length + 1)"
+      ],
+      "seed_charge": [
+        "theorem",
+        "theorem seed_charge (r : Nat) (V : List Nat) :\n    seedScratch r V \u2264 256 * ((InitialState.create r V).charge + 4)"
+      ],
+      "search_charge": [
+        "theorem",
+        "theorem search_charge (succ pred : Nat \u2192 List Nat) (r : Nat) (V : List Nat) :\n    scratch succ pred r V \u2264\n      128 * ((InitialSearch.search succ pred r V).charge + (InitialState.create r V).charge + 16)"
+      ],
+      "initial_bound": [
+        "theorem",
+        "theorem initial_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat)\n    (graph : PaperGraphIndex.State Nat) (model : PaperGraphIndex.Model E graph)\n    (support : PaperGraphSupport.Support E V) (root : r \u2208 V) (unique : V.Nodup) :\n    let succ := PaperFirstHitPass.neighbors graph.outgoing\n    let pred := PaperFirstHitPass.neighbors graph.incoming\n    scratch succ pred r V \u2264 16384 * (PaperTimeClausesModel.graphSize E V + 1) \u2227\n      \u2200 point, point \u2208 PaperCertificatePeakProgram.initial succ pred r V \u2192\n        PaperCertificatePeakProgram.bounded point \u2227\n        PaperCertificatePeakProgram.nodes point \u2264 2 * PaperTimeClausesModel.graphSize E V + 3"
+      ]
+    },
+    "PaperWholeSpaceResume": {
+      "collectAlloc": [
+        "def",
+        "def collectAlloc : List Nat \u2192 Nat\n  | [] => 128\n  | _::rest => 128+collectAlloc rest"
+      ],
+      "groupAlloc": [
+        "def",
+        "def groupAlloc (input : List (Nat \u00d7 Nat)) : Nat :=\n  let state:=FringeGrouping.accumulate input FringeGrouping.empty\n  128*(input.length+3*state.keys.length+PaperWholeSpaceGroupState.members state+3)"
+      ],
+      "transferAlloc": [
+        "def",
+        "def transferAlloc (target : Nat) : List Nat \u2192 IndexedCells.State Nat \u2192 Nat\n  | [],_ => 128\n  | v::rest,state => 128+transferAlloc target rest (IndexedCells.move state v target).1"
+      ],
+      "splitAlloc": [
+        "def",
+        "def splitAlloc (state : CertificateMachine.State Nat) (hits : List Nat) : Nat :=\n  512+transferAlloc state.nextSlot hits state.partition.members"
+      ],
+      "loopAlloc": [
+        "def",
+        "def loopAlloc : Rows \u2192 Nat \u2192 Nat \u2192 CertificateMachine.State Nat \u2192 Nat\n  | [],_,_,_ => 128\n  | (source,hits)::rest,pivot,time,state =>\n    128+splitAlloc state hits+loopAlloc rest pivot time (CertificateMachine.split state source hits pivot time).1"
+      ],
+      "refineAlloc": [
+        "def",
+        "def refineAlloc (state : CertificateMachine.State Nat) (neighbors : List Nat) (pivot time : Nat) : Nat :=\n  let input:=(NeighborGroups.collect state.partition.members.owner neighbors).1\n  128+collectAlloc neighbors+groupAlloc input+loopAlloc (FringeGrouping.groups input) pivot time state"
+      ],
+      "advanceAlloc": [
+        "def",
+        "def advanceAlloc (succ : Nat \u2192 List Nat) (state : LeafMachine.State Nat) (source v time : Nat) : Nat :=\n  let popped:=(CertificateMachinePop.pop state.base source v time).1\n  512+refineAlloc popped (succ v) v time"
+      ],
+      "scanAlloc": [
+        "def",
+        "def scanAlloc (seen : Nat \u2192 Bool) : List Nat \u2192 Nat\n  | [] => 128\n  | p::rest => if seen p then 128 else 128+scanAlloc seen rest"
+      ],
+      "testAlloc": [
+        "def",
+        "def testAlloc (pred : Nat \u2192 List Nat) (r : Nat) (seen : Nat \u2192 Bool) (v : Nat) : Nat :=\n  if v=r then 128 else 128+scanAlloc seen (pred v)"
+      ],
+      "finishAlloc": [
+        "def",
+        "def finishAlloc (succ pred : Nat \u2192 List Nat) (r : Nat) : Nat \u2192 Nat \u2192 LeafMachine.State Nat \u2192 Nat\n  | 0,_,_ => 128\n  | fuel+1,time,state =>\n    match (IndexedFront.peek state.base.partition).1 with\n    | none => 128\n    | some (source,v) =>\n      if (IndexedReach.test pred r state.visited v).1 then\n        256+testAlloc pred r state.visited v+advanceAlloc succ state source v time+\n          finishAlloc succ pred r fuel (time+1) (LeafMachine.advance succ state source v time).1\n      else 256+testAlloc pred r state.visited v"
+      ]
+    },
+    "PaperWholeSpaceBoundary": {
+      "memberAlloc": [
+        "def",
+        "def memberAlloc (y : Nat) : List Nat \u2192 Nat\n  | [] => 128\n  | v::rest => if v=y then 128 else 128+memberAlloc y rest"
+      ],
+      "seekAlloc": [
+        "def",
+        "def seekAlloc (y : Nat) : Rows \u2192 Nat\n  | [] => 128\n  | row::rest => if (BoundaryRows.member y row.2).1 then 128+memberAlloc y row.2\n    else 128+memberAlloc y row.2+seekAlloc y rest"
+      ],
+      "getAlloc": [
+        "def",
+        "def getAlloc (slot : Nat) : Rows \u2192 Nat\n  | [] => 128\n  | (c,_)::rest => if slot=c then 128 else 128+getAlloc slot rest"
+      ],
+      "eraseAlloc": [
+        "def",
+        "def eraseAlloc (y : Nat) : List Nat \u2192 Nat\n  | [] => 128\n  | v::rest => if v=y then 128 else 128+eraseAlloc y rest"
+      ],
+      "appendAlloc": [
+        "def",
+        "def appendAlloc {\u03b1 : Type} : List \u03b1 \u2192 Nat\n  | [] => 128\n  | _::rest => 128+appendAlloc rest"
+      ],
+      "editAlloc": [
+        "def",
+        "def editAlloc (ins : Bool) (y : Nat) : MemberLists.CellEvent Nat \u2192 Nat\n  | .unsplit C => if ins then 128+eraseAlloc y C else 128\n  | .split H M => if ins then 128+eraseAlloc y M else\n      if (BoundaryLists.erase y H).1=[] then 128+eraseAlloc y H+appendAlloc H\n      else 128+eraseAlloc y H"
+      ],
+      "dropAlloc": [
+        "def",
+        "def dropAlloc (slots : List Nat) : Rows \u2192 Nat\n  | [] => 128\n  | row::rest => 128+memberAlloc row.1 slots+dropAlloc slots rest"
+      ],
+      "replaceAlloc": [
+        "def",
+        "def replaceAlloc (slots : List Nat) (fresh : Rows) : Rows \u2192 Nat\n  | [] => 128\n  | row::rest => if (BoundaryRows.member row.1 slots).1 then\n      128+memberAlloc row.1 slots+dropAlloc slots rest+appendAlloc fresh\n    else 128+memberAlloc row.1 slots+replaceAlloc slots fresh rest"
+      ],
+      "readAlloc": [
+        "def",
+        "def readAlloc (state : CollapseView.State Nat) (rows : Rows) (handle : Nat) : Nat :=\n  match state.stores.heap handle with\n  | none => 128\n  | some node => match node.data with\n    | .done _ _ => 128\n    | .cell c => 128+getAlloc c rows\n    | .branch _ _ left right =>\n      match state.stores.heap left,state.stores.heap right with\n      | some \u27e8_,_,.cell c\u27e9,some \u27e8_,_,.cell d\u27e9 => 128+getAlloc c rows+getAlloc d rows\n      | _,_ => 128"
+      ],
+      "locateAlloc": [
+        "def",
+        "def locateAlloc (state : CollapseView.State Nat) (rows : Rows) (pivot y time : Nat) : Nat :=\n  match (BoundaryRows.seek y rows).1 with\n  | none => 128+seekAlloc y rows\n  | some row => match (BoundaryLocate.target state pivot time row.1).1 with\n    | none => 256+seekAlloc y rows\n    | some handle => 256+seekAlloc y rows+readAlloc state rows handle"
+      ],
+      "clearAlloc": [
+        "def",
+        "def clearAlloc : Nat \u2192 Nat \u2192 CertificateReclaim.Stores Nat \u2192 Nat\n  | 0,_,_ => 128\n  | fuel+1,i,state => match state.heap i with\n    | none => 128\n    | some node => match node.data with\n      | .cell _ | .done _ _ => 128\n      | .branch _ _ left right =>\n        128+clearAlloc fuel left state+clearAlloc fuel right (CertificateReclaim.clear fuel left state).1"
+      ],
+      "collapseAlloc": [
+        "def",
+        "def collapseAlloc (state : CollapseView.State Nat) (target : Nat) : Nat :=\n  match state.stores.heap target with\n  | none => 128\n  | some _ => 128+clearAlloc state.nextNode target state.stores"
+      ],
+      "surgeryAlloc": [
+        "def",
+        "def surgeryAlloc (state : CollapseView.State Nat) (target : Nat) (ins : Bool) (y : Nat)\n    (event : MemberLists.CellEvent Nat) : Nat :=\n  512+editAlloc ins y event+collapseAlloc state target"
+      ],
+      "assembleAlloc": [
+        "def",
+        "def assembleAlloc (state : CollapseView.State Nat) (rows : Rows) (ins : Bool) (pivot y time : Nat) : Nat :=\n  match (BoundaryLocate.locate state rows pivot y time).1 with\n  | none => 128+locateAlloc state rows pivot y time\n  | some (handle,event) =>\n    256+locateAlloc state rows pivot y time+surgeryAlloc state handle ins y event+\n      replaceAlloc (BoundarySlots.read state handle).1 (BoundaryLocal.surgery state handle ins pivot y time event).rows rows"
+      ],
+      "insertAlloc": [
+        "def",
+        "def insertAlloc (target : Nat) : List Nat \u2192 IndexedCells.State Nat \u2192 Nat\n  | [],_ => 128\n  | v::rest,state => 128+insertAlloc target rest (IndexedCells.insert state v target).1"
+      ],
+      "seedAlloc": [
+        "def",
+        "def seedAlloc : Rows \u2192 IndexedRefinement.State Nat \u2192 Nat\n  | [],_ => 128\n  | (slot,C)::rest,state =>\n    128+insertAlloc slot C state.members+seedAlloc rest (IndexedSeed.appendCell state slot C).1"
+      ],
+      "rebuildAlloc": [
+        "def",
+        "def rebuildAlloc (state : CollapseView.State Nat) (partition : IndexedRefinement.State Nat) (rows : Rows)\n    (ins : Bool) (pivot y time : Nat) : Nat :=\n  let assembled:=BoundaryAssemble.assemble state rows ins pivot y time\n  128+assembleAlloc state rows ins pivot y time+seedAlloc assembled.rows partition\n\n/-- A phase-local arena retains all reservations until its explicit exit.\nThe actual fixed-word blocks can be reused after that exit. -/"
+      ],
+      "Arena": [
+        "structure",
+        "structure Arena where\n  words : Nat"
+      ],
+      "reserve": [
+        "def",
+        "def reserve (state : Arena) (words : Nat) : Arena := \u27e8state.words+words\u27e9"
+      ],
+      "exitArena": [
+        "def",
+        "def exitArena : Arena := \u27e80\u27e9"
+      ]
+    },
+    "PaperWholeSpaceOwnedRead": {
+      "state_ext": [
+        "theorem",
+        "theorem state_ext {a b : State} (hn : a.nodes=b.nodes) (hv : a.vertices=b.vertices)\n    (hc : a.cell=b.cell) (hf : a.first=b.first) (hl : a.last=b.last) : a=b"
+      ],
+      "node_exact": [
+        "theorem",
+        "theorem node_exact (V : List Nat) (source : LeafMachine.State Nat) (i : Nat) :\n    node (pack V source) i=source.base.certificate.heap i"
+      ],
+      "vertex_next": [
+        "theorem",
+        "theorem vertex_next (V : List Nat) (source : LeafMachine.State Nat) (v : Nat) (member : v\u2208V) :\n    memberNext (pack V source) (.inr v)=some (source.base.partition.members.links.next (.inr v))"
+      ],
+      "vertex_prev": [
+        "theorem",
+        "theorem vertex_prev (V : List Nat) (source : LeafMachine.State Nat) (v : Nat) (member : v\u2208V) :\n    memberPrev (pack V source) (.inr v)=some (source.base.partition.members.links.prev (.inr v))"
+      ],
+      "owner_exact": [
+        "theorem",
+        "theorem owner_exact (V : List Nat) (source : LeafMachine.State Nat)\n    (support : \u2200 v c,source.base.partition.members.owner v=some c \u2192 v\u2208V) (v : Nat) :\n    owner (pack V source) v=source.base.partition.members.owner v"
+      ],
+      "done_exact": [
+        "theorem",
+        "theorem done_exact (V : List Nat) (source : LeafMachine.State Nat)\n    (support : \u2200 v i,source.done v=some i \u2192 v\u2208V) (v : Nat) : done (pack V source) v=source.done v"
+      ],
+      "header_exact": [
+        "theorem",
+        "theorem header_exact (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c i : Nat) (found : source.base.cellNode c=some i) :\n    cellHeader (pack V source) c=some (header source c)"
+      ],
+      "slot_header": [
+        "theorem",
+        "theorem slot_header (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) : cellHeader (pack V source) c=some (header source c)"
+      ],
+      "cell_next": [
+        "theorem",
+        "theorem cell_next (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) :\n    memberNext (pack V source) (.inl c)=some (source.base.partition.members.links.next (.inl c))"
+      ],
+      "cell_prev": [
+        "theorem",
+        "theorem cell_prev (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (member : c\u2208slots shape) :\n    memberPrev (pack V source) (.inl c)=some (source.base.partition.members.links.prev (.inl c))"
+      ],
+      "outer_next": [
+        "theorem",
+        "theorem outer_next (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (live : c=0 \u2228 c\u2208order) : outerNext (pack V source) c=some (source.base.partition.outer.next c)"
+      ],
+      "outer_prev": [
+        "theorem",
+        "theorem outer_prev (V : List Nat) (source : LeafMachine.State Nat) (cells : Nat \u2192 List Nat)\n    (order : List Nat) (shape : Shape Nat) (model : CertificateMachine.Model source.base cells order shape)\n    (c : Nat) (live : c=0 \u2228 c\u2208order) : outerPrev (pack V source) c=some (source.base.partition.outer.prev c)"
+      ],
+      "node_keys": [
+        "theorem",
+        "theorem node_keys (V : List Nat) (source : LeafMachine.State Nat) :\n    nodeKeys source.base.certificate.next (pack V source)=CertificateFootprint.allocated source.base.certificate"
+      ],
+      "vertex_keys": [
+        "theorem",
+        "theorem vertex_keys (V : List Nat) (source : LeafMachine.State Nat) : vertexKeys V (pack V source)=V"
+      ],
+      "cell_keys": [
+        "theorem",
+        "theorem cell_keys (V : List Nat) (source : LeafMachine.State Nat) :\n    cellKeys source.base.nextSlot (pack V source)=PaperCertificateSpaceModel.cellKeys source"
+      ],
+      "finite": [
+        "theorem",
+        "theorem finite (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V) :\n    (\u2200 i,source.machine.base.certificate.next\u2264i \u2192 (pack V source.machine).nodes i=none) \u2227\n      (\u2200 v,v\u2209V \u2192 (pack V source.machine).vertices v=none) \u2227\n      (\u2200 c,source.machine.base.nextSlot\u2264c \u2192 (pack V source.machine).cell c=none)"
+      ],
+      "word_bound": [
+        "theorem",
+        "theorem word_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : OrderCore.State Nat)\n    (model : OrderCore.Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V) :\n    words source.machine.base.certificate.next source.machine.base.nextSlot V (pack V source.machine)\u2264\n      128*PaperTimeClausesModel.graphSize E V+256"
+      ]
+    },
+    "PaperWholeSpaceDictionaryBounds": {
+      "lookup_frames": [
+        "theorem",
+        "theorem lookup_frames (frames : Nat) (row : List Entry) (query : Nat) :\n    \u2200 point,point\u2208lookupFrames frames row query \u2192 point\u2264frames+row.length"
+      ],
+      "erase_length": [
+        "theorem",
+        "theorem erase_length (row : List Entry) (query : Nat) :\n    (PaperHashChain.eraseList row query).value.length\u2264row.length"
+      ],
+      "erase_frames": [
+        "theorem",
+        "theorem erase_frames (frames : Nat) (row : List Entry) (query : Nat) :\n    \u2200 point,point\u2208eraseFrames frames row query \u2192 point.1+point.2\u2264frames+row.length"
+      ],
+      "row_length": [
+        "theorem",
+        "theorem row_length {width : Nat} (c : Cursor) (seed : Seed width) (table : Table) (records : List Entry)\n    (rows : Rows (route c seed) table records) (b : Nat) : (table b).length\u2264records.length"
+      ],
+      "rows_mass": [
+        "theorem",
+        "theorem rows_mass {width : Nat} (c : Cursor) (seed : Seed width) (table : Table) (records : List Entry)\n    (valid : Valid c) (room : c.bits+1\u2264width) (rows : Rows (route c seed) table records) :\n    mass (fun b => (table b).length) (List.range (2*capacity c))=records.length"
+      ],
+      "words_rows": [
+        "theorem",
+        "theorem words_rows {width : Nat} (seed : Seed width) (state : PaperLinearDictionary.State) (records : List Entry)\n    (valid : Valid state.cursor) (room : state.cursor.bits+1\u2264width)\n    (rows : Rows (route state.cursor seed) state.table records) :\n    dictionaryWords state=3*records.length+2*capacity state.cursor+3"
+      ],
+      "request_bound": [
+        "theorem",
+        "theorem request_bound {width : Nat} (seed : Seed width) (state : PaperLinearDictionary.State) (records : List Entry)\n    (action : Action width) (model : PaperLinearDictionary.Model seed state records) (room : state.cursor.bits+1\u2264width) :\n    \u2200 point,point\u2208requestPoints state seed action \u2192 point\u2264128*(records.length+1)"
+      ],
+      "repair_bound": [
+        "theorem",
+        "theorem repair_bound {width : Nat} (seed : Seed width) (state : PaperLinearDictionary.State) (records : List Entry)\n    (valid : Valid state.cursor) (room : state.cursor.bits+1\u2264width)\n    (rows : Rows (route state.cursor seed) state.table records) :\n    \u2200 point,point\u2208repairPoints state seed \u2192 point\u226416*(records.length+capacity state.cursor)+48"
+      ],
+      "choose_bits": [
+        "theorem",
+        "theorem choose_bits (c : Cursor) (count : Nat) : (PaperLinearPolicy.choose c count).bits\u2264c.bits+1"
+      ],
+      "step_bound": [
+        "theorem",
+        "theorem step_bound {width : Nat} (seed : Seed width) (state : PaperLinearDictionary.State) (records : List Entry)\n    (action : Action width) (model : PaperLinearDictionary.Model seed state records) (room : state.cursor.bits+2\u2264width) :\n    \u2200 point,point\u2208stepPoints state seed action \u2192 point\u2264128*(records.length+1)"
+      ]
+    }
+  }
+}

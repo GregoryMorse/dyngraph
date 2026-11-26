@@ -1,0 +1,150 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperReclaimMeanBase": {
+      "Rep": [
+        "structure",
+        "structure Rep (bits : Nat) (records doneRecords : List Entry) (state : CertificateReclaim.Stores Nat) : Prop where\n  heap : PaperCertificateWord.Rep bits records state.heap\n  cell : PaperCellMapWord.Rep bits records state.cell\n  done : PaperPositionWordModel.Rep bits doneRecords state.done"
+      ],
+      "Frame": [
+        "def",
+        "def Frame (bits : Nat) (before after : List Entry) :=\n  PaperIndexedWordFrame.Keeps (fun q => \u00acPaperMachineFrame.Tagged bits q) before after"
+      ],
+      "Stable": [
+        "structure",
+        "structure Stable (bits : Nat) (before beforeDone records doneRecords : List Entry)\n    (state : CertificateReclaim.Stores Nat) : Prop where\n  represented : Rep bits records doneRecords state\n  heap_closed : PaperCertificateWord.Closed bits state.heap\n  frame : Frame bits before records\n  certificate_length : records.length\u2264before.length\n  done_length : doneRecords.length\u2264beforeDone.length"
+      ],
+      "node_frame": [
+        "theorem",
+        "theorem node_frame (bits : Nat) (before after : List Entry) (hsize : 7<2^bits)\n    (hf : PaperCertificateWord.Frame bits before after) : Frame bits before after"
+      ],
+      "cell_frame": [
+        "theorem",
+        "theorem cell_frame {width : Nat} (bits cell : Nat) (records : List Entry)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hc : cell<2^bits) :\n    Frame bits records (after records (PaperCellMapWord.action width bits cell none))"
+      ],
+      "node_data_bound": [
+        "theorem",
+        "theorem node_data_bound (bits : Nat) (node : Node Nat) (hb : PaperCertificateWord.Bound bits (PaperCertificateWord.row node)) :\n    PaperCertificateWord.DataBound bits node.data"
+      ],
+      "rows_shrink": [
+        "theorem",
+        "theorem rows_shrink (width bits i n : Nat) (records : List Entry) :\n    (PaperCertificateWord.rowsFrom width bits i none n records).length\u2264records.length"
+      ],
+      "after_growth": [
+        "theorem",
+        "theorem after_growth {width : Nat} (records : List Entry) (action : PaperHashChain.Action width) :\n    (after records action).length\u2264records.length+1"
+      ],
+      "eraseCertificate": [
+        "def",
+        "def eraseCertificate (width bits i : Nat) (data : Data Nat) : Program width Unit :=\n  charge 64 (bind (PaperCertificateWord.writeFrom width bits i none 7) (fun _ =>\n    match data with\n    | .cell cell => PaperCellMapWord.write width bits cell none\n    | .done _ _ | .branch _ _ _ _ => .halt () 0))"
+      ],
+      "eraseDone": [
+        "def",
+        "def eraseDone (width bits : Nat) (data : Data Nat) : Program width Unit :=\n  match data with\n  | .done v _ => PaperPositionWordProgram.clears width bits [v]\n  | .cell _ | .branch _ _ _ _ => .halt () 0"
+      ],
+      "EraseCorrect": [
+        "structure",
+        "structure EraseCorrect (bits : Nat) (before beforeDone : List Entry)\n    (a b : View Unit) (state : CertificateReclaim.Stores Nat) : Prop where\n  represented : Rep bits a.records b.records state\n  frame : Frame bits before a.records\n  heap_closed : PaperCertificateWord.Closed bits state.heap\n  certificate_length : a.records.length\u2264before.length\n  done_length : b.records.length\u2264beforeDone.length\n  certificate_words : a.words\u22641024\n  certificate_calls : a.calls\u22648\n  done_words : b.words\u2264128\n  done_calls : b.calls\u22641"
+      ],
+      "erase_correct": [
+        "theorem",
+        "theorem erase_correct {width : Nat} (bits i : Nat) (data : Data Nat)\n    (state : CertificateReclaim.Stores Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits)\n    (hd : PaperCertificateWord.DataBound bits data) :\n    EraseCorrect bits records doneRecords\n      (meaning (eraseCertificate width bits i data) cc records)\n      (meaning (eraseDone width bits data) dc doneRecords) (CertificateReclaim.eraseRoot state i data)"
+      ],
+      "erase": [
+        "def",
+        "def erase {width : Nat} (bits i : Nat) (data : Data Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result Banks :=\n  let a := run seed (eraseCertificate width bits i data) old.certificate\n  let b := run seed (eraseDone width bits data) old.done\n  \u27e8\u27e8a.value.2,b.value.2\u27e9,PaperVerifierMeter.units a+PaperVerifierMeter.units b+64,0\u27e9\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "erase_mean": [
+        "theorem",
+        "theorem erase_mean {width : Nat} (bits i : Nat) (data : Data Nat) (state : CertificateReclaim.Stores Nat)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits) (hd : PaperCertificateWord.DataBound bits data)\n    (hroom : records.length+16<2^(width-2)) (droom : doneRecords.length+16<2^(width-2)) :\n    \u2203 nr dr nc nd,\n      (\u2200 seed,Models seed nr dr nc nd (erase bits i data seed (old seed)).value) \u2227\n      Stable bits records doneRecords nr dr (CertificateReclaim.eraseRoot state i data) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (erase bits i data seed (old seed)))\u2264\n        8388608*PaperAffineHash.samples width"
+      ],
+      "read": [
+        "def",
+        "def read {width : Nat} (bits i : Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result (Option (Node Nat) \u00d7 Banks) :=\n  let out := run seed (PaperCertificateWord.read width bits i) old.certificate\n  \u27e8(out.value.1,\u27e8out.value.2,old.done\u27e9),PaperVerifierMeter.units out+64,0\u27e9"
+      ],
+      "read_mean": [
+        "theorem",
+        "theorem read_mean {width : Nat} (bits i : Nat) (state : CertificateReclaim.Stores Nat)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits)\n    (hroom : records.length+16<2^(width-2)) :\n    \u2203 nc,\n      (\u2200 seed,Models seed records doneRecords nc dc (read bits i seed (old seed)).value.2 \u2227\n        (read bits i seed (old seed)).value.1=state.heap i) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (read bits i seed (old seed)))\u2264\n        4194304*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperReclaimMean": {
+      "clear": [
+        "def",
+        "def clear {width : Nat} (bits : Nat) : Nat \u2192 Nat \u2192 PaperAffineHash.Seed width \u2192 Banks \u2192\n    PaperVerifierMeter.Result Banks\n  | 0,_,_,old => \u27e8old,64,0\u27e9\n  | fuel+1,i,seed,old =>\n    let found := read bits i seed old\n    match found.value.1 with\n    | none => \u27e8found.value.2,PaperVerifierMeter.units found+64,0\u27e9\n    | some node =>\n      match node.data with\n      | .branch _ _ left right =>\n        let l := clear bits fuel left seed found.value.2\n        let r := clear bits fuel right seed l.value\n        let out := erase bits i node.data seed r.value\n        \u27e8out.value,PaperVerifierMeter.units found+PaperVerifierMeter.units l+\n          PaperVerifierMeter.units r+PaperVerifierMeter.units out+128,0\u27e9\n      | .cell _ | .done _ _ =>\n        let out := erase bits i node.data seed found.value.2\n        \u27e8out.value,PaperVerifierMeter.units found+PaperVerifierMeter.units out+64,0\u27e9"
+      ],
+      "stable_trans": [
+        "theorem",
+        "theorem stable_trans (bits : Nat) (a ad b bd c cd : List Entry)\n    (middle final : CertificateReclaim.Stores Nat) (h1 : Stable bits a ad b bd middle)\n    (h2 : Stable bits b bd c cd final) : Stable bits a ad c cd final"
+      ],
+      "clear_leaf": [
+        "theorem",
+        "theorem clear_leaf (bits fuel i : Nat) (state : CertificateReclaim.Stores Nat) (node : Node Nat)\n    (hn : state.heap i=some node) (hl : \u2200 k t l r,node.data\u2260Data.branch k t l r) :\n    CertificateReclaim.clear (fuel+1) i state=(CertificateReclaim.eraseRoot state i node.data,4)"
+      ],
+      "clear_mean": [
+        "theorem",
+        "theorem clear_mean {width : Nat} (bits fuel i : Nat) (state : CertificateReclaim.Stores Nat)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits)\n    (hroom : records.length+16<2^(width-2)) (droom : doneRecords.length+16<2^(width-2)) :\n    \u2203 nr dr nc nd,\n      (\u2200 seed,Models seed nr dr nc nd (clear bits fuel i seed (old seed)).value) \u2227\n      Stable bits records doneRecords nr dr (CertificateReclaim.clear fuel i state).1 \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (clear bits fuel i seed (old seed)))\u2264\n        1073741824*((CertificateReclaim.clear fuel i state).2+1)*PaperAffineHash.samples width"
+      ],
+      "supported_clear_mean": [
+        "theorem",
+        "theorem supported_clear_mean {width : Nat} (bits : Nat) (state : CertificateReclaim.Stores Nat)\n    (shape : Shape Nat) (parent born : Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hshape : CertificateHeap.Rep state.heap parent born shape) (hn : (handles shape).Nodup)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : root shape<2^bits)\n    (hroom : records.length+16<2^(width-2)) (droom : doneRecords.length+16<2^(width-2)) :\n    \u2203 nr dr nc nd,\n      (\u2200 seed,Models seed nr dr nc nd\n        (clear bits (CertificateReclaim.depth shape) (root shape) seed (old seed)).value) \u2227\n      Stable bits records doneRecords nr dr (CertificateReclaim.clear (CertificateReclaim.depth shape) (root shape) state).1 \u2227\n      CertificateReclaim.Cleared state (CertificateReclaim.clear (CertificateReclaim.depth shape) (root shape) state).1 shape \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units\n        (clear bits (CertificateReclaim.depth shape) (root shape) seed (old seed)))\u2264\n        8589934592*((handles shape).length+1)*PaperAffineHash.samples width"
+      ]
+    },
+    "PaperCollapseMean": {
+      "restored": [
+        "def",
+        "def restored (state : CertificateReclaim.Stores Nat) (i fresh : Nat) (node : Node Nat) :\n    CertificateReclaim.Stores Nat :=\n  \u27e8write state.heap i (some \u27e8node.parent,node.born,.cell fresh\u27e9),\n    CertificateCellMap.put state.cell fresh (some i),state.done\u27e9"
+      ],
+      "installProgram": [
+        "def",
+        "def installProgram (width bits i fresh : Nat) (node : Node Nat) : Program width Unit :=\n  charge 64 (bind (PaperCertificateWord.writeFrom width bits i (some \u27e8node.parent,node.born,.cell fresh\u27e9) 7)\n    (fun _ => PaperCellMapWord.write width bits fresh (some i)))"
+      ],
+      "Post": [
+        "structure",
+        "structure Post (bits : Nat) (before beforeDone records doneRecords : List Entry)\n    (state : CertificateReclaim.Stores Nat) : Prop where\n  represented : Rep bits records doneRecords state\n  heap_closed : PaperCertificateWord.Closed bits state.heap\n  frame : Frame bits before records\n  certificate_length : records.length\u2264before.length+8\n  done_length : doneRecords.length\u2264beforeDone.length"
+      ],
+      "rows_growth": [
+        "theorem",
+        "theorem rows_growth (width bits i n : Nat) (node : Node Nat) (records : List Entry) :\n    (PaperCertificateWord.rowsFrom width bits i (some node) n records).length\u2264records.length+n"
+      ],
+      "install_correct": [
+        "theorem",
+        "theorem install_correct {width : Nat} (bits i fresh : Nat) (node : Node Nat)\n    (state : CertificateReclaim.Stores Nat) (records doneRecords : List Entry) (cc : Cursor)\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits) (hfresh : fresh<2^bits)\n    (hp : node.parent<2^bits) (hb : node.born<2^bits) :\n    Post bits records doneRecords (meaning (installProgram width bits i fresh node) cc records).records doneRecords\n      (restored state i fresh node) \u2227\n      (meaning (installProgram width bits i fresh node) cc records).words=576 \u2227\n      (meaning (installProgram width bits i fresh node) cc records).calls=8"
+      ],
+      "install": [
+        "def",
+        "def install {width : Nat} (bits i fresh : Nat) (node : Node Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result Banks :=\n  let out := run seed (installProgram width bits i fresh node) old.certificate\n  \u27e8\u27e8out.value.2,old.done\u27e9,PaperVerifierMeter.units out+64,0\u27e9"
+      ],
+      "install_mean": [
+        "theorem",
+        "theorem install_mean {width : Nat} (bits i fresh : Nat) (node : Node Nat) (state : CertificateReclaim.Stores Nat)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : i<2^bits) (hfresh : fresh<2^bits)\n    (hp : node.parent<2^bits) (hb : node.born<2^bits) (hroom : records.length+16<2^(width-2)) :\n    \u2203 nr nc,\n      (\u2200 seed,Models seed nr doneRecords nc dc (install bits i fresh node seed (old seed)).value) \u2227\n      Post bits records doneRecords nr doneRecords (restored state i fresh node) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (install bits i fresh node seed (old seed)))\u2264\n        4194304*PaperAffineHash.samples width"
+      ],
+      "collapse": [
+        "def",
+        "def collapse {width : Nat} (bits fuel target fresh : Nat) (seed : PaperAffineHash.Seed width) (old : Banks) :\n    PaperVerifierMeter.Result Banks :=\n  let found := read bits target seed old\n  match found.value.1 with\n  | none => \u27e8found.value.2,PaperVerifierMeter.units found+64,0\u27e9\n  | some node =>\n    let cleared := PaperReclaimMean.clear bits fuel target seed found.value.2\n    let out := install bits target fresh node seed cleared.value\n    \u27e8out.value,PaperVerifierMeter.units found+PaperVerifierMeter.units cleared+PaperVerifierMeter.units out+128,0\u27e9\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "collapse_mean": [
+        "theorem",
+        "theorem collapse_mean {width : Nat} (bits fuel target fresh : Nat) (state : CertificateReclaim.Stores Nat)\n    (records doneRecords : List Entry) (cc dc : Cursor) (old : PaperAffineHash.Seed width \u2192 Banks)\n    (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : target<2^bits) (hfresh : fresh<2^bits)\n    (hroom : records.length+16<2^(width-2)) (droom : doneRecords.length+16<2^(width-2)) :\n    \u2203 nr dr nc nd,\n      (\u2200 seed,Models seed nr dr nc nd (collapse bits fuel target fresh seed (old seed)).value) \u2227\n      Post bits records doneRecords nr dr (CertificateCollapse.collapse fuel target fresh state).1 \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (collapse bits fuel target fresh seed (old seed)))\u2264\n        2147483648*((CertificateCollapse.collapse fuel target fresh state).2+1)*PaperAffineHash.samples width"
+      ],
+      "supported_collapse_mean": [
+        "theorem",
+        "theorem supported_collapse_mean {width : Nat} (bits fresh : Nat) (state : CertificateReclaim.Stores Nat)\n    (shape : Shape Nat) (parent born : Nat) (records doneRecords : List Entry) (cc dc : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 Banks) (hold : \u2200 seed,Models seed records doneRecords cc dc (old seed))\n    (hm : Rep bits records doneRecords state) (hc : PaperCertificateWord.Closed bits state.heap)\n    (hshape : CertificateHeap.Rep state.heap parent born shape) (hn : (handles shape).Nodup)\n    (hw : 2*bits+3\u2264width) (hsize : 7<2^bits) (hi : root shape<2^bits) (hfresh : fresh<2^bits)\n    (hroom : records.length+16<2^(width-2)) (droom : doneRecords.length+16<2^(width-2)) :\n    \u2203 nr dr nc nd,\n      (\u2200 seed,Models seed nr dr nc nd\n        (collapse bits (CertificateReclaim.depth shape) (root shape) fresh seed (old seed)).value) \u2227\n      Post bits records doneRecords nr dr\n        (CertificateCollapse.collapse (CertificateReclaim.depth shape) (root shape) fresh state).1 \u2227\n      CertificateHeap.Rep\n        (CertificateCollapse.collapse (CertificateReclaim.depth shape) (root shape) fresh state).1.heap\n        parent born (.cell (root shape) fresh) \u2227\n      (\u2200 i,i\u2209handles shape \u2192\n        (CertificateCollapse.collapse (CertificateReclaim.depth shape) (root shape) fresh state).1.heap i=state.heap i) \u2227\n      (\u2200 v,(CertificateCollapse.collapse (CertificateReclaim.depth shape) (root shape) fresh state).1.done v=\n        if v\u2208CertificateReclaim.doneVertices shape then none else state.done v) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units\n        (collapse bits (CertificateReclaim.depth shape) (root shape) fresh seed (old seed)))\u2264\n        17179869184*((handles shape).length+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperReclaimMeanBase": {
+      "path": "PaperReclaimMeanBase.lean",
+      "sha256": "da820a9fe678e45f1f0935af06388ae5e03411cba101090f413c55991248d779"
+    },
+    "PaperReclaimMean": {
+      "path": "PaperReclaimMean.lean",
+      "sha256": "64975fc83ebc6d1f9fcf19e75d41db0859a710b75aedab0f9f6ebb37b3826a11"
+    },
+    "PaperCollapseMean": {
+      "path": "PaperCollapseMean.lean",
+      "sha256": "d7843f09f72c954150c0abc2f8792d607e94dbdfd967f8f0850de58b364cb0b4"
+    }
+  },
+  "card": "reclaimmean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

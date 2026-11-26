@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperVerifierPopulateInit",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperVerifierPopulateInit"
+  ],
+  "skipped_dependent_modules": [
+    "PaperVerifierCacheWord"
+  ],
+  "diagnostics": "compile_PaperVerifierPopulateInit:\nPaperVerifierPopulateInit.lean:37:40: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k \u2265 0\n  j \u2265 0\n  i \u2265 0\n  h \u2265 0\n  h + i \u2265 -2\n  64*h + 64*i - j - k \u2265 -127\n  g \u2265 0\n  f \u2265 0\n  f - g \u2264 -1\n  e - f \u2265 1\n  e - g \u2265 1\n  0 \u2264 d \u2264 7\n  b \u2265 0\n  a \u2265 0\n  a - 2*b \u2265 3\nwhere\n a := \u2191width\n b := \u2191bits\n d := \u2191tag\n e := \u21912 ^ bits\n f := \u2191leafOwner\n g := \u2191restOwner\n h := \u2191(meaning (PaperVerifierMapInit.sweep width bits tag leafOwner none V) c records).calls\n i := \u2191(meaning (PaperVerifierMapInit.sweep width bits tag restOwner none order) first.cursor first.records).calls\n j := \u2191first.words\n k := \u2191second.words\nPaperVerifierPopulateInit.lean:39:40: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k \u2265 0\n  j \u2265 0\n  i \u2265 0\n  h \u2265 0\n  h + i - j - k \u2265 1\n  g \u2265 0\n  f \u2265 0\n  f - g \u2264 -1\n  e - f \u2265 1\n  e - g \u2265 1\n  0 \u2264 d \u2264 7\n  b \u2265 0\n  a \u2265 0\n  a - 2*b \u2265 3\nwhere\n a := \u2191width\n b := \u2191bits\n d := \u2191tag\n e := \u21912 ^ bits\n f := \u2191leafOwner\n g := \u2191restOwner\n h := \u2191(meaning (PaperVerifierMapInit.sweep width bits tag leafOwner none V) c records).calls\n i := \u2191(meaning (PaperVerifierMapInit.sweep width bits tag restOwner none order) first.cursor first.records).calls\n j := \u2191first.calls\n k := \u2191second.calls\n"
+}

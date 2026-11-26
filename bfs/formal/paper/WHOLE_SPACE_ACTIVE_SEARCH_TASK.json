@@ -1,0 +1,82 @@
+{
+  "task": "D4.active-search",
+  "paper_claims": [
+    "LEX:lem:correction",
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:certificate_space",
+    "LEX:extra:reclamation",
+    "LEX:extra:cache",
+    "LEX:extra:setup"
+  ],
+  "completion_obligations": [
+    "S02.correct",
+    "S02.termination",
+    "S03.maintenance",
+    "S04.expectation",
+    "S04.space"
+  ],
+  "model": "The corrected paper pseudocode in a fixed-word RAM with represented indexed lists, certificate records and hash dictionaries. The model charges actual traversals, live scratch, and simultaneous storage during dictionary resizing.",
+  "interfaces": {
+    "cut_collection": "DynamicLexBFS.PaperWholeSpaceReclaimEffect.collect_effect",
+    "discovered_surgery": "DynamicLexBFS.PaperWholeSpaceReclaimEffect.apply_effect",
+    "correction": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.correct_returns",
+    "continuation_entry": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.corrected_entry",
+    "correction_and_suffix": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search",
+    "correction_scratch": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.correct_scratch_returns",
+    "stopped_active_scratch": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_scratch",
+    "stopped_active_replay_and_ending": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_ending",
+    "cache_descent_from_certified_anchor": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.descend_ending",
+    "cache_normalization_given_derived_ending": "DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_returns",
+    "positions_given_actual_suffix_and_dead_keys": "DynamicLexBFS.PaperWholeSpacePositionInventory.finish_inventory",
+    "active_earlier_branch_frame": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_with_heap_frame",
+    "indexed_walks_on_actual_search_return": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_cache_walks",
+    "paid_ascent": "DynamicLexBFS.PaperWholeSpaceCacheMaintenance.ascent_returns",
+    "paid_descent_and_normalization": "DynamicLexBFS.PaperWholeSpaceCacheMaintenance.normalize_read_returns",
+    "active_cache_caller": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_cached",
+    "actual_search_cache_headroom": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.active_search_cache_walks_with_room",
+    "correction_search_and_paid_cache": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_cached_returns",
+    "position_phase_from_actual_returned_residue": "DynamicLexBFS.PaperWholeSpacePositionInventory.maintain_returns",
+    "active_repair_cache_and_positions": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_positioned_returns",
+    "actual_ordered_cleanup_stream": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_positioned_ordered_returns",
+    "tree_cleanup_stream_agreement": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.ordered_cleanup_agrees",
+    "active_done_bank_support": "DynamicLexBFS.PaperWholeSpaceBoundaryProgram.resume_positioned_entry_support",
+    "actual_paid_tree_and_level_tail": "DynamicLexBFS.PaperWholeSpaceTreeTail.execute_returns",
+    "initialized_search_entry_support": "DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_expected",
+    "initialized_index_install_room": "DynamicLexBFS.PaperWholeSpaceInitialSearch.search_entry_ready",
+    "active_gather_and_head": "DynamicLexBFS.PaperWholeSpaceActiveCall.begin_returns",
+    "actual_active_through_tree_cleanup": "DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns",
+    "initializer_index_installation": "DynamicLexBFS.PaperWholeSpaceInitialSearch.install_index_returns",
+    "actual_initializer_search_and_index": "DynamicLexBFS.PaperWholeSpaceInitialSearch.initialize_index_returns",
+    "paid_rank_link_and_boundary_finish": "DynamicLexBFS.PaperWholeSpaceActiveFinish.run_returns",
+    "stored_search_row_frame": "DynamicLexBFS.PaperWholeSpaceRowFrame.finish",
+    "active_publication_attachment": "DynamicLexBFS.PaperWholeSpaceActivePublish.publish_returns",
+    "common_entry_invariant": "DynamicLexBFS.PaperWholeSpaceEntry.Invariant",
+    "active_row_key_preservation": "DynamicLexBFS.PaperWholeSpaceActiveCall.run_returns"
+  },
+  "rounds": [
+    {
+      "id": "D4.1",
+      "result": "Actual active cut, discovery, surgery, reseed and suffix composition, including its state, terminal coverage, bounds and returned inventory.",
+      "exit": "Check active_search with its actual returned banks and counters and record the exact source-bound compile result."
+    },
+    {
+      "id": "D4.2",
+      "result": "Initialized and next-call invariants for active, inert and registration paths. Use the actual returned banks for cache and order positions, and establish that memo and grouping scratch is absent at the required boundaries.",
+      "current": "Rounds 142–145 checked active and initialized publication and the actual active dispatcher's exact output, expected charge and certificate frame. The inert/active union, per-action wrapper and initialized finite schedule are the open dispatch checks.",
+      "exit": "Derived legal occupied-key support, stable indexed rows and empty scratch at every next-call entry."
+    },
+    {
+      "id": "D4.3",
+      "result": "Same-history simultaneous space bound. Use checked record and dictionary footprint lemmas at phase boundaries, place the transient caller scratch in its actual live intervals, and include migration overlap.",
+      "current": "Reconstruction, resumed bank storage, the guard, subtree release, collapse, and cut collection have fresh kernel receipts. Round 146 checks the complete correction, cache, initializer index and position maintenance on actual program returns. The simultaneous whole-call and initialized-history compositions remain open.",
+      "exit": "A SpaceTree for the same initialized schedule, with every live storage family charged against the applicable graph size. No supplied future inventory, scratch budget or total complexity premise."
+    },
+    {
+      "id": "D4.4",
+      "result": "Final source-bound verification and claim reconciliation for D4.",
+      "exit": "Fresh exact statement, allowed-axiom and imported-kernel results for the full frozen root. Update the claim ledger only for the exact mathematical exits established."
+    }
+  ],
+  "verification": "The live status and exact source/diagnostic hashes are in WHOLE_SPACE_PROGRESS.json. Supporting compilation does not assign new claim closure."
+}

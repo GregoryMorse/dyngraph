@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "counts": {
+    "graphs": 4164,
+    "valid_initial_orders": 7892,
+    "insert_new": 10434,
+    "singleton_cells": 13124,
+    "old_hit_all": 16610,
+    "boundary_checks": 45156,
+    "updates": 94184,
+    "delete_last_hit": 10050,
+    "insert_retained": 8480,
+    "delete_retained": 16192
+  },
+  "source_sha256": {
+    "graph.py": "d619d7c2602c88341bcafcc5e6fd78ddb4f3cf53b4cc83448fb70bf2e732cebd",
+    "bfs/bfs_tree.py": "c97f574c13d3f1842b368a583ad19ce5819498d197f56348f315c9d501ec39da",
+    "bfs/bfs_lex.py": "1c88e921dc5da981287fedce377976ea620bad2e1a2fcff6ec50b319198252b3",
+    "bfs/lex_cert.py": "65d220738a3c8518127880370af7a1da10015bc30c33218919a2b06a85ead64f",
+    "bfs/bfs_inc.py": "bd8db403551fb01748b51f5e326a179b7679d9f04eeacf96f5d8565c6428cd7d",
+    "bfs/bfs_dec.py": "f11d1940bd721698c4a6379c2071dafdce07bc04faa0859dfbb63bb5f3b366ed",
+    "bfs/test_boundary_model.py": "a4c4d6b34849cf45859ebeb5af917b39b0bb55835cf1f9032177551bfda69535"
+  },
+  "undirected_counterexample": {
+    "n": 7,
+    "old_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "new_order": [
+      1,
+      2,
+      3,
+      7,
+      4,
+      6,
+      5
+    ],
+    "distance": 3,
+    "claimed_bound": 4,
+    "all_updated_orders": [
+      [
+        1,
+        2,
+        3,
+        7,
+        4,
+        6,
+        5
+      ],
+      [
+        1,
+        2,
+        7,
+        3,
+        6,
+        4,
+        5
+      ]
+    ]
+  },
+  "unchanged_next_pivot_counterexample": {
+    "old": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "new": [
+      1,
+      2,
+      3,
+      5,
+      4
+    ],
+    "update": [
+      2,
+      5
+    ],
+    "boundary": 2
+  }
+}

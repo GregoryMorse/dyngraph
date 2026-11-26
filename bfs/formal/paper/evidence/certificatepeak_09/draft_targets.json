@@ -1,0 +1,290 @@
+{
+  "status": "draft_diagnostic_only",
+  "target_sha256": "adc537632a1f766145cd0625002127bb9785a99b9c3dc0953b082814b9ad3e79",
+  "declarations": {
+    "PaperCertificatePeakBasic": {
+      "Growth": [
+        "structure",
+        "structure Growth (before after : Snapshot) : Prop where\n  limit : before.limit\u2264after.limit\n  bounded : bounded after\n  support : subset before after"
+      ],
+      "Below": [
+        "def",
+        "def Below (points : List Snapshot) (upper : Snapshot) : Prop :=\n  \u2200 point,point\u2208points \u2192 bounded point \u2227 point.limit\u2264upper.limit \u2227 subset point upper"
+      ],
+      "subset_refl": [
+        "theorem",
+        "theorem subset_refl (state : Snapshot) : subset state state"
+      ],
+      "subset_trans": [
+        "theorem",
+        "theorem subset_trans (a b c : Snapshot) (ab : subset a b) (bc : subset b c) : subset a c"
+      ],
+      "bounded_weaken": [
+        "theorem",
+        "theorem bounded_weaken (heap : Heap Nat) (a b : Nat) (bound : bounded \u27e8heap,a\u27e9) (le : a\u2264b) : bounded \u27e8heap,b\u27e9"
+      ],
+      "bounded_subset": [
+        "theorem",
+        "theorem bounded_subset (a b : Snapshot) (same : a.limit=b.limit) (sub : subset a b) (bound : bounded b) : bounded a"
+      ],
+      "count_mono": [
+        "theorem",
+        "theorem count_mono (a b : Snapshot) (limit : a.limit\u2264b.limit) (sub : subset a b) : nodes a\u2264nodes b"
+      ],
+      "growth_refl": [
+        "theorem",
+        "theorem growth_refl (state : Snapshot) (bound : bounded state) : Growth state state"
+      ],
+      "growth_trans": [
+        "theorem",
+        "theorem growth_trans (a b c : Snapshot) (ab : Growth a b) (bc : Growth b c) : Growth a c"
+      ],
+      "below_single": [
+        "theorem",
+        "theorem below_single (state : Snapshot) (bound : bounded state) : Below [state] state"
+      ],
+      "below_append": [
+        "theorem",
+        "theorem below_append (xs ys : List Snapshot) (upper : Snapshot) (left : Below xs upper) (right : Below ys upper) :\n    Below (xs++ys) upper"
+      ],
+      "below_extend": [
+        "theorem",
+        "theorem below_extend (points : List Snapshot) (a b : Snapshot) (old : Below points a) (step : Growth a b) : Below points b"
+      ],
+      "present_before": [
+        "theorem",
+        "theorem present_before (state : CertificateRecord.State Nat) (bound : CertificateRecord.StoreBound state)\n    (i : Nat) (present : (state.heap i).isSome=true) : i<state.next"
+      ],
+      "some_write_support": [
+        "theorem",
+        "theorem some_write_support (heap : Heap Nat) (key : Nat) (node : Node Nat) (i : Nat)\n    (present : (heap i).isSome=true) : (write heap key (some node) i).isSome=true"
+      ],
+      "some_write_bound": [
+        "theorem",
+        "theorem some_write_bound (heap : Heap Nat) (limit key : Nat) (node : Node Nat)\n    (bound : bounded \u27e8heap,limit\u27e9) (inside : key<limit) : bounded \u27e8write heap key (some node),limit\u27e9"
+      ],
+      "erase_support": [
+        "theorem",
+        "theorem erase_support (heap : Heap Nat) (key : Nat) : subset \u27e8write heap key none,0\u27e9 \u27e8heap,0\u27e9"
+      ]
+    },
+    "PaperCertificatePeakProgram": {
+      "Snapshot": [
+        "structure",
+        "structure Snapshot where\n  heap : Heap Nat\n  limit : Nat"
+      ],
+      "observe": [
+        "def",
+        "def observe (state : CertificateRecord.State Nat) : Snapshot := \u27e8state.heap,state.next\u27e9"
+      ],
+      "nodes": [
+        "def",
+        "def nodes (state : Snapshot) : Nat :=\n  ((List.range state.limit).filter (fun i => (state.heap i).isSome)).length"
+      ],
+      "bounded": [
+        "def",
+        "def bounded (state : Snapshot) : Prop := \u2200 i,state.limit\u2264i \u2192 state.heap i=none"
+      ],
+      "subset": [
+        "def",
+        "def subset (a b : Snapshot) : Prop := \u2200 i,(a.heap i).isSome=true \u2192 (b.heap i).isSome=true"
+      ],
+      "fork": [
+        "def",
+        "def fork (state : CertificateRecord.State Nat) (target : Nat) (kind : Kind Nat) (time : Nat)\n    (left right : CertificateRecord.Child Nat) : List Snapshot :=\n  match state.heap target with\n  | none => [observe state]\n  | some _ =>\n    let first:=write state.heap state.next (some \u27e8target,time,CertificateRecord.childData left\u27e9)\n    let second:=write first (state.next+1) (some \u27e8target,time,CertificateRecord.childData right\u27e9)\n    [observe state,\u27e8first,state.next+2\u27e9,\u27e8second,state.next+2\u27e9,\n      observe (CertificateRecord.fork state target kind time left right).1]"
+      ],
+      "replace": [
+        "def",
+        "def replace (state : CertificateRecord.State Nat) (target : Nat) (data : Data Nat) : List Snapshot :=\n  [observe state,observe (CertificateRecord.replaceData state target data).1]"
+      ],
+      "pop": [
+        "def",
+        "def pop (state : CertificateMachine.State Nat) (source v time : Nat) : List Snapshot :=\n  let target:=(state.cellNode source).getD 0\n  let removed:=IndexedFront.pop state.partition\n  if IndexedCells.emptyCell removed.2.1.members source then replace state.certificate target (.done v time)\n  else fork state.certificate target (.pop v) time (.done v time) (.cell source)"
+      ],
+      "split": [
+        "def",
+        "def split (state : CertificateMachine.State Nat) (source pivot time : Nat) : List Snapshot :=\n  fork state.certificate ((state.cellNode source).getD 0) (.hit pivot) time (.cell state.nextSlot) (.cell source)"
+      ],
+      "groups": [
+        "def",
+        "def groups : List (Nat \u00d7 List Nat) \u2192 Nat \u2192 Nat \u2192 CertificateMachine.State Nat \u2192 List Snapshot\n  | [],_,_,state => [observe state.certificate]\n  | (source,hits)::rest,pivot,time,state =>\n      split state source pivot time++groups rest pivot time (CertificateMachine.split state source hits pivot time).1"
+      ],
+      "refine": [
+        "def",
+        "def refine (state : CertificateMachine.State Nat) (neighbors : List Nat) (pivot time : Nat) : List Snapshot :=\n  groups (NeighborGroups.groups state.partition.members.owner neighbors) pivot time state"
+      ],
+      "advance": [
+        "def",
+        "def advance (succ : Nat \u2192 List Nat) (state : LeafMachine.State Nat) (source v time : Nat) : List Snapshot :=\n  pop state.base source v time++refine (CertificateMachinePop.pop state.base source v time).1 (succ v) v time"
+      ],
+      "finish": [
+        "def",
+        "def finish (succ pred : Nat \u2192 List Nat) (r : Nat) : Nat \u2192 Nat \u2192 LeafMachine.State Nat \u2192 List Snapshot\n  | 0,_,state => [observe state.base.certificate]\n  | fuel+1,time,state =>\n    match (IndexedFront.peek state.base.partition).1 with\n    | none => [observe state.base.certificate]\n    | some (source,v) =>\n      if (IndexedReach.test pred r state.visited v).1 then\n        advance succ state source v time++finish succ pred r fuel (time+1) (LeafMachine.advance succ state source v time).1\n      else [observe state.base.certificate]"
+      ],
+      "clear": [
+        "def",
+        "def clear (limit : Nat) : Nat \u2192 Nat \u2192 CertificateReclaim.Stores Nat \u2192 List Snapshot\n  | 0,_,state => [\u27e8state.heap,limit\u27e9]\n  | fuel+1,i,state =>\n    match state.heap i with\n    | none => [\u27e8state.heap,limit\u27e9]\n    | some node =>\n      match node.data with\n      | .branch _ _ left right =>\n        let l:=CertificateReclaim.clear fuel left state\n        let r:=CertificateReclaim.clear fuel right l.1\n        \u27e8state.heap,limit\u27e9::(clear limit fuel left state++clear limit fuel right l.1++\n          [\u27e8(CertificateReclaim.eraseRoot r.1 i node.data).heap,limit\u27e9])\n      | .cell _ | .done _ _ =>\n        [\u27e8state.heap,limit\u27e9,\u27e8(CertificateReclaim.eraseRoot state i node.data).heap,limit\u27e9]"
+      ],
+      "collapse": [
+        "def",
+        "def collapse (state : CollapseView.State Nat) (target : Nat) : List Snapshot :=\n  match state.stores.heap target with\n  | none => [observe (CollapseView.certificate state)]\n  | some _ => clear state.nextNode state.nextNode target state.stores++\n      [observe (CollapseView.certificate (CollapseView.collapse state target).1)]"
+      ],
+      "collect": [
+        "def",
+        "def collect : List (Nat \u00d7 List Nat) \u2192 CollapseView.State Nat \u2192 List Snapshot\n  | [],state => [observe (CollapseView.certificate state)]\n  | (target,_)::rest,state => collapse state target++collect rest (CollapseView.collapse state target).1"
+      ],
+      "surgery": [
+        "def",
+        "def surgery (state : CollapseView.State Nat) (target : Nat) (ins : Bool) (pivot y time : Nat)\n    (event : MemberLists.CellEvent Nat) : List Snapshot :=\n  let held:=BoundaryLists.edit ins y event\n  let cleared:=(CollapseView.collapse state target).1\n  match held.1 with\n  | .unsplit _ => collapse state target\n  | .split _ _ => collapse state target++fork (CollapseView.certificate cleared) target (.hit pivot) time\n      (.cell cleared.nextSlot) (.cell state.nextSlot)"
+      ],
+      "assemble": [
+        "def",
+        "def assemble (state : CollapseView.State Nat) (rows : List (Nat \u00d7 List Nat)) (ins : Bool) (pivot y time : Nat) : List Snapshot :=\n  match (BoundaryLocate.locate state rows pivot y time).1 with\n  | none => [observe (CollapseView.certificate state)]\n  | some (target,event) => surgery state target ins pivot y time event"
+      ],
+      "update": [
+        "def",
+        "def update (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported state) (input : List Nat) (ins : Bool) (pivot y r : Nat)\n    (position : Nat \u2192 Option Nat) (succ pred : Nat \u2192 List Nat) (fuel : Nat) : List Snapshot :=\n  let found:=StoredExecutable.reconstruct state done T supported input\n  let prepared:=StoredExecutable.prepare state done T supported input\n  let repaired:=StoredExecutable.correct state done T supported input ins pivot y\n  collect found.cells (CollapseView.ofMachine state done)++assemble prepared.view prepared.rows ins pivot y T++\n    finish succ pred r fuel (T+1) (StoredUpdate.start repaired position T)"
+      ],
+      "initial": [
+        "def",
+        "def initial (succ pred : Nat \u2192 List Nat) (r : Nat) (V : List Nat) : List Snapshot :=\n  let start:=InitialState.start r V\n  let seed:=if (BoundaryLists.erase r V).1=[] then [observe (CertificateRecord.initial 1)]\n    else fork (CertificateRecord.initial 1) 1 .root 0 (.cell 2) (.cell 1)\n  let search:=match (IndexedFront.peek start.base.partition).1 with\n    | none => [observe start.base.certificate]\n    | some (source,v) => advance succ start source v 1++finish succ pred r V.length 2 (LeafMachine.advance succ start source v 1).1\n  \u27e8fun _ => none,2\u27e9::(seed++search)"
+      ],
+      "order": [
+        "def",
+        "def order (state : OrderCore.State Nat) (supported : StoredExecutable.Supported state.machine.base)\n    (ins : Bool) (pivot y r : Nat) (succ pred : Nat \u2192 List Nat) : List Snapshot :=\n  update state.machine.base state.machine.done ((state.globalOrder.position pivot).getD 0) supported\n    (StoredEnumeration.build state.globalOrder state.machine pivot (state.registered+1)).input ins pivot y r\n    state.globalOrder.position succ pred state.registered"
+      ]
+    },
+    "PaperCertificatePeakHistory": {
+      "boundary": [
+        "theorem",
+        "theorem boundary (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : State Nat)\n    (model : Model E r V order source) (root : r\u2208V) (unique : V.Nodup) (support : PaperGraphSupport.Support E V) :\n    PaperCertificatePeakModel.boundary E V source"
+      ],
+      "boundaries": [
+        "theorem",
+        "theorem boundaries {r : Nat} {E : Nat \u2192 Nat \u2192 Bool} {V : List Nat} {source : State Nat}\n    {actions : List (Action Nat)} {final : State Nat} {cost work : Nat}\n    (schedule : Schedule r E V source actions final cost work)\n    (root : r\u2208V) (unique : V.Nodup) (support : PaperGraphSupport.Support E V) :\n    PaperCertificatePeakModel.BoundaryTree schedule"
+      ]
+    },
+    "PaperCertificatePeakRecord": {
+      "fork_presence": [
+        "theorem",
+        "theorem fork_presence (state : CertificateRecord.State Nat) (target : Nat) (kind : Kind Nat) (time : Nat)\n    (left right : CertificateRecord.Child Nat) (old : Node Nat) (found : state.heap target=some old) (i : Nat) :\n    ((CertificateRecord.fork state target kind time left right).1.heap i).isSome=true \u2194\n      (state.heap i).isSome=true \u2228 i=state.next \u2228 i=state.next+1"
+      ],
+      "fork_growth": [
+        "theorem",
+        "theorem fork_growth (state : CertificateRecord.State Nat) (target : Nat) (kind : Kind Nat) (time : Nat)\n    (left right : CertificateRecord.Child Nat) (bound : CertificateRecord.StoreBound state) :\n    Growth (observe state) (observe (CertificateRecord.fork state target kind time left right).1) \u2227\n      Below (fork state target kind time left right) (observe (CertificateRecord.fork state target kind time left right).1)"
+      ],
+      "fork_count": [
+        "theorem",
+        "theorem fork_count (state : CertificateRecord.State Nat) (target : Nat) (kind : Kind Nat) (time : Nat)\n    (left right : CertificateRecord.Child Nat) (bound : CertificateRecord.StoreBound state) :\n    (CertificateFootprint.allocated (CertificateRecord.fork state target kind time left right).1).length\u2264\n      (CertificateFootprint.allocated state).length+2"
+      ],
+      "replace_growth": [
+        "theorem",
+        "theorem replace_growth (state : CertificateRecord.State Nat) (target : Nat) (data : Data Nat)\n    (bound : CertificateRecord.StoreBound state) :\n    Growth (observe state) (observe (CertificateRecord.replaceData state target data).1) \u2227\n      Below (replace state target data) (observe (CertificateRecord.replaceData state target data).1)"
+      ]
+    },
+    "PaperCertificatePeakSource": {
+      "below_count": [
+        "theorem",
+        "theorem below_count (points : List Snapshot) (upper : Snapshot) (checked : Below points upper) :\n    \u2200 point,point\u2208points \u2192 bounded point \u2227 nodes point\u2264nodes upper"
+      ],
+      "surgery_bound": [
+        "theorem",
+        "theorem surgery_bound (state : CollapseView.State Nat) (target : Nat) (ins : Bool) (pivot y time : Nat)\n    (event : MemberLists.CellEvent Nat) (bound : CertificateRecord.StoreBound (CollapseView.certificate state)) :\n    let final:=(BoundaryLocal.surgery state target ins pivot y time event).state\n    CertificateRecord.StoreBound (CollapseView.certificate final) \u2227\n      nodes (observe (CollapseView.certificate final))\u2264nodes (observe (CollapseView.certificate state))+2 \u2227\n      \u2200 point,point\u2208surgery state target ins pivot y time event \u2192\n        bounded point \u2227 nodes point\u2264nodes (observe (CollapseView.certificate state))+2"
+      ],
+      "assemble_bound": [
+        "theorem",
+        "theorem assemble_bound (state : CollapseView.State Nat) (rows : List (Nat \u00d7 List Nat)) (ins : Bool) (pivot y time : Nat)\n    (bound : CertificateRecord.StoreBound (CollapseView.certificate state)) :\n    let final:=(BoundaryAssemble.assemble state rows ins pivot y time).state\n    CertificateRecord.StoreBound (CollapseView.certificate final) \u2227\n      nodes (observe (CollapseView.certificate final))\u2264nodes (observe (CollapseView.certificate state))+2 \u2227\n      \u2200 point,point\u2208assemble state rows ins pivot y time \u2192\n        bounded point \u2227 nodes point\u2264nodes (observe (CollapseView.certificate state))+2"
+      ],
+      "update_bound": [
+        "theorem",
+        "theorem update_bound (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported state) (input : List Nat) (ins : Bool) (pivot y r : Nat)\n    (position : Nat \u2192 Option Nat) (succ pred : Nat \u2192 List Nat) (fuel : Nat) :\n    let final:=StoredExecutable.update state done T supported input ins pivot y r position succ pred fuel\n    \u2200 point,point\u2208PaperCertificatePeakProgram.update state done T supported input ins pivot y r position succ pred fuel \u2192\n      bounded point \u2227 nodes point\u2264(CertificateFootprint.allocated state.certificate).length+\n        (CertificateFootprint.allocated final.state.base.certificate).length+2"
+      ]
+    },
+    "PaperCertificatePeakBound": {
+      "model_bound": [
+        "theorem",
+        "theorem model_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (state : OrderCore.State Nat)\n    (model : OrderCore.Model E r V order state) (root : r\u2208V) (unique : V.Nodup) (closed : Closed E V) :\n    (CertificateFootprint.allocated state.machine.base.certificate).length\u22642*PaperTimeClausesModel.graphSize E V+3"
+      ],
+      "order_bound": [
+        "theorem",
+        "theorem order_bound (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat)\n    (V pre post : List Nat) (state : OrderCore.State Nat) (supported : StoredExecutable.Supported state.machine.base)\n    (succ pred : Nat \u2192 List Nat) (model : OrderCore.Model E r V (pre++pivot::post) state)\n    (root : r\u2208V) (unique : V.Nodup) (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (outgoing : \u2200 v w,w\u2208succ v \u2194 Dynamic.update ins E pivot y v w=true) (rows : \u2200 v,(succ v).Nodup)\n    (incoming : \u2200 v p,p\u2208pred v \u2194 Dynamic.update ins E pivot y p v=true)\n    (closed : Closed (Dynamic.update ins E pivot y) V) :\n    \u2200 point,point\u2208PaperCertificatePeakProgram.order state supported ins pivot y r succ pred \u2192\n      bounded point \u2227 nodes point\u22642*PaperTimeClausesModel.graphSize E V+\n        2*PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+8"
+      ],
+      "seed_below": [
+        "theorem",
+        "theorem seed_below (r : Nat) (V : List Nat) :\n    Below (if (BoundaryLists.erase r V).1=[] then [observe (CertificateRecord.initial 1)]\n      else fork (CertificateRecord.initial 1) 1 .root 0 (.cell 2) (.cell 1))\n      (observe (InitialState.start r V).base.certificate)"
+      ],
+      "initial_bound": [
+        "theorem",
+        "theorem initial_bound (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V : List Nat) (graph : PaperGraphIndex.State Nat)\n    (hg : PaperGraphIndex.Model E graph) (support : PaperGraphSupport.Support E V) (root : r\u2208V) (unique : V.Nodup) :\n    \u2200 point,point\u2208PaperCertificatePeakProgram.initial (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V \u2192\n      bounded point \u2227 nodes point\u22642*PaperTimeClausesModel.graphSize E V+3"
+      ]
+    },
+    "PaperCertificatePeakGrow": {
+      "pop": [
+        "theorem",
+        "theorem pop (state : CertificateMachine.State Nat) (source v time : Nat) (bound : CertificateRecord.StoreBound state.certificate) :\n    Growth (observe state.certificate) (observe (CertificateMachinePop.pop state source v time).1.certificate) \u2227\n      Below (PaperCertificatePeakProgram.pop state source v time) (observe (CertificateMachinePop.pop state source v time).1.certificate)"
+      ],
+      "split": [
+        "theorem",
+        "theorem split (state : CertificateMachine.State Nat) (source : Nat) (hits : List Nat) (pivot time : Nat)\n    (bound : CertificateRecord.StoreBound state.certificate) :\n    Growth (observe state.certificate) (observe (CertificateMachine.split state source hits pivot time).1.certificate) \u2227\n      Below (PaperCertificatePeakProgram.split state source pivot time) (observe (CertificateMachine.split state source hits pivot time).1.certificate)"
+      ],
+      "groups": [
+        "theorem",
+        "theorem groups (rows : List (Nat \u00d7 List Nat)) (pivot time : Nat) (state : CertificateMachine.State Nat)\n    (bound : CertificateRecord.StoreBound state.certificate) :\n    Growth (observe state.certificate) (observe (CertificateSweep.loop rows pivot time state).1.certificate) \u2227\n      Below (PaperCertificatePeakProgram.groups rows pivot time state) (observe (CertificateSweep.loop rows pivot time state).1.certificate)"
+      ],
+      "refine": [
+        "theorem",
+        "theorem refine (state : CertificateMachine.State Nat) (neighbors : List Nat) (pivot time : Nat)\n    (bound : CertificateRecord.StoreBound state.certificate) :\n    Growth (observe state.certificate) (observe (CertificateSweep.refine state neighbors pivot time).1.certificate) \u2227\n      Below (PaperCertificatePeakProgram.refine state neighbors pivot time) (observe (CertificateSweep.refine state neighbors pivot time).1.certificate)"
+      ],
+      "advance": [
+        "theorem",
+        "theorem advance (succ : Nat \u2192 List Nat) (state : LeafMachine.State Nat) (source v time : Nat)\n    (bound : CertificateRecord.StoreBound state.base.certificate) :\n    Growth (observe state.base.certificate) (observe (LeafMachine.advance succ state source v time).1.base.certificate) \u2227\n      Below (PaperCertificatePeakProgram.advance succ state source v time) (observe (LeafMachine.advance succ state source v time).1.base.certificate)"
+      ],
+      "finish": [
+        "theorem",
+        "theorem finish (succ pred : Nat \u2192 List Nat) (r fuel time : Nat) (state : LeafMachine.State Nat)\n    (bound : CertificateRecord.StoreBound state.base.certificate) :\n    Growth (observe state.base.certificate) (observe (LeafCompletion.finish succ pred r fuel time state).state.base.certificate) \u2227\n      Below (PaperCertificatePeakProgram.finish succ pred r fuel time state)\n        (observe (LeafCompletion.finish succ pred r fuel time state).state.base.certificate)"
+      ]
+    },
+    "PaperCertificatePeakMean": {
+      "stored_update_peak": [
+        "theorem",
+        "theorem stored_update_peak (state : CertificateMachine.State Nat) (done : CertificateLeafMap.Map Nat) (T : Nat)\n    (supported : StoredExecutable.Supported state) (input : List Nat) (ins : Bool) (pivot y r : Nat)\n    (position : Nat \u2192 Option Nat) (succ pred : Nat \u2192 List Nat) (fuel : Nat) :\n    let final:=StoredExecutable.update state done T supported input ins pivot y r position succ pred fuel\n    \u2200 point,point\u2208PaperCertificatePeakProgram.update state done T supported input ins pivot y r position succ pred fuel \u2192\n      PaperCertificatePeakProgram.bounded point \u2227 PaperCertificatePeakProgram.nodes point\u2264\n        (CertificateFootprint.allocated state.certificate).length+\n          (CertificateFootprint.allocated final.state.base.certificate).length+2"
+      ],
+      "order_update_peak": [
+        "theorem",
+        "theorem order_update_peak (ins : Bool) (E : Nat \u2192 Nat \u2192 Bool) (r pivot y : Nat)\n    (V pre post : List Nat) (state : OrderCore.State Nat) (supported : StoredExecutable.Supported state.machine.base)\n    (succ pred : Nat \u2192 List Nat) (model : OrderCore.Model E r V (pre++pivot::post) state)\n    (root : r\u2208V) (unique : V.Nodup) (target : y\u2208V) (keep : y\u2209pre++[pivot]) (changed : E pivot y= !ins)\n    (outgoing : \u2200 v w,w\u2208succ v \u2194 Dynamic.update ins E pivot y v w=true) (rows : \u2200 v,(succ v).Nodup)\n    (incoming : \u2200 v p,p\u2208pred v \u2194 Dynamic.update ins E pivot y p v=true)\n    (closed : Closed (Dynamic.update ins E pivot y) V) :\n    \u2200 point,point\u2208PaperCertificatePeakProgram.order state supported ins pivot y r succ pred \u2192\n      PaperCertificatePeakProgram.bounded point \u2227 PaperCertificatePeakProgram.nodes point\u2264\n        2*PaperTimeClausesModel.graphSize E V+2*PaperTimeClausesModel.graphSize (Dynamic.update ins E pivot y) V+8"
+      ],
+      "initialized_correct_mean": [
+        "theorem",
+        "theorem initialized_correct_mean {width : Nat} (bits : Nat) (E : Nat \u2192 Nat \u2192 Bool) (r : Nat)\n    (V : List Nat) (graph : PaperGraphIndex.State Nat) (actions : List (Action Nat))\n    (hg : PaperGraphIndex.Model E graph) (support : Support E V) (root : r\u2208V) (unique : V.Nodup)\n    (records : Records) (cursors : Cursors) (fresh : PaperHashChain.Table)\n    (old : PaperAffineHash.Seed width \u2192 Stores)\n    (initialRows : \u2200 seed bank,bank=.outgoing \u2228 bank=.incoming \u2192\n      PaperLinearDictionary.Model seed (old seed bank) (records bank) \u2227 (old seed bank).cursor=cursors bank)\n    (outRep : PaperRowWordModel.Rep bits (records .outgoing) graph.outgoing)\n    (outClosed : PaperRowWordModel.Closed bits graph.outgoing)\n    (inRep : PaperRowWordModel.Rep bits (records .incoming) graph.incoming)\n    (inClosed : PaperRowWordModel.Closed bits graph.incoming)\n    (hw : 2*bits+4\u2264width) (hb : 3\u2264bits)\n    (labels : \u2200 v,v\u2208V \u2192 PaperMemberWordModel.Vertex bits v)\n    (addedLabels : \u2200 action,action\u2208actions \u2192 \u2200 v,v\u2208PaperRawEntryModel.vertices action \u2192 PaperMemberWordModel.Vertex bits v)\n    (inputRoom : PaperGlobalDomainModel.need (PaperInitializedDomainModel.envelope graph V records)\n      V.length actions.length<2^bits) :\n    let source := PaperCachedInitialize.create (PaperFirstHitPass.neighbors graph.outgoing)\n      (PaperFirstHitPass.neighbors graph.incoming) r V\n    let first := fun seed => PaperInitializerMean.execute bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed)\n    let call := fun seed => PaperRawHistoryProgram.initialized bits r V (PaperRowWordModel.native graph.outgoing)\n      (PaperRowWordModel.native graph.incoming) fresh seed (old seed) actions\n    (\u27e8graph,source.state\u27e9 : State Nat)=(PaperStoredHistory.\u00abinitialize\u00bb graph r V).value.2 \u2227\n    \u2203 final cost work, \u2203 execution : PaperStoredHistory.Run r E V \u27e8graph,source.state\u27e9 actions final cost work, \u2203 lastData : Witness,\n      (\u2203 selected,Model (PaperStoredHistory.finalGraph E actions) r (PaperStoredHistory.finalUniverse V actions) selected final) \u2227\n      Invariant bits (PaperStoredHistory.finalUniverse V actions) final lastData (fun _ => none) \u2227\n      (\u2200 seed,Represented bits seed lastData (call seed).value final (fun _ => none)) \u2227\n      Calls bits r (fun _ => none) (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) execution \u2227\n      PaperAffineHash.mean (fun seed => units (call seed))\u2264\n        9223372036854775808*(PaperInitialSearchFacts.volume graph V+work+1)*PaperAffineHash.samples width \u2227\n      \u2203 schedule : Schedule r E V \u27e8graph,source.state\u27e9 actions final cost work,\n        PaperTimeClausesModel.CallTree bits r\n          (fun seed => PaperRawEntryProgram.fromInitializer (first seed).value) schedule \u2227\n        work\u22643*PaperTimeClausesModel.total schedule \u2227\n        PaperAffineHash.mean (fun seed => units (call seed))\u2264\n          27670116110564327424*(PaperTimeClausesModel.graphSize E V+PaperTimeClausesModel.total schedule+1)*PaperAffineHash.samples width \u2227\n        PaperCertificatePeakModel.BoundaryTree schedule \u2227\n        (\u2200 point,point\u2208PaperCertificatePeakProgram.initial (PaperFirstHitPass.neighbors graph.outgoing)\n          (PaperFirstHitPass.neighbors graph.incoming) r V \u2192\n          PaperCertificatePeakProgram.bounded point \u2227 PaperCertificatePeakProgram.nodes point\u22642*PaperTimeClausesModel.graphSize E V+3)"
+      ]
+    },
+    "PaperCertificatePeakReclaim": {
+      "erase": [
+        "theorem",
+        "theorem erase (limit i : Nat) (state : CertificateReclaim.Stores Nat) (data : Data Nat)\n    (bound : bounded \u27e8state.heap,limit\u27e9) :\n    bounded \u27e8(CertificateReclaim.eraseRoot state i data).heap,limit\u27e9 \u2227\n      subset \u27e8(CertificateReclaim.eraseRoot state i data).heap,limit\u27e9 \u27e8state.heap,limit\u27e9"
+      ],
+      "clear": [
+        "theorem",
+        "theorem clear (limit fuel i : Nat) (state : CertificateReclaim.Stores Nat)\n    (bound : bounded \u27e8state.heap,limit\u27e9) :\n    bounded \u27e8(CertificateReclaim.clear fuel i state).1.heap,limit\u27e9 \u2227\n      subset \u27e8(CertificateReclaim.clear fuel i state).1.heap,limit\u27e9 \u27e8state.heap,limit\u27e9 \u2227\n      Below (PaperCertificatePeakProgram.clear limit fuel i state) \u27e8state.heap,limit\u27e9"
+      ],
+      "collapse": [
+        "theorem",
+        "theorem collapse (state : CollapseView.State Nat) (target : Nat)\n    (bound : CertificateRecord.StoreBound (CollapseView.certificate state)) :\n    CertificateRecord.StoreBound (CollapseView.certificate (CollapseView.collapse state target).1) \u2227\n      subset (observe (CollapseView.certificate (CollapseView.collapse state target).1)) (observe (CollapseView.certificate state)) \u2227\n      Below (PaperCertificatePeakProgram.collapse state target) (observe (CollapseView.certificate state))"
+      ],
+      "collect": [
+        "theorem",
+        "theorem collect (rows : List (Nat \u00d7 List Nat)) (state : CollapseView.State Nat)\n    (bound : CertificateRecord.StoreBound (CollapseView.certificate state)) :\n    CertificateRecord.StoreBound (CollapseView.certificate (CutCollect.execute rows state).state) \u2227\n      subset (observe (CollapseView.certificate (CutCollect.execute rows state).state)) (observe (CollapseView.certificate state)) \u2227\n      Below (PaperCertificatePeakProgram.collect rows state) (observe (CollapseView.certificate state))"
+      ]
+    },
+    "PaperCertificatePeakModel": {
+      "boundary": [
+        "def",
+        "def boundary (E : Nat \u2192 Nat \u2192 Bool) (V : List Nat) (source : State Nat) : Prop :=\n  (CertificateFootprint.allocated source.bfs.base.base.base.core.machine.base.certificate).length\u2264\n    2*PaperTimeClausesModel.graphSize E V+3"
+      ],
+      "BoundaryTree": [
+        "def",
+        "def BoundaryTree {r : Nat} : {E : Nat \u2192 Nat \u2192 Bool} \u2192 {V : List Nat} \u2192 {source : State Nat} \u2192\n    {actions : List (Action Nat)} \u2192 {final : State Nat} \u2192 {cost work : Nat} \u2192\n    Schedule r E V source actions final cost work \u2192 Prop\n  | E,V,source,_,_,_,_,.nil _ => boundary E V source\n  | E,V,source,_,_,_,_,@Schedule.cons _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ tail =>\n      boundary E V source \u2227 BoundaryTree tail"
+      ]
+    }
+  }
+}

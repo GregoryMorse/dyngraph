@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "card": "rawentry",
+  "paper_claim_ids": [
+    "LEX:thm:correct",
+    "LEX:thm:complexity",
+    "LEX:complexity:probability",
+    "LEX:lem:noop",
+    "LEX:extra:registration",
+    "LEX:extra:mixed_sequences"
+  ],
+  "obligation_ids": [
+    "S03.maintenance",
+    "S04.expectation"
+  ],
+  "existing_D3_deliverable": 2,
+  "necessary_dependency": "Complete raw API one-step correctness, next-call invariant, actual returned dictionaries/registers and unconditioned retained-seed expected cost for registration, inert and active edits, including automatic endpoint registration. Initializes no future state by assumption; histories and D4 remain.",
+  "source": "bfs/formal/paper/PaperRawEntryMean.lean",
+  "frozen_before_supporting_modules": true,
+  "targets": {
+    "correct_mean": [
+      "theorem",
+      "theorem correct_mean {width : Nat} (bits : Nat) (action : PaperGrowingStored.Action Nat)\n    (E : Nat \u2192 Nat \u2192 Bool) (r : Nat) (V order : List Nat) (source : PaperGrowingStored.State Nat)\n    (hm : PaperGrowingStored.Model E r V order source) (hr : r\u2208V) (hn : V.Nodup) (hs : PaperGraphSupport.Support E V)\n    (bounds : Nat \u2192 Option Nat) (tr : PaperTreeWordState.Records) (tc : PaperTreeWordState.Cursors)\n    (pr : List PaperHashBuckets.Entry) (pc : PaperLinearCursor.Cursor)\n    (records : PaperBankProgram.Records) (cursors : PaperBankProgram.Cursors)\n    (old : PaperAffineHash.Seed width \u2192 PaperRawEntryProgram.State)\n    (hold : \u2200 seed,PaperRawEntryModel.Represented bits seed tr tc pr pc records cursors (old seed) source bounds)\n    (invariant : PaperRawEntryModel.Invariant bits V source records pr bounds)\n    (domains : PaperRawEntryModel.Domains width bits action V order source records tr pr) :\n    let final := (PaperGrowingStored.step action E r V order source hm hr hn hs).value\n    let W := PaperGrowingStored.nextUniverse V action\n    let F := PaperGrowingStored.nextGraph E action\n    let B := PaperRawEntryModel.budget action V order source\n    let call := fun seed => PaperRawEntryProgram.step bits r action seed (old seed)\n    \u2203 nr nc nt nd np npc,\n      (\u2203 selected,PaperGrowingStored.Model F r W selected final \u2227\n        r\u2208W \u2227 W.Nodup \u2227 PaperGraphSupport.Support F W) \u2227\n      PaperRawEntryModel.Invariant bits W final nr np bounds \u2227\n      (\u2200 seed,PaperRawEntryModel.Represented bits seed nt nd np npc nr nc (call seed).value final bounds) \u2227\n      (\u2200 bank,(nr bank).length\u2264(records bank).length+131072*B+512) \u2227\n      np.length\u2264pr.length+2*B \u2227\n      PaperTreeCallGrowth.Growth tr nt (256*B) \u2227\n      PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (call seed))\u2264\n        2305843009213693952*PaperGrowingStored.stepBudget action E V order source*PaperAffineHash.samples width"
+    ]
+  },
+  "algorithm_source": "bfs/formal/paper/PaperRawEntryProgram.lean",
+  "algorithm_source_sha256": "37446782a35f3db690c8e53d441a137e964d3aaa52c774ef0403a321e12645d0",
+  "old_invariant_and_domain_spec": "bfs/formal/paper/PaperRawEntryModel.lean",
+  "old_invariant_and_domain_spec_sha256": "7fa1ec0b35e26f9760df3b48a573d164e8cf012d5914d713064af82acfa2e64b",
+  "no_Python_interpreter_ABI_compiler_packaging_or_concrete_allocator_gate": true,
+  "expected_total_cost_or_next_invariant_assumed": false,
+  "remaining_after_this_package": "Initialized history expectation with exact seed/client quantifiers; D4 global finite domains and simultaneous mathematical space; corrected components; ordinary BFS S05-S07 and final S08."
+}

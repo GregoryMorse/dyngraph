@@ -1,0 +1,110 @@
+{
+  "algorithm_and_theorem_targets": {
+    "PaperFringeMean": {
+      "Protected": [
+        "def",
+        "def Protected (bits q : Nat) : Prop := \u2200 x,x<2^bits \u2192 q\u2260PaperWordKeys.pack bits 3 0 x"
+      ],
+      "Frame": [
+        "def",
+        "def Frame (bits : Nat) (before after : List Entry) := PaperIndexedWordFrame.Keeps (Protected bits) before after"
+      ],
+      "Closed": [
+        "def",
+        "def Closed (bits : Nat) (memo : MemoWalk.Memo) : Prop :=\n  \u2200 x y,x<2^bits \u2192 memo x=some y \u2192 y<2^bits"
+      ],
+      "put": [
+        "def",
+        "def put (width bits x y : Nat) : Program width Unit :=\n  .ask (PaperPositionWordModel.action width bits x (some y)) 64 (fun _ => .halt () 0)"
+      ],
+      "put_spec": [
+        "theorem",
+        "theorem put_spec {width : Nat} (bits x y : Nat) (records : List Entry) (memo : MemoWalk.Memo) (c : Cursor)\n    (hm : PaperPositionWordModel.Rep bits records memo) (hc : Closed bits memo)\n    (hw : 2*bits+2\u2264width) (hx : x<2^bits) (hy : y<2^bits) :\n    let view := meaning (put width bits x y) c records\n    PaperPositionWordModel.Rep bits view.records (MemoWalk.put memo x y) \u2227\n      Closed bits (MemoWalk.put memo x y) \u2227 Frame bits records view.records \u2227\n      view.words=64 \u2227 view.calls=1"
+      ],
+      "certificate_frame": [
+        "theorem",
+        "theorem certificate_frame (bits : Nat) (before after : List Entry) (heap : Heap Nat)\n    (hm : PaperCertificateWord.Rep bits before heap) (hf : Frame bits before after) (hs : 7\u22642^bits) :\n    PaperCertificateWord.Rep bits after heap"
+      ],
+      "machine_frame": [
+        "theorem",
+        "theorem machine_frame (bits : Nat) (before after : List Entry) (state : CertificateMachine.State Nat)\n    (hm : PaperMachineWord.Rep bits before state) (hf : Frame bits before after) (hs : 7<2^bits) :\n    PaperMachineWord.Rep bits after state"
+      ],
+      "walk_support": [
+        "theorem",
+        "theorem walk_support (F : MemoWalk.Forest) (x : Nat) (memo : MemoWalk.Memo) (q : Nat)\n    (hq : q\u2209(MemoWalk.walk F x memo).fresh) : (MemoWalk.walk F x memo).memo q=memo q"
+      ],
+      "batch_support": [
+        "theorem",
+        "theorem batch_support (F : MemoWalk.Forest) (xs : List Nat) (memo : MemoWalk.Memo) (q : Nat)\n    (hq : q\u2209(MemoWalk.batch F xs memo).fresh) : (MemoWalk.batch F xs memo).memo q=memo q"
+      ],
+      "reset_empty": [
+        "theorem",
+        "theorem reset_empty (F : MemoWalk.Forest) (xs : List Nat) :\n    (PaperPositionOps.clearLoop (MemoWalk.batch F xs (fun _ => none)).memo\n      (MemoWalk.batch F xs (fun _ => none)).fresh).cells=(fun _ => none)"
+      ],
+      "walk": [
+        "def",
+        "def walk (width bits T : Nat) : Nat \u2192 Nat \u2192 Program width (Nat \u00d7 List Nat)\n  | 0,x => .halt (x,[]) 64\n  | fuel+1,x => charge 64 (bind (PaperCertificateWord.read width bits x) (fun found =>\n      match found with\n      | none => .halt (x,[]) 64\n      | some node => if T<node.born then\n          bind (PaperPrefixScanWord.read width bits x) (fun cached =>\n            match cached with\n            | some y => .halt (y,[]) 128\n            | none => bind (walk width bits T fuel node.parent) (fun out =>\n                bind (put width bits x out.1) (fun _ => .halt (out.1,x::out.2) 128)))\n        else .halt (x,[]) 64))"
+      ],
+      "WalkSpec": [
+        "structure",
+        "structure WalkSpec (bits : Nat) (records : List Entry) (view : View (Nat \u00d7 List Nat))\n    (source : MemoWalk.WalkResult) : Prop where\n  answer : view.answer=(source.answer,source.fresh)\n  represented : PaperPositionWordModel.Rep bits view.records source.memo\n  closed : Closed bits source.memo\n  frame : Frame bits records view.records\n  bounded : view.answer.1<2^bits\n  fresh : \u2200 v,v\u2208view.answer.2 \u2192 v<2^bits\n  words : view.words\u22642048*source.visits\n  calls : view.calls\u226416*source.visits"
+      ],
+      "query_domains": [
+        "theorem",
+        "theorem query_domains (bits width T x : Nat) (heap : Heap Nat)\n    (hc : PaperCertificateWord.Closed bits heap) (hw : 2*bits+4\u2264width) (hT : T<2^bits) (hx : x<2^bits) :\n    T<2^width \u2227 x+1<2^width \u2227 \u2200 node,heap x=some node \u2192 node.parent<2^bits \u2227 node.born<2^bits"
+      ],
+      "source_walk": [
+        "theorem",
+        "theorem source_walk (state : CertificateMachine.State Nat) (T x : Nat)\n    (hs : StoredExecutable.Supported state) (memo : MemoWalk.Memo) :\n    MemoWalk.walk (StoredExecutable.forest state T hs) x memo=\n      match state.certificate.heap x with\n      | none => \u27e8x,memo,[],1\u27e9\n      | some node => if T<node.born then\n          match memo x with\n          | some y => \u27e8y,memo,[],1\u27e9\n          | none => let z"
+      ],
+      "walk_meaning": [
+        "theorem",
+        "theorem walk_meaning {width : Nat} (bits T fuel x : Nat) (state : CertificateMachine.State Nat)\n    (hs : StoredExecutable.Supported state) (records : List Entry) (c : Cursor) (memo : MemoWalk.Memo)\n    (hm : PaperCertificateWord.Rep bits records state.certificate.heap)\n    (hc : PaperCertificateWord.Closed bits state.certificate.heap)\n    (hmem : PaperPositionWordModel.Rep bits records memo) (hmc : Closed bits memo)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : T<2^bits) (hx : x<2^bits) (hfuel : x<fuel) :\n    WalkSpec bits records (meaning (walk width bits T fuel x) c records)\n      (MemoWalk.walk (StoredExecutable.forest state T hs) x memo)"
+      ],
+      "append_spec": [
+        "theorem",
+        "theorem append_spec (left right : List Nat) :\n    (PaperBoundaryRows.append left right).value=left++right \u2227\n      (PaperBoundaryRows.append left right).words=64*(left.length+1)"
+      ],
+      "batch": [
+        "def",
+        "def batch (width bits T : Nat) : List Nat \u2192 Program width (List Nat \u00d7 List Nat)\n  | [] => .halt ([],[]) 64\n  | x::xs => charge 64 (bind (walk width bits T (x+1) x) (fun a =>\n      bind (batch width bits T xs) (fun b =>\n        let joined := PaperBoundaryRows.append a.2 b.2\n        .halt (a.1::b.1,joined.value) (joined.words+128))))"
+      ],
+      "BatchSpec": [
+        "structure",
+        "structure BatchSpec (bits : Nat) (records : List Entry) (view : View (List Nat \u00d7 List Nat))\n    (starts : List Nat) (source : MemoWalk.BatchResult) : Prop where\n  answer : view.answer=(source.answers,source.fresh)\n  represented : PaperPositionWordModel.Rep bits view.records source.memo\n  closed : Closed bits source.memo\n  frame : Frame bits records view.records\n  bounded : \u2200 v,v\u2208view.answer.1 \u2192 v<2^bits\n  fresh : \u2200 v,v\u2208view.answer.2 \u2192 v<2^bits\n  words : view.words\u22648192*(source.visits+starts.length+1)\n  calls : view.calls\u226416*source.visits\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "batch_meaning": [
+        "theorem",
+        "theorem batch_meaning {width : Nat} (bits T : Nat) (xs : List Nat) (state : CertificateMachine.State Nat)\n    (hs : StoredExecutable.Supported state) (records : List Entry) (c : Cursor) (memo : MemoWalk.Memo)\n    (hm : PaperCertificateWord.Rep bits records state.certificate.heap)\n    (hc : PaperCertificateWord.Closed bits state.certificate.heap)\n    (hmem : PaperPositionWordModel.Rep bits records memo) (hmc : Closed bits memo)\n    (hsound : MemoWalk.Sound (StoredExecutable.forest state T hs) memo)\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : T<2^bits) (hx : \u2200 x,x\u2208xs \u2192 x<2^bits) :\n    BatchSpec bits records (meaning (batch width bits T xs) c records) xs\n      (MemoWalk.batch (StoredExecutable.forest state T hs) xs memo)"
+      ],
+      "clear_frame": [
+        "theorem",
+        "theorem clear_frame {width : Nat} (bits : Nat) (xs : List Nat) (records : List Entry) (c : Cursor)\n    (hw : 2*bits+2\u2264width) (hx : \u2200 x,x\u2208xs \u2192 x<2^bits) :\n    Frame bits records (meaning (PaperPositionWordProgram.clears width bits xs) c records).records"
+      ],
+      "program": [
+        "def",
+        "def program (width bits T : Nat) (input : List (Nat \u00d7 Nat)) : Program width (List (Nat \u00d7 List Nat)) :=\n  let starts := PaperFringeReconstruct.second input\n  let vertices := PaperFringeReconstruct.first input\n  charge (starts.words+vertices.words+64) (bind (batch width bits T starts.value) (fun walked =>\n    let paired := PaperFringeReconstruct.pair vertices.value walked.1\n    charge (paired.words+64) (bind (PaperPositionWordProgram.clears width bits walked.2) (fun _ =>\n      PaperGroupingWord.group width bits paired.value))))"
+      ],
+      "Correct": [
+        "structure",
+        "structure Correct (bits : Nat) (view : View (List (Nat \u00d7 List Nat))) (state : CertificateMachine.State Nat)\n    (F : MemoWalk.Forest) (input : List (Nat \u00d7 Nat)) (visits : Nat) : Prop where\n  answer : view.answer=(PaperFringeReconstruct.reconstruct F input).value\n  represented : PaperMachineWord.Rep bits view.records state\n  reset : PaperPositionWordModel.Rep bits view.records (fun _ => none)\n  words : view.words\u2264131072*(input.length+visits+1)\n  calls : view.calls\u226464*(input.length+visits+1)\n\nset_option maxHeartbeats 1000000 in"
+      ],
+      "correct": [
+        "theorem",
+        "theorem correct {width : Nat} (bits T : Nat) (input : List (Nat \u00d7 Nat))\n    (state : CertificateMachine.State Nat) (hs : StoredExecutable.Supported state)\n    (records : List Entry) (c : Cursor) (hm : PaperMachineWord.Rep bits records state)\n    (hc : PaperCertificateWord.Closed bits state.certificate.heap)\n    (hmem : PaperPositionWordModel.Rep bits records (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : T<2^bits)\n    (hx : \u2200 z,z\u2208input \u2192 z.1<2^bits \u2227 z.2<2^bits) (hn : input.length<2^bits) :\n    Correct bits (meaning (program width bits T input) c records) state (StoredExecutable.forest state T hs) input\n      (MemoWalk.batch (StoredExecutable.forest state T hs) (input.map Prod.snd) (fun _ => none)).visits"
+      ],
+      "stored_mean": [
+        "theorem",
+        "theorem stored_mean {width : Nat} (bits T : Nat) (input : List (Nat \u00d7 Nat))\n    (state : CertificateMachine.State Nat) (shape : Shape Nat) (cells : Nat \u2192 List Nat)\n    (hv : CertificateRecord.Valid state.certificate shape) (he : CertificateFootprint.Exact state.certificate shape)\n    (hs : StoredExecutable.Supported state) (records : List Entry) (c : Cursor)\n    (old : PaperAffineHash.Seed width \u2192 PaperLinearDictionary.State)\n    (hd : \u2200 seed,PaperLinearDictionary.Model seed (old seed) records) (hcur : \u2200 seed,(old seed).cursor=c)\n    (hm : PaperMachineWord.Rep bits records state) (hc : PaperCertificateWord.Closed bits state.certificate.heap)\n    (hmem : PaperPositionWordModel.Rep bits records (fun _ => none))\n    (hw : 2*bits+4\u2264width) (hsize : 7<2^bits) (hT : T<2^bits)\n    (hx : \u2200 z,z\u2208input \u2192 z.1<2^bits \u2227 z.2<2^bits) (hn : input.length<2^bits)\n    (hroom : records.length+256*(input.length+EventCharge.laterEvents T (CertificateHeap.interpret cells shape)+1)<2^(width-2)) :\n    let spec := meaning (program width bits T input) c records\n    (\u2200 seed,PaperLinearDictionary.Model seed (run seed (program width bits T input) (old seed)).value.2 spec.records \u2227\n      (run seed (program width bits T input) (old seed)).value.1=\n        (PaperFringeReconstruct.reconstruct (StoredExecutable.forest state T hs) input).value \u2227\n      (run seed (program width bits T input) (old seed)).value.2.cursor=spec.cursor) \u2227\n    PaperMachineWord.Rep bits spec.records state \u2227 PaperPositionWordModel.Rep bits spec.records (fun _ => none) \u2227\n    PaperAffineHash.mean (fun seed => PaperVerifierMeter.units (run seed (program width bits T input) (old seed)))\u2264\n      137438953472*(input.length+EventCharge.laterEvents T (CertificateHeap.interpret cells shape)+1)*PaperAffineHash.samples width"
+      ]
+    }
+  },
+  "first_sources": {
+    "PaperFringeMean": {
+      "path": "PaperFringeMean.lean",
+      "sha256": "7b39d21a6302e6c2cbdf9a8b33b59b2b79158b458eca33fffae60f6ed9b7a4f5"
+    }
+  },
+  "card": "fringemean",
+  "maximum_submissions_per_unchanged_approach": 6
+}

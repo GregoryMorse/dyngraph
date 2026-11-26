@@ -1,0 +1,50 @@
+{
+  "card": "prefixframe",
+  "date": "2026-11-13",
+  "status": "accepted_actual_update_prefix_frame_active_cache_walks_open",
+  "obligation_ids": [
+    "S02.correct",
+    "S03.maintenance"
+  ],
+  "paper_claim_ids": [
+    "LEX:extra:cache",
+    "LEX:lem:correction",
+    "LEX:thm:correct",
+    "LEX:extra:mixed_sequences"
+  ],
+  "entry_evidence": "bfs/formal/paper/evidence/cacheinit_03/result.json",
+  "target": "PaperResumeFrame.circular_raw_before: the SAME CircularRawUpdate preserves the full stored node record, including child addresses, of every old branch whose event time is strictly before the edited tail position.",
+  "necessary_dependency": "Derive the concrete prefix-pointer preservation needed to connect the saved old right-spine ancestor to the repaired new cache. A desired frame is not an input to the main algorithm theorem.",
+  "exit_checks": [
+    "Representation equality and unchanged subtree root derive heap agreement outside a replacement context.",
+    "Chronology derives absence of old prefix branches inside a collapsed suffix subtree; actual cut-group execution preserves all earlier branch records.",
+    "Actual four-case boundary surgery, assembly and seeding preserve old branch records strictly before the boundary.",
+    "Actual pop, grouped neighbor splits and stored continuation preserve old branch records, with intermediate well-formed states derived from prior correctness.",
+    "The complete StoredUpdate and the SAME CircularRawUpdate instantiate the frame from old graph/certificate/index and adjacency input laws; no new frame, history or output invariant is a caller contract.",
+    "Source-bound theorem-type/axiom/imported-kernel audit includes every new module and generated audit roots."
+  ],
+  "still_open": [
+    "Actual cached ancestor ascent and post-resume descent with rightmost-path correctness",
+    "Suffix-event charges for both walks",
+    "Arbitrary growing mixed histories",
+    "Complete RAM/expected-time/model-space proofs",
+    "Corrected ordinary BFS and final acceptance"
+  ],
+  "excluded": [
+    "Python syntax/interpreter behavior",
+    "ABI/compiler output",
+    "host packaging",
+    "concrete runtime allocation"
+  ],
+  "maximum_attempts_on_unchanged_design": 6,
+  "after_six_failures": "Preserve exact diagnostics and review the proof approach without weakening the algorithmic target.",
+  "whole_paper_verified": false,
+  "accepted_attempt": 4,
+  "attempts_used": 4,
+  "evidence": "bfs/formal/paper/evidence/prefixframe_04/result.json",
+  "evidence_sha256": "3f0c95da38b6c9ab0dfd8cb22b33c1bd93ff4fa6889a7451ab77f0bb893c5157",
+  "source_modules": 311,
+  "audited_declarations": 1645,
+  "new_card_theorems": 22,
+  "primitive_runtime_claim": false
+}

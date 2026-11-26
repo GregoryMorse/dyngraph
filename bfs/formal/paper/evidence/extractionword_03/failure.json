@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperExtractionWordRead",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperExtractionWordRead"
+  ],
+  "skipped_dependent_modules": [
+    "PaperExtractionWordCorrect"
+  ],
+  "diagnostics": "compile_PaperExtractionWordRead:\nPaperExtractionWordRead.lean:76:10: error: 'change' tactic failed, pattern\n  (match first.answer, second.answer with\n    | some a, some b => some (Tree.branch kind time [] a b)\n    | x, x_1 => none) =\n    match lsource.value, rsource.value with\n    | some a, some b => some (Tree.branch kind time [] a b)\n    | x, x_1 => none\nis not definitionally equal to target\n  (meaning\n        (Program.halt\n          (match\n            (meaning (read width bits memberFuel fuel left) (PaperCertificateWord.advance 7 c records.length)\n                records).answer,\n            (meaning (read width bits memberFuel fuel right)\n                (meaning (read width bits memberFuel fuel left) (PaperCertificateWord.advance 7 c records.length)\n                    records).cursor\n                records).answer with\n          | some a, some b => some (Tree.branch kind time [] a b)\n          | x, x_1 => none)\n          64)\n        (meaning (read width bits memberFuel fuel right)\n            (meaning (read width bits memberFuel fuel left) (PaperCertificateWord.advance 7 c records.length)\n                records).cursor\n            records).cursor\n        (meaning (read width bits memberFuel fuel right)\n            (meaning (read width bits memberFuel fuel left) (PaperCertificateWord.advance 7 c records.length)\n                records).cursor\n            records).records).answer =\n    match (PaperRecordingExtract.read state.certificate.heap state.partition.members.links memberFuel fuel left).value,\n      (PaperRecordingExtract.read state.certificate.heap state.partition.members.links memberFuel fuel right).value with\n    | some a, some b => some (Tree.branch kind time [] a b)\n    | x, x_1 => none\n"
+}

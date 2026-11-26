@@ -1,0 +1,16 @@
+{
+  "status": "reviewed_new_component_source_check_only",
+  "first_source_attempt": 836,
+  "predecessor_component": "owned_front",
+  "new_statements": 15,
+  "new_modules": ["WordHashCommonBackendCPUInputLowering", "WordHashCommonBackendCPUInputProgram", "WordHashCommonBackendCPUInputRuntime", "WordHashCommonBackendCPUInputRefresh"],
+  "source_identity": "Lower original OwnedInput.load/capture/instruction/profile and refreshPlan to CPU moves and the already checked sourceCode. Actual state-only Primitive.run executes the compiled program; its measured execute result is proved equal, not used by runtime.",
+  "representation": "All safety, intermediate full CPU bank, original physical ControlState.Rep, Cache, OwnedRep and all 29 incoming RAM values derived from actual preparation. Valid describes only the initial owned-input invariant; valid_of_result constructs it from the previous checked Result and valid_after constructs the next one. It is not an output, cost, decrease or procedure-preservation contract.",
+  "targets": "At most 48 selected CPU primitives per prepared slot; full 29-slot refresh at most1392. Actual incoming RAM observation matches the original refreshInput for both destination banks.",
+  "excluded": "Initial physical bank/bootstrap, complete erase/success controller and counter sync, Core/Step/initialized History, finite stored controller/code/source ownership and code preparation cost, allocation/lifetimes/simultaneous RAM, graph expectation, ordinary BFS, manuscripts and final source/imported-kernel/CI/public artifact/referee/Palomar remain.",
+  "no_Python_runtime_or_manuscript_change": true,
+  "limits_changed": false,
+  "full_imported_kernel_invoked": false,
+  "new_accepted_proof_credit": 0,
+  "whole_paper_verified": false
+}

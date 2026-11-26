@@ -1,0 +1,10 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperCutPreparation",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperCutPreparation"
+  ],
+  "skipped_dependent_modules": [],
+  "diagnostics": "compile_PaperCutPreparation:\nPaperCutPreparation.lean:59:14: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 b \u2264 1\n  a \u2265 2\nwhere\n a := \u2191(IndexedFront.peek state).snd\n b := \u2191(some v,\n        { members := (IndexedCells.erase state.members v).fst,\n          outer := (IndexedLinks.run (IndexedLinks.unlink c) state.outer).snd.fst },\n        (IndexedFront.peek state).snd + (IndexedCells.erase state.members v).snd +\n            (IndexedLinks.run (IndexedLinks.unlink c) state.outer).snd.snd +\n          3).snd.snd\nPaperCutPreparation.lean:59:14: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 b \u2264 1\n  a \u2265 2\nwhere\n a := \u2191(IndexedFront.peek state).snd\n b := \u2191(some v, { members := (IndexedCells.erase state.members v).fst, outer := state.outer },\n        (IndexedFront.peek state).snd + (IndexedCells.erase state.members v).snd + 3).snd.snd\n"
+}

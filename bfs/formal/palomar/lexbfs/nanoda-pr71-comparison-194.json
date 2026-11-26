@@ -1,0 +1,112 @@
+{
+  "status": "open_pr71_does_not_clear_full_frozen_export_stack_overflow",
+  "date": "2026-11-25",
+  "scope": "checker-only comparison; no Lean proof source or public theorem changed; not a Palomar protected run",
+  "upstream_pr": "https://github.com/ammkrn/nanoda_lib/pull/71",
+  "source_receipts": [
+    "bfs/formal/palomar/lexbfs/standalone-comparator-170.json",
+    "bfs/formal/palomar/lexbfs/nanoda-minimal-repro-190.json"
+  ],
+  "full_export_sha256": "13b9dafec49a2754320c4d0bc241d442dab516afc8060b22cc68fcbfd3f2d019",
+  "full_export_bytes": 229102319,
+  "full_config_sha256": "909ff99c1e91392ef096b199644427bf6ffb73a02e8f21b86eac0216765d8ca9",
+  "full_config": {
+    "use_stdin": true,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "num_threads": 2,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true
+  },
+  "compact_export_sha256": "2d92ac578cb53c97e9cc66618026d220a9f7a6558fea2e9b2be83f66c90a25af",
+  "compact_config_sha256": "a48615b364bb41a58ff253ab6f0127d9efe9c84805138d0d1e5dfe56d0155b42",
+  "master": {
+    "commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "binary_sha256": "706c81700712ca681c8d4155c6bb8d7b570f5ee9474dac5463cfc4c762e23b9a",
+    "compact": {
+      "exit": 0,
+      "seconds": 0.47,
+      "log_sha256": "7ce424a2a2d8fa0f9f6bc448e14a2ab66800e5bd146b8560efbaec6648ec6a3f",
+      "log_tail": [
+        "Checked 2024 declarations with no typechecker errors, 1 pretty printer errors: [",
+        "    \"Unable to print axioms\",",
+        "]"
+      ]
+    },
+    "full": {
+      "exit": 134,
+      "seconds": 19.15,
+      "log_sha256": "0153351349739721f0e86b9d241a3d1fb0b6b08d6d6fba93f437182cb53002b9",
+      "log_tail": [
+        "",
+        "thread 'thread_0' (3) has overflowed its stack",
+        "fatal runtime error: stack overflow, aborting"
+      ]
+    }
+  },
+  "pr71": {
+    "head_commit": "19226226ad76d391901942916d7aeb7c4bb15601",
+    "merge_base": "37cb87b7e6cd6862ef2bd121faa9f4604f59fe96",
+    "merged_on_master": true,
+    "merged_patch_sha256": "e030543c0434b12a5b6bf088d480b095d92a5ebbfb1e0b27acf3e00274da951d",
+    "merged_patch_bytes": 71778,
+    "merged_paths": [
+      "src/tc.rs",
+      "src/tests.rs",
+      "src/tests/infer_let.rs",
+      "src/util.rs",
+      "test_resources/Let/decls.export",
+      "test_resources/Let/decls.json",
+      "test_resources/Let/positive.export",
+      "test_resources/Let/positive.json",
+      "test_resources/Let/shadow.export",
+      "test_resources/Let/shadow.json",
+      "test_resources/Let/siblings.export",
+      "test_resources/Let/siblings.json",
+      "test_resources/Let/value_type.export",
+      "test_resources/Let/value_type.json"
+    ],
+    "binary_sha256": "f4a7f1424211bbe7e2614604360f0a6fa9d84511cb644470c8bfffb99fbc1141",
+    "compact": {
+      "exit": 0,
+      "seconds": 0.47,
+      "log_sha256": "7ce424a2a2d8fa0f9f6bc448e14a2ab66800e5bd146b8560efbaec6648ec6a3f",
+      "log_tail": [
+        "Checked 2024 declarations with no typechecker errors, 1 pretty printer errors: [",
+        "    \"Unable to print axioms\",",
+        "]"
+      ]
+    },
+    "full": {
+      "exit": 134,
+      "seconds": 20.86,
+      "log_sha256": "f6f7945d272e01c8073252dacfcef7ab012a87a11088894e0cfbf5ed649f5af5",
+      "log_tail": [
+        "",
+        "thread 'thread_1' (4) has overflowed its stack",
+        "fatal runtime error: stack overflow, aborting"
+      ]
+    }
+  },
+  "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo_version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "guard": {
+    "memory_max_bytes": 8000000000,
+    "swap_max_bytes": 0,
+    "cpu_quota": "200%",
+    "full_phase_peak_bytes": 714919936,
+    "full_phase_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+  },
+  "evidence": {
+    "local_archive": "tmp/bfs-palomar-pr71-194/evidence.tar.gz",
+    "archive_sha256": "9a33253a7581277f9e573574d4b9d889eac217f12810023c2a7fd017e89776d7",
+    "retrieved_files_hash_verified": 41,
+    "isolated_server_folder_removed": true
+  },
+  "conclusion": "Current NanoDa master and PR #71 both accept the small frozen theorem export with zero typechecker errors, but both overflow a worker stack on the exact full Comparator export; this PR alone does not clear the Palomar checker gate."
+}

@@ -1,0 +1,49 @@
+--- a/bfs/formal/paper/PaperFirstHitPass.lean
++++ b/bfs/formal/paper/PaperFirstHitPass.lean
+@@ -118,12 +118,16 @@ theorem volume_cons (graph : CircularIndex.State α α) (p : α) (ps : List α)
+     volume graph (p::ps)=(neighbors graph p).length+1+volume graph ps := by
+   simp only [volume,mass,List.length_cons];omega
+ 
+-theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
+-    (rows : α → List Nat) (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
+-    units (run r position T graph xs state)≤1048576*(volume graph xs+1) := by
+-  induction xs generalizing state with
+-  | nil => exact by change 64≤1048576;decide
+-  | cons p ps ih =>
++private def RunBounded (r : α) (position : PositionStore.Store α) (T : Nat)
++    (graph : CircularIndex.State α α) (xs : List α) : Prop :=
++  ∀ state : State α, units (run r position T graph xs state)≤1048576*(volume graph xs+1)
++
++private theorem run_bound_cons (r : α) (position : PositionStore.Store α) (T : Nat)
++    (graph : CircularIndex.State α α) (rows : α → List Nat)
++    (hm : CircularIndex.Model graph rows) (p : α) (ps : List α)
++    (ih : RunBounded r position T graph ps) :
++    RunBounded r position T graph (p::ps) := by
++    intro state
+     let initial : State α := ⟨state.fields,(PaperPrefixView.mark state.marked p).value⟩
+     have hr := PaperGraphRead.row_correct_bound graph rows hm p
+     have hrb : units (PaperGraphRead.row graph p)≤8192*((neighbors graph p).length+1) := by
+@@ -136,6 +140,23 @@ theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph
+     simp only [units] at hrb hf ht
+     omega
+ 
++private theorem run_bounded_all (r : α) (position : PositionStore.Store α) (T : Nat)
++    (graph : CircularIndex.State α α) (rows : α → List Nat)
++    (hm : CircularIndex.Model graph rows) (xs : List α) :
++    RunBounded r position T graph xs := by
++  induction xs with
++  | nil =>
++    intro state
++    change 64≤1048576
++    decide
++  | cons p ps ih =>
++    exact run_bound_cons r position T graph rows hm p ps ih
++
++theorem run_bound (r : α) (position : PositionStore.Store α) (T : Nat) (graph : CircularIndex.State α α)
++    (rows : α → List Nat) (hm : CircularIndex.Model graph rows) (xs : List α) (state : State α) :
++    units (run r position T graph xs state)≤1048576*(volume graph xs+1) :=
++  run_bounded_all r position T graph rows hm xs state
++
+ theorem candidate_hit_frame (r : α) (position : PositionStore.Store α) (T : Nat) (p v w : α)
+     (state : State α) (hw : w≠v) : (candidate r position T p v state).value.fields.hit w=state.fields.hit w := by
+   have hr := (PaperPrefixView.read_spec position T state.marked v).1

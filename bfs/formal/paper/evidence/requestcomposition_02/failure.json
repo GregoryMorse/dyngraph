@@ -1,0 +1,12 @@
+{
+  "stage": "compile",
+  "module": "compile_PaperPositionWordProgram",
+  "exit_code": 1,
+  "failed_modules": [
+    "compile_PaperPositionWordProgram"
+  ],
+  "skipped_dependent_modules": [
+    "PaperPositionWordGraph"
+  ],
+  "diagnostics": "compile_PaperPositionWordProgram:\nPaperPositionWordProgram.lean:50:11: error: Type mismatch\n  clears_meaning bits dead c records cells hr hw hd\nhas type\n  Rep bits (meaning (clears width bits dead) c records).records (PaperPositionOps.clearLoop cells dead).cells \u2227\n    (meaning (clears width bits dead) c records).calls = dead.length \u2227\n      (meaning (clears width bits dead) c records).words = 12 * dead.length + 24\nbut is expected to have type\n  Rep bits (meaning (writes width bits time [] dead) c records).records\n      (PaperPositionOps.clearLoop (PaperPositionOps.writeLoop cells time []).cells dead).cells \u2227\n    (meaning (writes width bits time [] dead) c records).calls = [].length + dead.length \u2227\n      (meaning (writes width bits time [] dead) c records).words = 16 * [].length + 12 * dead.length + 24\n"
+}
