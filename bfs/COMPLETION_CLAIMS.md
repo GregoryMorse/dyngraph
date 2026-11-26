@@ -1,9 +1,9 @@
 # Mathematical paper-claim ledger
 
 Current mathematical scope: **86/86 required rows** and **17/17 major obligation exits** for the two corrected manuscripts.
-Source: [COMPLETION_LEDGER.json](COMPLETION_LEDGER.json), SHA-256 `c4f48e10953aa38123ca316e9a408f3405fbacaf58f44b5596e718f3b10ea4ca`. Final whole-source receipts: ordinary BFS [receipt.json](formal/ordinary/evidence/r05-paper-cuts/receipt.json); LexBFS [receipt.json](formal/paper/evidence/fresh_replay_166/receipt.json).
+Source: [COMPLETION_LEDGER.json](COMPLETION_LEDGER.json), SHA-256 `c4f48e10953aa38123ca316e9a408f3405fbacaf58f44b5596e718f3b10ea4ca`. Final whole-source receipts: ordinary BFS [receipt.json](formal/ordinary/evidence/r05-paper-cuts/receipt.json); LexBFS [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_165/receipt.json).
 
-The latest private manuscript edit updates the empirical fringe counts and preserves the mathematical environments and table members. See the [empirical alignment](verification/current_manuscript_alignment_empirical_20261125.json). The [current crosswalk](verification/current_claim_environments_empirical_20261125.json) maps the current theorem, definition, remark and algorithm blocks to ledger rows. Five current blocks differ from the ledger's preserved earlier literal text.
+The latest private manuscript edits are compared with their preceding proof-aligned source ZIPs in [current_manuscript_alignment_empirical_20261125.json](verification/current_manuscript_alignment_empirical_20261125.json). The current labeled theorem, definition, remark and algorithm blocks are mapped to ledger rows in [current_claim_environments_empirical_20261125.json](verification/current_claim_environments_empirical_20261125.json); five current blocks differ from the ledger's preserved earlier literal text.
 
 The old `claim`, `source_location`, `status`, `missing_obligation`, and dated component fields in the JSON preserve earlier snapshots. The `mathematical_claim_complete`, `paper_scope_status`, `current_lean_evidence` and `mathematical_closure_evidence` fields support the current rows below. The linked evidence files exist; their recorded hashes are checked by the renderer.
 
@@ -11,59 +11,59 @@ This is mathematical verification under the stated paper models. The conjecture 
 
 | Claim | Role | Round | Current mathematical status | Evidence |
 | --- | --- | --- | --- | --- |
-| LEX:lem:undirected | required_mathematics | S01 | proved | [result.json](formal/paper/evidence/interfaces_04/result.json); `DynamicLexBFS.PaperProjection.component_concatenation` |
-| LEX:lem:levels | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.ActualDistances.distance_monotone` |
-| LEX:thm:replay | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperReplayCharacterization.rooted_replay_iff_four_point` |
-| LEX:prop:transp | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.TranspositionValidity.transposable_witness` |
-| LEX:lem:size | required_mathematics | S04 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Size.certificate_size_bound` |
-| LEX:lem:cells | required_mathematics | S02 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.LabelClasses.recorded_classes` |
-| LEX:prop:verify | required_mathematics | S02 | proved | [result.json](formal/paper/evidence/partitionoutput_02/result.json); `DynamicLexBFS.PaperVerifierRecordedAcceptance.fresh_acceptance` |
-| LEX:prop:proj | required_mathematics | S02 | proved | [result.json](formal/paper/evidence/interfaces_04/result.json); `DynamicLexBFS.PaperProjection.projection_correct_words` |
-| LEX:prop:sep | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.SeparationGraphs.separation_witness` |
-| LEX:lem:noop | required_mathematics | S02 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceInertEntry.execute_with_certificate` |
-| LEX:lem:oneevent | required_mathematics | S02 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
-| LEX:lem:prefix | required_mathematics | S02 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PrefixLevels.update_prefix_parents` |
-| LEX:lem:fringe | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.CertificateIndex.certificate_walk_bound` |
-| LEX:lem:correction | required_mathematics | S02 | proved | [result.json](formal/paper/evidence/storedcomposition_06/result.json); `DynamicLexBFS.PaperStoredComposition.boundary_correct_client_bound` |
-| LEX:lem:aux | required_mathematics | S02 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PrefixLevels.update_prefix_parents` |
-| LEX:thm:correct | required_mathematics | S02 | proved | [result.json](formal/paper/evidence/growing_04/result.json); `DynamicLexBFS.PaperGrowingSequence.initialized_correct` |
-| LEX:lem:events | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_162/scoped_audit.json) |
-| LEX:thm:complexity | required_mathematics | S04 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceMean.initialized_correct_mean` |
-| LEX:thm:instability | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Instability.general_instability` |
-| LEX:cor:inplace | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Writes.instability_writes` |
+| LEX:lem:undirected | required_mathematics | S01 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/interfaces_04/result.json); `DynamicLexBFS.PaperProjection.component_concatenation` |
+| LEX:lem:levels | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.ActualDistances.distance_monotone` |
+| LEX:thm:replay | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperReplayCharacterization.rooted_replay_iff_four_point` |
+| LEX:prop:transp | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.TranspositionValidity.transposable_witness` |
+| LEX:lem:size | required_mathematics | S04 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Size.certificate_size_bound` |
+| LEX:lem:cells | required_mathematics | S02 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.LabelClasses.recorded_classes` |
+| LEX:prop:verify | required_mathematics | S02 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/partitionoutput_02/result.json); `DynamicLexBFS.PaperVerifierRecordedAcceptance.fresh_acceptance` |
+| LEX:prop:proj | required_mathematics | S02 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/interfaces_04/result.json); `DynamicLexBFS.PaperProjection.projection_correct_words` |
+| LEX:prop:sep | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.SeparationGraphs.separation_witness` |
+| LEX:lem:noop | required_mathematics | S02 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceInertEntry.execute_with_certificate` |
+| LEX:lem:oneevent | required_mathematics | S02 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
+| LEX:lem:prefix | required_mathematics | S02 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PrefixLevels.update_prefix_parents` |
+| LEX:lem:fringe | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.CertificateIndex.certificate_walk_bound` |
+| LEX:lem:correction | required_mathematics | S02 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/storedcomposition_06/result.json); `DynamicLexBFS.PaperStoredComposition.boundary_correct_client_bound` |
+| LEX:lem:aux | required_mathematics | S02 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PrefixLevels.update_prefix_parents` |
+| LEX:thm:correct | required_mathematics | S02 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/growing_04/result.json); `DynamicLexBFS.PaperGrowingSequence.initialized_correct` |
+| LEX:lem:events | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_162/scoped_audit.json) |
+| LEX:thm:complexity | required_mathematics | S04 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceMean.initialized_correct_mean` |
+| LEX:thm:instability | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Instability.general_instability` |
+| LEX:cor:inplace | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_157/scoped_audit.json); `DynamicLexBFS.Writes.instability_writes` |
 | LEX:conj:decremental | conjecture_retained_unproved | separate | conjecture retained unproved | — |
-| LEX:context:def:replay | required_mathematics | S01 | definition reconciled | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| LEX:context:def:fourpoint | required_mathematics | S01 | definition reconciled | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| LEX:context:rem:conventions | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_162/scoped_audit.json) |
-| LEX:context:def:ptree | required_mathematics | S01 | definition reconciled | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| LEX:context:def:fringe | required_mathematics | S01 | definition reconciled | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| LEX:context:remark-6 | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_163/scoped_audit.json); `DynamicLexBFS.PaperResidueUniqueness.single_residue` |
-| LEX:context:def:slicetree | required_mathematics | S01 | definition and first-leaf conversion proved | [receipt.json](formal/paper/evidence/fresh_replay_166/receipt.json); `DynamicLexBFS.PaperConventionalSlice.recorded_conversion` |
-| LEX:context:rem:newvertex | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceRegister.registrations_return` |
-| LEX:context:remark-9 | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
-| LEX:context:def:ut | required_mathematics | S01 | definition reconciled | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| LEX:context:rem:inplace-scope | required_mathematics | S01 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_164/scoped_audit.json); `DynamicLexBFS.PaperInplaceScope.delete_shortcut` |
-| LEX:context:rem:ceiling | required_mathematics | S01 | proved | [receipt.json](formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.prefix_change_bound` |
-| LEX:extra:component_updates | required_mathematics | S02 | corrected claim proved | [scoped_audit.json](formal/paper/evidence/wholespace_163/scoped_audit.json); `DynamicLexBFS.PaperLocalConsequences.symmetric_edit` |
-| LEX:extra:registration | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceRegister.registrations_return` |
-| LEX:extra:cache | required_mathematics | S03 | proved | [result.json](formal/paper/evidence/cacherepair_06/result.json); `DynamicLexBFS.PaperCachedRepair.update_cache_bound` |
-| LEX:extra:child_index | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceTreeTail.execute_with_tree` |
-| LEX:extra:reclamation | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceBoundaryProgram.prepare_inventory_with_agreement` |
-| LEX:extra:setup | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceHistoryCalls.initialize_trace` |
-| LEX:extra:correction_cost | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
-| LEX:extra:prefix_ceiling | required_mathematics | S01 | proved | [receipt.json](formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.prefix_change_bound` |
-| LEX:extra:distance_witnesses | required_mathematics | S01 | proved | [receipt.json](formal/paper/evidence/static_witnesses_159/receipt.json); `DynamicLexBFS.PaperInstabilityWitnesses.distance_witnesses` |
-| LEX:extra:quadratic_partitions | required_mathematics | S01 | proved | [result.json](formal/paper/evidence/partitionoutput_02/result.json); `DynamicLexBFS.PaperPartitionOutput.actual_witness` |
-| LEX:extra:deletion_split | required_mathematics | S01 | proved | [receipt.json](formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.deletion_creates_proper_split` |
-| LEX:extra:initial_search | required_mathematics | S03 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceHistoryCalls.initialize_space` |
-| LEX:extra:mixed_sequences | required_mathematics | S02 | proved | [result.json](formal/paper/evidence/growing_04/result.json); `DynamicLexBFS.PaperGrowingSequence.initialized_run` |
-| LEX:complexity:active | required_mathematics | S04 | proved | [result.json](formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
-| LEX:complexity:inert | required_mathematics | S04 | proved | [result.json](formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
-| LEX:complexity:blocks | required_mathematics | S04 | proved | [result.json](formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
-| LEX:complexity:global | required_mathematics | S04 | proved | [result.json](formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
-| LEX:complexity:certificate_space | required_mathematics | S04 | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceMean.initialized_correct_mean` |
+| LEX:context:def:replay | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:def:fourpoint | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:rem:conventions | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_162/scoped_audit.json) |
+| LEX:context:def:ptree | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:def:fringe | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:remark-6 | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_163/scoped_audit.json); `DynamicLexBFS.PaperResidueUniqueness.single_residue` |
+| LEX:context:def:slicetree | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:rem:newvertex | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceRegister.registrations_return` |
+| LEX:context:remark-9 | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
+| LEX:context:def:ut | required_mathematics | S01 | definition reconciled | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| LEX:context:rem:inplace-scope | required_mathematics | S01 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_164/scoped_audit.json); `DynamicLexBFS.PaperInplaceScope.delete_shortcut` |
+| LEX:context:rem:ceiling | required_mathematics | S01 | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.prefix_change_bound` |
+| LEX:extra:component_updates | required_mathematics | S02 | corrected claim proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_163/scoped_audit.json); `DynamicLexBFS.PaperLocalConsequences.symmetric_edit` |
+| LEX:extra:registration | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceRegister.registrations_return` |
+| LEX:extra:cache | required_mathematics | S03 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/cacherepair_06/result.json); `DynamicLexBFS.PaperCachedRepair.update_cache_bound` |
+| LEX:extra:child_index | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceTreeTail.execute_with_tree` |
+| LEX:extra:reclamation | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceBoundaryProgram.prepare_inventory_with_agreement` |
+| LEX:extra:setup | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceHistoryCalls.initialize_trace` |
+| LEX:extra:correction_cost | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.BoundaryClassified.recorded_cut_classified` |
+| LEX:extra:prefix_ceiling | required_mathematics | S01 | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.prefix_change_bound` |
+| LEX:extra:distance_witnesses | required_mathematics | S01 | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/static_witnesses_159/receipt.json); `DynamicLexBFS.PaperInstabilityWitnesses.distance_witnesses` |
+| LEX:extra:quadratic_partitions | required_mathematics | S01 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/partitionoutput_02/result.json); `DynamicLexBFS.PaperPartitionOutput.actual_witness` |
+| LEX:extra:deletion_split | required_mathematics | S01 | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/local_consequences_161/receipt.json); `DynamicLexBFS.PaperLocalConsequences.deletion_creates_proper_split` |
+| LEX:extra:initial_search | required_mathematics | S03 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceHistoryCalls.initialize_space` |
+| LEX:extra:mixed_sequences | required_mathematics | S02 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/growing_04/result.json); `DynamicLexBFS.PaperGrowingSequence.initialized_run` |
+| LEX:complexity:active | required_mathematics | S04 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
+| LEX:complexity:inert | required_mathematics | S04 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
+| LEX:complexity:blocks | required_mathematics | S04 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
+| LEX:complexity:global | required_mathematics | S04 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
+| LEX:complexity:certificate_space | required_mathematics | S04 | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json); `DynamicLexBFS.PaperWholeSpaceMean.initialized_correct_mean` |
 | LEX:complexity:all_state_space | stronger_implementation_space | separate | stronger implementation space | — |
-| LEX:complexity:probability | required_mathematics | S04 | proved | [result.json](formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
+| LEX:complexity:probability | required_mathematics | S04 | proved | [result.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/timeclausesfinal_08/result.json); `DynamicLexBFS.PaperTimeClausesMean.initialized_correct_mean` |
 | RAM:reachable_api | supporting_implementation | separate | supporting implementation | — |
 | RAM:mixed_dictionary | supporting_implementation | separate | supporting implementation | — |
 | RAM:erase_reuse | supporting_implementation | separate | supporting implementation | — |
@@ -128,23 +128,23 @@ This is mathematical verification under the stated paper models. The conjecture 
 
 | Obligation | Current status | Exit evidence |
 | --- | --- | --- |
-| S01.model | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| S01.concepts | proved | [scoped_audit.json](formal/paper/evidence/wholespace_164/scoped_audit.json) |
+| S01.model | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| S01.concepts | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_164/scoped_audit.json) |
 | S02.correct | proved | [HISTORY_MATH_ACCEPTED.json](formal/paper/HISTORY_MATH_ACCEPTED.json) |
 | S02.termination | proved | [HISTORY_MATH_ACCEPTED.json](formal/paper/HISTORY_MATH_ACCEPTED.json) |
-| S02.interfaces | proved | [scoped_audit.json](formal/paper/evidence/wholespace_163/scoped_audit.json) |
+| S02.interfaces | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_163/scoped_audit.json) |
 | S03.cost | proved | [HISTORY_MATH_ACCEPTED.json](formal/paper/HISTORY_MATH_ACCEPTED.json) |
-| S03.maintenance | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| S03.maintenance | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
 | S04.expectation | proved | [TIME_CLAUSES_ACCEPTED.json](formal/paper/TIME_CLAUSES_ACCEPTED.json) |
-| S04.space | proved | [scoped_audit.json](formal/paper/evidence/wholespace_158/scoped_audit.json) |
-| S05.state | proved | [receipt.json](formal/ordinary/evidence/r04-paper-history/receipt.json) |
-| S05.insertion | proved | [receipt.json](formal/ordinary/evidence/r04-paper-history/receipt.json) |
-| S06.deletion | proved | [receipt.json](formal/ordinary/evidence/r04-paper-history/receipt.json) |
-| S06.histories | proved | [receipt.json](formal/ordinary/evidence/r04-paper-history/receipt.json) |
-| S07.cost | proved | [receipt.json](formal/ordinary/evidence/r04-paper-space/receipt.json) |
-| S07.space_queries | proved | [receipt.json](formal/ordinary/evidence/r04-paper-space/receipt.json) |
-| S08.reconcile | proved | [scoped_audit.json](formal/paper/evidence/wholespace_164/scoped_audit.json) |
-| S08.kernel | proved | [receipt.json](formal/ordinary/evidence/r05-paper-cuts/receipt.json), [receipt.json](formal/paper/evidence/fresh_replay_166/receipt.json) |
+| S04.space | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) |
+| S05.state | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-history/receipt.json) |
+| S05.insertion | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-history/receipt.json) |
+| S06.deletion | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-history/receipt.json) |
+| S06.histories | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-history/receipt.json) |
+| S07.cost | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-space/receipt.json) |
+| S07.space_queries | proved | [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/ordinary/evidence/r04-paper-space/receipt.json) |
+| S08.reconcile | proved | [scoped_audit.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_164/scoped_audit.json) |
+| S08.kernel | proved | [receipt.json](formal/ordinary/evidence/r05-paper-cuts/receipt.json), [receipt.json](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_165/receipt.json) |
 
 <!-- HISTORICAL DEVELOPMENT NOTES: earlier statuses below are not current -->
 The following notes record earlier proof rounds. Their words ‘current’ and ‘open’ describe those dated rounds, not the closure table above.

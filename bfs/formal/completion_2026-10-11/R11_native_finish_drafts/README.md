@@ -1,7 +1,0 @@
-# Accepted actual protected branch component
-
-17 statements accepted within full audit618/3245, including current sources, literal types, allowed axioms, imported-kernel replay and independent validation. See CURRENT_VERIFICATION_618_PROTECTED_FINISH.json and R11_NATIVE_PUT_HANDOFF.md.
-
-Protected branch618/3245 accepted and independently validated;42 added statements. Actual save, argument transfer/SAME Core, restore, new-frame return, native commit and post-commit capture are composed with selected charge. Next stage ALL48 native producer candidates/14 modules as one component, using stage_r11_producer_candidates.py after checking their manifest. They target SAME PhysicalProducer.produce through actual selector/candidate/read/save/restore execution. They are uncompiled with ZERO credit. Then complete the target/reservation/birth/metadata frontend, construct actual call arguments, retain the raw seed, handle rejection and compose SAME complete Step/initialized History. Then finish encoded higher controls/fuel/continuations, finite source/code ownership and construction/allocation/deallocation/lifetimes, simultaneous TOTAL RAM, actual graph binding and fixed-edit expectation with the original law/exclusions, ordinary BFS initialization/repair loops, manuscript fidelity, whole-source/kernel, exact-final-commit CI, public artifact, graph-algorithms referee and Palomar artifacts.85 CPU words are not total RAM.
-
-No Python or timing changes.

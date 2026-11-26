@@ -1,5 +1,21 @@
 # BFS historical evidence
 
+The normal checkout keeps the accepted ordinary BFS and LexBFS replay sources
+and receipts. The dated development runs and original storage indexes moved
+to [Git commit 92cd975b52](https://github.com/GregoryMorse/dyngraph/tree/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal).
+`retired_checkout.json.gz` records the original path, blob ID, size and SHA-256
+of each moved file. The current GitHub workflows use the proof sources and
+frozen receipts directly.
+
+Use `archive_history.py list`, `read` and `restore` for historical files. A
+full clone contains the published checkout snapshot. In a shallow clone, fetch
+`92cd975b527a3b929e08e54ff482ac21979ecdf2` explicitly. The older local evidence
+below has its own recovery commit and tag. When a name was reused, the reader
+keeps the older indexed version. Inspect the published commit directly for the
+version that was present at publication.
+
+## Original local archive
+
 Historical audit bundles, failed-run archives, repeated reports and one-use
 scripts are retained in local Git history rather than copied into the working
 folder. This directory contains the exact path/blob/size/SHA-256 index and the
@@ -10,7 +26,7 @@ Permanent local tag: `bfs-evidence-before-cleanup-2026-11-07`.
 Do not remove that reference or rewrite away its history without first exporting
 and verifying the indexed objects. No remote host is needed to recover them.
 
-Every Lean source, manuscript asset and active B2 draft remains on disk. Since
+The original cleanup kept the Lean sources, manuscript assets and active B2 draft. Since
 the 2026-11-08 publication cleanup, manuscripts and paper-only tables live in
 ignored `bfs_paper/`, including `bfs_paper/private_history/` for legacy copies.
 The old inventory and receipts below are frozen descriptions of their original

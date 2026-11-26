@@ -7,25 +7,31 @@ renderer uses the explicit current closure fields and checks their evidence.
 from __future__ import annotations
 
 import argparse
+from functools import cache
 import hashlib
 import json
 from pathlib import Path
 
+from evidence_storage import load_retired_checkout, read_checkout_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / "bfs/COMPLETION_LEDGER.json"
 OUTPUT = ROOT / "bfs/COMPLETION_CLAIMS.md"
 HISTORY_MARKER = "<!-- HISTORICAL DEVELOPMENT NOTES: earlier statuses below are not current -->"
 HISTORY_BODY_MARKER = "<!-- ORIGINAL ROUND NOTES -->"
+ARCHIVED = "https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/"
+retired_checkout = cache(load_retired_checkout)
 
 
 def checked_link(path: str, digest: str | None = None) -> str:
     target = ROOT / path
-    if not target.is_file():
-        raise ValueError(f"missing evidence: {path}")
-    if digest and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+    retired = retired_checkout()
+    archive = path in retired and not target.is_file()
+    raw = read_checkout_evidence(target, retired)
+    if digest and hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError(f"evidence hash mismatch: {path}")
-    return f"[{target.name}]({target.relative_to(ROOT / 'bfs').as_posix()})"
+    location = ARCHIVED + path if archive else target.relative_to(ROOT / 'bfs').as_posix()
+    return f"[{target.name}]({location})"
 
 
 def claim_evidence(claim: dict) -> str:
@@ -90,8 +96,8 @@ def render(ledger: dict, ledger_sha: str) -> str:
 
     ordinary = checked_link(ledger["current_acceptance"]["ordinary_receipt"])
     lexbfs = checked_link(ledger["current_acceptance"]["lexbfs_receipt"])
-    source_alignment = checked_link("bfs/verification/current_manuscript_alignment_citation_20261125.json")
-    current_environments = checked_link("bfs/verification/current_claim_environments_citation_20261125.json")
+    source_alignment = checked_link("bfs/verification/current_manuscript_alignment_empirical_20261125.json")
+    current_environments = checked_link("bfs/verification/current_claim_environments_empirical_20261125.json")
     lines = [
         "# Mathematical paper-claim ledger", "",
         f"Current mathematical scope: **{len(proved)}/{len(required)} required rows** and "

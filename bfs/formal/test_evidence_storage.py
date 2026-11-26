@@ -13,14 +13,16 @@ import zipfile
 
 from resource_limits import require_memory_budget
 require_memory_budget(history=False)
-from evidence_storage import EvidenceStore, activate_history, release_history_reader, ROOT, MANIFEST
+from evidence_storage import (EvidenceStore, activate_history, load_retired_checkout,
+                              read_checkout_evidence, release_history_reader, ROOT, MANIFEST)
 
 
 class EvidenceRecoveryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.index = json.loads(MANIFEST.read_text(encoding='utf-8'))
-        cls.original = MANIFEST.read_bytes()
+        retired = load_retired_checkout()
+        cls.original = read_checkout_evidence(MANIFEST, retired)
+        cls.index = json.loads(cls.original)
         cls.prefix = ROOT/'bfs/formal/history/adapter-selftest'
         cls.work = tempfile.TemporaryDirectory(prefix='bfs-history-tests-')
         cls.local_manifest = Path(cls.work.name)/'index.json'
@@ -28,19 +30,23 @@ class EvidenceRecoveryTests(unittest.TestCase):
         metadata = next((p,e) for p,e in cls.index['files'].items() if p.endswith('/spec.json'))
         source = ROOT/'bfs/formal/completion_2026-10-11/public_type_blocks.py'
         oid = subprocess.check_output(['git','rev-parse',cls.index['recovery_commit']+':'+source.relative_to(ROOT).as_posix()],cwd=ROOT,text=True).strip()
-        source_entry = dict(git_blob=oid,size=source.stat().st_size,sha256=hashlib.sha256(source.read_bytes()).hexdigest())
+        source_bytes = read_checkout_evidence(source, retired)
+        source_entry = dict(git_blob=oid,size=len(source_bytes),sha256=hashlib.sha256(source_bytes).hexdigest())
         dependency = source.with_name('public_report_index.py')
         dep_oid = subprocess.check_output(['git','rev-parse',cls.index['recovery_commit']+':'+dependency.relative_to(ROOT).as_posix()],cwd=ROOT,text=True).strip()
-        dependency_entry = dict(git_blob=dep_oid,size=dependency.stat().st_size,sha256=hashlib.sha256(dependency.read_bytes()).hexdigest())
+        dependency_bytes = read_checkout_evidence(dependency, retired)
+        dependency_entry = dict(git_blob=dep_oid,size=len(dependency_bytes),sha256=hashlib.sha256(dependency_bytes).hexdigest())
         cls.zip_entry = original_zip[1]
         cls.meta_entry = metadata[1]
         cls.zpath = cls.prefix/'R11_ArchiveCase_99/sources.zip'
         cls.mpath = cls.prefix/'R11_ArchiveCase_99/metadata.json'
         cls.py_path = cls.prefix/'history_selftest_module.py'
+        cls.physical = Path(cls.work.name)/'physical.json'
+        cls.physical.write_bytes(cls.original)
         files = {p.relative_to(ROOT).as_posix():e for p,e in [
             (cls.zpath,cls.zip_entry),(cls.mpath,cls.meta_entry),(cls.py_path,source_entry),
             (cls.prefix/'public_report_index.py',dependency_entry),
-            (MANIFEST,source_entry)]}
+        ]}
         cls.local_manifest.write_text(json.dumps(dict(schema_version=1,repository_root='.',files=files)),encoding='utf-8')
         cls.store = activate_history(cls.local_manifest)
 
@@ -132,7 +138,9 @@ class EvidenceRecoveryTests(unittest.TestCase):
             sys.path.remove(str(self.prefix))
 
     def test_physical_files_win_and_writes_are_rejected(self):
-        self.assertEqual(MANIFEST.read_bytes(),self.original)
+        release_history_reader()
+        self.assertEqual(read_checkout_evidence(self.physical, {}),self.original)
+        self.assertEqual(read_checkout_evidence(MANIFEST, load_retired_checkout()),self.original)
         with self.assertRaises(PermissionError):
             self.mpath.write_text('overwrite',encoding='utf-8')
         self.assertIsNone(self.store.entry(ROOT/'lnf/formal/AGENTS.md'))
@@ -149,7 +157,7 @@ class EvidenceRecoveryTests(unittest.TestCase):
             'checkpoint_r11_public_component.py','finalize_r11_public_component.py',
             'verify_plan.py','validate_r11_public_component.py']
         for name in names:
-            source=(directory/name).read_bytes()
+            source=read_checkout_evidence(directory/name, load_retired_checkout())
             tree=ast.parse(source,filename=name)
             compile(tree,name,'exec')
             if name=='r11_public_component.py':

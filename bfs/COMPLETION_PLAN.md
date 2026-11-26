@@ -20,7 +20,7 @@ claims map to that receipt.
 
 The [LexBFS active-search task](formal/paper/WHOLE_SPACE_ACTIVE_SEARCH_TASK.json)
 and [round review](formal/paper/WHOLE_SPACE_STRATEGY_REVIEW_161.md)
-are historical proof checkpoints. The [complete fresh replay](formal/paper/evidence/fresh_replay_165/receipt.json)
+are historical proof checkpoints. The [complete fresh replay](formal/paper/evidence/fresh_replay_166/receipt.json)
 and [claim map](formal/paper/LEXBFS_CLAIMS.md) record the accepted result.
 The [completion ledger](COMPLETION_LEDGER.json) gives the current status of
 all 17 mathematical obligations; publication gates remain separate.

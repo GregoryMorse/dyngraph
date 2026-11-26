@@ -1,5 +1,0 @@
-# Checked actual stored depth operations
-
-See [the component report](../R11_PUBLIC_DEPTH_OPERATIONS_796.md) for exact scope and exclusions.
-
-Next797:lower the original two-step depth initializer(literal.x0,capture.x) and prove actual stored typed zero for arbitrary incoming depth;preserve both original clears. Combine checked794 round and checked796 increment using actual RAM fuel decrease/preservation into original descent with a real visit charge. Carry actual typed depth and outer frame,derive every readiness/termination fact,and then original resume/unwind,rootPush/prepareUnlink prefix,pop/head/headWrite suffix and complete PhysicalBank.unlink. Use direct measured scalars; do not reintroduce failing aliases or raise limits. All six full deliverables,remaining bank/erase/controller/Core/Step/initialized History,initial physical representation/input construction,finite stored controller/code/source ownership,allocation/lifetimes/simultaneous RAM,graph expectation,ordinary BFS,both manuscripts and final source/kernel/CI/public artifact/referee/Palomar remain. Goal active;796 terminal,independently validated and fetched;no remote job remains.

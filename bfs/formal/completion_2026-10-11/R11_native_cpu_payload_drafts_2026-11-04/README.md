@@ -1,5 +1,0 @@
-# Checked actual-RAM payload and installed put/return
-
-See [the component report](../R11_PUBLIC_PAYLOAD_RETURN_776.md) for exact scope and exclusions.
-
-Next777:lower the original Ingress.instruction/list:actual incoming-word transfer to extra.value followed by the original argument/register write. Derive safe addresses,full-bank/CoreRep/Cache,actual input-word coherence and extra.address preservation from the physical bank. Compose original argument/setup callbacks and checked hash,derive the payload observation through this actual front,then prepend it to the checked payload/install/put/return chain to SAME PhysicalBank.put. Retain incoming/frame/metadata observations;do not assume desired outputs or infer payload from CoreRep alone. Continue enclosing Core/Step/initialized History,finite stored controller/code/source construction,allocation/deallocation/lifetimes and simultaneous RAM,graph expected time,ordinary BFS,both manuscripts and final source/imported-kernel/CI/public artifact/referee/Palomar. All six full deliverables remain open;goal active;limits unchanged;no remote job remains.

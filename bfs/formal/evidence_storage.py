@@ -10,6 +10,7 @@ from __future__ import annotations
 import atexit
 import builtins
 import glob
+import gzip
 import hashlib
 import importlib.abc
 import importlib.util
@@ -26,6 +27,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / 'bfs/formal/history/evidence_index.json'
+RETIRED_CHECKOUT = MANIFEST.with_name('retired_checkout.json.gz')
 _original_open = builtins.open
 _original_io_open = io.open
 _original_open_code = io.open_code
@@ -54,27 +56,62 @@ def physical_directory(path):
         return False
 
 
+def load_retired_checkout():
+    if not physical_file(RETIRED_CHECKOUT):
+        return {}
+    with _original_io_open(RETIRED_CHECKOUT, 'rb') as raw:
+        with gzip.GzipFile(fileobj=raw) as stream:
+            archive = json.load(stream)
+    if archive['schema_version'] != 1 or archive['repository_root'] != '.':
+        raise ValueError('Unsupported retired BFS checkout index')
+    return archive['files']
+
+
+def read_checkout_evidence(path, retired):
+    path = Path(path)
+    if physical_file(path):
+        with _original_io_open(path, 'rb') as stream:
+            return stream.read()
+    name = path.relative_to(ROOT).as_posix()
+    if name not in retired:
+        raise FileNotFoundError(path)
+    entry = retired[name]
+    raw = subprocess.check_output(['git', 'cat-file', 'blob', entry['git_blob']], cwd=ROOT)
+    if len(raw) != entry['size'] or hashlib.sha256(raw).hexdigest() != entry['sha256']:
+        raise OSError(f'Retired BFS evidence hash mismatch: {name}')
+    return raw
+
+
 class EvidenceStore:
     def __init__(self, manifest=MANIFEST, *, extra_indexes=None):
         self.manifest_path = Path(manifest)
-        with _original_io_open(self.manifest_path, encoding='utf-8') as stream:
-            self.manifest = json.load(stream)
+        is_default = self.manifest_path.resolve() == MANIFEST.resolve()
+        retired = load_retired_checkout() if is_default else {}
+        self.manifest = json.loads(read_checkout_evidence(self.manifest_path, retired))
         assert self.manifest['schema_version'] == 1
         assert self.manifest['repository_root'] == '.'
         self.root = ROOT
         self.entries = dict(self.manifest['files'])
         if extra_indexes is None:
             directory = MANIFEST.parent / 'segments'
-            extra_indexes = (list(_original_glob(directory,'*.index.json'))
-                if self.manifest_path.resolve()==MANIFEST.resolve() and physical_directory(directory) else [])
+            extra_indexes = set()
+            if is_default:
+                if physical_directory(directory):
+                    extra_indexes.update(_original_glob(directory, '*.index.json'))
+                extra_indexes.update(ROOT / path for path in retired
+                                     if (ROOT / path).parent == directory and path.endswith('.index.json'))
         for additional in extra_indexes:
-            with _original_io_open(additional,encoding='utf-8') as stream:
-                segment=json.load(stream)
+            segment = json.loads(read_checkout_evidence(additional, retired))
             assert segment['schema_version']==1 and segment['repository_root']=='.'
             for name,entry in segment['files'].items():
                 if name in self.entries and any(self.entries[name][key]!=entry[key] for key in ['git_blob','size','sha256']):
                     raise ValueError('A history segment cannot relabel an existing immutable evidence path')
                 self.entries[name]=entry
+        # An older index can name an earlier byte snapshot at a reused path.
+        # Preserve its meaning. The retired checkout commit exposes its own
+        # version explicitly through git show.
+        for name, entry in retired.items():
+            self.entries.setdefault(name, entry)
         self.paths = {}
         self.directories = set()
         self.display = {}

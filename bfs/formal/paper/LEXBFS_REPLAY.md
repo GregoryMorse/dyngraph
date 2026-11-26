@@ -3,20 +3,20 @@
 The [complete audit root](LexBFSCompleteAudit.lean) checks the exact
 [initialized theorem](WHOLE_SPACE_TARGETS.json) and the local correctness,
 complexity, certificate, verifier and lower-bound results. The
-[round 158 receipt](evidence/wholespace_158/scoped_audit.json) covers the
+[round 158 receipt](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/wholespace_158/scoped_audit.json) covers the
 initialized theorem and 194 other declarations using the source-keyed
 compile cache and a fresh imported kernel. The
-[round 159 receipt](evidence/static_witnesses_159/receipt.json) covers the
+[round 159 receipt](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/static_witnesses_159/receipt.json) covers the
 four-point converse and the exact shortcut distance witnesses from fresh
 sources and a fresh imported kernel.
 
-The [round 165 receipt](evidence/fresh_replay_165/receipt.json) records
+The [round 165 receipt](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_165/receipt.json) records
 the complete cache-free build of 1,006 source modules and the fresh
 imported-kernel acceptance of 215 declarations. The
-[printed types and axioms](evidence/fresh_replay_165/LexBFSAudit.log)
-and [kernel log](evidence/fresh_replay_165/kernel.log) have separate
+[printed types and axioms](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_165/LexBFSAudit.log)
+and [kernel log](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_165/kernel.log) have separate
 hashes in the receipt. The source, types and axioms of the 201 names
-in the [round 160 core receipt](evidence/fresh_replay_160/receipt.json)
+in the [round 160 core receipt](https://github.com/GregoryMorse/dyngraph/blob/92cd975b527a3b929e08e54ff482ac21979ecdf2/bfs/formal/paper/evidence/fresh_replay_160/receipt.json)
 match exactly. The earlier GitHub workflow used this receipt.
 
 The [round 166 receipt](evidence/fresh_replay_166/receipt.json) adds
@@ -34,8 +34,8 @@ python3 -B bfs/formal/paper/replay.py prepare \
   bfs/formal/paper bfs/formal/paper/LexBFSCompleteAudit.lean tmp/lexbfs-input.zip
 ```
 
-The archive contains the 1,006 source modules, the generated closure manifest
-and the audit root with 215 checks. Source bytes and hashes are preserved,
+The archive contains 1,007 source modules, the generated closure manifest
+and the audit root with 218 checks. Source bytes and hashes are preserved,
 including existing line endings. The archive excludes manuscripts and
 compiled objects.
 

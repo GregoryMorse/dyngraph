@@ -1,7 +1,0 @@
-# Accepted actual native producer
-
-60 statements in14 modules accepted within full audit630/3305, including current sources, literal types, allowed axioms, imported-kernel replay and independent validation. See CURRENT_VERIFICATION_630_PRODUCER.json and R11_NATIVE_PUT_HANDOFF.md.
-
-Producer630/3305 accepted and independently validated;60 added statements. SAME PhysicalProducer.produce is implemented by actual native selector/candidate/read/save/restore execution, with selected primitive charge. Use R11_NATIVE_FRONTEND_NEXT.md for the concrete remaining composition checklist. Next complete target/reservation/birth/metadata frontend, construct actual call arguments and retain the actual raw seed under the original seed law. Compose rejection and acceptance with the protected finish branch through SAME full Step/initialized History. Then finish encoded higher controls/fuel/continuations, finite source/code ownership and construction/allocation/deallocation/lifetimes, simultaneous TOTAL RAM, actual graph binding and fixed-edit expectation with original exclusions, ordinary BFS initialization/repair loops, manuscript fidelity, fresh whole-source/kernel, exact-final-commit CI, pinned public artifact, graph-algorithms referee and Palomar artifacts. Host-side program construction remains outside the literal selected charge;85 CPU words are not total RAM.
-
-No Python or timing changes.
