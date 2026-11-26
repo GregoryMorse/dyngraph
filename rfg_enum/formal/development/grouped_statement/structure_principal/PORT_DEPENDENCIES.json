@@ -1,0 +1,4627 @@
+{
+  "whole_paper_complete": false,
+  "roots": [
+    "ReducibleFlow.Statement.publication_structure_package",
+    "ReducibleFlow.Statement.bareBlockTerms",
+    "ReducibleFlow.Statement.bareCompleteBlock"
+  ],
+  "root_axioms": [
+    {
+      "name": "ReducibleFlow.Statement.publication_structure_package",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ReducibleFlow.Statement.bareBlockTerms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ReducibleFlow.Statement.bareCompleteBlock",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "permitted_axioms_only": true,
+  "official_comparator_pass": false,
+  "nonproof_computation_erased": false,
+  "declarations": [
+    {
+      "source_module": "PublicationStructurePackages",
+      "name": "ReducibleFlow.Statement.publication_structure_package",
+      "kind": "theorem",
+      "dependencies": [
+        "ReducibleFlow.Statement.PublicationStructureSpecification"
+      ]
+    },
+    {
+      "source_module": "PublicationStructureModels",
+      "name": "ReducibleFlow.Statement.PublicationStructureSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.PublicationStructureSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "PublicationStructureModels",
+      "name": "ReducibleFlow.Statement.PublicationStructureSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.everywhere",
+        "Nat.cast",
+        "ReducibleFlow.Statement.PublicationStructureSpecification",
+        "ReducibleFlow.Statement.blocks",
+        "ReducibleFlow.Statement.SeriesSpecification",
+        "mkRat",
+        "ReducibleFlow.Statement.CardinalBareUnpointedSpecification",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.ueeRooted",
+        "ReducibleFlow.Statement.unrootedUEEOperator",
+        "ReducibleFlow.Statement.EdgeSpecification",
+        "Eq",
+        "instNatCastInt",
+        "ReducibleFlow.Statement.StructuralSpecification",
+        "ReducibleFlow.Statement.EverywhereGeometrySpecification",
+        "ReducibleFlow.Statement.SupportSpecification",
+        "Exists",
+        "instHAdd",
+        "And",
+        "ReducibleFlow.Statement.flatCoefficients",
+        "ReducibleFlow.Statement.CardinalCycleSpecification",
+        "OfNat.ofNat",
+        "Int",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Statement.rootedUEEOperator",
+        "Rat",
+        "Nat.factorial",
+        "ReducibleFlow.Statement.sCompose",
+        "ReducibleFlow.Formal.RationalSeries",
+        "ReducibleFlow.Statement.ueeUnrooted"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.everywhere",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.RootSubsetGraph",
+        "Nat",
+        "True",
+        "Fin",
+        "Nat.card"
+      ]
+    },
+    {
+      "source_module": "RootSubsetCounts",
+      "name": "ReducibleFlow.Formal.RootSubsetGraph",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Loopless",
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "And",
+        "ReducibleFlow.Formal.T1T2Collapse"
+      ]
+    },
+    {
+      "source_module": "LoopEncoding",
+      "name": "ReducibleFlow.Formal.Loopless",
+      "kind": "definition",
+      "dependencies": [
+        "Not"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Strong",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.tail",
+        "ReducibleFlow.Formal.Reach.below.refl",
+        "ReducibleFlow.Formal.Reach.refl",
+        "ReducibleFlow.Formal.Reach.below.tail"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.tail",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below.refl",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.Reach.refl"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below.refl",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.Reach.below.tail"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below.tail",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below",
+        "ReducibleFlow.Formal.Reach.tail",
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.refl",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.T1T2Collapse.terminal",
+        "ReducibleFlow.Formal.T1T2Collapse.below.terminal",
+        "ReducibleFlow.Formal.T1T2Collapse.merge",
+        "ReducibleFlow.Formal.T1T2Collapse.below.loop",
+        "ReducibleFlow.Formal.T1T2Collapse.below.merge",
+        "ReducibleFlow.Formal.T1T2Collapse.loop"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.terminal",
+      "kind": "constructor",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.below.terminal",
+      "kind": "constructor",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.T1T2Collapse.terminal",
+        "ReducibleFlow.Formal.T1T2Collapse.below",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.below",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.T1T2Collapse.below.terminal",
+        "ReducibleFlow.Formal.T1T2Collapse.below.loop",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.T1T2Collapse.below.merge"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.below.loop",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.dropLoop",
+        "ReducibleFlow.Formal.T1T2Collapse.below",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.T1T2Collapse.loop"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.dropLoop",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "And",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.loop",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.dropLoop",
+        "ReducibleFlow.Formal.T1T2Collapse"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.below.merge",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.T1T2Collapse.below",
+        "ReducibleFlow.Formal.Survivors",
+        "ReducibleFlow.Formal.T1T2Collapse.merge",
+        "ReducibleFlow.Formal.contractRelation",
+        "Ne",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Subtype.mk",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Contraction",
+      "name": "ReducibleFlow.Formal.Survivors",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "Ne"
+      ]
+    },
+    {
+      "source_module": "Reduction",
+      "name": "ReducibleFlow.Formal.T1T2Collapse.merge",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Survivors",
+        "ReducibleFlow.Formal.contractRelation",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Ne",
+        "Subtype.mk",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Contraction",
+      "name": "ReducibleFlow.Formal.contractRelation",
+      "kind": "definition",
+      "dependencies": [
+        "Exists",
+        "ReducibleFlow.Formal.Survivors",
+        "And",
+        "Ne",
+        "ReducibleFlow.Formal.mergeMap",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "Contraction",
+      "name": "ReducibleFlow.Formal.mergeMap",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Survivors",
+        "Classical.propDecidable",
+        "Ne",
+        "Subtype.mk",
+        "Eq",
+        "dite"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.blocks",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.SeseBlockStructure",
+        "Nat",
+        "Fin",
+        "Nat.card"
+      ]
+    },
+    {
+      "source_module": "SeseBlockStructures",
+      "name": "ReducibleFlow.Formal.SeseBlockStructure",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Prod",
+        "ReducibleFlow.Formal.attachReturn",
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "Option",
+        "And",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Prod.snd",
+        "Prod.fst"
+      ]
+    },
+    {
+      "source_module": "ReturnAttachmentPaths",
+      "name": "ReducibleFlow.Formal.attachReturn",
+      "kind": "definition",
+      "dependencies": [
+        "Option",
+        "False",
+        "Eq",
+        "Unit",
+        "ReducibleFlow.Formal.attachReturn.match_1"
+      ]
+    },
+    {
+      "source_module": "ReturnAttachmentPaths",
+      "name": "ReducibleFlow.Formal.attachReturn.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Option.casesOn",
+        "Option.none",
+        "Option",
+        "Option.some",
+        "Unit.unit",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.SeriesSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.SeriesSpecification.mk",
+        "ReducibleFlow.Formal.RationalSeries"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.SeriesSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Rat.instSub",
+        "HMul.hMul",
+        "Rat.instMul",
+        "ReducibleFlow.Statement.SeriesSpecification",
+        "Rat.instOfNat",
+        "ReducibleFlow.Statement.sExp",
+        "instOfNatNat",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.sProduct",
+        "Eq",
+        "ReducibleFlow.Statement.numerator",
+        "instHAdd",
+        "ReducibleFlow.Statement.sOne",
+        "ReducibleFlow.Statement.flatCoefficients",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Statement.denominator",
+        "ReducibleFlow.Statement.returnCoefficients",
+        "ReducibleFlow.Statement.sShift",
+        "Rat",
+        "instHMul",
+        "Rat.instAdd",
+        "ReducibleFlow.Statement.sCompose",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sExp",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "instMulZeroClassOfSemiring",
+        "Nat.cast",
+        "Fin",
+        "HMul.hMul",
+        "Rat.instMul",
+        "Rat.instOfNat",
+        "mkRat",
+        "Fin.val",
+        "Rat.instNatCast",
+        "instOfNatNat",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.sShift.match_1",
+        "instLTNat",
+        "InvImage",
+        "instHAdd",
+        "WellFounded.Nat.fix",
+        "List.map",
+        "OfNat.ofNat",
+        "Unit",
+        "Int",
+        "LT.lt",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "instSubNat",
+        "instOfNat",
+        "Nat.succ",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "Rat",
+        "instHMul",
+        "Rat.instAdd",
+        "ReducibleFlow.Statement.sExp._proof_1",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sShift.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Nat.casesOn",
+        "Nat.succ",
+        "instOfNatNat",
+        "Unit.unit",
+        "OfNat.ofNat",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "RationalSeriesNormalization",
+      "name": "ReducibleFlow.Formal.RationalSeries",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Rat"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sProduct",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "instMulZeroClassOfSemiring",
+        "instHAdd",
+        "HMul.hMul",
+        "List.map",
+        "Fin",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "Fin.val",
+        "instSubNat",
+        "instOfNatNat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "HSub.hSub",
+        "Rat",
+        "instHMul",
+        "Rat.instAdd",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.numerator",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.instSub",
+        "ReducibleFlow.Statement.sOne",
+        "HMul.hMul",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "Rat.instOfNat",
+        "Nat",
+        "ReducibleFlow.Statement.sExp",
+        "HSub.hSub",
+        "Rat",
+        "instHMul",
+        "ReducibleFlow.Statement.sProduct",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sOne",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "instOfNatNat",
+        "ite",
+        "Rat",
+        "instDecidableEqNat",
+        "ReducibleFlow.Formal.RationalSeries",
+        "Eq",
+        "Rat.instOfNat",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.flatCoefficients",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.flat",
+        "mkRat",
+        "Nat",
+        "Nat.cast",
+        "Nat.factorial",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instNatCastInt",
+        "Int"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.flat",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Formal.ValidFlatGraph",
+        "instOfNatNat",
+        "instHAdd",
+        "ReducibleFlow.Statement.flat._proof_1",
+        "Fin.instOfNat",
+        "Fin",
+        "Nat.card",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "FlatGrammarBijection",
+      "name": "ReducibleFlow.Formal.ValidFlatGraph",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "And",
+        "ReducibleFlow.Formal.Acyclic",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.deleteVertex"
+      ]
+    },
+    {
+      "source_module": "Reducibility",
+      "name": "ReducibleFlow.Formal.Acyclic",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.deleteVertex",
+      "kind": "definition",
+      "dependencies": [
+        "And",
+        "Ne"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.denominator",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.instSub",
+        "HMul.hMul",
+        "ReducibleFlow.Statement.sOne",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "Rat.instOfNat",
+        "Nat",
+        "ReducibleFlow.Statement.sExp",
+        "HSub.hSub",
+        "Rat",
+        "instHMul",
+        "ReducibleFlow.Statement.sProduct",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.returnCoefficients",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.returns",
+        "mkRat",
+        "Nat",
+        "Nat.cast",
+        "Nat.factorial",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instNatCastInt",
+        "Int"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.returns",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Formal.ReturnLeafGraph",
+        "Nat",
+        "instOfNatNat",
+        "instHAdd",
+        "ReducibleFlow.Statement.flat._proof_1",
+        "Fin.instOfNat",
+        "Fin",
+        "Nat.card",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "ReturnLeafEncoding",
+      "name": "ReducibleFlow.Formal.ReturnLeafGraph",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "Option",
+        "ReducibleFlow.Formal.ReturnLeafCertificate"
+      ]
+    },
+    {
+      "source_module": "ReturnLeafEncoding",
+      "name": "ReducibleFlow.Formal.ReturnLeafCertificate",
+      "kind": "inductive",
+      "dependencies": [
+        "Option",
+        "ReducibleFlow.Formal.ReturnLeafCertificate.mk"
+      ]
+    },
+    {
+      "source_module": "ReturnLeafEncoding",
+      "name": "ReducibleFlow.Formal.ReturnLeafCertificate.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Strong",
+        "ReducibleFlow.Formal.returnLeafBase",
+        "Exists",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Option.some",
+        "ReducibleFlow.Formal.ReturnLeafCertificate",
+        "Option.none",
+        "Option",
+        "Iff",
+        "ReducibleFlow.Formal.Acyclic",
+        "ReducibleFlow.Formal.deleteVertex",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "ReturnLeafEncoding",
+      "name": "ReducibleFlow.Formal.returnLeafBase",
+      "kind": "definition",
+      "dependencies": [
+        "Option",
+        "Option.some"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sShift",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.sShift.match_1",
+        "Nat",
+        "Rat",
+        "ReducibleFlow.Formal.RationalSeries",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sCompose",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "instMulZeroClassOfSemiring",
+        "instHAdd",
+        "HMul.hMul",
+        "List.map",
+        "Fin",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "Fin.val",
+        "ReducibleFlow.Statement.sPower",
+        "instOfNatNat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "Rat",
+        "instHMul",
+        "Rat.instAdd",
+        "ReducibleFlow.Formal.RationalSeries"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sPower",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Statement.sPower._f",
+        "Nat.brecOn",
+        "ReducibleFlow.Formal.RationalSeries"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.sPower._f",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.sShift.match_1",
+        "Nat",
+        "Nat.succ",
+        "instOfNatNat",
+        "Nat.below",
+        "PProd",
+        "ReducibleFlow.Statement.sOne",
+        "ReducibleFlow.Statement.sProduct",
+        "ReducibleFlow.Formal.RationalSeries",
+        "OfNat.ofNat",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareUnpointedSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CardinalBareUnpointedSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareUnpointedSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.CardinalBareUnpointedSpecification",
+        "ReducibleFlow.Statement.CardinalBlockTreeSpecification",
+        "ReducibleFlow.Statement.bareCompleteBlock",
+        "ReducibleFlow.Statement.CardinalBareBlockSpecification"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBlockTreeSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CardinalBlockTreeSpecification.mk",
+        "Nat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctional",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Rat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBlockTreeSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.blockTreeDerangement",
+        "ReducibleFlow.Statement.cardinalUnpointedFixed",
+        "Nat.cast",
+        "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+        "ReducibleFlow.Statement.CardinalBlockTreeSpecification",
+        "ReducibleFlow.Statement.CardinalInventoryLaw",
+        "List",
+        "ReducibleFlow.Statement.cKillFirst",
+        "ReducibleFlow.Formal.numericCycleProfileWeight",
+        "Rat.instOfNat",
+        "instDecidableEqList",
+        "mkRat",
+        "instOfNatNat",
+        "Eq",
+        "instNatCastInt",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instLTNat",
+        "ReducibleFlow.Statement.blockTreeIndex",
+        "ReducibleFlow.Statement.cArticulation",
+        "ite",
+        "OfNat.ofNat",
+        "Int",
+        "LT.lt",
+        "ReducibleFlow.Statement.blockTreeRoot",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "LE.le",
+        "Rat",
+        "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+        "instDecidableEqNat",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "ReducibleFlow.Formal.LabelIso",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "BlockTreeModels",
+      "name": "ReducibleFlow.Statement.blockTreeDerangement",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "ReducibleFlow.Statement.cArticulation",
+        "ReducibleFlow.Statement.cCompose",
+        "ReducibleFlow.Statement.cKillFirst"
+      ]
+    },
+    {
+      "source_module": "UnpointedFunctionalModels",
+      "name": "ReducibleFlow.Statement.cArticulation",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "instSubNat",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.rooted",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.cOperands",
+        "instHSub",
+        "ReducibleFlow.Statement.cMul",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cX",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "instOfNatNat",
+        "Rat",
+        "List",
+        "List.cons",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.rooted",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctionalOperands.mk"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cOperands",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ReducibleFlow.Statement.cScale",
+        "ReducibleFlow.Statement.CycleFunctionalOperands",
+        "Neg.neg",
+        "instHAdd",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.mk",
+        "ReducibleFlow.Statement.cMul",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "ReducibleFlow.Statement.cTreeStep",
+        "ReducibleFlow.Statement.cAdd",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "instOfNatNat",
+        "Rat",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cSet",
+        "ReducibleFlow.Statement.cOne",
+        "ReducibleFlow.Statement.cCompose",
+        "List.cons",
+        "ReducibleFlow.Statement.cIterate"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cScale",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ite",
+        "Nat.decLe",
+        "HMul.hMul",
+        "List",
+        "Rat.instMul",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Nat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "LE.le",
+        "Rat",
+        "instHMul",
+        "Nat.instMulZeroClass",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cMul",
+      "kind": "definition",
+      "dependencies": [
+        "instHAppendOfAppend",
+        "HAppend.hAppend",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ReducibleFlow.Formal.sortedMassList",
+        "ite",
+        "instHAdd",
+        "Nat.decLe",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "List.instAppend",
+        "HAdd.hAdd",
+        "Nat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "LE.le",
+        "Rat",
+        "Nat.instMulZeroClass",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "SortedMassStates",
+      "name": "ReducibleFlow.Formal.sortedMassList",
+      "kind": "definition",
+      "dependencies": [
+        "List.mergeSort",
+        "Nat",
+        "LE.le",
+        "Nat.decLe",
+        "List",
+        "instLENat",
+        "Decidable.decide"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cTreeStep",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cScale",
+        "Neg.neg",
+        "ReducibleFlow.Statement.cMul",
+        "OfNat.ofNat",
+        "Rat.instOfNat",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "Rat",
+        "ReducibleFlow.Statement.cSet",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cOne",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cAdd",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Rat.semiring",
+        "instMulZeroClassOfSemiring",
+        "ite",
+        "Nat.decLe",
+        "List.map",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Nat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "LE.le",
+        "Rat",
+        "Rat.instAdd",
+        "Nat.instMulZeroClass",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cSet",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "ReducibleFlow.Statement.cExp",
+        "ReducibleFlow.Statement.cSetExponent"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cExp",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Rat.semiring",
+        "instMulZeroClassOfSemiring",
+        "instHAdd",
+        "List.map",
+        "HMul.hMul",
+        "List",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "Int",
+        "HAdd.hAdd",
+        "List.range",
+        "mkRat",
+        "Nat",
+        "ReducibleFlow.Statement.cPower",
+        "instOfNat",
+        "instOfNatNat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "Rat",
+        "Nat.factorial",
+        "Rat.instAdd",
+        "instHMul"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cPower",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Nat.rec",
+        "ReducibleFlow.Statement.cOne",
+        "ReducibleFlow.Statement.cMul"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cOne",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Rat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cSetExponent",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "instAddNat",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cAdams",
+        "ReducibleFlow.Statement.cScale",
+        "instHAdd",
+        "ReducibleFlow.Statement.cZero",
+        "OfNat.ofNat",
+        "Int",
+        "ReducibleFlow.Statement.cAdd",
+        "HAdd.hAdd",
+        "Nat",
+        "mkRat",
+        "instOfNat",
+        "instOfNatNat",
+        "Nat.rec",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cAdams",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ite",
+        "Nat.decLe",
+        "List.map",
+        "HMul.hMul",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Nat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "LE.le",
+        "Rat",
+        "instMulNat",
+        "instHMul",
+        "Nat.instMulZeroClass",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cZero",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Rat",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cCompose",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cPrefix",
+        "Nat",
+        "Rat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cPrefix",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cAdams",
+        "Nat",
+        "ReducibleFlow.Statement.cOne",
+        "List.foldl",
+        "List",
+        "ReducibleFlow.Statement.cMul"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.cIterate",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Nat.rec",
+        "ReducibleFlow.Statement.cZero"
+      ]
+    },
+    {
+      "source_module": "UnpointedFunctionalModels",
+      "name": "ReducibleFlow.Statement.cKillFirst",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instBEqOfDecidableEq",
+        "ite",
+        "Membership.mem",
+        "List.instDecidableMemOfLawfulBEq",
+        "List.instMembership",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Nat",
+        "instOfNatNat",
+        "Nat.instLawfulBEq",
+        "Rat",
+        "instDecidableEqNat"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.cardinalUnpointedFixed",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.RootSubsetGraph",
+        "ReducibleFlow.Formal.Loopless",
+        "ReducibleFlow.Formal.Strong",
+        "Nat",
+        "Subtype",
+        "True",
+        "And",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.PermutationInvariant",
+        "Nat.card",
+        "Subtype.val",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "EquivariantRegions",
+      "name": "ReducibleFlow.Formal.PermutationInvariant",
+      "kind": "definition",
+      "dependencies": [
+        "Iff",
+        "ReducibleFlow.Formal.LabelIso.forward",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "LabelIso",
+      "name": "ReducibleFlow.Formal.LabelIso.forward",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "LabelIso",
+      "name": "ReducibleFlow.Formal.LabelIso",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.LabelIso.mk"
+      ]
+    },
+    {
+      "source_module": "LabelIso",
+      "name": "ReducibleFlow.Formal.LabelIso.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Eq",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "NumericCycleCentralizerFactors",
+      "name": "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+      "kind": "definition",
+      "dependencies": [
+        "instHPow",
+        "instAddNat",
+        "ReducibleFlow.Formal.NumericCycleProfile.bound",
+        "instHAdd",
+        "instPowNat",
+        "HMul.hMul",
+        "List.map",
+        "Fin",
+        "instNatPowNat",
+        "HPow.hPow",
+        "One.ofOfNat1",
+        "List.prod",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "List.finRange",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "Fin.val",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.Factorial",
+        "instMulNat",
+        "instHMul",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.NumericCycleProfile.bound",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.NumericCycleProfile",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.NumericCycleProfile.mk"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.NumericCycleProfile.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "LT.lt",
+        "instLTNat",
+        "Nat",
+        "instOfNatNat",
+        "Eq",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "PermutationWords",
+      "name": "ReducibleFlow.Formal.Factorial",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Formal.Factorial._f",
+        "Nat.brecOn"
+      ]
+    },
+    {
+      "source_module": "PermutationWords",
+      "name": "ReducibleFlow.Formal.Factorial._f",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "instHAdd",
+        "PProd",
+        "HMul.hMul",
+        "OfNat.ofNat",
+        "Unit",
+        "HAdd.hAdd",
+        "Nat",
+        "instOfNatNat",
+        "Nat.succ",
+        "Nat.below",
+        "instMulNat",
+        "instHMul",
+        "ReducibleFlow.Formal.Factorial.match_1"
+      ]
+    },
+    {
+      "source_module": "PermutationWords",
+      "name": "ReducibleFlow.Formal.Factorial.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Nat.casesOn",
+        "Nat.succ",
+        "instOfNatNat",
+        "Unit.unit",
+        "OfNat.ofNat",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "CardinalInventoryModels",
+      "name": "ReducibleFlow.Statement.CardinalInventoryLaw",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "ReducibleFlow.Statement.cardinalCycleInventory",
+        "Eq",
+        "Finite",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "CardinalInventoryModels",
+      "name": "ReducibleFlow.Statement.cardinalCycleInventory",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Subtype",
+        "ReducibleFlow.Formal.OrbitVertexFiber",
+        "Eq",
+        "Nat.card",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.PermutationOrbit"
+      ]
+    },
+    {
+      "source_module": "UniformPermutationOrbits",
+      "name": "ReducibleFlow.Formal.OrbitVertexFiber",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "ReducibleFlow.Formal.permutationOrbitOf",
+        "Eq",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.PermutationOrbit"
+      ]
+    },
+    {
+      "source_module": "PermutationOrbits",
+      "name": "ReducibleFlow.Formal.permutationOrbitOf",
+      "kind": "definition",
+      "dependencies": [
+        "Quotient.mk",
+        "ReducibleFlow.Formal.permutationOrbitSetoid",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.PermutationOrbit"
+      ]
+    },
+    {
+      "source_module": "PermutationOrbits",
+      "name": "ReducibleFlow.Formal.permutationOrbitSetoid",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.permutationOrbitSetoid._proof_1",
+        "Setoid",
+        "Setoid.mk",
+        "ReducibleFlow.Formal.SamePermutationOrbit",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "PermutationOrbits",
+      "name": "ReducibleFlow.Formal.SamePermutationOrbit",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.PermutationStep",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "PermutationOrbits",
+      "name": "ReducibleFlow.Formal.PermutationStep",
+      "kind": "definition",
+      "dependencies": [
+        "Or",
+        "ReducibleFlow.Formal.LabelIso.forward",
+        "Eq",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "PermutationOrbits",
+      "name": "ReducibleFlow.Formal.PermutationOrbit",
+      "kind": "definition",
+      "dependencies": [
+        "Quotient",
+        "ReducibleFlow.Formal.permutationOrbitSetoid",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.numericCycleProfileWeight",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Formal.NumericCycleProfile.bound",
+        "Zero.ofOfNat0",
+        "instHAdd",
+        "List.map",
+        "Fin",
+        "HMul.hMul",
+        "ReducibleFlow.Formal.finListing",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "Fin.val",
+        "instOfNatNat",
+        "List.sum",
+        "instMulNat",
+        "instHMul",
+        "ReducibleFlow.Formal.FiniteListing.elements",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "SelectedCounting",
+      "name": "ReducibleFlow.Formal.finListing",
+      "kind": "definition",
+      "dependencies": [
+        "List.finRange",
+        "ReducibleFlow.Formal.finListing._proof_1",
+        "Nat",
+        "ReducibleFlow.Formal.finRange_nodup",
+        "ReducibleFlow.Formal.FiniteListing",
+        "ReducibleFlow.Formal.FiniteListing.mk",
+        "Fin"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing.mk"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing",
+        "Membership.mem",
+        "List.instMembership",
+        "List.Nodup",
+        "List"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing.elements",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing",
+        "List"
+      ]
+    },
+    {
+      "source_module": "BlockTreeModels",
+      "name": "ReducibleFlow.Statement.blockTreeIndex",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cScale",
+        "Neg.neg",
+        "Bool.false",
+        "ReducibleFlow.Statement.cMul",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "ReducibleFlow.Statement.cAdd",
+        "ReducibleFlow.Statement.blockTreeRoot",
+        "Nat",
+        "ReducibleFlow.Statement.blockTreeBody",
+        "Rat",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cCompose",
+        "Bool.true",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "BlockTreeModels",
+      "name": "ReducibleFlow.Statement.blockTreeRoot",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "instOfNatNat",
+        "instHAdd",
+        "ReducibleFlow.Statement.blockTreeStep",
+        "ReducibleFlow.Statement.cIterate",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "BlockTreeModels",
+      "name": "ReducibleFlow.Statement.blockTreeStep",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "ReducibleFlow.Statement.blockTreeBody",
+        "ReducibleFlow.Statement.cSet",
+        "ReducibleFlow.Statement.cCompose",
+        "ReducibleFlow.Statement.cMul",
+        "Bool.true"
+      ]
+    },
+    {
+      "source_module": "BlockTreeModels",
+      "name": "ReducibleFlow.Statement.blockTreeBody",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Bool.casesOn",
+        "Nat",
+        "Bool",
+        "instOfNatNat",
+        "instHAdd",
+        "ReducibleFlow.Statement.cPoint",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "UnpointedFunctionalModels",
+      "name": "ReducibleFlow.Statement.cPoint",
+      "kind": "definition",
+      "dependencies": [
+        "instBEqOfDecidableEq",
+        "instAddNat",
+        "Nat.cast",
+        "ReducibleFlow.Formal.sortedMassList",
+        "HMul.hMul",
+        "List",
+        "Rat.instMul",
+        "List.count",
+        "Rat.instOfNat",
+        "Rat.instNatCast",
+        "instOfNatNat",
+        "Nat.instMulZeroClass",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ite",
+        "Nat.decLe",
+        "List.erase",
+        "OfNat.ofNat",
+        "Nat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "LE.le",
+        "Rat",
+        "instDecidableEqNat",
+        "instHMul",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "UnrestrictedGraphCycleIndex",
+      "name": "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Formal.NumericCycleProfile.bound",
+        "instHAdd",
+        "ReducibleFlow.Formal.NumericCycleProfileIndex",
+        "ReducibleFlow.Formal.numericCycleProfileIndexLength",
+        "List.map",
+        "Fin",
+        "List",
+        "ReducibleFlow.Formal.finListing",
+        "OfNat.ofNat",
+        "ReducibleFlow.Formal.sigmaListing",
+        "HAdd.hAdd",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "Fin.val",
+        "instOfNatNat",
+        "Sigma",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "ReducibleFlow.Formal.FiniteListing.elements"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.NumericCycleProfileIndex",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Formal.NumericCycleProfile.bound",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Nat",
+        "Fin.val",
+        "instOfNatNat",
+        "instHAdd",
+        "Fin",
+        "Sigma",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "NumericCycleProfileRealization",
+      "name": "ReducibleFlow.Formal.numericCycleProfileIndexLength",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Formal.NumericCycleProfile.bound",
+        "instHAdd",
+        "ReducibleFlow.Formal.NumericCycleProfileIndex",
+        "Fin",
+        "Sigma.fst",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+        "Fin.val",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "SigmaCounting",
+      "name": "ReducibleFlow.Formal.sigmaListing",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.sigmaListing._proof_1",
+        "ReducibleFlow.Formal.sigmaListing._proof_2",
+        "ReducibleFlow.Formal.FiniteListing",
+        "ReducibleFlow.Formal.listSigma",
+        "ReducibleFlow.Formal.FiniteListing.mk",
+        "Sigma",
+        "ReducibleFlow.Formal.FiniteListing.elements"
+      ]
+    },
+    {
+      "source_module": "SigmaCounting",
+      "name": "ReducibleFlow.Formal.listSigma",
+      "kind": "definition",
+      "dependencies": [
+        "Sigma.mk",
+        "List.map",
+        "Sigma",
+        "List",
+        "List.flatMap"
+      ]
+    },
+    {
+      "source_module": "ElevenBareUnpointedModels",
+      "name": "ReducibleFlow.Statement.bareCompleteBlock",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "HAdd.hAdd",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Nat.casesOn",
+        "instOfNatNat",
+        "instHAdd",
+        "ReducibleFlow.Statement.bareBlockTerms",
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues.total",
+        "ReducibleFlow.Statement.cZero",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareBlockTerms",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ReducibleFlow.Statement.bareIteration",
+        "instHAdd",
+        "ReducibleFlow.Statement.barePromoted",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "Nat",
+        "ReducibleFlow.Formal.electionAVBlockLiteralTerms",
+        "ReducibleFlow.Statement.cX",
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.bareExchange",
+        "ReducibleFlow.Statement.bareLetter",
+        "ReducibleFlow.Statement.cSet",
+        "ReducibleFlow.Statement.bareCycleOps",
+        "ReducibleFlow.Statement.barePrimitive",
+        "ReducibleFlow.Statement.bareRingRun"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.bareIteration",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.bareStep",
+        "Nat",
+        "Nat.rec",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.cZero"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.bareStep",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.bareSeriesRun",
+        "List.nil",
+        "ReducibleFlow.Statement.cAdd",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "ReducibleFlow.Statement.barePromoted",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Statement.bareSeriesCells",
+        "List.cons",
+        "ReducibleFlow.Statement.barePrimitive"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.bareSeriesRun",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.bareClassIndex",
+        "ite",
+        "ReducibleFlow.Statement.BareClass",
+        "List",
+        "Prod.snd",
+        "ReducibleFlow.Statement.cMul",
+        "Prod.fst",
+        "Prod",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "ReducibleFlow.Statement.BareCell",
+        "instDecidableEqNat",
+        "List.foldl",
+        "Eq",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.bareClassIndex",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rec",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.BareClass",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart03",
+      "name": "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rec",
+      "kind": "recursor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.BareCell",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "ReducibleFlow.Statement.BareClass"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.barePromoted",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.bareClassIndex",
+        "ite",
+        "ReducibleFlow.Statement.BareClass",
+        "Nat.decLe",
+        "OfNat.ofNat",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "instOfNatNat",
+        "LE.le",
+        "ReducibleFlow.Statement.cOne",
+        "instLENat",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.bareSeriesCells",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+        "Prod.mk",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "List",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+        "Prod",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+        "ReducibleFlow.Statement.BareCell",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareModels",
+      "name": "ReducibleFlow.Statement.barePrimitive",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Statement.cMul",
+        "Rat.instOfNat",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cOne",
+        "List.cons",
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cScale",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "Neg.neg",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "OfNat.ofNat",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "Rat",
+        "ReducibleFlow.Statement.cSet",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rec"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.electionAVBlockLiteralTerms",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "List.nil",
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues.mk",
+        "Neg.neg",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "ReducibleFlow.Formal.electionAVBlockLiteralSP",
+        "ReducibleFlow.Formal.electionAVBlockLiteralPGood",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Int",
+        "Nat",
+        "mkRat",
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues",
+        "instOfNat",
+        "instOfNatNat",
+        "Rat",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.add",
+        "Rat.instNeg",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.scale",
+        "List.cons",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mul"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mk"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "Rat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.ElectionAVBlockTermValues.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.ElectionAVBlockTermValues",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues.mk"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.electionAVBlockLiteralSP",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "ReducibleFlow.Formal.electionAVBlockLiteralIncidenceTail",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.add",
+        "List.map",
+        "Prod.snd",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "Prod.fst",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mul"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.electionAVBlockLiteralIncidenceTail",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "Prod.mk",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "List",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+        "Prod",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps.add",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "List"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mul",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.electionAVBlockLiteralPGood",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "List.nil",
+        "Neg.neg",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+        "Rat",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.add",
+        "Rat.instNeg",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.scale",
+        "List.cons",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.one",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mul"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps.scale",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "Rat"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart08",
+      "name": "ReducibleFlow.Formal.ElectionAVNetworkDualOps.one",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareExchange",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "List.nil",
+        "ReducibleFlow.Statement.cAdams",
+        "ReducibleFlow.Statement.cScale",
+        "Neg.neg",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+        "ReducibleFlow.Statement.cMul",
+        "Int.instNegInt",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Int",
+        "ReducibleFlow.Statement.cAdd",
+        "mkRat",
+        "Nat",
+        "instOfNat",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.bareLetter",
+        "Rat",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cSet",
+        "ReducibleFlow.Statement.cOne",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareLetter",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "Nat",
+        "Rat",
+        "List",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareCycleOps",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.cAdd",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+        "Nat",
+        "ReducibleFlow.Statement.cScale",
+        "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mk",
+        "Rat",
+        "List",
+        "ReducibleFlow.Statement.cOne",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Statement.cMul",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareRingRun",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instAddNat",
+        "ite",
+        "instHAdd",
+        "Nat.instDiv",
+        "ReducibleFlow.Statement.BareClass",
+        "Prod.snd",
+        "instHDiv",
+        "ReducibleFlow.Statement.bareRingInner",
+        "OfNat.ofNat",
+        "HDiv.hDiv",
+        "HAdd.hAdd",
+        "Nat",
+        "instOfNatNat",
+        "Nat.rec",
+        "instDecidableEqNat",
+        "Eq",
+        "ReducibleFlow.Statement.bareRingTransfer",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareRingInner",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Nat.cast",
+        "Prod.mk",
+        "HMul.hMul",
+        "Prod.fst",
+        "ReducibleFlow.Statement.bareMatrixMul",
+        "mkRat",
+        "instOfNatNat",
+        "instMulNat",
+        "List.cons",
+        "instNatCastInt",
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.bareMatrixOne",
+        "ReducibleFlow.Statement.cScale",
+        "ReducibleFlow.Statement.BareMatrix.aa",
+        "ite",
+        "instHAdd",
+        "ReducibleFlow.Formal.electionAVBlockPhi",
+        "Nat.decLe",
+        "Prod.snd",
+        "OfNat.ofNat",
+        "Int",
+        "List.range",
+        "Prod",
+        "HAdd.hAdd",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Statement.BareMatrix.bb",
+        "LE.le",
+        "instHMul",
+        "List.foldl",
+        "instLENat",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareMatrixMul",
+      "kind": "definition",
+      "dependencies": [
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Statement.BareMatrix.bb",
+        "ReducibleFlow.Statement.BareMatrix.aa",
+        "ReducibleFlow.Statement.BareMatrix.mk",
+        "ReducibleFlow.Statement.BareMatrix.ab",
+        "ReducibleFlow.Statement.cMul",
+        "List.cons",
+        "ReducibleFlow.Statement.BareMatrix",
+        "ReducibleFlow.Statement.BareMatrix.ba"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix.bb",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.BareMatrix.mk"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix.aa",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix.ab",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.BareMatrix.ba",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareMatrixOne",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.BareMatrix.mk",
+        "ReducibleFlow.Statement.cOne",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Statement.BareMatrix"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.electionAVBlockPhi",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Zero.ofOfNat0",
+        "ite",
+        "instHAdd",
+        "Nat.instDecidableCoprime",
+        "List.map",
+        "Nat.gcd",
+        "OfNat.ofNat",
+        "List.range",
+        "HAdd.hAdd",
+        "Nat",
+        "instOfNatNat",
+        "List.sum",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockModels",
+      "name": "ReducibleFlow.Statement.bareRingTransfer",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "List.nil",
+        "ReducibleFlow.Statement.cAdams",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+        "ReducibleFlow.Statement.cMul",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+        "ReducibleFlow.Statement.BareMatrix.mk",
+        "ReducibleFlow.Statement.bareLetter",
+        "ReducibleFlow.Statement.BareMatrix",
+        "List.cons"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTRestrictionNativeCellsPart09",
+      "name": "ReducibleFlow.Formal.ElectionAVBlockTermValues.total",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareBlockSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CardinalBareBlockSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareBlockSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Nat.cast",
+        "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+        "ReducibleFlow.Statement.CardinalInventoryLaw",
+        "ReducibleFlow.Statement.bareBlockCoefficient",
+        "ReducibleFlow.Formal.numericCycleProfileWeight",
+        "Rat.instOfNat",
+        "mkRat",
+        "instOfNatNat",
+        "Eq",
+        "ReducibleFlow.Statement.CardinalBareBlockSpecification",
+        "instNatCastInt",
+        "instLTNat",
+        "ite",
+        "Nat.decLe",
+        "ReducibleFlow.Statement.CardinalBareGraphSpecification",
+        "OfNat.ofNat",
+        "Int",
+        "LT.lt",
+        "Nat",
+        "LE.le",
+        "Rat",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "ReducibleFlow.Formal.LabelIso",
+        "instLENat",
+        "ReducibleFlow.Statement.bareBlockPhysicalCount"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockConclusion",
+      "name": "ReducibleFlow.Statement.bareBlockCoefficient",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ite",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "instDecidableEqList",
+        "Nat",
+        "ReducibleFlow.Statement.bareBlockTerms",
+        "Rat",
+        "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+        "ReducibleFlow.Formal.ElectionAVBlockTermValues.total",
+        "instDecidableEqNat",
+        "Eq",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareGraphSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CardinalBareGraphSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalBareGraphSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.bareCoefficient",
+        "Nat.cast",
+        "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+        "ReducibleFlow.Statement.CardinalInventoryLaw",
+        "ReducibleFlow.Formal.numericCycleProfileWeight",
+        "Rat.instOfNat",
+        "mkRat",
+        "instOfNatNat",
+        "Eq",
+        "instNatCastInt",
+        "instLTNat",
+        "ReducibleFlow.Statement.barePhysicalCount",
+        "ite",
+        "ReducibleFlow.Statement.BareClass",
+        "Nat.decLe",
+        "ReducibleFlow.Statement.BareAlgebraSpecification",
+        "ReducibleFlow.Statement.CardinalBareGraphSpecification",
+        "OfNat.ofNat",
+        "Int",
+        "LT.lt",
+        "Nat",
+        "LE.le",
+        "Rat",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "ReducibleFlow.Formal.LabelIso",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareCoefficient",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.bareIteration",
+        "instHAdd",
+        "ite",
+        "ReducibleFlow.Statement.BareClass",
+        "List",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "HAdd.hAdd",
+        "instDecidableEqList",
+        "Nat",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+        "Rat",
+        "instDecidableEqNat",
+        "Eq",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.barePhysicalCount",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "ReducibleFlow.Statement.barePoleAction",
+        "ReducibleFlow.Statement.bareBranchCondition",
+        "ReducibleFlow.Statement.BareClass",
+        "And",
+        "Fin",
+        "Nat.card",
+        "OfNat.ofNat",
+        "Sum",
+        "Nat",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.bareResidualCondition",
+        "ReducibleFlow.Formal.transportedRelation",
+        "Eq",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.barePoleAction",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.barePoleAction._proof_1",
+        "Fin",
+        "OfNat.ofNat",
+        "Sum",
+        "Nat",
+        "instOfNatNat",
+        "id",
+        "ReducibleFlow.Formal.LabelIso.mk",
+        "ReducibleFlow.Formal.LabelIso.forward",
+        "ReducibleFlow.Statement.barePoleAction._proof_2",
+        "Sum.map",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.LabelIso.backward"
+      ]
+    },
+    {
+      "source_module": "LabelIso",
+      "name": "ReducibleFlow.Formal.LabelIso.backward",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareBranchCondition",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.electionOriginalPoleClosure",
+        "ReducibleFlow.Formal.Strong",
+        "True",
+        "ReducibleFlow.Formal.UndirectedSupport",
+        "And",
+        "Fin",
+        "Nonempty",
+        "ReducibleFlow.Formal.NoK4Minor",
+        "OfNat.ofNat",
+        "Sum",
+        "ReducibleFlow.Statement.bareLast",
+        "Nat",
+        "ReducibleFlow.Formal.Loopless",
+        "Or",
+        "Sum.inl",
+        "ReducibleFlow.Formal.RobustSupport",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.bareFirst",
+        "Bool.true",
+        "Sum.inr"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart05",
+      "name": "ReducibleFlow.Formal.electionOriginalPoleClosure",
+      "kind": "definition",
+      "dependencies": [
+        "Bool",
+        "Or",
+        "And",
+        "Eq",
+        "Bool.true"
+      ]
+    },
+    {
+      "source_module": "SupportBlocks",
+      "name": "ReducibleFlow.Formal.UndirectedSupport",
+      "kind": "definition",
+      "dependencies": [
+        "Or",
+        "And",
+        "Ne"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.NoK4Minor",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Nonempty",
+        "ReducibleFlow.Formal.K4MinorModel"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4MinorModel",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4MinorModel.mk"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4MinorModel.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Exists",
+        "ReducibleFlow.Formal.inside",
+        "And",
+        "ReducibleFlow.Formal.Reach",
+        "False",
+        "ReducibleFlow.Formal.K4Label",
+        "Ne",
+        "ReducibleFlow.Formal.K4MinorModel"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.inside",
+      "kind": "definition",
+      "dependencies": [
+        "And"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4Label",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4Label.two",
+        "ReducibleFlow.Formal.K4Label.three",
+        "ReducibleFlow.Formal.K4Label.one",
+        "ReducibleFlow.Formal.K4Label.zero"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4Label.two",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4Label"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4Label.three",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4Label"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4Label.one",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4Label"
+      ]
+    },
+    {
+      "source_module": "K4Minor",
+      "name": "ReducibleFlow.Formal.K4Label.zero",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.K4Label"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareLast",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "instOfNatNat",
+        "Fin.mk",
+        "Fin",
+        "ReducibleFlow.Statement.bareLast._proof_1",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "BiconnectedBlocks",
+      "name": "ReducibleFlow.Formal.RobustSupport",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.inducedRelation",
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "Exists",
+        "ReducibleFlow.Formal.UndirectedSupport",
+        "And",
+        "Ne"
+      ]
+    },
+    {
+      "source_module": "InducedGraph",
+      "name": "ReducibleFlow.Formal.inducedRelation",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "Subtype.val"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareFirst",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Statement.bareFirst._proof_1",
+        "instOfNatNat",
+        "Fin.mk",
+        "Fin",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareResidualCondition",
+      "kind": "definition",
+      "dependencies": [
+        "Bool.instDecidableExistsOfDecidablePred",
+        "ReducibleFlow.Formal.electionOriginalPoleClosure",
+        "instDecidableAnd",
+        "Bool",
+        "ReducibleFlow.Formal.UndirectedSupport",
+        "Bool.false",
+        "Classical.propDecidable",
+        "ReducibleFlow.Formal.freshSinkRelation",
+        "Fin",
+        "Option.some",
+        "Decidable.decide",
+        "ReducibleFlow.Statement.bareLast",
+        "Or",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.deleteVertex",
+        "Eq",
+        "Bool.true",
+        "instDecidableOr",
+        "Not",
+        "Exists",
+        "ReducibleFlow.Statement.bareQuery",
+        "ReducibleFlow.Statement.barePrefix",
+        "And",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.Reach",
+        "OfNat.ofNat",
+        "Sum",
+        "instDecidableEqBool",
+        "Nat",
+        "Option.none",
+        "Sum.inl",
+        "ReducibleFlow.Formal.ElectionOriginalProperBlockCondition",
+        "ReducibleFlow.Statement.bareFirst",
+        "Option",
+        "ReducibleFlow.Formal.electionOriginalActualClosureSignature",
+        "Sum.inr",
+        "ReducibleFlow.Formal.electionOriginalNetworkClosureTag"
+      ]
+    },
+    {
+      "source_module": "FreshSinkExtension",
+      "name": "ReducibleFlow.Formal.freshSinkRelation",
+      "kind": "definition",
+      "dependencies": [
+        "Option",
+        "False",
+        "ReducibleFlow.Formal.freshSinkRelation.match_1"
+      ]
+    },
+    {
+      "source_module": "FreshSinkExtension",
+      "name": "ReducibleFlow.Formal.freshSinkRelation.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Option.casesOn",
+        "Option.none",
+        "Option",
+        "Option.some"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.bareQuery",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Bool",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+        "Bool.false",
+        "And",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rec",
+        "Eq",
+        "Bool.true",
+        "OfNat.ofNat"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.barePrefix",
+      "kind": "definition",
+      "dependencies": [
+        "Bool",
+        "Option",
+        "And",
+        "False",
+        "ReducibleFlow.Statement.barePrefix.match_1",
+        "Eq",
+        "Bool.true",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "ElevenBareGraphModels",
+      "name": "ReducibleFlow.Statement.barePrefix.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Option.casesOn",
+        "Option.none",
+        "Option",
+        "Option.some",
+        "Unit.unit",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart05",
+      "name": "ReducibleFlow.Formal.ElectionOriginalProperBlockCondition",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Strong",
+        "Exists",
+        "True",
+        "ReducibleFlow.Formal.RobustSupport",
+        "And",
+        "Ne",
+        "ReducibleFlow.Formal.T1T2Collapse"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart05",
+      "name": "ReducibleFlow.Formal.electionOriginalActualClosureSignature",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "ReducibleFlow.Formal.electionOriginalPoleClosure",
+        "Bool",
+        "ReducibleFlow.Formal.ElectionOriginalProperBlockCondition",
+        "Prod.mk",
+        "Bool.false",
+        "Classical.propDecidable",
+        "Bool.true",
+        "Decidable.decide"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart05",
+      "name": "ReducibleFlow.Formal.electionOriginalNetworkClosureTag",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Bool",
+        "instHAdd",
+        "ite",
+        "Prod.snd",
+        "OfNat.ofNat",
+        "Prod.fst",
+        "Prod",
+        "HAdd.hAdd",
+        "instDecidableEqBool",
+        "Nat",
+        "instOfNatNat",
+        "Eq",
+        "Bool.true"
+      ]
+    },
+    {
+      "source_module": "GraphRelabeling",
+      "name": "ReducibleFlow.Formal.transportedRelation",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.LabelIso.backward",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "ElevenBarePackages",
+      "name": "ReducibleFlow.Statement.BareAlgebraSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.BareAlgebraSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "ElevenBarePackages",
+      "name": "ReducibleFlow.Statement.BareAlgebraSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "instLTNat",
+        "ReducibleFlow.Statement.bareStep",
+        "ReducibleFlow.Statement.bareObservation",
+        "ReducibleFlow.Statement.bareIteration",
+        "instHAdd",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Statement.BareAlgebraSpecification",
+        "ReducibleFlow.Statement.cZero",
+        "ReducibleFlow.Formal.ElectionRationalCycleTable",
+        "OfNat.ofNat",
+        "LT.lt",
+        "HAdd.hAdd",
+        "Nat",
+        "instOfNatNat",
+        "LE.le",
+        "Eq",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "ElevenBarePackages",
+      "name": "ReducibleFlow.Statement.bareObservation",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Formal.electionRationalCycleObservation",
+        "ReducibleFlow.Statement.BareClass",
+        "ReducibleFlow.Formal.ElectionRationalCycleTable"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart02",
+      "name": "ReducibleFlow.Formal.electionRationalCycleObservation",
+      "kind": "definition",
+      "dependencies": [
+        "Zero.ofOfNat0",
+        "List.map",
+        "HMul.hMul",
+        "List",
+        "Rat.instMul",
+        "Prod.snd",
+        "ReducibleFlow.Formal.ElectionRationalCycleTable",
+        "Rat.instOfNat",
+        "Prod.fst",
+        "Prod",
+        "Nat",
+        "List.sum",
+        "Rat",
+        "Rat.instAdd",
+        "instHMul"
+      ]
+    },
+    {
+      "source_module": "EquivariantElectionSCCAssemblyPart02",
+      "name": "ReducibleFlow.Formal.ElectionRationalCycleTable",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "Nat",
+        "Rat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "ElevenBareBlockConclusion",
+      "name": "ReducibleFlow.Statement.bareBlockPhysicalCount",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Subtype",
+        "ReducibleFlow.Formal.ElectionOriginalProperBlockCondition",
+        "ReducibleFlow.Formal.transportedRelation",
+        "Eq",
+        "Nat.card",
+        "Subtype.val",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.ueeRooted",
+      "kind": "definition",
+      "dependencies": [
+        "Quotient",
+        "Nat.cast",
+        "Subtype",
+        "And",
+        "Fin",
+        "Nat.card",
+        "Sum",
+        "Unit",
+        "ReducibleFlow.Formal.rootedFamilySetoid",
+        "Nat",
+        "ReducibleFlow.Formal.Loopless",
+        "Rat.instNatCast",
+        "Sum.inl",
+        "ReducibleFlow.Formal.ElectionOriginalUniqueEntryEdge",
+        "Rat",
+        "Unit.unit"
+      ]
+    },
+    {
+      "source_module": "LoopEncoding",
+      "name": "ReducibleFlow.Formal.rootedFamilySetoid",
+      "kind": "definition",
+      "dependencies": [
+        "Setoid",
+        "Setoid.mk",
+        "Subtype",
+        "ReducibleFlow.Formal.rootedFamilySetoid._proof_1",
+        "ReducibleFlow.Formal.RootedIsomorphic",
+        "Subtype.val"
+      ]
+    },
+    {
+      "source_module": "LoopEncoding",
+      "name": "ReducibleFlow.Formal.RootedIsomorphic",
+      "kind": "definition",
+      "dependencies": [
+        "Exists",
+        "ReducibleFlow.Formal.GraphIso.forward",
+        "ReducibleFlow.Formal.GraphIso",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "GraphIso",
+      "name": "ReducibleFlow.Formal.GraphIso.forward",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.GraphIso"
+      ]
+    },
+    {
+      "source_module": "GraphIso",
+      "name": "ReducibleFlow.Formal.GraphIso",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.GraphIso.mk"
+      ]
+    },
+    {
+      "source_module": "GraphIso",
+      "name": "ReducibleFlow.Formal.GraphIso.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "Iff",
+        "ReducibleFlow.Formal.GraphIso",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "ElectionSharedPartsNativeRuntimePart02",
+      "name": "ReducibleFlow.Formal.ElectionOriginalUniqueEntryEdge",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Prod",
+        "ReducibleFlow.Formal.Strong",
+        "Exists",
+        "ReducibleFlow.Formal.DeletedSCC",
+        "And",
+        "Ne",
+        "Prod.snd",
+        "Eq",
+        "Prod.fst"
+      ]
+    },
+    {
+      "source_module": "StrongHeader",
+      "name": "ReducibleFlow.Formal.DeletedSCC",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.SameSCC",
+        "And",
+        "Ne",
+        "ReducibleFlow.Formal.deleteVertex"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.SameSCC",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach",
+        "And"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.unrootedUEEOperator",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "ReducibleFlow.Statement.phi",
+        "instMulZeroClassOfSemiring",
+        "Nat.cast",
+        "Rat.instSub",
+        "Fin",
+        "HMul.hMul",
+        "Rat.instMul",
+        "mkRat",
+        "Rat.instNatCast",
+        "Fin.val",
+        "instOfNatNat",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.sProduct",
+        "ReducibleFlow.Statement.sLog",
+        "instHAdd",
+        "ReducibleFlow.Statement.adams",
+        "ReducibleFlow.Statement.sOne",
+        "List.map",
+        "ReducibleFlow.Statement.sQuotient",
+        "OfNat.ofNat",
+        "Int",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "instOfNat",
+        "MulZeroClass.toZero",
+        "ReducibleFlow.Statement.sShift",
+        "List.sum",
+        "Rat",
+        "Rat.instAdd",
+        "instHMul",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.phi",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Nat.instDecidableCoprime",
+        "ite",
+        "instHAdd",
+        "List.map",
+        "Nat.gcd",
+        "OfNat.ofNat",
+        "List.range",
+        "HAdd.hAdd",
+        "Nat",
+        "MulZeroClass.toZero",
+        "instOfNatNat",
+        "List.sum",
+        "Nat.instMulZeroClass",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.sLog",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "instMulZeroClassOfSemiring",
+        "Nat.cast",
+        "Rat.instSub",
+        "Fin",
+        "HMul.hMul",
+        "Rat.instMul",
+        "ReducibleFlow.Statement.sQuotient.match_1",
+        "Rat.instOfNat",
+        "mkRat",
+        "Fin.val",
+        "Rat.instNatCast",
+        "instOfNatNat",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.sLog._proof_1",
+        "instLTNat",
+        "InvImage",
+        "instHAdd",
+        "WellFounded.Nat.fix",
+        "List.map",
+        "OfNat.ofNat",
+        "Unit",
+        "Int",
+        "LT.lt",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "instSubNat",
+        "instOfNat",
+        "MulZeroClass.toZero",
+        "Nat.succ",
+        "List.sum",
+        "Rat",
+        "Rat.instAdd",
+        "instHMul",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.sQuotient.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "Nat.casesOn",
+        "Nat.succ",
+        "instOfNatNat",
+        "Unit.unit",
+        "OfNat.ofNat",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.adams",
+      "kind": "definition",
+      "dependencies": [
+        "HDiv.hDiv",
+        "Nat",
+        "Dvd.dvd",
+        "ite",
+        "Nat.instDiv",
+        "Rat",
+        "ReducibleFlow.Formal.RationalSeries",
+        "Nat.decidable_dvd",
+        "instHDiv",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "Nat.instDvd"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.sQuotient",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Rat.semiring",
+        "instMulZeroClassOfSemiring",
+        "Rat.instSub",
+        "HMul.hMul",
+        "Fin",
+        "Rat.instMul",
+        "ReducibleFlow.Statement.sQuotient.match_1",
+        "Fin.val",
+        "instOfNatNat",
+        "HSub.hSub",
+        "instLTNat",
+        "ReducibleFlow.Statement.sQuotient._proof_1",
+        "InvImage",
+        "instHAdd",
+        "WellFounded.Nat.fix",
+        "List.map",
+        "OfNat.ofNat",
+        "Unit",
+        "LT.lt",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "instSubNat",
+        "Nat.succ",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "Rat",
+        "instHMul",
+        "Rat.instAdd",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.EdgeSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.EdgeSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.EdgeSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.doubledTree",
+        "ReducibleFlow.Formal.Strong",
+        "And",
+        "Fin",
+        "HMul.hMul",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Statement.edges",
+        "OfNat.ofNat",
+        "Nat",
+        "ReducibleFlow.Formal.Loopless",
+        "instSubNat",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.RootedParentTree",
+        "LE.le",
+        "HSub.hSub",
+        "instMulNat",
+        "instHMul",
+        "ReducibleFlow.Statement.EdgeSpecification",
+        "Eq",
+        "instHSub",
+        "instLENat"
+      ]
+    },
+    {
+      "source_module": "TreeLeafPruning",
+      "name": "ReducibleFlow.Formal.doubledTree",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.TreeArc",
+        "Or",
+        "ReducibleFlow.Formal.RootedParentTree"
+      ]
+    },
+    {
+      "source_module": "RootedTree",
+      "name": "ReducibleFlow.Formal.TreeArc",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.RootedParentTree",
+        "And",
+        "ReducibleFlow.Formal.RootedParentTree.parent",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "RootedTree",
+      "name": "ReducibleFlow.Formal.RootedParentTree",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.RootedParentTree.mk"
+      ]
+    },
+    {
+      "source_module": "RootedTree",
+      "name": "ReducibleFlow.Formal.RootedParentTree.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Flow",
+        "ReducibleFlow.Formal.RootedParentTree",
+        "And",
+        "ReducibleFlow.Formal.Acyclic",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "StrongHeader",
+      "name": "ReducibleFlow.Formal.Flow",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "RootedTree",
+      "name": "ReducibleFlow.Formal.RootedParentTree.parent",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.RootedParentTree"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.edges",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "Nat",
+        "Subtype",
+        "Fin",
+        "Prod.snd",
+        "Nat.card",
+        "Prod.fst"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.StructuralSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.StructuralSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CountingModels",
+      "name": "ReducibleFlow.Statement.StructuralSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.StructuralSpecification",
+        "ReducibleFlow.Formal.Strong",
+        "Nat",
+        "ReducibleFlow.Formal.HUreducible",
+        "Iff",
+        "ReducibleFlow.Formal.Flow",
+        "Fin",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.SingleEntryAfterDeletion"
+      ]
+    },
+    {
+      "source_module": "Reducibility",
+      "name": "ReducibleFlow.Formal.HUreducible",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Exists",
+        "And",
+        "ReducibleFlow.Formal.Acyclic",
+        "ReducibleFlow.Formal.Dominates"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Dominates",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Or",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.deleteVertex",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "StrongHeader",
+      "name": "ReducibleFlow.Formal.SingleEntryAfterDeletion",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.DeletedSCC",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "EverywhereGeometryModels",
+      "name": "ReducibleFlow.Statement.EverywhereGeometrySpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.EverywhereGeometrySpecification.mk"
+      ]
+    },
+    {
+      "source_module": "EverywhereGeometryModels",
+      "name": "ReducibleFlow.Statement.EverywhereGeometrySpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "Fin",
+        "ReducibleFlow.Formal.RootReturnCertificates",
+        "ReducibleFlow.Formal.HierarchyDescent",
+        "ReducibleFlow.Formal.Component",
+        "Or",
+        "ReducibleFlow.Formal.EntryHierarchy",
+        "ReducibleFlow.Formal.deleteVertex",
+        "Eq",
+        "Not",
+        "ReducibleFlow.Statement.EverywhereGeometrySpecification",
+        "Exists",
+        "True",
+        "ReducibleFlow.Formal.inside",
+        "And",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.inducedRelation",
+        "Nat",
+        "ReducibleFlow.Formal.UniqueConeEscapeTargets",
+        "Iff",
+        "ReducibleFlow.Formal.Acyclic",
+        "Ne",
+        "ReducibleFlow.Formal.rootSkeleton",
+        "ReducibleFlow.Formal.ExitSource"
+      ]
+    },
+    {
+      "source_module": "ReturnAssembly",
+      "name": "ReducibleFlow.Formal.RootReturnCertificates",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Subtype",
+        "Exists",
+        "ReducibleFlow.Formal.DeletedSCC",
+        "Option",
+        "And",
+        "ReducibleFlow.Formal.returnRelation",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "Ne",
+        "Eq",
+        "Subtype.val"
+      ]
+    },
+    {
+      "source_module": "ReturnAugmentation",
+      "name": "ReducibleFlow.Formal.returnRelation",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Exists",
+        "Subtype",
+        "Option",
+        "ReducibleFlow.Formal.returnRelation.match_1",
+        "And",
+        "False",
+        "Eq",
+        "Subtype.val",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "ReturnAugmentation",
+      "name": "ReducibleFlow.Formal.returnRelation.match_1",
+      "kind": "definition",
+      "dependencies": [
+        "Option.casesOn",
+        "Option.none",
+        "Subtype",
+        "Option",
+        "Option.some",
+        "Unit.unit",
+        "Unit"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.HierarchyDescent.child",
+        "ReducibleFlow.Formal.HierarchyDescent.below.self",
+        "ReducibleFlow.Formal.HierarchyDescent.self",
+        "ReducibleFlow.Formal.HierarchyDescent.below.child"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent.child",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.EntryHierarchy",
+        "Ne",
+        "ReducibleFlow.Formal.HierarchyDescent",
+        "ReducibleFlow.Formal.ChildRegion"
+      ]
+    },
+    {
+      "source_module": "Hierarchy",
+      "name": "ReducibleFlow.Formal.EntryHierarchy",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.EntryHierarchy.node",
+        "ReducibleFlow.Formal.EntryHierarchy.below.node"
+      ]
+    },
+    {
+      "source_module": "Hierarchy",
+      "name": "ReducibleFlow.Formal.EntryHierarchy.node",
+      "kind": "constructor",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.EntryHierarchy",
+        "Ne",
+        "Eq",
+        "ReducibleFlow.Formal.ChildRegion"
+      ]
+    },
+    {
+      "source_module": "Hierarchy",
+      "name": "ReducibleFlow.Formal.ChildRegion",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.DeletedSCC",
+        "ReducibleFlow.Formal.inside",
+        "And"
+      ]
+    },
+    {
+      "source_module": "Hierarchy",
+      "name": "ReducibleFlow.Formal.EntryHierarchy.below.node",
+      "kind": "constructor",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.EntryHierarchy.node",
+        "ReducibleFlow.Formal.EntryHierarchy",
+        "Ne",
+        "ReducibleFlow.Formal.EntryHierarchy.below",
+        "Eq",
+        "ReducibleFlow.Formal.ChildRegion"
+      ]
+    },
+    {
+      "source_module": "Hierarchy",
+      "name": "ReducibleFlow.Formal.EntryHierarchy.below",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.EntryHierarchy.below.node",
+        "ReducibleFlow.Formal.EntryHierarchy"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent.below.self",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.HierarchyDescent.below",
+        "ReducibleFlow.Formal.HierarchyDescent.self",
+        "ReducibleFlow.Formal.HierarchyDescent"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent.below",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.HierarchyDescent.below.self",
+        "ReducibleFlow.Formal.HierarchyDescent.below.child",
+        "ReducibleFlow.Formal.HierarchyDescent"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent.below.child",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.HierarchyDescent.child",
+        "ReducibleFlow.Formal.HierarchyDescent.below",
+        "ReducibleFlow.Formal.EntryHierarchy",
+        "Ne",
+        "ReducibleFlow.Formal.HierarchyDescent",
+        "ReducibleFlow.Formal.ChildRegion"
+      ]
+    },
+    {
+      "source_module": "HierarchyPayloads",
+      "name": "ReducibleFlow.Formal.HierarchyDescent.self",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.HierarchyDescent"
+      ]
+    },
+    {
+      "source_module": "SCCQuotient",
+      "name": "ReducibleFlow.Formal.Component",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.sccSetoid",
+        "Quotient"
+      ]
+    },
+    {
+      "source_module": "SCCQuotient",
+      "name": "ReducibleFlow.Formal.sccSetoid",
+      "kind": "definition",
+      "dependencies": [
+        "Setoid",
+        "ReducibleFlow.Formal.SameSCC",
+        "Setoid.mk",
+        "ReducibleFlow.Formal.sccSetoid._proof_1"
+      ]
+    },
+    {
+      "source_module": "FlatSEM",
+      "name": "ReducibleFlow.Formal.UniqueConeEscapeTargets",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.DominatorCone",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "FlatSupport",
+      "name": "ReducibleFlow.Formal.DominatorCone",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Dominates"
+      ]
+    },
+    {
+      "source_module": "ReturnAssemblySupport",
+      "name": "ReducibleFlow.Formal.rootSkeleton",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Component",
+        "ReducibleFlow.Formal.componentOf",
+        "ReducibleFlow.Formal.deleteVertex",
+        "ReducibleFlow.Formal.quotientRelation"
+      ]
+    },
+    {
+      "source_module": "SCCQuotient",
+      "name": "ReducibleFlow.Formal.componentOf",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.sccSetoid",
+        "ReducibleFlow.Formal.Component",
+        "Quotient.mk"
+      ]
+    },
+    {
+      "source_module": "BlockQuotient",
+      "name": "ReducibleFlow.Formal.quotientRelation",
+      "kind": "definition",
+      "dependencies": [
+        "Exists",
+        "And",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "SingleExit",
+      "name": "ReducibleFlow.Formal.ExitSource",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Exists",
+        "And"
+      ]
+    },
+    {
+      "source_module": "NetworkRecognitionModels",
+      "name": "ReducibleFlow.Statement.SupportSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.SupportSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "NetworkRecognitionModels",
+      "name": "ReducibleFlow.Statement.SupportSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.inducedRelation",
+        "ReducibleFlow.Statement.SupportSpecification",
+        "ReducibleFlow.Formal.Strong",
+        "Nat",
+        "Subtype",
+        "ReducibleFlow.Formal.UndirectedSupport",
+        "Iff",
+        "Fin",
+        "ReducibleFlow.Formal.NoK4Minor",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.MaximalBiconnectedBlock"
+      ]
+    },
+    {
+      "source_module": "BiconnectedBlocks",
+      "name": "ReducibleFlow.Formal.MaximalBiconnectedBlock",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.RobustSupport",
+        "And"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalCycleSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.CardinalCycleSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "CardinalCycleModels",
+      "name": "ReducibleFlow.Statement.CardinalCycleSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Statement.cRootedPopulation",
+        "Nat.cast",
+        "ReducibleFlow.Statement.cRootedCoefficient",
+        "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+        "ite",
+        "Nat.decLe",
+        "ReducibleFlow.Statement.CycleFunctionalEquations",
+        "ReducibleFlow.Statement.CardinalInventoryLaw",
+        "ReducibleFlow.Statement.CardinalCycleSpecification",
+        "Rat.instOfNat",
+        "OfNat.ofNat",
+        "ReducibleFlow.Formal.numericCycleProfileWeight",
+        "Int",
+        "mkRat",
+        "Nat",
+        "LE.le",
+        "Rat",
+        "ReducibleFlow.Statement.cOperands",
+        "Eq",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.NumericCycleProfile",
+        "instLENat",
+        "instNatCastInt"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalSemantics",
+      "name": "ReducibleFlow.Statement.cRootedPopulation",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Strong",
+        "Subtype",
+        "True",
+        "And",
+        "ReducibleFlow.Formal.T1T2Collapse",
+        "ReducibleFlow.Formal.PermutationInvariant",
+        "Nat.card",
+        "Subtype.val",
+        "ReducibleFlow.Formal.RootSubsetGraph",
+        "Nat",
+        "ReducibleFlow.Formal.Loopless",
+        "Option",
+        "ReducibleFlow.Formal.protectedOptionLabels",
+        "ReducibleFlow.Formal.LabelIso"
+      ]
+    },
+    {
+      "source_module": "SingleProtectedAssemblyTransport",
+      "name": "ReducibleFlow.Formal.protectedOptionLabels",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.protectedOptionLabels._proof_1",
+        "Option",
+        "ReducibleFlow.Formal.LabelIso.forward",
+        "ReducibleFlow.Formal.LabelIso.mk",
+        "Option.map",
+        "ReducibleFlow.Formal.LabelIso.backward",
+        "ReducibleFlow.Formal.LabelIso",
+        "ReducibleFlow.Formal.protectedOptionLabels._proof_2"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalSemantics",
+      "name": "ReducibleFlow.Statement.cRootedCoefficient",
+      "kind": "definition",
+      "dependencies": [
+        "ite",
+        "List",
+        "OfNat.ofNat",
+        "Rat.instOfNat",
+        "instDecidableEqList",
+        "Nat",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.rooted",
+        "Rat",
+        "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+        "ReducibleFlow.Statement.cOperands",
+        "instDecidableEqNat",
+        "Eq",
+        "ReducibleFlow.Formal.NumericCycleProfile"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalSemantics",
+      "name": "ReducibleFlow.Statement.CycleFunctionalEquations",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctionalOperands.phi",
+        "ReducibleFlow.Statement.cMul",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.forest",
+        "Rat.instOfNat",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.child",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.rooted",
+        "Rat.instNeg",
+        "ReducibleFlow.Statement.cOne",
+        "ReducibleFlow.Statement.cCompose",
+        "Eq",
+        "List.cons",
+        "ReducibleFlow.Statement.CycleFunctional",
+        "List.nil",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.cone",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.tree",
+        "ReducibleFlow.Statement.CycleFunctionalOperands",
+        "ReducibleFlow.Statement.cScale",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.block",
+        "Neg.neg",
+        "ReducibleFlow.Statement.CycleFunctionalOperands.marked",
+        "And",
+        "OfNat.ofNat",
+        "ReducibleFlow.Statement.cAdd",
+        "Nat",
+        "ReducibleFlow.Statement.cX",
+        "Rat",
+        "ReducibleFlow.Statement.cSet"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.phi",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.forest",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.child",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.cone",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.tree",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.block",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "CycleFunctionalModels",
+      "name": "ReducibleFlow.Statement.CycleFunctionalOperands.marked",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.CycleFunctional",
+        "ReducibleFlow.Statement.CycleFunctionalOperands"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.rootedUEEOperator",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.oneMinus",
+        "ReducibleFlow.Statement.sExp",
+        "ReducibleFlow.Statement.sShift",
+        "ReducibleFlow.Statement.sOne",
+        "ReducibleFlow.Statement.sProduct",
+        "ReducibleFlow.Formal.RationalSeries",
+        "ReducibleFlow.Statement.eulerTrace",
+        "ReducibleFlow.Statement.sQuotient"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.oneMinus",
+      "kind": "definition",
+      "dependencies": [
+        "Nat",
+        "ReducibleFlow.Statement.sShift",
+        "Rat.instSub",
+        "Rat",
+        "HSub.hSub",
+        "ReducibleFlow.Statement.sOne",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHSub"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.eulerTrace",
+      "kind": "definition",
+      "dependencies": [
+        "Rat.semiring",
+        "instAddNat",
+        "instMulZeroClassOfSemiring",
+        "Nat.instDiv",
+        "Fin",
+        "HMul.hMul",
+        "Rat.instMul",
+        "instHDiv",
+        "Rat.instOfNat",
+        "Nat.instMod",
+        "HDiv.hDiv",
+        "mkRat",
+        "Fin.val",
+        "instOfNatNat",
+        "Eq",
+        "HMod.hMod",
+        "ite",
+        "instHAdd",
+        "List.map",
+        "OfNat.ofNat",
+        "Int",
+        "HAdd.hAdd",
+        "List.finRange",
+        "Nat",
+        "instOfNat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "Rat",
+        "Rat.instAdd",
+        "instDecidableEqNat",
+        "instHMul",
+        "ReducibleFlow.Formal.RationalSeries",
+        "instHMod"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.ueeUnrooted",
+      "kind": "definition",
+      "dependencies": [
+        "Quotient",
+        "ReducibleFlow.Statement.ueeSetoid",
+        "Nat.cast",
+        "Subtype",
+        "And",
+        "Fin",
+        "Nonempty",
+        "Nat.card",
+        "Nat",
+        "ReducibleFlow.Formal.Loopless",
+        "Rat.instNatCast",
+        "ReducibleFlow.Formal.ElectionOriginalUniqueEntryEdge",
+        "Rat"
+      ]
+    },
+    {
+      "source_module": "UEEModels",
+      "name": "ReducibleFlow.Statement.ueeSetoid",
+      "kind": "definition",
+      "dependencies": [
+        "Setoid",
+        "ReducibleFlow.Formal.Loopless",
+        "Setoid.mk",
+        "Subtype",
+        "ReducibleFlow.Formal.ElectionOriginalUniqueEntryEdge",
+        "And",
+        "ReducibleFlow.Formal.GraphIso",
+        "Nonempty",
+        "ReducibleFlow.Statement.ueeSetoid._proof_1",
+        "Subtype.val"
+      ]
+    },
+    {
+      "source_module": "SigmaCounting",
+      "name": "ReducibleFlow.Formal.mem_listSigma",
+      "kind": "theorem",
+      "dependencies": [
+        "Iff",
+        "Sigma.mk",
+        "Membership.mem",
+        "And",
+        "ReducibleFlow.Formal.listSigma",
+        "List.instMembership",
+        "Sigma",
+        "List"
+      ]
+    },
+    {
+      "source_module": "SigmaCounting",
+      "name": "ReducibleFlow.Formal.listSigma_nodup",
+      "kind": "theorem",
+      "dependencies": [
+        "ReducibleFlow.Formal.listSigma",
+        "Sigma",
+        "List.Nodup",
+        "List"
+      ]
+    }
+  ],
+  "declaration_types_traversed_without_erasure": true,
+  "data_proof_subterms_skipped": 23,
+  "port_derivation": {
+    "raw_main_roots_preserved": true,
+    "raw_main_declarations_preserved": true,
+    "original_roots": [
+      "ReducibleFlow.Statement.publication_structure_package",
+      "ReducibleFlow.Statement.bareBlockTerms",
+      "ReducibleFlow.Statement.bareCompleteBlock"
+    ],
+    "added_source_dependencies": [
+      "ReducibleFlow.Formal.mem_listSigma",
+      "ReducibleFlow.Formal.listSigma_nodup"
+    ],
+    "supporting_roots": [
+      "ReducibleFlow.Statement.cardinal_structure_package",
+      "ReducibleFlow.Statement.bareBlockTerms",
+      "ReducibleFlow.Statement.bareCompleteBlock"
+    ],
+    "raw_Lean_report": false,
+    "additional_audited_roots": [
+      [
+        "ReducibleFlow.Formal.mem_listSigma",
+        "ReducibleFlow.Formal.listSigma_nodup"
+      ]
+    ],
+    "note": "Only current audited supporting declarations supplement lexical source prerequisites; principal roots and all original data bodies remain unchanged.",
+    "literal_sigma_source_proof_prerequisites": [
+      "ReducibleFlow.Formal.mem_listSigma",
+      "ReducibleFlow.Formal.listSigma_nodup"
+    ],
+    "source_theorem_kind_from_explicit_current_audit": []
+  },
+  "structural_author_scope": {
+    "raw_Lean_report": false,
+    "principal_roots_unchanged_from_current_native_audit": true,
+    "source_prerequisites_restored_from_previous_full_audit": [
+      "ReducibleFlow.Statement.everywhere",
+      "ReducibleFlow.Formal.RootSubsetGraph",
+      "ReducibleFlow.Formal.Loopless",
+      "ReducibleFlow.Formal.Strong",
+      "ReducibleFlow.Formal.Reach",
+      "ReducibleFlow.Formal.Reach.tail",
+      "ReducibleFlow.Formal.Reach.below.refl",
+      "ReducibleFlow.Formal.Reach.below",
+      "ReducibleFlow.Formal.Reach.below.tail",
+      "ReducibleFlow.Formal.Reach.refl",
+      "ReducibleFlow.Formal.T1T2Collapse",
+      "ReducibleFlow.Formal.T1T2Collapse.terminal",
+      "ReducibleFlow.Formal.T1T2Collapse.below.terminal",
+      "ReducibleFlow.Formal.T1T2Collapse.below",
+      "ReducibleFlow.Formal.T1T2Collapse.below.loop",
+      "ReducibleFlow.Formal.dropLoop",
+      "ReducibleFlow.Formal.T1T2Collapse.loop",
+      "ReducibleFlow.Formal.T1T2Collapse.below.merge",
+      "ReducibleFlow.Formal.Survivors",
+      "ReducibleFlow.Formal.T1T2Collapse.merge",
+      "ReducibleFlow.Formal.contractRelation",
+      "ReducibleFlow.Formal.mergeMap",
+      "ReducibleFlow.Statement.blocks",
+      "ReducibleFlow.Formal.SeseBlockStructure",
+      "ReducibleFlow.Formal.attachReturn",
+      "ReducibleFlow.Formal.attachReturn.match_1",
+      "ReducibleFlow.Statement.SeriesSpecification",
+      "ReducibleFlow.Statement.SeriesSpecification.mk",
+      "ReducibleFlow.Statement.sExp",
+      "ReducibleFlow.Statement.sShift.match_1",
+      "ReducibleFlow.Formal.RationalSeries",
+      "ReducibleFlow.Statement.sProduct",
+      "ReducibleFlow.Statement.numerator",
+      "ReducibleFlow.Statement.sOne",
+      "ReducibleFlow.Statement.flatCoefficients",
+      "ReducibleFlow.Statement.flat",
+      "ReducibleFlow.Formal.ValidFlatGraph",
+      "ReducibleFlow.Formal.Acyclic",
+      "ReducibleFlow.Formal.deleteVertex",
+      "ReducibleFlow.Statement.denominator",
+      "ReducibleFlow.Statement.returnCoefficients",
+      "ReducibleFlow.Statement.returns",
+      "ReducibleFlow.Formal.ReturnLeafGraph",
+      "ReducibleFlow.Formal.ReturnLeafCertificate",
+      "ReducibleFlow.Formal.ReturnLeafCertificate.mk",
+      "ReducibleFlow.Formal.returnLeafBase",
+      "ReducibleFlow.Statement.sShift",
+      "ReducibleFlow.Statement.sCompose",
+      "ReducibleFlow.Statement.sPower",
+      "ReducibleFlow.Statement.sPower._f",
+      "ReducibleFlow.Statement.CardinalBareUnpointedSpecification",
+      "ReducibleFlow.Statement.CardinalBareUnpointedSpecification.mk",
+      "ReducibleFlow.Statement.CardinalBlockTreeSpecification",
+      "ReducibleFlow.Statement.CycleFunctional",
+      "ReducibleFlow.Statement.CardinalBlockTreeSpecification.mk",
+      "ReducibleFlow.Statement.blockTreeDerangement",
+      "ReducibleFlow.Statement.cArticulation",
+      "ReducibleFlow.Statement.cX",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.rooted",
+      "ReducibleFlow.Statement.CycleFunctionalOperands",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.mk",
+      "ReducibleFlow.Statement.cOperands",
+      "ReducibleFlow.Statement.cScale",
+      "ReducibleFlow.Statement.cMul",
+      "ReducibleFlow.Formal.sortedMassList",
+      "ReducibleFlow.Statement.cTreeStep",
+      "ReducibleFlow.Statement.cAdd",
+      "ReducibleFlow.Statement.cSet",
+      "ReducibleFlow.Statement.cExp",
+      "ReducibleFlow.Statement.cPower",
+      "ReducibleFlow.Statement.cOne",
+      "ReducibleFlow.Statement.cSetExponent",
+      "ReducibleFlow.Statement.cAdams",
+      "ReducibleFlow.Statement.cZero",
+      "ReducibleFlow.Statement.cCompose",
+      "ReducibleFlow.Statement.cPrefix",
+      "ReducibleFlow.Statement.cIterate",
+      "ReducibleFlow.Statement.cKillFirst",
+      "ReducibleFlow.Statement.cardinalUnpointedFixed",
+      "ReducibleFlow.Formal.PermutationInvariant",
+      "ReducibleFlow.Formal.LabelIso.forward",
+      "ReducibleFlow.Formal.LabelIso",
+      "ReducibleFlow.Formal.LabelIso.mk",
+      "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+      "ReducibleFlow.Formal.NumericCycleProfile.bound",
+      "ReducibleFlow.Formal.NumericCycleProfile",
+      "ReducibleFlow.Formal.NumericCycleProfile.mk",
+      "ReducibleFlow.Formal.NumericCycleProfile.multiplicity",
+      "ReducibleFlow.Formal.Factorial",
+      "ReducibleFlow.Formal.Factorial._f",
+      "ReducibleFlow.Formal.Factorial.match_1",
+      "ReducibleFlow.Statement.CardinalInventoryLaw",
+      "ReducibleFlow.Statement.cardinalCycleInventory",
+      "ReducibleFlow.Formal.OrbitVertexFiber",
+      "ReducibleFlow.Formal.permutationOrbitOf",
+      "ReducibleFlow.Formal.permutationOrbitSetoid",
+      "ReducibleFlow.Formal.SamePermutationOrbit",
+      "ReducibleFlow.Formal.PermutationStep",
+      "ReducibleFlow.Formal.PermutationOrbit",
+      "ReducibleFlow.Formal.numericCycleProfileWeight",
+      "ReducibleFlow.Formal.finListing",
+      "ReducibleFlow.Formal.FiniteListing",
+      "ReducibleFlow.Formal.FiniteListing.mk",
+      "ReducibleFlow.Formal.FiniteListing.elements",
+      "ReducibleFlow.Statement.blockTreeIndex",
+      "ReducibleFlow.Statement.blockTreeRoot",
+      "ReducibleFlow.Statement.blockTreeStep",
+      "ReducibleFlow.Statement.blockTreeBody",
+      "ReducibleFlow.Statement.cPoint",
+      "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+      "ReducibleFlow.Formal.NumericCycleProfileIndex",
+      "ReducibleFlow.Formal.numericCycleProfileIndexLength",
+      "ReducibleFlow.Formal.sigmaListing",
+      "ReducibleFlow.Formal.listSigma",
+      "ReducibleFlow.Statement.bareCompleteBlock",
+      "ReducibleFlow.Statement.bareBlockTerms",
+      "ReducibleFlow.Statement.bareIteration",
+      "ReducibleFlow.Statement.bareStep",
+      "ReducibleFlow.Statement.bareSeriesRun",
+      "ReducibleFlow.Statement.bareClassIndex",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.e",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rap",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbp",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ra1",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras1",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.c",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.d",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.ras0",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs0",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rbs1",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rb1",
+      "ReducibleFlow.Statement.BareClass",
+      "ReducibleFlow.Formal.ElectionOriginalElevenResidual.rec",
+      "ReducibleFlow.Statement.BareCell",
+      "ReducibleFlow.Statement.barePromoted",
+      "ReducibleFlow.Statement.bareSeriesCells",
+      "ReducibleFlow.Statement.barePrimitive",
+      "ReducibleFlow.Formal.electionAVBlockLiteralTerms",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mk",
+      "ReducibleFlow.Formal.ElectionAVBlockTermValues.mk",
+      "ReducibleFlow.Formal.ElectionAVBlockTermValues",
+      "ReducibleFlow.Formal.electionAVBlockLiteralSP",
+      "ReducibleFlow.Formal.electionAVBlockLiteralIncidenceTail",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps.add",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps.mul",
+      "ReducibleFlow.Formal.electionAVBlockLiteralPGood",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps.scale",
+      "ReducibleFlow.Formal.ElectionAVNetworkDualOps.one",
+      "ReducibleFlow.Statement.bareExchange",
+      "ReducibleFlow.Statement.bareLetter",
+      "ReducibleFlow.Statement.bareCycleOps",
+      "ReducibleFlow.Statement.bareRingRun",
+      "ReducibleFlow.Statement.bareRingInner",
+      "ReducibleFlow.Statement.bareMatrixMul",
+      "ReducibleFlow.Statement.BareMatrix.bb",
+      "ReducibleFlow.Statement.BareMatrix",
+      "ReducibleFlow.Statement.BareMatrix.mk",
+      "ReducibleFlow.Statement.BareMatrix.aa",
+      "ReducibleFlow.Statement.BareMatrix.ab",
+      "ReducibleFlow.Statement.BareMatrix.ba",
+      "ReducibleFlow.Statement.bareMatrixOne",
+      "ReducibleFlow.Formal.electionAVBlockPhi",
+      "ReducibleFlow.Statement.bareRingTransfer",
+      "ReducibleFlow.Formal.ElectionAVBlockTermValues.total",
+      "ReducibleFlow.Statement.CardinalBareBlockSpecification",
+      "ReducibleFlow.Statement.CardinalBareBlockSpecification.mk",
+      "ReducibleFlow.Statement.bareBlockCoefficient",
+      "ReducibleFlow.Statement.CardinalBareGraphSpecification",
+      "ReducibleFlow.Statement.CardinalBareGraphSpecification.mk",
+      "ReducibleFlow.Statement.bareCoefficient",
+      "ReducibleFlow.Statement.barePhysicalCount",
+      "ReducibleFlow.Statement.barePoleAction",
+      "ReducibleFlow.Formal.LabelIso.backward",
+      "ReducibleFlow.Statement.bareBranchCondition",
+      "ReducibleFlow.Formal.electionOriginalPoleClosure",
+      "ReducibleFlow.Formal.UndirectedSupport",
+      "ReducibleFlow.Formal.NoK4Minor",
+      "ReducibleFlow.Formal.K4MinorModel",
+      "ReducibleFlow.Formal.K4MinorModel.mk",
+      "ReducibleFlow.Formal.inside",
+      "ReducibleFlow.Formal.K4Label",
+      "ReducibleFlow.Formal.K4Label.two",
+      "ReducibleFlow.Formal.K4Label.three",
+      "ReducibleFlow.Formal.K4Label.one",
+      "ReducibleFlow.Formal.K4Label.zero",
+      "ReducibleFlow.Statement.bareLast",
+      "ReducibleFlow.Formal.RobustSupport",
+      "ReducibleFlow.Formal.inducedRelation",
+      "ReducibleFlow.Statement.bareFirst",
+      "ReducibleFlow.Statement.bareResidualCondition",
+      "ReducibleFlow.Formal.freshSinkRelation",
+      "ReducibleFlow.Formal.freshSinkRelation.match_1",
+      "ReducibleFlow.Statement.bareQuery",
+      "ReducibleFlow.Statement.barePrefix",
+      "ReducibleFlow.Statement.barePrefix.match_1",
+      "ReducibleFlow.Formal.ElectionOriginalProperBlockCondition",
+      "ReducibleFlow.Formal.electionOriginalActualClosureSignature",
+      "ReducibleFlow.Formal.electionOriginalNetworkClosureTag",
+      "ReducibleFlow.Formal.transportedRelation",
+      "ReducibleFlow.Statement.BareAlgebraSpecification",
+      "ReducibleFlow.Statement.BareAlgebraSpecification.mk",
+      "ReducibleFlow.Statement.bareObservation",
+      "ReducibleFlow.Formal.electionRationalCycleObservation",
+      "ReducibleFlow.Formal.ElectionRationalCycleTable",
+      "ReducibleFlow.Statement.bareBlockPhysicalCount",
+      "ReducibleFlow.Statement.ueeRooted",
+      "ReducibleFlow.Formal.rootedFamilySetoid",
+      "ReducibleFlow.Formal.RootedIsomorphic",
+      "ReducibleFlow.Formal.GraphIso.forward",
+      "ReducibleFlow.Formal.GraphIso",
+      "ReducibleFlow.Formal.GraphIso.mk",
+      "ReducibleFlow.Formal.ElectionOriginalUniqueEntryEdge",
+      "ReducibleFlow.Formal.DeletedSCC",
+      "ReducibleFlow.Formal.SameSCC",
+      "ReducibleFlow.Statement.unrootedUEEOperator",
+      "ReducibleFlow.Statement.phi",
+      "ReducibleFlow.Statement.sLog",
+      "ReducibleFlow.Statement.sQuotient.match_1",
+      "ReducibleFlow.Statement.adams",
+      "ReducibleFlow.Statement.sQuotient",
+      "ReducibleFlow.Statement.EdgeSpecification",
+      "ReducibleFlow.Statement.EdgeSpecification.mk",
+      "ReducibleFlow.Formal.doubledTree",
+      "ReducibleFlow.Formal.TreeArc",
+      "ReducibleFlow.Formal.RootedParentTree",
+      "ReducibleFlow.Formal.RootedParentTree.mk",
+      "ReducibleFlow.Formal.Flow",
+      "ReducibleFlow.Formal.RootedParentTree.parent",
+      "ReducibleFlow.Statement.edges",
+      "ReducibleFlow.Statement.StructuralSpecification",
+      "ReducibleFlow.Statement.StructuralSpecification.mk",
+      "ReducibleFlow.Formal.HUreducible",
+      "ReducibleFlow.Formal.Dominates",
+      "ReducibleFlow.Formal.SingleEntryAfterDeletion",
+      "ReducibleFlow.Statement.EverywhereGeometrySpecification",
+      "ReducibleFlow.Statement.EverywhereGeometrySpecification.mk",
+      "ReducibleFlow.Formal.RootReturnCertificates",
+      "ReducibleFlow.Formal.returnRelation",
+      "ReducibleFlow.Formal.returnRelation.match_1",
+      "ReducibleFlow.Formal.HierarchyDescent",
+      "ReducibleFlow.Formal.HierarchyDescent.child",
+      "ReducibleFlow.Formal.EntryHierarchy",
+      "ReducibleFlow.Formal.EntryHierarchy.node",
+      "ReducibleFlow.Formal.ChildRegion",
+      "ReducibleFlow.Formal.EntryHierarchy.below.node",
+      "ReducibleFlow.Formal.EntryHierarchy.below",
+      "ReducibleFlow.Formal.HierarchyDescent.below.self",
+      "ReducibleFlow.Formal.HierarchyDescent.below",
+      "ReducibleFlow.Formal.HierarchyDescent.below.child",
+      "ReducibleFlow.Formal.HierarchyDescent.self",
+      "ReducibleFlow.Formal.Component",
+      "ReducibleFlow.Formal.sccSetoid",
+      "ReducibleFlow.Formal.UniqueConeEscapeTargets",
+      "ReducibleFlow.Formal.DominatorCone",
+      "ReducibleFlow.Formal.rootSkeleton",
+      "ReducibleFlow.Formal.componentOf",
+      "ReducibleFlow.Formal.quotientRelation",
+      "ReducibleFlow.Formal.ExitSource",
+      "ReducibleFlow.Statement.SupportSpecification",
+      "ReducibleFlow.Statement.SupportSpecification.mk",
+      "ReducibleFlow.Formal.MaximalBiconnectedBlock",
+      "ReducibleFlow.Statement.CardinalCycleSpecification",
+      "ReducibleFlow.Statement.CardinalCycleSpecification.mk",
+      "ReducibleFlow.Statement.cRootedPopulation",
+      "ReducibleFlow.Formal.protectedOptionLabels",
+      "ReducibleFlow.Statement.cRootedCoefficient",
+      "ReducibleFlow.Statement.CycleFunctionalEquations",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.phi",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.forest",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.child",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.cone",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.tree",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.block",
+      "ReducibleFlow.Statement.CycleFunctionalOperands.marked",
+      "ReducibleFlow.Statement.rootedUEEOperator",
+      "ReducibleFlow.Statement.oneMinus",
+      "ReducibleFlow.Statement.eulerTrace",
+      "ReducibleFlow.Statement.ueeUnrooted",
+      "ReducibleFlow.Statement.ueeSetoid"
+    ],
+    "no_original_proofs_removed": true,
+    "inputs": {
+      "PUBLICATION_STRUCTURE_DEPENDENCIES.json": "a14eba9a963e0b0f6c62d6ba517bdb2976949a89dd67e735fd355431683b58d5",
+      "STRUCTURAL_SUPPORTING_SCOPE.json": "e0eda522bcc8ec8397db9b5f61a2144bf26b2243c5bf3c1b63a0899840f8b182",
+      "STRUCTURE_SCOPE_BUILD.json": "eb18598f70fa2acf43fff5b196c84320107dd17ec712790909bc62ee51df9c91",
+      "registry_scope_evidence/STRUCTURE_PORT_DEPENDENCIES.json": "acf58f7511bfe6764a508d66c6f5e323adb00c2eecd2f28819d10aeecf5e9f10"
+    }
+  }
+}

@@ -1,0 +1,5228 @@
+module
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Nat.Choose.Sum
+public import Init.GrindInstances.Ring.Fin
+
+/-! Independent mathematical interface under development; not a whole-paper release. -/
+@[expose] public section
+noncomputable section
+universe u v w q z
+
+section NativeArithmeticInstances
+attribute [local instance 2000] Zero.ofOfNat0 One.ofOfNat1 instPowNat
+namespace ReducibleFlow.Formal
+open Classical
+section
+variable {V : Type u}
+inductive Reach (E : V → V → Prop) (a : V) : V → Prop where
+  | refl : Reach E a a
+  | tail {b c : V} : Reach E a b → E b c → Reach E a c
+
+def Strong (E : V → V → Prop) : Prop := ∀ a b, Reach E a b
+
+def Flow (E : V → V → Prop) (root : V) : Prop := ∀ v, Reach E root v
+
+
+def Acyclic (F : V → V → Prop) : Prop :=
+  ∀ u v, F u v → ¬ Reach F v u
+
+def PartitionOneCell (R : Setoid V) : Prop := ∃ a, ∀ b, R.r b a
+
+abbrev PartitionBlock (partition : Setoid V) (block : Quotient partition) :=
+  {v : V // Quotient.mk partition v = block}
+
+def Loopless (E : V → V → Prop) : Prop := ∀ v, ¬ E v v
+
+def dropLoop (E : V → V → Prop) (x a b : V) : Prop :=
+  E a b ∧ ¬ (a = x ∧ b = x)
+
+abbrev Survivors (v : V) := {x : V // x ≠ v}
+
+noncomputable def mergeMap (u v : V) (different : u ≠ v) : V → Survivors v := by
+  classical
+  exact fun x => if h : x = v then ⟨u, different⟩ else ⟨x, h⟩
+
+def contractRelation (E : V → V → Prop) (u v : V) (different : u ≠ v)
+    (a b : Survivors v) : Prop :=
+  ∃ x y, E x y ∧ mergeMap u v different x = a ∧ mergeMap u v different y = b
+
+inductive T1T2Collapse : {V : Type u} → (V → V → Prop) → V → Prop where
+  | terminal {V : Type u} {E : V → V → Prop} {root : V}
+      (single : ∀ v, v = root) (empty : ∀ a b, ¬ E a b) : T1T2Collapse E root
+  | loop {V : Type u} {E : V → V → Prop} {root x : V}
+      (edge : E x x) (rest : T1T2Collapse (dropLoop E x) root) : T1T2Collapse E root
+  | merge {V : Type u} {E : V → V → Prop} {root u v : V}
+      (edge : E u v) (different : u ≠ v) (notRoot : root ≠ v)
+      (unique : ∀ x, E x v → x = u)
+      (rest : T1T2Collapse (contractRelation E u v different) ⟨root, notRoot⟩) :
+      T1T2Collapse E root
+
+def StrongSimpleGraph (V : Type u) := {E : V → V → Prop // Strong E ∧ Loopless E}
+
+def SomewhereStrongGraph (V : Type u) :=
+  {graph : StrongSimpleGraph V // ∃ h, T1T2Collapse graph.val h}
+
+def SameSCC (E : V → V → Prop) (a b : V) : Prop :=
+  Reach E a b ∧ Reach E b a
+
+def sccSetoid (E : V → V → Prop) : Setoid V where
+  r := SameSCC E
+  iseqv := by sorry
+
+def Component (E : V → V → Prop) := Quotient (sccSetoid E)
+
+def inducedRelation (E : V → V → Prop) (S : V → Prop)
+    (a b : {v : V // S v}) : Prop := E a.val b.val
+
+def componentOf (E : V → V → Prop) (v : V) : Component E :=
+  Quotient.mk (sccSetoid E) v
+
+def componentRelation (E : V → V → Prop) (C : Component E) := inducedRelation E (fun v => componentOf E v = C)
+
+def HasUnpointedHeader (E : V → V → Prop) : Prop := ∃ root, T1T2Collapse E root
+
+noncomputable def portalTargetTag (up targeted : V → Prop) (v : V) : Bool × Bool :=
+  (decide (up v), decide (targeted v))
+
+noncomputable def selectionSize (labels : List V) (selected : V → Prop) : Nat := by
+  classical
+  exact (labels.filter (fun v => decide (selected v))).length
+
+noncomputable def subtypeVertices (S : V → Prop) (vertices : List V) :
+    List {v : V // S v} := by
+  classical
+  exact vertices.filterMap (fun v => if h : S v then some ⟨v, h⟩ else none)
+
+def RootedFocusForest (V : Type u) :=
+  {focus : V → Option V // Acyclic (fun a b => focus a = some b)}
+
+def ForestArc (forest : RootedFocusForest V) (a b : V) : Prop :=
+  forest.val a = some b
+
+def FocusHasChild (forest : RootedFocusForest V) (v : V) : Prop :=
+  ∃ c, ForestArc forest c v
+
+def FocusIsUp (forest : RootedFocusForest V) (v : V) : Prop := forest.val v = none
+
+noncomputable def focusChartTag (forest : RootedFocusForest V) (v : V) : Bool × Bool :=
+  (decide (FocusIsUp forest v), decide (FocusHasChild forest v))
+
+def deleteVertex (E : V → V → Prop) (x : V) (a b : V) : Prop :=
+  a ≠ x ∧ b ≠ x ∧ E a b
+
+
+def ConeAvoidCoverage (E : V → V → Prop) (root : V) (cones : V → Prop) : Prop :=
+  Flow E root ∧ ∀ i, cones i → ∀ v, v ≠ i → Reach (deleteVertex E i) root v
+
+structure RootedParentTree (V : Type u) (h : V) where
+  parent : V → V
+  root : parent h = h
+  acyclic : Acyclic (fun a b => b ≠ h ∧ a = parent b)
+  flow : Flow (fun a b => b ≠ h ∧ a = parent b) h
+
+def focusGraftParent (forest : RootedFocusForest V) : Sum Unit V → Sum Unit V
+  | .inl _ => .inl ()
+  | .inr v => match forest.val v with
+    | none => .inl ()
+    | some p => .inr p
+
+def StrongRootedGraph (V : Type u) (h : V) :=
+  {E : V → V → Prop // Strong E ∧ Loopless E ∧ T1T2Collapse E h}
+
+def RootSubsetGraph (V : Type u) (selected : V → Prop) :=
+  {E : V → V → Prop // Strong E ∧ Loopless E ∧ ∀ h, selected h → T1T2Collapse E h}
+
+def Condensation (E : V → V → Prop) (C D : Component E) : Prop :=
+  C ≠ D ∧ ∃ a b, componentOf E a = C ∧ componentOf E b = D ∧ E a b
+
+def Source (E : V → V → Prop) (root : V) : Prop := ∀ v, ¬ E v root
+
+abbrev SourceComponent (E : V → V → Prop) := {C : Component E // Source (Condensation E) C}
+
+abbrev HeaderElection (E : V → V → Prop) :=
+  ∀ C : SourceComponent E, {v : V // componentOf E v = C.val}
+
+def electionRelation (E : V → V → Prop) (election : HeaderElection E) : Option V → Option V → Prop
+  | none, none => False
+  | none, some v => ∃ C : SourceComponent E, (election C).val = v
+  | some _, none => False
+  | some a, some b => E a b
+
+def EveryElectionReducible (E : V → V → Prop) : Prop :=
+  ∀ election : HeaderElection E, T1T2Collapse (electionRelation E election) none
+
+def SomeElectionReducible (E : V → V → Prop) : Prop :=
+  ∃ election : HeaderElection E, T1T2Collapse (electionRelation E election) none
+
+abbrev SimpleCoreFamily (Q : (V → V → Prop) → Prop) :=
+  {E : V → V → Prop // Loopless E ∧ Q E}
+
+def DeletedSCC (E : V → V → Prop) (root t v : V) : Prop :=
+  v ≠ root ∧ SameSCC (deleteVertex E root) t v
+
+def inside (E : V → V → Prop) (S : V → Prop) (a b : V) : Prop :=
+  S a ∧ S b ∧ E a b
+
+
+def ChildRegion (E : V → V → Prop) (S : V → Prop) (root t v : V) : Prop :=
+  S v ∧ DeletedSCC (inside E S) root t v
+
+inductive EntryHierarchy (E : V → V → Prop) : (V → Prop) → V → Prop where
+  | node {S root}
+      (rootIn : S root)
+      (entry : ∀ u v, ¬ S u → S v → E u v → v = root)
+      (header : V → V)
+      (headerIn : ∀ t, S t → t ≠ root → ChildRegion E S root t (header t))
+      (children : ∀ t, S t → t ≠ root →
+        EntryHierarchy E (ChildRegion E S root t) (header t)) :
+      EntryHierarchy E S root
+
+inductive HierarchyDescent (E : V → V → Prop) (S : V → Prop) (root : V) :
+    (V → Prop) → V → Prop where
+  | self : HierarchyDescent E S root S root
+  | child {P : V → Prop} {p t e : V}
+      (parent : HierarchyDescent E S root P p)
+      (member : P t) (different : t ≠ p)
+      (headerIn : ChildRegion E P p t e)
+      (certificate : EntryHierarchy E (ChildRegion E P p t) e) :
+      HierarchyDescent E S root (ChildRegion E P p t) e
+
+structure LevelMarkedFlatSpec (E : V → V → Prop) (h : V) (seeds : V → Prop) (ret : Option V) : Prop where
+  seedNonroot : ∀ s, seeds s → s ≠ h
+  properReturn : ∀ r, ret = some r → h ≠ r ∧ ¬ seeds r
+  strong : Strong E
+  flat : Acyclic (deleteVertex E h)
+  loopless : Loopless E
+  marked : ∀ s, seeds s → T1T2Collapse E s
+  physical : ∀ r, ret = some r → Strong (inducedRelation E (fun v => v ≠ r)) ∧
+    (∀ v, E r v ↔ v = h)
+
+def returnRelation (E : V → V → Prop) (S : V → Prop) (b : {w // S w}) :
+    Option {w // S w} → Option {w // S w} → Prop
+  | some a, some d => E a.val d.val
+  | some a, none => ∃ w, ¬ S w ∧ E a.val w
+  | none, some d => d = b
+  | none, none => False
+
+abbrev DAGraph (V : Type u) := {E : V → V → Prop // Acyclic E}
+
+def Sink (E : V → V → Prop) (sink : V) : Prop := ∀ v, ¬ E sink v
+
+abbrev RootComplement (a : V) := {v : V // v ≠ a}
+
+def discretePartition (V : Type u) : Setoid V where
+  r := Eq
+  iseqv := ⟨Eq.refl, Eq.symm, Eq.trans⟩
+
+abbrev FixedSingleSourceDAG (V : Type u) :=
+  {graph : DAGraph (Sum Unit V) // ∀ v, Source graph.val v ↔ v = .inl ()}
+
+def OnlyOutputNeighbor (E : V → V → Prop) (r a : V) : Prop :=
+  E a r ∧ ∀ b, E a b → b = r
+
+abbrev FixedSourceMarkedSinkDAG (V : Type u) (r : V) :=
+  {graph : FixedSingleSourceDAG V // Sink graph.val.val (.inr r)}
+
+def AnchoredBlock (V : Type u) (h a : V) :=
+  {selected : V → Prop // ¬ selected h ∧ selected a}
+
+def TwoHeaderStrongGraph (V : Type u) (a b : V) :=
+  {E : V → V → Prop // Loopless E ∧ Strong E ∧ T1T2Collapse E a ∧ T1T2Collapse E b}
+
+def AtLeastTwoPredecessors (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p q, E p v ∧ E q v ∧ p ≠ q
+
+structure TwoRootTerminal (E : V → V → Prop) (a b : V) : Prop where
+  distinct : a ≠ b
+  loopless : Loopless E
+  strong : Strong E
+  atFirst : T1T2Collapse E a
+  atSecond : T1T2Collapse E b
+  ordinary : ∀ v, v ≠ a → v ≠ b → AtLeastTwoPredecessors E v
+
+def ExactlyTwoPredecessors (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p q, E p v ∧ E q v ∧ p ≠ q ∧ ∀ r, E r v → r = p ∨ r = q
+
+def ExactlyOnePredecessor (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p, E p v ∧ ∀ q, E q v → q = p
+
+
+abbrev OrdinaryTwoMark (a b : V) := {v : V // v ≠ a ∧ v ≠ b}
+
+def ComponentEntryAt (E : V → V → Prop) (C : Component E) (h : {v : V // componentOf E v = C}) : Prop :=
+  ∀ a b, E a b → componentOf E b = C → componentOf E a ≠ C → b = h.val
+
+def NonSourceElectionRegions (E : V → V → Prop) : Prop :=
+  ∀ C : Component E, ¬ Source (Condensation E) C →
+    ∃ h : {v : V // componentOf E v = C}, ComponentEntryAt E C h ∧ T1T2Collapse (componentRelation E C) h
+
+inductive Path (E : V → V → Prop) : V → List V → V → Prop where
+  | nil {a} : Path E a [] a
+  | cons {a b c xs} : E a b → Path E b xs c →
+      a ∉ xs ++ [c] → Path E a (a :: xs) c
+
+def Dominates (E : V → V → Prop) (root x target : V) : Prop :=
+  x = root ∨ x = target ∨ ¬ Reach (deleteVertex E x) root target
+
+
+def HUreducible (E : V → V → Prop) (root : V) : Prop :=
+  ∃ F : V → V → Prop,
+    (∀ u v, F u v → E u v) ∧
+    Acyclic F ∧
+    (∀ u v, E u v → ¬ F u v → Dominates E root v u)
+
+
+structure LevelSlotColorSpec (h : V) (marks children : V → Prop) (ret : Option V) : Prop where
+  markNonroot : ∀ v, marks v → v ≠ h
+  childNonroot : ∀ v, children v → v ≠ h
+  disjoint : ∀ v, marks v → ¬ children v
+  properReturn : ∀ r, ret = some r → r ≠ h ∧ ¬ marks r ∧ ¬ children r
+
+abbrev LevelMarkedFlatGraph (V : Type u) (h : V) (seeds : V → Prop) (ret : Option V) :=
+  {E : V → V → Prop // LevelMarkedFlatSpec E h seeds ret}
+
+noncomputable def levelActualReturnShot (E : V → V → Prop) (ret : Option V) (a : V) : Bool :=
+  decide (∃ r, ret = some r ∧ E a r)
+
+def PartitionCross (E : V → V → Prop) (R : Setoid V) (a b : V) : Prop :=
+  ¬ R.r a b ∧ ∃ x y, R.r x a ∧ R.r y b ∧ E x y
+
+def PartitionEligible (E : V → V → Prop) (R : Setoid V) (p v : V) : Prop :=
+  PartitionCross E R p v ∧ ∀ x, PartitionCross E R x v → R.r x p
+
+def PartitionNormal (E : V → V → Prop) (R : Setoid V) : Prop :=
+  ∀ p v, ¬ PartitionEligible E R p v
+
+def CoverPredicate (required : V → Prop) := {chosen : V → Prop // ∀ v, required v → chosen v}
+
+abbrev FlatMarkedConeData (V : Type u) (portal : V) :=
+  Sigma (fun dag : {dag : DAGraph V // ∀ a, Source dag.val a ↔ a = portal} =>
+    CoverPredicate (Sink dag.val.val))
+
+def FlatStrongGraph (V : Type u) (h : V) :=
+  {E : V → V → Prop // Strong E ∧ Acyclic (deleteVertex E h) ∧ Loopless E}
+
+def MergeGroup (R : Setoid V) (p v x : V) : Prop := R.r x p ∨ R.r x v
+
+def MergeRelation (R : Setoid V) (p v x y : V) : Prop :=
+  R.r x y ∨ (MergeGroup R p v x ∧ MergeGroup R p v y)
+
+def StrictDominates (E : V → V → Prop) (h a b : V) : Prop :=
+  Dominates E h a b ∧ a ≠ b
+
+structure DominatorParents (E : V → V → Prop) (h : V) where
+  parent : V → V
+  root : parent h = h
+  strict : ∀ v, v ≠ h → StrictDominates E h (parent v) v
+  nearest : ∀ v, v ≠ h → ∀ a, a ≠ v → Dominates E h a v → Dominates E h a (parent v)
+
+theorem top_block_escape {E : V → V → Prop} {h t b u v : V} {xs : List V}
+    (entry : ∀ a d, ¬ DeletedSCC E h t a → DeletedSCC E h t d → E a d → d = b)
+    (headerIn : DeletedSCC E h t b) (member : DeletedSCC E h t u)
+    (outside : ¬ DeletedSCC E h t v) (edge : E u v)
+    (path : Path E v xs b) :
+    (∀ w, w ∈ xs → ¬ DeletedSCC E h t w) ∧ h ∈ xs ++ [b] := by sorry
+
+theorem return_base_reducible {E : V → V → Prop} {S : V → Prop}
+    {b : {v // S v}} {h : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (entry : ∀ a d, ¬ S a → S d → E a d → d = b.val)
+    (strong : Strong E)
+    (blockStrong : ∀ a d, S a → S d → Reach (inside E S) a d)
+    (outsideRoot : ¬ S h) (original : T1T2Collapse E h) :
+    T1T2Collapse (returnRelation E S b) (some b) ∧
+      T1T2Collapse (returnRelation E S b) none := by sorry
+
+def DominatorCone (E : V → V → Prop) (h x v : V) : Prop := Dominates E h x v
+
+theorem dominator_cones_laminar {E : V → V → Prop} {h x z v : V}
+    (flow : Flow E h) (left : DominatorCone E h x v)
+    (right : DominatorCone E h z v) :
+    (∀ w, DominatorCone E h x w → DominatorCone E h z w) ∨
+      (∀ w, DominatorCone E h z w → DominatorCone E h x w) := by sorry
+
+theorem flat_cone_no_shot_root {E : V → V → Prop} {h x a : V}
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h)) (different : x ≠ h)
+    (member : DominatorCone E h x a) : ¬ E a x := by sorry
+
+def ConeFocus (E : V → V → Prop) (h x e : V) : Prop :=
+  x ≠ h ∧ ¬ DominatorCone E h x e ∧
+    (∃ a, DominatorCone E h x a ∧ E a e) ∧
+      ∀ a d, DominatorCone E h x a → ¬ DominatorCone E h x d → E a d → d = e
+
+theorem nested_cone_focus_target {E : V → V → Prop} {h x z a d e : V}
+    (nested : ∀ w, DominatorCone E h x w → DominatorCone E h z w)
+    (focus : ConeFocus E h z e) (source : DominatorCone E h x a)
+    (outside : ¬ DominatorCone E h z d) (edge : E a d) : d = e := by sorry
+
+theorem return_vertex_not_focus {E : V → V → Prop} {h r x : V}
+    (rootSurvives : h ≠ r)
+    (oldStrong : Strong (inducedRelation E (fun v => v ≠ r))) :
+    ¬ ConeFocus E h x r := by sorry
+
+theorem return_shot_in_valid_cone {E : V → V → Prop} {h r x a : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h))
+    (rootSurvives : h ≠ r)
+    (oldStrong : Strong (inducedRelation E (fun v => v ≠ r)))
+    (different : x ≠ h) (valid : T1T2Collapse E x)
+    (member : DominatorCone E h x a) (edge : E a r) :
+    DominatorCone E h x r := by sorry
+
+def DominatorChild {E : V → V → Prop} {h : V} (parents : DominatorParents E h) (p c : V) : Prop :=
+  c ≠ h ∧ parents.parent c = p
+
+theorem return_shooting_child_unique {E : V → V → Prop} {h r p c d a b : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h))
+    (rootSurvives : h ≠ r)
+    (oldStrong : Strong (inducedRelation E (fun v => v ≠ r)))
+    (parents : DominatorParents E h)
+    (first : DominatorChild parents p c) (second : DominatorChild parents p d)
+    (firstValid : T1T2Collapse E c) (secondValid : T1T2Collapse E d)
+    (firstMember : DominatorCone E h c a) (secondMember : DominatorCone E h d b)
+    (firstShot : E a r) (secondShot : E b r) : c = d := by sorry
+
+theorem return_shooting_cones_comparable {E : V → V → Prop} {h r c d a b : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h))
+    (rootSurvives : h ≠ r)
+    (oldStrong : Strong (inducedRelation E (fun v => v ≠ r)))
+    (firstNe : c ≠ h) (secondNe : d ≠ h)
+    (firstValid : T1T2Collapse E c) (secondValid : T1T2Collapse E d)
+    (firstMember : DominatorCone E h c a) (secondMember : DominatorCone E h d b)
+    (firstShot : E a r) (secondShot : E b r) :
+    Dominates E h c d ∨ Dominates E h d c := by sorry
+
+theorem flat_escape_target_scc {E : V → V → Prop} {h x a d : V}
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h)) (different : x ≠ h)
+    (inside : DominatorCone E h x a) (outside : ¬ DominatorCone E h x d) (edge : E a d) :
+    DeletedSCC E x h d := by sorry
+
+theorem cone_focus_unique {E : V → V → Prop} {h x e f : V}
+    (first : ConeFocus E h x e) (second : ConeFocus E h x f) : e = f := by sorry
+
+theorem flat_focus_header_iff {E : V → V → Prop} {h x : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h)) (different : x ≠ h) :
+    T1T2Collapse E x ↔ ∃ e, ConeFocus E h x e ∧ (e = h ∨ T1T2Collapse E e) := by sorry
+
+theorem flat_focus_orbit_iff {E : V → V → Prop} {h x : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (strong : Strong E) (flat : Acyclic (deleteVertex E h)) :
+    T1T2Collapse E x ↔ Reach (ConeFocus E h) x h := by sorry
+
+def NoConeSingletonPredecessor (E : V → V → Prop) (cones : V → Prop) : Prop :=
+  ∀ i, cones i → ∀ v, ¬ (E i v ∧ ∀ u, E u v → u = i)
+
+theorem dag_cone_coverage_iff {E : V → V → Prop} {root : V} {cones : V → Prop}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices)
+    (acyclic : Acyclic E) :
+    ConeAvoidCoverage E root cones ↔ Flow E root ∧ NoConeSingletonPredecessor E cones := by sorry
+
+theorem merge_group_equiv {R : Setoid V} {p v x y : V}
+    (same : R.r x y) (member : MergeGroup R p v y) : MergeGroup R p v x := by sorry
+
+def mergePartition (R : Setoid V) (p v : V) : Setoid V where
+  r := MergeRelation R p v
+  iseqv := ⟨fun x => Or.inl (R.refl x),
+    (fun same => by
+      rcases same with old | group
+      · exact Or.inl (R.symm old)
+      · exact Or.inr ⟨group.2, group.1⟩),
+    (fun first second => by
+      rcases first with old | group
+      · rcases second with old' | group'
+        · exact Or.inl (R.trans old old')
+        · exact Or.inr ⟨merge_group_equiv old group'.1, group'.2⟩
+      · rcases second with old' | group'
+        · exact Or.inr ⟨group.1, merge_group_equiv (R.symm old') group.2⟩
+        · exact Or.inr ⟨group.1, group'.2⟩)⟩
+
+def PartitionStep (E : V → V → Prop) (R S : Setoid V) : Prop :=
+  ∃ p v, PartitionEligible E R p v ∧ S = mergePartition R p v
+
+theorem subtypeVertices_complete {S : V → Prop} (vertices : List V)
+    (cover : ∀ v, S v → v ∈ vertices) :
+    ∀ w : {v : V // S v}, w ∈ subtypeVertices S vertices := by sorry
+
+theorem sameSCC_refl (E : V → V → Prop) (a : V) : SameSCC E a a := by sorry
+
+end
+
+section
+variable {A : Type u}
+structure FiniteListing (A : Type u) where
+  elements : List A
+  nodup : elements.Nodup
+  complete : ∀ a, a ∈ elements
+
+noncomputable def uniqueList (xs : List A) : List A := by
+  classical
+  exact xs.foldr (fun a tail => if a ∈ tail then tail else a :: tail) []
+
+theorem uniqueList_nodup (xs : List A) : (uniqueList xs).Nodup := by sorry
+
+theorem mem_uniqueList {a : A} {xs : List A} : a ∈ uniqueList xs ↔ a ∈ xs := by sorry
+
+noncomputable def listingFromCover (xs : List A) (complete : ∀ a, a ∈ xs) : FiniteListing A :=
+  ⟨uniqueList xs, uniqueList_nodup xs, fun a => mem_uniqueList.mpr (complete a)⟩
+
+noncomputable def subtypeListing (listing : FiniteListing A) (P : A → Prop) :
+    FiniteListing {a // P a} :=
+  listingFromCover (subtypeVertices P listing.elements)
+    (subtypeVertices_complete listing.elements (fun a _ => listing.complete a))
+
+noncomputable def optionListing (listing : FiniteListing A) : FiniteListing (Option A) :=
+  listingFromCover (none :: listing.elements.map some) (by
+    intro value
+    cases value with
+    | none => exact List.mem_cons_self
+    | some a => exact List.mem_cons.mpr (Or.inr
+        (List.mem_map.mpr ⟨a, listing.complete a, rfl⟩)))
+
+noncomputable def quotientListing (listing : FiniteListing A) (setoid : Setoid A) :
+    FiniteListing (Quotient setoid) :=
+  listingFromCover (listing.elements.map (Quotient.mk setoid)) (by
+    intro orbit
+    induction orbit using Quotient.inductionOn with
+    | h a => exact List.mem_map.mpr ⟨a, listing.complete a, rfl⟩)
+
+end
+
+theorem finRange_nodup (n : Nat) : (List.finRange n).Nodup := by sorry
+
+def finListing (n : Nat) : FiniteListing (Fin n) :=
+  ⟨List.finRange n, finRange_nodup n, fun _ => by simp⟩
+
+def IntPrefixSum (n : Nat) (weight : Nat → Int) : Int :=
+  ((finListing n).elements.map (fun i => weight i.val)).sum
+
+inductive ElectionMode where
+  | some
+  | every
+
+def TowerPhysicalJointCore {C : Type u} (E : C → C → Prop) (header : C) (marks : C → Prop) : Prop :=
+  (∀ a,marks a → T1T2Collapse E a) ∧
+  (∀ T b,HierarchyDescent E (fun _ => True) header T b →
+    ¬ T header → (∀ a,T a → ¬ marks a) → ∃ a,T=fun b => b=a)
+
+structure MarkedTowerPhysicalLevelFrame (C : Type u) where
+  quotient : Type u
+  vertices : FiniteListing quotient
+  root : quotient
+  owner : C → quotient
+  entry : quotient → C
+  entryIn : ∀ q,owner (entry q)=q
+  outer : StrongRootedGraph quotient root
+  flat : Acyclic (deleteVertex outer.val root)
+  singletonRoot : ∀ a,owner a=root → a=entry root
+
+def MarkedTowerPhysicalCellFat {C : Type u} (frame : MarkedTowerPhysicalLevelFrame C)
+    (q : frame.quotient) : Prop :=
+  ∃ a b,frame.owner a=q ∧ frame.owner b=q ∧ a≠b
+
+abbrev ElectionT2PhysicalRootRetainedChoice (N : Type) :=
+  Sigma (fun root : N => RootComplement root→Prop)
+
+
+def sortedMassList (weights : List Nat) : List Nat :=
+  weights.mergeSort (fun a b => decide (a ≤ b))
+
+def electionT2EqSourceBlockPayloadLoop (rootPeriod : Nat) : List (Nat×List Nat)→List Nat→List Nat
+  | [],payload => payload
+  | node::rest,payload => electionT2EqSourceBlockPayloadLoop rootPeriod rest
+      (payload++node.snd.map (fun gamma => (node.fst/rootPeriod)*gamma))
+
+
+def electionT2EqSourceBlockReturnedOrbit (root : Nat×List Nat) (retained : List (Nat×List Nat)) : Nat×List Nat :=
+  (root.fst,sortedMassList (electionT2EqSourceBlockPayloadLoop root.fst retained root.snd))
+
+
+def electionAVBlockPhi (n : Nat) : Nat :=
+  ((List.range n).map (fun index=>if Nat.gcd (index+1) n=1 then 1 else 0)).sum
+
+def uniqueMassValues : List Nat → List Nat
+  | [] => []
+  | w :: weights => if w ∈ uniqueMassValues weights then uniqueMassValues weights else w :: uniqueMassValues weights
+
+def sortedMassValues (weights : List Nat) : List Nat := sortedMassList (uniqueMassValues weights)
+
+abbrev MassValueClass (weights : List Nat) := {w : Nat // w ∈ weights}
+
+theorem mem_sorted_mass_values {w : Nat} (weights : List Nat) :
+    w ∈ sortedMassValues weights ↔ w ∈ weights := by sorry
+
+abbrev TwoRootTerminalGraph (V : Type u) (a b : V) :=
+  {E : V → V → Prop // TwoRootTerminal E a b}
+
+structure NumericCycleProfile where
+  bound : Nat
+  multiplicity : Nat → Nat
+  zero : multiplicity 0 = 0
+  outside : ∀ length, bound < length → multiplicity length = 0
+
+abbrev NumericCycleProfileIndex (profile : NumericCycleProfile) :=
+  Sigma (fun length : Fin (profile.bound + 1) => Fin (profile.multiplicity length.val))
+
+def numericCycleProfileIndexLength (profile : NumericCycleProfile) : NumericCycleProfileIndex profile → Nat :=
+  fun index => index.fst.val
+
+theorem numeric_cycle_profile_index_positive (profile : NumericCycleProfile) (index : NumericCycleProfileIndex profile) :
+    0 < numericCycleProfileIndexLength profile index := by sorry
+
+def Factorial : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * Factorial n
+
+
+def numericCycleCentralizerFactor (profile : NumericCycleProfile) : Nat :=
+  ((List.finRange (profile.bound + 1)).map
+    (fun length => Factorial (profile.multiplicity length.val))).prod *
+  ((List.finRange (profile.bound + 1)).map
+    (fun length => length.val ^ profile.multiplicity length.val)).prod
+
+def numericCycleProfileWeight (profile : NumericCycleProfile) : Nat :=
+  ((finListing (profile.bound + 1)).elements.map (fun length => length.val * profile.multiplicity length.val)).sum
+
+inductive ElectionOriginalElevenResidual where
+  | rap | ras0 | ras1 | ra1 | rbp | rbs0 | rbs1 | rb1 | c | d | e
+
+structure ElectionAVNetworkDualOps (Dual : Type) where
+  zero : Dual
+  one : Dual
+  add : Dual→List Dual→Dual
+  scale : Dual→Rat→Dual
+  mul : Dual→Dual→Dual
+
+
+structure ElectionAVBlockTermValues (Dual : Type) where
+  link : Dual
+  ring : Dual
+  multiedge : Dual
+  incidence : Dual
+  total : Dual
+
+
+def electionAVBlockLiteralIncidenceTail : List (ElectionOriginalElevenResidual×ElectionOriginalElevenResidual) :=
+  [(.ras1,.d),(.ra1,.d),(.rbs0,.c),(.rbs1,.c),(.rb1,.c),
+   (.c,.rbp),(.c,.d),(.c,.e),(.d,.rap),(.d,.c),(.d,.e)]
+
+def electionAVBlockLiteralSP {Dual : Type} (ops : ElectionAVNetworkDualOps Dual)
+    (s p : ElectionOriginalElevenResidual→Dual) : Dual :=
+  ops.add (ops.mul (s .ras0) (p .d))
+    (electionAVBlockLiteralIncidenceTail.map (fun pair=>ops.mul (s pair.fst) (p pair.snd)))
+
+def electionAVBlockLiteralPGood {Dual : Type} (ops : ElectionAVNetworkDualOps Dual)
+    (s : ElectionOriginalElevenResidual→Dual) (mC mD : Dual) : Dual :=
+  let a0:=ops.add (s .ras0) [s .ras1,s .ra1]
+  let b0:=ops.add (s .rbs0) [s .rbs1,s .rb1]
+  let pmr:=ops.mul a0 (ops.add (ops.scale mD 2) [ops.scale ops.one (-2),ops.scale (s .d) (-1)])
+  let pmb:=ops.mul b0 (ops.add (ops.scale mC 2) [ops.scale ops.one (-2),ops.scale (s .c) (-1)])
+  let cross:=ops.mul (ops.add mC [ops.scale ops.one (-1)]) (ops.add mD [ops.scale ops.one (-1)])
+  let ge2c:=ops.add mC [ops.scale ops.one (-1),ops.scale (s .c) (-1)]
+  let ge2d:=ops.add mD [ops.scale ops.one (-1),ops.scale (s .d) (-1)]
+  let pme:=ops.add (ops.scale cross 4)
+    [ops.scale (ops.mul (s .c) (s .d)) (-1),ops.scale ge2c 2,ops.scale ge2d 2]
+  ops.add pmr [pmb,pme]
+
+def electionAVBlockLiteralTerms {Dual : Type} (ops : ElectionAVNetworkDualOps Dual)
+    (xd x2 exchange mC mD : Dual) (s p : ElectionOriginalElevenResidual→Dual) (ring : Dual) : ElectionAVBlockTermValues Dual :=
+  let pgood:=electionAVBlockLiteralPGood ops s mC mD
+  let bm:=ops.scale (ops.add (ops.mul (ops.mul xd xd) pgood) [exchange]) (mkRat 1 2)
+  let brm:=ops.scale (ops.mul (ops.mul xd xd) (electionAVBlockLiteralSP ops s p)) (mkRat 1 2)
+  let link:=ops.scale (ops.add (ops.mul xd xd) [x2]) (mkRat 1 2)
+  ⟨link,ring,bm,brm,ops.add link [ring,bm,ops.scale brm (-1)]⟩
+
+def removeOrbitInventory (inventory : Nat → Nat) (length : Nat) : Nat → Nat :=
+  fun i => if length = i then inventory i - 1 else inventory i
+
+def numericCycleProfileRemoveUnit (profile : NumericCycleProfile) : NumericCycleProfile where
+  bound := profile.bound
+  multiplicity := removeOrbitInventory profile.multiplicity 1
+  zero := by simp [removeOrbitInventory, profile.zero]
+  outside length above := by
+    have zero := profile.outside length above
+    simp [removeOrbitInventory, zero]
+
+theorem numeric_anchor_index_cycle_present (profile : NumericCycleProfile)
+    (anchor : NumericCycleProfileIndex profile) : 0 < profile.multiplicity anchor.fst.val := by sorry
+
+abbrev NumericCycleSelectionVector (profile : NumericCycleProfile) :=
+  ∀ length : Fin (profile.bound + 1), Fin (profile.multiplicity length.val + 1)
+
+def numericCycleAnchorSelection (profile : NumericCycleProfile) (length : Nat)
+    (present : 0 < profile.multiplicity length) : NumericCycleSelectionVector profile :=
+  fun index => if same : length = index.val then
+    ⟨1, by
+      have counts := congrArg profile.multiplicity same
+      rw [← counts]
+      omega⟩
+  else ⟨0, Nat.zero_lt_succ _⟩
+
+def numericCycleSelectionMultiplicity (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile)
+    (length : Nat) : Nat :=
+  if within : length ≤ profile.bound then (selected ⟨length, Nat.lt_succ_of_le within⟩).val else 0
+
+def numericCycleRemainderProfile (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile) : NumericCycleProfile where
+  bound := profile.bound
+  multiplicity length := profile.multiplicity length - numericCycleSelectionMultiplicity profile selected length
+  zero := by rw [profile.zero]; exact Nat.zero_sub _
+  outside length above := by rw [profile.outside length above]; exact Nat.zero_sub _
+
+def numericCycleAnchorRemainder (profile : NumericCycleProfile) (length : Nat)
+    (present : 0 < profile.multiplicity length) : NumericCycleProfile :=
+  numericCycleRemainderProfile profile (numericCycleAnchorSelection profile length present)
+
+def numericAnchorIndexRemainder (profile : NumericCycleProfile)
+    (anchor : NumericCycleProfileIndex profile) : NumericCycleProfile :=
+  numericCycleAnchorRemainder profile anchor.fst.val (numeric_anchor_index_cycle_present profile anchor)
+
+def numericAnchoredRemainderProfile (profile : NumericCycleProfile) (length : Nat)
+    (present : 0 < profile.multiplicity length)
+    (selected : NumericCycleSelectionVector (numericCycleAnchorRemainder profile length present)) : NumericCycleProfile :=
+  numericCycleRemainderProfile (numericCycleAnchorRemainder profile length present) selected
+
+theorem numeric_cycle_selection_multiplicity_outside (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile)
+    (length : Nat) (above : profile.bound < length) : numericCycleSelectionMultiplicity profile selected length = 0 := by sorry
+
+theorem numeric_cycle_selection_multiplicity_zero (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile) :
+    numericCycleSelectionMultiplicity profile selected 0 = 0 := by sorry
+
+def numericCycleSelectedProfile (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile) : NumericCycleProfile where
+  bound := profile.bound
+  multiplicity := numericCycleSelectionMultiplicity profile selected
+  zero := numeric_cycle_selection_multiplicity_zero profile selected
+  outside := numeric_cycle_selection_multiplicity_outside profile selected
+
+def numericCycleProfileSum (first second : NumericCycleProfile) : NumericCycleProfile where
+  bound := max first.bound second.bound
+  multiplicity := fun length => first.multiplicity length + second.multiplicity length
+  zero := by rw [first.zero, second.zero]
+  outside := by
+    intro length beyond
+    have firstBeyond : first.bound < length := Nat.lt_of_le_of_lt (Nat.le_max_left _ _) beyond
+    have secondBeyond : second.bound < length := Nat.lt_of_le_of_lt (Nat.le_max_right _ _) beyond
+    rw [first.outside length firstBeyond, second.outside length secondBeyond]
+
+def numericAnchoredSelectedProfile (profile : NumericCycleProfile) (length : Nat)
+    (present : 0 < profile.multiplicity length)
+    (selected : NumericCycleSelectionVector (numericCycleAnchorRemainder profile length present)) : NumericCycleProfile :=
+  numericCycleProfileSum (numericCycleSelectedProfile profile (numericCycleAnchorSelection profile length present))
+    (numericCycleSelectedProfile (numericCycleAnchorRemainder profile length present) selected)
+
+def NumericCycleProfileDivisible (profile : NumericCycleProfile) (period : Nat) : Prop :=
+  ∀ length : Fin (profile.bound + 1), 0 < profile.multiplicity length.val → period ∣ length.val
+
+def NatPrefixSum (n : Nat) (weight : Nat → Nat) : Nat :=
+  ((finListing n).elements.map (fun i => weight i.val)).sum
+
+def numericCycleProfileCycleCount (profile : NumericCycleProfile) : Nat :=
+  NatPrefixSum (numericCycleProfileWeight profile + 1) profile.multiplicity
+
+def numericCycleProfileQuotient (profile : NumericCycleProfile) (period : Nat)
+    (periodPositive : 0 < period) : NumericCycleProfile where
+  bound := profile.bound
+  multiplicity := fun length => profile.multiplicity (period * length)
+  zero := by simp only [Nat.mul_zero, profile.zero]
+  outside length above := by
+    have lower := Nat.mul_le_mul_right length (Nat.succ_le_of_lt periodPositive)
+    simp only [Nat.one_mul] at lower
+    exact profile.outside (period * length) (Nat.lt_of_lt_of_le above lower)
+
+def singleOrbitContentCell (fixedHeaderValue : NumericCycleProfile → Nat)
+    (profile : NumericCycleProfile) (length : Nat) : Nat :=
+  let _ : Decidable (NumericCycleProfileDivisible profile (length + 1)) :=
+    inferInstanceAs (Decidable (∀ index : Fin (profile.bound + 1),
+      0 < profile.multiplicity index.val → length + 1 ∣ index.val))
+  if profile.multiplicity (length + 1) = 0 then 0 else
+    if NumericCycleProfileDivisible profile (length + 1) then
+      (length + 1) ^ (numericCycleProfileCycleCount profile - 1) *
+        (profile.multiplicity (length + 1) *
+          fixedHeaderValue (numericCycleProfileRemoveUnit
+            (numericCycleProfileQuotient profile (length + 1) (Nat.zero_lt_succ length))))
+    else 0
+
+def numericInventoryRemoveCycle (profile : NumericCycleProfile) (length : Nat) (positive : 0 < length) : NumericCycleProfile where
+  bound := profile.bound
+  multiplicity := removeOrbitInventory profile.multiplicity length
+  zero := by
+    have different : length ≠ 0 := by omega
+    simp [removeOrbitInventory, different, profile.zero]
+  outside := by
+    intro target beyond
+    simp [removeOrbitInventory, profile.outside target beyond]
+
+def profileAnchorPeriodContentCell (headers : NumericCycleProfile → Nat)
+    (blocks : NumericCycleProfile → NumericCycleProfile → Nat)
+    (selected remainder output : NumericCycleProfile) (period : Nat) : Nat :=
+  if 0 < output.multiplicity (period + 1) then
+    singleOrbitContentCell headers selected period *
+      blocks remainder (numericInventoryRemoveCycle output (period + 1) (Nat.zero_lt_succ period))
+  else 0
+
+def profileAnchorContentCell (headers : NumericCycleProfile → Nat)
+    (blocks : NumericCycleProfile → NumericCycleProfile → Nat)
+    (selected remainder output : NumericCycleProfile) : Nat :=
+  NatPrefixSum (numericCycleProfileWeight selected)
+    (profileAnchorPeriodContentCell headers blocks selected remainder output)
+
+def Binomial : Nat → Nat → Nat
+  | 0, 0 => 1
+  | 0, _ + 1 => 0
+  | _ + 1, 0 => 1
+  | n + 1, k + 1 => Binomial n k + Binomial n (k + 1)
+
+def numericCycleSelectionBinomial (profile : NumericCycleProfile) (selected : NumericCycleSelectionVector profile) : Int :=
+  ((finListing (profile.bound + 1)).elements.map (fun length =>
+    (Binomial (profile.multiplicity length.val) (selected length).val : Int))).prod
+
+def numericCycleAnchorFromList (profile : NumericCycleProfile) :
+    List (Fin (profile.bound + 1)) → Option (NumericCycleProfileIndex profile)
+  | [] => none
+  | length :: rest =>
+    if positive : 0 < profile.multiplicity length.val then
+      some ⟨length, ⟨0, positive⟩⟩
+    else numericCycleAnchorFromList profile rest
+
+def numericFirstCycleAnchor (profile : NumericCycleProfile) : Option (NumericCycleProfileIndex profile) :=
+  numericCycleAnchorFromList profile (List.finRange (profile.bound + 1))
+
+def emptyInventoryCoefficientCell (output : NumericCycleProfile) : Nat :=
+  if numericCycleProfileWeight output = 0 then 1 else 0
+
+def OrbitInventoryEdgeKernel (leftBound rightBound : Nat) (leftInventory rightInventory : Nat → Nat) : Nat :=
+  NatPrefixSum (leftBound + 1) (fun length => NatPrefixSum (rightBound + 1) (fun other =>
+    leftInventory length * (rightInventory other * Nat.gcd length other)))
+
+
+def numericCycleInventoryEqual (first second : NumericCycleProfile) : Bool :=
+  decide (∀ length : Fin (max first.bound second.bound + 1),
+    first.multiplicity length.val = second.multiplicity length.val)
+
+def poolInventoryKernelCell (pools vertices output : NumericCycleProfile) : Int :=
+  (2 ^ OrbitInventoryEdgeKernel (numericCycleProfileWeight pools) (numericCycleProfileWeight vertices)
+    pools.multiplicity output.multiplicity : Nat)
+
+def cyclePartitionWeight (size : Nat) (multiplicity : Nat → Nat) : Nat :=
+  ((finListing (size + 1)).elements.map (fun length => length.val * multiplicity length.val)).sum
+
+abbrev CyclePartition (size : Nat) :=
+  {multiplicity : Nat → Nat //
+    multiplicity 0 = 0 ∧
+      (∀ length, size < length → multiplicity length = 0) ∧
+        cyclePartitionWeight size multiplicity = size}
+
+def cyclePartitionNumericProfile (size : Nat) (partition : CyclePartition size) : NumericCycleProfile where
+  bound := size
+  multiplicity := partition.val
+  zero := partition.property.1
+  outside := partition.property.2.1
+
+def AlternatingSign (n : Nat) : Int := (-1 : Int) ^ n
+
+def singletonOrbitInventory (length : Nat) : Nat → Nat := fun i => if length = i then 1 else 0
+
+def nonemptySourceSign (k : Nat) : Int := if k = 0 then 0 else AlternatingSign (k + 1)
+
+def standaloneUnlabeledDivisibleWord (period : Nat) (word : List Nat) : List Nat :=
+  word.filter (fun length => decide (length % period = 0))
+
+def standaloneUnlabeledCounterSubsets : List (Nat × Nat) → List (List Nat)
+  | [] => [[]]
+  | (length, available) :: rows =>
+      (standaloneUnlabeledCounterSubsets rows).flatMap (fun rest =>
+        (List.finRange (available + 1)).map (fun selected =>
+          List.replicate selected.val length ++ rest))
+
+def massCounterRows (weights : List Nat) : List (Nat × Nat) :=
+  (sortedMassValues weights).map (fun w => (w, weights.count w))
+
+def standaloneUnlabeledMsSubs (word : List Nat) : List (List Nat) :=
+  (standaloneUnlabeledCounterSubsets (massCounterRows word)).map sortedMassList
+
+def standaloneUnlabeledGamma (period largest : Nat) (selected : List Nat) : List Nat :=
+  sortedMassList (largest / period :: selected.map (fun length => length / period))
+
+def unrestrictedCycleCross (left right : List Nat) : Nat :=
+  (left.map (fun a => (right.map (fun b => Nat.gcd a b)).sum)).sum
+
+def arithmeticCycleClassWeight (profile : NumericCycleProfile) : Nat :=
+  Factorial (numericCycleProfileWeight profile) / numericCycleCentralizerFactor profile
+
+def bitValue : Bool → Nat
+  | false => 0
+  | true => 1
+
+abbrev MarkedTowerNumericWTable := ∀ _size _marks : Nat,Bool → (depth : Nat) → (Fin depth → Nat) → Nat
+
+abbrev MarkedTowerNumericChildRow := Nat × Nat × Bool
+
+structure MarkedTowerNumericReturnedProfileLoop (plain marks : Nat) where
+  sing : Nat
+  sigma : Nat
+  children : List MarkedTowerNumericChildRow
+  plainTotal : sing+1+(children.map (fun row => row.1-row.2.1)).sum=plain
+  markTotal : sigma+(children.map (fun row => row.2.1)).sum=marks
+  guards : ∀ row ∈ children,2≤row.1 ∧ bitValue row.2.2≤row.2.1 ∧ row.2.1+bitValue (!row.2.2)≤row.1
+
+def markedTowerNumericWParentLabelFactor (size marks : Nat) (entryMarked : Bool) (sigma sing : Nat) : Nat :=
+  Binomial (size-marks) (sing+bitValue (!entryMarked))*
+    Binomial (marks-bitValue entryMarked) sigma*(if entryMarked then 1 else sing+1)
+
+abbrev LevelBoundedDegreeShot (k : Nat) := Fin (k + 1) × Bool
+
+abbrev LevelChildDegreeWord (parentSize chi : Nat) := Fin chi → LevelBoundedDegreeShot parentSize
+
+abbrev LevelFiniteRefinedKey (k childBudget : Nat) :=
+  LevelBoundedDegreeShot k × ((LevelBoundedDegreeShot k → Fin (childBudget + 1)) × Fin (k + 1))
+
+def levelFiniteFullChildHistogram {parentSize chi : Nat} (key : LevelFiniteRefinedKey parentSize chi)
+    (tag : LevelBoundedDegreeShot parentSize) : Nat :=
+  if feasible : bitValue tag.2 ≤ tag.1.val then
+    (key.2.1 (⟨tag.1.val - bitValue tag.2, by have bound := tag.1.isLt; omega⟩, tag.2)).val
+  else 0
+
+inductive LevelSlotRootColor where
+  | mark
+  | child
+  | filler
+
+def levelSlotRootMarkFlag : LevelSlotRootColor → Bool
+  | .mark => true
+  | .child => false
+  | .filler => false
+
+def levelSlotRootChildFlag : LevelSlotRootColor → Bool
+  | .mark => false
+  | .child => true
+  | .filler => false
+
+structure LevelSlotSignature where
+  size : Nat
+  markCount : Nat
+  childCount : Nat
+  absorbed : Bool
+  rootColor : LevelSlotRootColor
+
+def levelSlotRecursiveChildBudget (signature : LevelSlotSignature) : Nat :=
+  signature.childCount - bitValue (levelSlotRootChildFlag signature.rootColor)
+
+abbrev LevelSlotRecursiveKey (signature : LevelSlotSignature) :=
+  LevelFiniteRefinedKey (signature.size - 1) (levelSlotRecursiveChildBudget signature)
+
+def levelSlotRecursiveMarkBudget (signature : LevelSlotSignature) : Nat :=
+  signature.markCount - bitValue (levelSlotRootMarkFlag signature.rootColor)
+
+abbrev LevelBoundedSlotSignature (k : Nat) :=
+  {signature : LevelSlotSignature // signature.size ≤ k ∧ signature.markCount ≤ k ∧ signature.childCount ≤ k}
+
+abbrev LevelSlotSignatureWord (k c : Nat) :=
+  {word : Fin c → LevelBoundedSlotSignature k //
+    ∀ i, 0 < (word i).val.size ∧
+      (word i).val.markCount + (word i).val.childCount + bitValue (word i).val.absorbed ≤ (word i).val.size}
+
+def levelSlotSignatureWordList {k c : Nat} (word : LevelSlotSignatureWord k c) : List LevelSlotSignature :=
+  List.ofFn (fun i => (word.val i).val)
+
+abbrev LevelAssemblyFinitePlainKey (cones frees : Nat) := Fin (cones + frees + 1) × Fin (frees + 1) × Bool
+
+def levelAssemblyFinitePlainKeyValue {cones frees : Nat} (key : LevelAssemblyFinitePlainKey cones frees) : Nat × Nat × Bool :=
+  (key.1.val, key.2.1.val, key.2.2)
+
+structure LayerPlainRegimeSummary where
+  previousTargets : Nat
+  olderTargets : Nat
+  previousReturn : Bool
+  olderReturn : Bool
+  direct : Nat
+  returnDirect : Nat
+  deriving DecidableEq
+
+def layerPlainProductionShiftLookup (offset key : Nat × Nat × Bool)
+    (lookup : (Nat × Nat × Bool) → Int) : Int :=
+  if offset.fst ≤ key.fst ∧ offset.snd.fst ≤ key.snd.fst then
+    let direct := key.fst - offset.fst
+    let indegree := key.snd.fst - offset.snd.fst
+    if offset.snd.snd then
+      if key.snd.snd then lookup (direct, indegree, false) + lookup (direct, indegree, true) else 0
+    else lookup (direct, indegree, key.snd.snd)
+  else 0
+
+def layerNumericPlainCellCoefficient (targets : Nat) (oldClass eligible : Bool) (cell : Bool × Bool) : Nat :=
+  if cell.snd = true → eligible = true then
+    (if oldClass then (if cell.fst then 2 ^ targets else 0)
+      else (if cell.fst then 2 ^ targets - 1 else 1))
+  else 0
+
+inductive LayerConePickerKind where
+  | plain
+  | single
+  | late
+  deriving DecidableEq
+
+abbrev LayerConePickerKey := Nat × Nat × Nat
+
+def layerConePickerKeyAdd (first second : LayerConePickerKey) : LayerConePickerKey :=
+  (first.fst + second.fst, first.snd.fst + second.snd.fst, first.snd.snd + second.snd.snd)
+
+abbrev LayerFreshPacketCounts := Bool × Bool → Nat
+
+def layerReturnPacketOlder (key : LayerConePickerKey) : Bool := decide (0 < key.fst + key.snd.fst)
+
+def layerFreshPacketPinned (counts : LayerFreshPacketCounts) : Nat :=
+  counts (true, false) + counts (true, true)
+
+def layerReturnPacketPrevious (key : LayerConePickerKey) : Bool := decide (0 < key.fst)
+
+def layerFreshPacketDirect (counts : LayerFreshPacketCounts) : Nat :=
+  counts (false, true) + counts (true, true)
+
+def layerFreshPacketPrevious (counts : LayerFreshPacketCounts) : Nat :=
+  counts (false, false) + counts (false, true)
+
+def layerFreshPacketOlder (counts : LayerFreshPacketCounts) : Nat :=
+  counts (false, false) + counts (false, true) + counts (true, false) + counts (true, true)
+
+def layerPlainPacketSummary (cone : LayerConePickerKey) (fresh : LayerFreshPacketCounts)
+    (previousReturn olderReturn : Bool) (returnDirect : Nat) : LayerPlainRegimeSummary where
+  previousTargets := cone.fst + layerFreshPacketPrevious fresh
+  olderTargets := cone.fst + cone.snd.fst + layerFreshPacketOlder fresh
+  previousReturn := previousReturn
+  olderReturn := olderReturn
+  direct := cone.snd.snd + layerFreshPacketDirect fresh + returnDirect
+  returnDirect := returnDirect
+
+def layerConePickerKindCount (kind : LayerConePickerKind) (kinds : List LayerConePickerKind) : Nat :=
+  kinds.countP (fun other => decide (other = kind))
+
+def levelFiniteRefinedReturn {k childBudget : Nat} (key : LevelFiniteRefinedKey k childBudget) : Nat := key.2.2.val
+
+def levelRecursiveArithmeticEntry (assemblyKey : Nat × Nat × Bool) : Nat × Bool :=
+  (assemblyKey.1, assemblyKey.2.2)
+
+def levelRecursiveArithmeticRootKey (contentKey : Nat × Bool) (ownEscape : Bool) : Nat × Bool :=
+  (contentKey.1 - bitValue contentKey.2 + bitValue ownEscape, contentKey.2)
+
+def levelFiniteRefinedEntry {k childBudget : Nat} (key : LevelFiniteRefinedKey k childBudget) : Nat × Bool :=
+  (key.1.1.val, key.1.2)
+
+def levelFiniteRefinedHistogram {k childBudget : Nat} (key : LevelFiniteRefinedKey k childBudget) (tag : Nat × Bool) : Nat :=
+  if inside : tag.1 ≤ k then (key.2.1 (⟨tag.1, Nat.lt_succ_of_le inside⟩, tag.2)).val else 0
+
+def levelSlotSignatureFiller (signature : LevelSlotSignature) : Nat :=
+  signature.size - signature.markCount - signature.childCount - bitValue signature.absorbed
+
+def levelOrderedSlotBudgetGuard (mu chi : Nat) (present : Bool)
+    (markCounts childCounts : List Nat) (absorbed : List Bool) : Bool :=
+  decide (markCounts.sum = mu) && decide (childCounts.sum = chi) &&
+    decide ((absorbed.map bitValue).sum ≤ bitValue present)
+
+def levelSlotSignatureBudgetGuard (mu chi : Nat) (present : Bool) (signatures : List LevelSlotSignature) : Bool :=
+  levelOrderedSlotBudgetGuard mu chi present (signatures.map LevelSlotSignature.markCount)
+    (signatures.map LevelSlotSignature.childCount) (signatures.map LevelSlotSignature.absorbed)
+
+def markedTowerOrderedNumericParentSize {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) : Nat :=
+  loop.sing+loop.sigma+loop.children.length+1
+
+abbrev MarkedTowerOrderedNumericFullKey {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) :=
+  LevelChildDegreeWord (markedTowerOrderedNumericParentSize loop) loop.children.length ×
+    Fin (markedTowerOrderedNumericParentSize loop+1)
+
+def markedTowerOrderedNumericFullKeySourceInputs {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) (key : MarkedTowerOrderedNumericFullKey loop)
+    (i : Fin loop.children.length) : Nat×Bool :=
+  ((key.1 i).1.val-bitValue (key.1 i).2,(key.1 i).2)
+
+
+def levelChildDegreeWordShots {parentSize chi : Nat} (word : LevelChildDegreeWord parentSize chi) : Nat :=
+  ((finListing chi).elements.map (fun child => bitValue (word child).2)).sum
+
+def markedTowerNumericReturnedProfileRow {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) (i : Fin loop.children.length) :
+    MarkedTowerNumericChildRow := loop.children[i.val]'i.isLt
+
+abbrev MarkedTowerOrderedNumericChildFullSignatures {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) (depth : Nat) :=
+  ∀ i : Fin loop.children.length,Fin (depth+1) → Fin ((markedTowerNumericReturnedProfileRow loop i).1+2)
+
+def markedTowerNumericChildRemainingPoolProduct {I : Type}
+    (rows : List I) (free marks : Nat) (profile : I → MarkedTowerNumericChildRow) (weight : I → Int) : Int :=
+  match rows with
+  | [] => 1
+  | i::rest =>
+    ((Binomial free ((profile i).1-(profile i).2.1)*Binomial marks (profile i).2.1 : Nat) : Int)*weight i*
+      markedTowerNumericChildRemainingPoolProduct rest
+        (free-((profile i).1-(profile i).2.1)) (marks-(profile i).2.1) profile weight
+
+def standaloneSelfcoreLift (t a b : Nat) : Int :=
+  IntPrefixSum (t + 1) (fun v =>
+    AlternatingSign (t - v) * (Binomial t v : Int) * ((2 ^ (v * a) : Nat) : Int) *
+      (((2 ^ v - 1) ^ b : Nat) : Int))
+
+def markedTowerFullExitSignaturePrefix (depth : Nat) (signature : Fin (depth+1) → Nat) : Nat :=
+  ((finListing depth).elements.map (fun i => signature i.castSucc)).sum
+
+def MarkedTowerReturnedArithmeticLoopCandidateValid (plain marks : Nat)
+    (candidate : Nat×Nat×List MarkedTowerNumericChildRow) : Prop :=
+  candidate.1+1+(candidate.2.2.map (fun row => row.1-row.2.1)).sum=plain ∧
+  candidate.2.1+(candidate.2.2.map (fun row => row.2.1)).sum=marks ∧
+  ∀ row ∈ candidate.2.2,2≤row.1 ∧ bitValue row.2.2≤row.2.1 ∧ row.2.1+bitValue (!row.2.2)≤row.1
+
+def markedTowerReturnedArithmeticLoopFromRaw {plain marks : Nat}
+    (code : {candidate : Nat×Nat×List MarkedTowerNumericChildRow //
+      MarkedTowerReturnedArithmeticLoopCandidateValid plain marks candidate}) :
+    MarkedTowerNumericReturnedProfileLoop plain marks :=
+  ⟨code.val.1,code.val.2.1,code.val.2.2,code.property.1,code.property.2.1,code.property.2.2⟩
+
+def numericSequentialMultinomial : Nat → List Nat → Nat
+  | _, [] => 1
+  | total, first :: rest =>
+      Binomial total first * numericSequentialMultinomial (total - first) rest
+
+abbrev MarkedTowerNumericRootProfileLoop (plain marks : Nat) :=
+  MarkedTowerNumericReturnedProfileLoop (plain+1) marks
+
+def markedTowerNumericRootOrderedAllocationFactor {plain marks : Nat}
+    (loop : MarkedTowerNumericRootProfileLoop plain marks) : Nat :=
+  Binomial plain loop.sing *
+    numericSequentialMultinomial (plain-loop.sing) (loop.children.map (fun row => row.1-row.2.1)) *
+    (Binomial marks loop.sigma *
+      numericSequentialMultinomial (marks-loop.sigma) (loop.children.map (fun row => row.2.1)))
+
+def markedTowerReturnedPointedCellMarks {C : Type} (entry : C) (marks : C → Prop) : Option C → Prop
+  | none => False
+  | some a => marks a ∧ a≠entry
+
+structure MarkedStrongState where
+  carrier : Type u
+  vertices : FiniteListing carrier
+  relation : carrier → carrier → Prop
+  header : carrier
+  marks : carrier → Prop
+  strong : Strong relation
+  headerValid : T1T2Collapse relation header
+
+structure MarkedPeelBlock (state : MarkedStrongState.{u}) where
+  region : state.carrier → Prop
+  entry : {v // region v}
+  outsideHeader : ¬ region state.header
+  commonEntry : ∀ a d, ¬ region a → region d → state.relation a d → d = entry.val
+  strong : ∀ a d, region a → region d → Reach (inside state.relation region) a d
+  escape : ∀ a d, region a → ¬ region d → state.relation a d →
+    ∀ xs, Path state.relation d xs entry.val → state.header ∈ xs ++ [entry.val]
+
+def MarkedLevelVertex (state : MarkedStrongState.{u}) := Component (deleteVertex state.relation state.header)
+
+def markedLevelLabel (state : MarkedStrongState.{u}) : state.carrier → MarkedLevelVertex state :=
+  componentOf (deleteVertex state.relation state.header)
+
+theorem marked_level_entry_exists (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state) :
+    ∃ b, markedLevelLabel state b = q ∧
+      (∀ a d, ¬ (markedLevelLabel state a = q) → markedLevelLabel state d = q →
+        state.relation a d → d = b) ∧
+      HUreducible (inside state.relation (fun a => markedLevelLabel state a = q)) b := by sorry
+
+noncomputable def markedLevelEntry (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state) : state.carrier :=
+  Classical.choose (marked_level_entry_exists state q)
+
+theorem marked_level_child_region (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state)
+    (different : q ≠ markedLevelLabel state state.header) :
+    (fun a => markedLevelLabel state a = q) =
+      DeletedSCC state.relation state.header (markedLevelEntry state q) := by sorry
+
+def MarkedStrongState.AllMarksValid (state : MarkedStrongState.{u}) : Prop :=
+  ∀ x, state.marks x → T1T2Collapse state.relation x
+
+theorem marked_peel_return_strong (state : MarkedStrongState.{u}) (block : MarkedPeelBlock state) :
+    Strong (returnRelation state.relation block.region block.entry) := by sorry
+
+noncomputable def MarkedPeelBlock.returnState (state : MarkedStrongState.{u})
+    (block : MarkedPeelBlock state) : MarkedStrongState.{u} where
+  carrier := Option {v // block.region v}
+  vertices := optionListing (subtypeListing state.vertices block.region)
+  relation := returnRelation state.relation block.region block.entry
+  header := some block.entry
+  marks := fun q => match q with
+    | none => False
+    | some x => state.marks x.val ∧ x ≠ block.entry
+  strong := marked_peel_return_strong state block
+  headerValid := (return_base_reducible state.vertices.elements state.vertices.complete
+    block.commonEntry state.strong block.strong block.outsideHeader state.headerValid).1
+
+def MarkedLevelFatChild (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state) : Prop :=
+  (∃ a b, markedLevelLabel state a = q ∧ markedLevelLabel state b = q ∧ a ≠ b) ∧
+    ∃ x, state.marks x ∧ markedLevelLabel state x = q
+
+def MarkedLevelRoots (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state) : Prop :=
+  ∃ x, state.marks x ∧ markedLevelLabel state x = q
+
+structure MarkedReturnContext (state : MarkedStrongState.{u}) where
+  fresh : state.carrier
+  different : fresh ≠ state.header
+  unmarked : ¬ state.marks fresh
+  deletedSink : ∀ q, ¬ deleteVertex state.relation state.header fresh q
+
+def MarkedCleanHierarchyRegion (state : MarkedStrongState.{u})
+    (S : state.carrier → Prop) (entry : state.carrier) : Prop :=
+  HierarchyDescent state.relation (fun _ => True) state.header S entry ∧
+    ¬ S state.header ∧ ∀ v, S v → ¬ state.marks v
+
+def MaximalMarkedCleanHierarchyRegion (state : MarkedStrongState.{u})
+    (S : state.carrier → Prop) (entry : state.carrier) : Prop :=
+  MarkedCleanHierarchyRegion state S entry ∧
+    ∀ T b, MarkedCleanHierarchyRegion state T b → (∀ v, S v → T v) → S = T
+
+
+def canonicalCleanSameFiber (state : MarkedStrongState.{u}) (a b : state.carrier) : Prop :=
+  a = b ∨ ∃ S e, MaximalMarkedCleanHierarchyRegion state S e ∧ S a ∧ S b
+
+def CanonicalInflatablePosition (core : MarkedStrongState.{u}) (q : core.carrier) : Prop :=
+  q ≠ core.header ∧ ¬ core.marks q ∧
+    HierarchyDescent core.relation (fun _ => True) core.header (fun r => r = q) q
+
+def CoreSelfcoreShape (core : MarkedStrongState.{u}) : Prop :=
+  ∀ T b, HierarchyDescent core.relation (fun _ => True) core.header T b →
+    ¬ T core.header → (∀ q, T q → ¬ core.marks q) → ∃ q, T = fun r => r = q
+
+structure CanonicalCoreInflationFrame (core : MarkedStrongState.{u}) (V : Type v) where
+  vertices : FiniteListing V
+  label : V → core.carrier
+  entry : core.carrier → V
+  entry_in : ∀ q, label (entry q) = q
+  noninflatable_singleton : ∀ q, ¬ CanonicalInflatablePosition core q →
+    ∀ a, label a = q → a = entry q
+  core_loopless : ∀ q, ¬ core.relation q q
+  core_shape : CoreSelfcoreShape core
+
+noncomputable def canonicalInflationOriginalState
+    {core : MarkedStrongState.{u}} {V : Type v}
+    (frame : CanonicalCoreInflationFrame core V)
+    (graph : StrongRootedGraph V (frame.entry core.header)) : MarkedStrongState.{v} where
+  carrier := V
+  vertices := frame.vertices
+  relation := graph.val
+  header := frame.entry core.header
+  marks a := core.marks (frame.label a)
+  strong := graph.property.1
+  headerValid := graph.property.2.2
+
+
+def CanonicalCleanRegion (state : MarkedStrongState.{u}) :=
+  {candidate : (state.carrier → Prop) × state.carrier //
+    MaximalMarkedCleanHierarchyRegion state candidate.1 candidate.2}
+
+def CanonicalCoreVisible (state : MarkedStrongState.{u}) (v : state.carrier) : Prop :=
+  ∀ region : CanonicalCleanRegion state, region.val.1 v → v = region.val.2
+
+abbrev LevelNumericInputColor := Sum Bool (Option Bool)
+
+def levelNumericInputPopulation (dimension markBudget childBudget : Nat) (returned : Bool) : LevelNumericInputColor → Nat
+  | .inl false => 1
+  | .inl true => bitValue returned
+  | .inr none => dimension - markBudget - childBudget - bitValue returned
+  | .inr (some false) => markBudget
+  | .inr (some true) => childBudget
+
+abbrev LevelNumericInputVertex (dimension markBudget childBudget : Nat) (returned : Bool) :=
+  Sigma (fun color => Fin (levelNumericInputPopulation dimension markBudget childBudget returned color))
+
+def LevelNumericInputChild {dimension markBudget childBudget : Nat} {returned : Bool}
+    (vertex : LevelNumericInputVertex dimension markBudget childBudget returned) : Prop := vertex.fst = .inr (some true)
+
+def LevelNumericInputMark {dimension markBudget childBudget : Nat} {returned : Bool}
+    (vertex : LevelNumericInputVertex dimension markBudget childBudget returned) : Prop := vertex.fst = .inr (some false)
+
+def levelNumericInputEntry (dimension markBudget childBudget : Nat) (returned : Bool) :
+    LevelNumericInputVertex dimension markBudget childBudget returned := ⟨.inl false, ⟨0, Nat.zero_lt_succ 0⟩⟩
+
+def levelNumericChildVertex (parentSize mu chi : Nat) (parentReturn : Bool) (child : Fin chi) :
+    LevelNumericInputVertex parentSize mu chi parentReturn := ⟨.inr (some true), child⟩
+
+abbrev ElectionT2EqOrbitWord := List (Nat × List Nat)
+
+def electionT2EqInitial (word : List Nat) : ElectionT2EqOrbitWord :=
+  (sortedMassList word).map (fun length => (length,[1]))
+
+noncomputable def electionT2ActualRetainedNonrootWord {N : Type} (vertices : FiniteListing N)
+    (root : N) (excluded : N→Prop) : List N := by
+  classical
+  exact vertices.elements.filter (fun v => decide (v≠root ∧ ¬excluded v))
+
+def electionT2EqSourceTreeTupleNodes (root : Nat×List Nat) (retained excluded : List (Nat×List Nat)) :
+    Fin (retained.length+excluded.length+1)→Nat×List Nat :=
+  fun i => (root::(retained++excluded))[i.val]'(by
+    have bound:=i.isLt
+    simp only [List.length_cons,List.length_append]
+    omega)
+
+noncomputable def electionT2ActualExcludedWord {N : Type} (vertices : FiniteListing N)
+    (excluded : N→Prop) : List N := by
+  classical
+  exact vertices.elements.filter (fun v => decide (excluded v))
+
+theorem marked_maximal_clean_regions_eq_or_disjoint (state : MarkedStrongState.{u})
+    (S T : state.carrier → Prop) (e f : state.carrier)
+    (first : MaximalMarkedCleanHierarchyRegion state S e)
+    (second : MaximalMarkedCleanHierarchyRegion state T f) :
+    S = T ∨ ∀ v, S v → T v → False := by sorry
+
+theorem marked_level_entry_spec (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state) :
+    markedLevelLabel state (markedLevelEntry state q) = q ∧
+      (∀ a d, ¬ (markedLevelLabel state a = q) → markedLevelLabel state d = q →
+        state.relation a d → d = markedLevelEntry state q) ∧
+      HUreducible (inside state.relation (fun a => markedLevelLabel state a = q)) (markedLevelEntry state q) := by sorry
+
+theorem marked_level_child_entry_different (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state)
+    (different : q ≠ markedLevelLabel state state.header) : markedLevelEntry state q ≠ state.header := by sorry
+
+theorem sorted_mass_values_nodup (weights : List Nat) : (sortedMassValues weights).Nodup := by sorry
+
+theorem nat_member_le_list_sum {n : Nat} {values : List Nat} (member : n ∈ values) : n ≤ values.sum := by sorry
+
+def standaloneUnlabeledWordProfile (word : List Nat)
+    (positive : ∀ length, length ∈ word → 0 < length) : NumericCycleProfile where
+  bound := word.sum
+  multiplicity := word.count
+  zero := List.count_eq_zero_of_not_mem (fun present => Nat.lt_irrefl 0 (positive 0 present))
+  outside _length beyond := List.count_eq_zero_of_not_mem
+    (fun present => Nat.not_le_of_gt beyond (nat_member_le_list_sum present))
+
+abbrev RationalSeries := Nat → Rat
+
+theorem unitPoolNumericProfile._proof_2 (length : Nat) (beyond : 1 < length) :
+    singletonOrbitInventory 1 length = 0 := by sorry
+
+theorem unitPoolNumericProfile._proof_3 :
+    singletonOrbitInventory 1 0 = singletonOrbitInventory 1 0 := by sorry
+
+def unitPoolNumericProfile : NumericCycleProfile where
+  bound := 1
+  multiplicity := singletonOrbitInventory 1
+  zero := unitPoolNumericProfile._proof_3
+  outside := unitPoolNumericProfile._proof_2
+
+section
+variable {V : Type u}
+def PortalTargetSet (vertices : FiniteListing V) (up portals : V → Prop) (inside outside : Nat) :=
+  {targeted : V → Prop // (∀ v, portals v → targeted v) ∧
+    selectionSize (subtypeListing vertices up).elements (fun v => targeted v.val) = inside ∧
+    selectionSize (subtypeListing vertices (fun v => ¬ up v)).elements (fun v => targeted v.val) = outside}
+
+def ElectionModeValid (mode : ElectionMode) (E : V → V → Prop) : Prop :=
+  match mode with
+  | .some => SomeElectionReducible E
+  | .every => EveryElectionReducible E
+
+noncomputable def partitionBlockListing (vertices : FiniteListing V) (partition : Setoid V)
+    (block : Quotient partition) : FiniteListing (PartitionBlock partition block) :=
+  subtypeListing vertices _
+
+noncomputable def ordinaryTwoMarkListing (vertices : FiniteListing V) (a b : V) :
+    FiniteListing (OrdinaryTwoMark a b) := subtypeListing vertices _
+
+def ElectionGraph (mode : ElectionMode) (V : Type u) :=
+  {E : V → V → Prop // Loopless E ∧ ElectionModeValid mode E}
+
+noncomputable def levelActualNonReturnDegree (listing : FiniteListing V) (E : V → V → Prop)
+    (ret : Option V) (a : V) : Nat :=
+  selectionSize listing.elements (fun b => ret ≠ some b ∧ E a b)
+
+noncomputable def levelActualChildKeyHistogram (listing : FiniteListing V) (E : V → V → Prop)
+    (ret : Option V) (children : V → Prop) (tag : Nat × Bool) : Nat :=
+  selectionSize listing.elements (fun v => children v ∧
+    (levelActualNonReturnDegree listing E ret v, levelActualReturnShot E ret v) = tag)
+
+noncomputable def graphInDegree (vertices : FiniteListing V) (E : V → V → Prop) (r : V) : Nat :=
+  selectionSize vertices.elements (fun a => E a r)
+
+noncomputable def levelActualReturnInDegree (listing : FiniteListing V) (E : V → V → Prop) (ret : Option V) : Nat :=
+  match ret with
+  | none => 0
+  | some r => graphInDegree listing E r
+
+end
+
+section
+variable {V : Type u} {W : Type w}
+structure LabelIso (V : Type u) (W : Type w) where
+  forward : V → W
+  backward : W → V
+  left_inverse : ∀ v, backward (forward v) = v
+  right_inverse : ∀ w, forward (backward w) = w
+
+def transportedFocus (iso : LabelIso V W) (forest : RootedFocusForest V) (w : W) : Option W :=
+  Option.map iso.forward (forest.val (iso.backward w))
+
+def LabelIso.product (first : LabelIso V V) (second : LabelIso W W) : LabelIso (V × W) (V × W) where
+  forward := fun v => (first.forward v.fst, second.forward v.snd)
+  backward := fun v => (first.backward v.fst, second.backward v.snd)
+  left_inverse := fun v => Prod.ext (first.left_inverse v.fst) (second.left_inverse v.snd)
+  right_inverse := fun v => Prod.ext (first.right_inverse v.fst) (second.right_inverse v.snd)
+
+structure GraphIso (E : V → V → Prop) (F : W → W → Prop) where
+  forward : V → W
+  backward : W → V
+  left_inverse : ∀ v, backward (forward v) = v
+  right_inverse : ∀ w, forward (backward w) = w
+  edge_iff : ∀ a b, E a b ↔ F (forward a) (forward b)
+
+def GraphIso.symm {E : V → V → Prop} {F : W → W → Prop}
+    (iso : GraphIso E F) : GraphIso F E where
+  forward := iso.backward
+  backward := iso.forward
+  left_inverse := iso.right_inverse
+  right_inverse := iso.left_inverse
+  edge_iff := by
+    intro a b
+    have h := (iso.edge_iff (iso.backward a) (iso.backward b)).symm
+    simpa only [iso.right_inverse] using h
+
+def GraphIso.trans {U : Type u} {E : V → V → Prop} {F : W → W → Prop}
+    {G : U → U → Prop} (first : GraphIso E F) (second : GraphIso F G) : GraphIso E G where
+  forward := fun v => second.forward (first.forward v)
+  backward := fun w => first.backward (second.backward w)
+  left_inverse := by
+    intro v
+    rw [second.left_inverse, first.left_inverse]
+  right_inverse := by
+    intro w
+    rw [first.right_inverse, second.right_inverse]
+  edge_iff := fun a b => (first.edge_iff a b).trans (second.edge_iff _ _)
+
+theorem transported_focus_some_iff (iso : LabelIso V W) (forest : RootedFocusForest V) (a b : W) :
+    transportedFocus iso forest a = some b ↔ ForestArc forest (iso.backward a) (iso.backward b) := by sorry
+
+theorem reach_map {E : V → V → Prop} {F : W → W → Prop}
+    (f : V → W) (edgeMap : ∀ a b, E a b → F (f a) (f b))
+    {a b : V} (path : Reach E a b) : Reach F (f a) (f b) := by sorry
+
+def transportForest (iso : LabelIso V W) (forest : RootedFocusForest V) : RootedFocusForest W :=
+  ⟨transportedFocus iso forest, by
+    intro a b edge back
+    exact forest.property _ _ ((transported_focus_some_iff iso forest a b).mp edge)
+      (reach_map iso.backward (fun x y e => (transported_focus_some_iff iso forest x y).mp e) back)⟩
+
+def FocusShapeWithTags (shape : RootedFocusForest V) (targetTag : W → Bool × Bool)
+    (forest : RootedFocusForest W) : Prop :=
+  (∃ labels : LabelIso V W, transportForest labels shape = forest) ∧
+    ∀ w, focusChartTag forest w = targetTag w
+
+abbrev FocusMarkedShapeFamily (shape : RootedFocusForest V) (targetTag : W → Bool × Bool) :=
+  {forest : RootedFocusForest W // FocusShapeWithTags shape targetTag forest}
+
+def LabelIso.symm (iso : LabelIso V W) : LabelIso W V where
+  forward := iso.backward
+  backward := iso.forward
+  left_inverse := iso.right_inverse
+  right_inverse := iso.left_inverse
+
+end
+
+section
+variable {C : Type u}
+structure LevelAssemblyOrbitKey (C : Type u) where
+  up : C → Prop
+  directSize : Nat
+  returnIndegree : Nat
+  returnDirect : Bool
+
+def MarkedTowerFiniteEntryOwner (C : Type u) :=
+  {owner : C → C // ∀ a,owner (owner a)=owner a}
+
+abbrev MarkedTowerFiniteEntrySlot (owner : MarkedTowerFiniteEntryOwner C) :=
+  {a : C // owner.val a=a}
+
+abbrev MarkedTowerFiniteEntryLevel (C : Type u) :=
+  Sigma (fun owner : MarkedTowerFiniteEntryOwner C =>
+    Sigma (fun root : MarkedTowerFiniteEntrySlot owner =>
+      {outer : StrongRootedGraph (MarkedTowerFiniteEntrySlot owner) root //
+        Acyclic (deleteVertex outer.val root) ∧ ∀ a,owner.val a=root.val → a=root.val}))
+
+noncomputable def markedTowerFiniteEntryLevelFrame (vertices : FiniteListing C)
+    (level : MarkedTowerFiniteEntryLevel C) : MarkedTowerPhysicalLevelFrame C where
+  quotient := MarkedTowerFiniteEntrySlot level.fst
+  vertices := subtypeListing vertices (fun a => level.fst.val a=a)
+  root := level.snd.fst
+  owner a := ⟨level.fst.val a,level.fst.property a⟩
+  entry a := a.val
+  entryIn a := Subtype.ext a.property
+  outer := level.snd.snd.val
+  flat := level.snd.snd.property.1
+  singletonRoot a same := level.snd.snd.property.2 a (congrArg Subtype.val same)
+
+structure LayerPlainProductionCacheData (C : Type u) where
+  previousCones : C → Bool
+  olderCones : C → Bool
+  previousPhysical : Nat
+  olderPhysical : Bool → Nat
+  unplacedPhysical : Nat
+  returnStatus : Nat
+
+abbrev LayerPlainProductionRawRecord (cache : LayerPlainProductionCacheData C) :=
+  ((C → Bool) × Bool) × Fin (cache.unplacedPhysical + 1)
+
+
+def layerPlainProductionSelectionCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool) : Bool :=
+  (cones.elements.all (fun c => decide (chosen c = true →
+    cache.previousCones c = false ∧ cache.olderCones c = false))) &&
+  ((cones.elements.all (fun a => cones.elements.all (fun c =>
+    decide (focus a = some c → chosen c = true →
+      cache.previousCones a = true ∨ cache.olderCones a = true)))) &&
+  (decide (pickedReturn = true → cache.returnStatus = 1) &&
+  (decide (fresh ≤ cache.unplacedPhysical) &&
+    (cones.elements.any chosen || (pickedReturn || decide (0 < fresh))))))
+
+def layerPlainProductionRecordCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (record : LayerPlainProductionRawRecord cache) : Bool :=
+  layerPlainProductionSelectionCheck cones focus cache record.fst.fst record.snd.val record.fst.snd
+
+abbrev LayerPlainProductionRecord [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C) :=
+  {record : LayerPlainProductionRawRecord cache // layerPlainProductionRecordCheck cones focus cache record = true}
+
+
+def layerPlainProductionCacheNext (old : LayerPlainProductionCacheData C)
+    (chosen : C → Bool) (fresh : Nat) (merged : Bool → Nat) (returnChosen : Bool) :
+    LayerPlainProductionCacheData C where
+  previousCones := chosen
+  olderCones c := old.previousCones c || old.olderCones c
+  previousPhysical := fresh
+  olderPhysical := merged
+  unplacedPhysical := old.unplacedPhysical - fresh
+  returnStatus := if returnChosen then 2 else old.returnStatus
+
+def layerPlainProductionSelectedSize (cones : FiniteListing C)
+    (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool) : Nat :=
+  (cones.elements.filter chosen).length + fresh + (if pickedReturn then 1 else 0)
+
+
+def layerPlainProductionInitialTransition (cones : FiniteListing C)
+    (cache : LayerPlainProductionCacheData C) (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool) :
+    LayerPlainProductionCacheData C × (Nat × Nat × Bool) :=
+  (layerPlainProductionCacheNext cache chosen fresh (fun _ => 0) pickedReturn,
+    (layerPlainProductionSelectedSize cones chosen fresh pickedReturn, 0, pickedReturn))
+
+def layerPlainProductionCacheFirstCheck (cones : FiniteListing C)
+    (cache : LayerPlainProductionCacheData C) : Bool :=
+  cones.elements.all (fun c => decide (cache.previousCones c = false ∧ cache.olderCones c = false)) &&
+    decide (cache.previousPhysical = 0 ∧ cache.olderPhysical false = 0 ∧
+      cache.olderPhysical true = 0 ∧ cache.returnStatus ≠ 2)
+
+def layerPlainProductionSingletonForcedCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (target : C) : Bool :=
+  cones.elements.any (fun c => decide (focus c = some target) &&
+    cones.elements.all (fun a => decide (focus a = some target → a = c)))
+
+def layerPlainProductionForcedPreviousCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C) (target : C) : Bool :=
+  cones.elements.any (fun a => decide (focus a = some target) && cache.previousCones a)
+
+
+def layerPlainProductionCacheConeKind [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C) (target : C) :
+    LayerConePickerKind :=
+  if layerPlainProductionForcedPreviousCheck cones focus cache target then
+    if layerPlainProductionSingletonForcedCheck cones focus target then .single else .plain
+  else .late
+
+def layerPlainProductionCacheConeKinds [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C) (chosen : C → Bool) :
+    List LayerConePickerKind :=
+  (cones.elements.filter chosen).map (layerPlainProductionCacheConeKind cones focus cache)
+
+
+def layerPlainProductionUnfedRecordCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (record : LayerPlainProductionRawRecord cache) : Bool :=
+  decide (record.snd.val = 0) && !record.fst.snd &&
+    cones.elements.all (fun c => !record.fst.fst c ||
+      layerPlainProductionForcedPreviousCheck cones focus cache c)
+
+
+def layerPlainProductionFedRecordCheck [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (record : LayerPlainProductionRawRecord cache) : Bool :=
+  layerPlainProductionCacheFirstCheck cones cache ||
+    decide (0 < cache.previousPhysical) ||
+    layerPlainProductionUnfedRecordCheck cones focus cache record
+
+def layerPlainProductionCacheTerminalCheck (cones : FiniteListing C)
+    (cache : LayerPlainProductionCacheData C) : Bool :=
+  cones.elements.all (fun c => cache.previousCones c || cache.olderCones c) &&
+    decide (cache.unplacedPhysical = 0 ∧ cache.returnStatus ≠ 1)
+
+def layerPlainProductionCacheTerminalWeight (cache : LayerPlainProductionCacheData C) : Nat :=
+  2 ^ cache.olderPhysical true
+
+def layerPlainProductionCacheRemaining (cones : FiniteListing C)
+    (cache : LayerPlainProductionCacheData C) : Nat :=
+  (cones.elements.filter (fun c => !(cache.previousCones c || cache.olderCones c))).length +
+    cache.unplacedPhysical + (if cache.returnStatus = 1 then 1 else 0)
+
+def layerPlainProductionRootCache (C : Type u) (physical : Nat) (returnPresent : Bool) :
+    LayerPlainProductionCacheData C where
+  previousCones := fun _ => false
+  olderCones := fun _ => false
+  previousPhysical := 0
+  olderPhysical := fun _ => 0
+  unplacedPhysical := physical
+  returnStatus := if returnPresent then 1 else 0
+
+def LayerPlainProductionCacheFirst (cache : LayerPlainProductionCacheData C) : Prop :=
+  (∀ c, cache.previousCones c = false ∧ cache.olderCones c = false) ∧
+    cache.previousPhysical = 0 ∧ cache.olderPhysical false = 0 ∧
+      cache.olderPhysical true = 0 ∧ cache.returnStatus ≠ 2
+
+structure LayerPlainProductionCacheValid (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) : Prop where
+  disjoint : ∀ c, cache.previousCones c = true → cache.olderCones c = false
+  focusOlder : ∀ a c, focus a = some c →
+    (cache.previousCones c = true ∨ cache.olderCones c = true) → cache.olderCones a = true
+  returnBound : cache.returnStatus ≤ 2
+  occupied : LayerPlainProductionCacheFirst cache ∨ (∃ c, cache.previousCones c = true) ∨
+    0 < cache.previousPhysical ∨ cache.returnStatus = 2
+
+abbrev LayerPlainProductionLookup (focus : C → Option C) :=
+  ∀ cache : LayerPlainProductionCacheData C, LayerPlainProductionCacheValid focus cache →
+    (Nat × Nat × Bool) → Int
+
+
+theorem focus_transport_reverse (labels : LabelIso C C) (first second : RootedFocusForest C)
+    (carried : transportForest labels first = second) : transportForest labels.symm second = first := by sorry
+
+end
+
+section
+variable {C : Type u} {F : Type w}
+structure LevelAssemblyData (C : Type u) (F : Type w) where
+  focus : C → Option C
+  freeEdges : F → Sum C F → Prop
+  direct : Sum C F → Prop
+
+def LevelConeNode : Option (Sum C F) → Prop
+  | some (.inl _) => True
+  | _ => False
+
+
+def levelFreeRelation (data : LevelAssemblyData C F) (a b : F) : Prop :=
+  data.freeEdges a (.inr b)
+
+def levelFocusRelation (data : LevelAssemblyData C F) (a b : C) : Prop :=
+  data.focus a = some b
+
+def levelInternalRelation (data : LevelAssemblyData C F) :
+    Sum C F → Sum C F → Prop
+  | .inl a, .inl b => levelFocusRelation data a b
+  | .inl _, .inr _ => False
+  | .inr a, b => data.freeEdges a b
+
+def levelFedRelation (data : LevelAssemblyData C F) :
+    Option (Sum C F) → Option (Sum C F) → Prop
+  | none, some b => data.direct b
+  | some a, some b => levelInternalRelation data a b
+  | _, none => False
+
+def LevelAssemblySpec (data : LevelAssemblyData C F) (allowed : C → Prop)
+    (ret : Option F) : Prop :=
+  Acyclic (levelFocusRelation data) ∧
+  Acyclic (levelFreeRelation data) ∧
+  (∀ r, ret = some r → ∀ v, ¬ data.freeEdges r v) ∧
+  (∀ c, ¬ allowed c → ∃ a, data.focus a = some c) ∧
+  ConeAvoidCoverage (levelFedRelation data) none LevelConeNode
+
+abbrev LevelAssembly (C : Type u) (F : Type w) (allowed : C → Prop) (ret : Option F) :=
+  {data : LevelAssemblyData C F // LevelAssemblySpec data allowed ret}
+
+abbrev FixedFocusLevelAssembly (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) :=
+  {assembly : LevelAssembly C F allowed ret // assembly.val.focus = forest.val}
+
+def LevelPhysicalNode (ret : Option F) : Sum C F → Prop
+  | .inl _ => True
+  | .inr f => ret ≠ some f
+
+def levelFreePhysicalEdges (data : LevelAssemblyData C F) (escape : F → Bool) (ret : Option F) :
+    F → Option {v : Sum C F // LevelPhysicalNode ret v} → Prop
+  | f, none => escape f = true
+  | f, some v => data.freeEdges f v.val
+
+structure LayerPrefixPlan (C : Type u) (F : Type w) where
+  focus : C → Option C
+  acyclic : Acyclic (fun a b => focus a = some b)
+  position : Sum C F → Nat
+  depth : Nat
+  bounded : ∀ v, position v ≤ depth
+  ret : Option F
+  focusEarlier : ∀ a c, focus a = some c → 0 < position (.inl c) →
+    0 < position (.inl a) ∧ position (.inl a) < position (.inl c)
+
+abbrev LayerPlacedNode (plan : LayerPrefixPlan C F) := {v : Sum C F // 0 < plan.position v}
+
+structure LayerIncomingProfile (C : Type u) (F : Type w) where
+  forced : C → Prop
+  previousCones : C → Prop
+  previousFrees : F → Prop
+  eligibleFrees : F → Prop
+  first : Bool
+
+def layerPrefixForced (plan : LayerPrefixPlan C F) (target : LayerPlacedNode plan) (c : C) : Prop :=
+  match target.val with
+  | .inl t => plan.focus c = some t
+  | .inr _ => False
+
+noncomputable def layerPrefixProfile (plan : LayerPrefixPlan C F) (target : LayerPlacedNode plan) :
+    LayerIncomingProfile C F where
+  forced := layerPrefixForced plan target
+  previousCones := fun c => 0 < plan.position (.inl c) ∧
+    plan.position (.inl c) + 1 = plan.position target.val
+  previousFrees := fun f => 0 < plan.position (.inr f) ∧
+    plan.position (.inr f) + 1 = plan.position target.val
+  eligibleFrees := fun f => 0 < plan.position (.inr f) ∧
+    plan.position (.inr f) < plan.position target.val ∧ plan.ret ≠ some f
+  first := decide (plan.position target.val = 1)
+
+def LayerForcedPrevious (profile : LayerIncomingProfile C F) : Prop :=
+  ∃ c, profile.forced c ∧ profile.previousCones c
+
+def LayerPrefixGraphSpec (plan : LayerPrefixPlan C F)
+    (E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) : Prop :=
+  (∀ source, ¬ E source none) ∧
+    ∀ source target : LayerPlacedNode plan, match source.val with
+    | .inl c => E (some source) (some target) ↔ layerPrefixForced plan target c
+    | .inr f => E (some source) (some target) → (layerPrefixProfile plan target).eligibleFrees f
+
+abbrev LayerPrefixGraphFamily (plan : LayerPrefixPlan C F) :=
+  {E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop // LayerPrefixGraphSpec plan E}
+
+def LayerPrefixOnlyRoot (plan : LayerPrefixPlan C F)
+    (E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop)
+    (target : LayerPlacedNode plan) : Prop :=
+  ∀ source, E source (some target) ↔ source = none
+
+def LayerPrefixHasPrevious (plan : LayerPrefixPlan C F)
+    (E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop)
+    (target : LayerPlacedNode plan) : Prop :=
+  ∃ source : LayerPlacedNode plan,
+    plan.position source.val + 1 = plan.position target.val ∧ E (some source) (some target)
+
+def LayerPrefixOnlyCone (plan : LayerPrefixPlan C F)
+    (E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop)
+    (target : LayerPlacedNode plan) : Prop :=
+  ∃ c, ∃ active : 0 < plan.position (.inl c),
+    E (some ⟨.inl c, active⟩) (some target) ∧
+      ∀ source, E source (some target) → source = some ⟨.inl c, active⟩
+
+
+def LayerPrefixGraphGood (plan : LayerPrefixPlan C F)
+    (E : Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) : Prop :=
+  ∀ target, if plan.position target.val = 1 then LayerPrefixOnlyRoot plan E target else
+    LayerPrefixHasPrevious plan E target ∧ ¬ LayerPrefixOnlyCone plan E target
+
+noncomputable def levelFreePlainClass (data : LevelAssemblyData C F) (ret : Option F) (f : F) : Bool :=
+  decide (∃ v, LevelPhysicalNode ret v ∧ data.freeEdges f v)
+
+noncomputable def levelPlainTerminalWeight (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) : Nat :=
+  2 ^ selectionSize frees.elements (fun f => levelFreePlainClass data ret f = true)
+
+
+end
+
+section
+variable {R : Type u} {T : Type w}
+noncomputable def bipartiteOutDegree (targets : FiniteListing T) (edges : R → T → Prop) (r : R) : Nat :=
+  selectionSize targets.elements (edges r)
+
+def RequiredColumns (R : Type u) (T : Type w) (required : T → Prop) :=
+  {edges : R → T → Prop // ∀ t, required t → ∃ r, edges r t}
+
+end
+
+section
+variable {V : Type u}
+def FocusForestAutomorphism (forest : RootedFocusForest V) (labels : LabelIso V V) : Prop :=
+  ∀ v, Option.map labels.forward (forest.val v) = forest.val (labels.forward v)
+
+def PermutationStep (permutation : LabelIso V V) (a b : V) : Prop :=
+  b = permutation.forward a ∨ a = permutation.forward b
+
+def SamePermutationOrbit (permutation : LabelIso V V) (a b : V) : Prop :=
+  Reach (PermutationStep permutation) a b
+
+def permutationOrbitSetoid (permutation : LabelIso V V) : Setoid V where
+  r := SamePermutationOrbit permutation
+  iseqv := by sorry
+
+def PermutationOrbit (permutation : LabelIso V V) := Quotient (permutationOrbitSetoid permutation)
+
+noncomputable def permutationOrbitListing (vertices : FiniteListing V) (permutation : LabelIso V V) :
+    FiniteListing (PermutationOrbit permutation) := quotientListing vertices (permutationOrbitSetoid permutation)
+
+
+def permutationOrbitOf (permutation : LabelIso V V) (v : V) : PermutationOrbit permutation :=
+  Quotient.mk (permutationOrbitSetoid permutation) v
+
+def PermutationInvariant (permutation : LabelIso V V) (E : V → V → Prop) : Prop :=
+  ∀ a b, E a b ↔ E (permutation.forward a) (permutation.forward b)
+
+
+theorem permutation_orbit_representative_exists (permutation : LabelIso V V) (orbit : PermutationOrbit permutation) :
+    ∃ v, permutationOrbitOf permutation v = orbit := by sorry
+
+noncomputable def permutationOrbitRepresentative (permutation : LabelIso V V) (orbit : PermutationOrbit permutation) : V :=
+  Classical.choose (permutation_orbit_representative_exists permutation orbit)
+
+def electionRelationFixed (permutation : LabelIso V V) (E : V → V → Prop) : Prop :=
+  ∀ a b,E a b ↔ E (permutation.forward a) (permutation.forward b)
+
+
+abbrev FixedElectionGraph (mode : ElectionMode) (permutation : LabelIso V V) :=
+  {graph : ElectionGraph mode V // electionRelationFixed permutation graph.val}
+
+def PermutationFixedPoint (permutation : LabelIso V V) := {v : V // permutation.forward v = v}
+
+def EquivariantStrongRootedGraph (permutation : LabelIso V V) (h : V) :=
+  {graph : StrongRootedGraph V h // PermutationInvariant permutation graph.val}
+
+def PointedEquivariantRegion (permutation : LabelIso V V) :=
+  Sigma (fun h : PermutationFixedPoint permutation => EquivariantStrongRootedGraph permutation h.val)
+
+def levelActualRefinedKeySelection (listing : FiniteListing V) (h : V) (children : V → Prop) (ret : Option V)
+    (entryKey : Nat × Bool) (childHistogram : (Nat × Bool) → Nat) (returnIn : Nat) (E : V → V → Prop) : Prop :=
+  (bipartiteOutDegree listing E h, levelActualReturnShot E ret h) = entryKey ∧
+    (∀ tag, levelActualChildKeyHistogram listing E ret children tag = childHistogram tag) ∧
+    levelActualReturnInDegree listing E ret = returnIn
+
+def GraphIso.refl (E : V → V → Prop) : GraphIso E E where
+  forward := id
+  backward := id
+  left_inverse := fun _ => rfl
+  right_inverse := fun _ => rfl
+  edge_iff := fun _ _ => Iff.rfl
+
+def graphFamilyPlainSetoid (family : (V → V → Prop) → Prop) : Setoid {edges // family edges} where
+  r := fun first second => Nonempty (GraphIso first.val second.val)
+  iseqv := by sorry
+
+def LabelIso.identity (V : Type u) : LabelIso V V where
+  forward := id
+  backward := id
+  left_inverse := fun _ => rfl
+  right_inverse := fun _ => rfl
+
+theorem transport_forest_identity (forest : RootedFocusForest V) :
+    transportForest (LabelIso.identity V) forest = forest := by sorry
+
+end
+
+section
+variable {X : Type u} {A : Type v}
+abbrev FiniteTagImage (tag : X → A) := {a : A // ∃ x, tag x = a}
+
+end
+
+section
+variable {X : Type u} {A : Type w}
+noncomputable def finiteTagImageRepresentative (tag : X → A) (image : FiniteTagImage tag) : X :=
+  Classical.choose image.property
+
+end
+
+section
+variable {V : Type u} {Q : Type v}
+abbrev SelfcoreTowerCell (label : V → Q) (q : Q) := {a : V // label a=q}
+
+def quotientRelation (E : V → V → Prop) (f : V → Q) (a b : Q) : Prop :=
+  a ≠ b ∧ ∃ x y, f x = a ∧ f y = b ∧ E x y
+
+def StrongFibers (E : V → V → Prop) (f : V → Q) : Prop :=
+  ∀ a b, f a = f b → Reach (inside E (fun w => f w = f a)) a b
+
+structure StrongEntryPartition (E : V → V → Prop) (label : V → Q) (entry : Q → V) : Prop where
+  entryIn : ∀ q, label (entry q) = q
+  fibers : StrongFibers E label
+  localHU : ∀ q, HUreducible (inside E (fun a => label a = q)) (entry q)
+  commonEntry : ∀ a b, E a b → label a ≠ label b → b = entry (label b)
+
+end
+
+section
+variable {Q : Type v}
+abbrev SelfcoreTowerArc (outer : Q → Q → Prop) := {pair : Q × Q // outer pair.1 pair.2}
+
+end
+
+inductive MarkedTowerPhysicalTreeCode : Type u → Type (u+1) where
+  | node {C : Type u} (frame : MarkedTowerPhysicalLevelFrame C)
+      (sources : ∀ arc : SelfcoreTowerArc frame.outer.val,
+        {selected : SelfcoreTowerCell frame.owner arc.val.1 → Prop // ∃ a,selected a})
+      (children : ∀ q,MarkedTowerPhysicalCellFat frame q →
+        MarkedTowerPhysicalTreeCode (Option (SelfcoreTowerCell frame.owner q))) :
+      MarkedTowerPhysicalTreeCode C
+
+noncomputable def markedTowerPhysicalTreeRelation {C : Type u} :
+    MarkedTowerPhysicalTreeCode C → C → C → Prop
+  | .node frame sources children => fun a b =>
+    (∃ q,∃ ha : frame.owner a=q,∃ hb : frame.owner b=q,∃ fat : MarkedTowerPhysicalCellFat frame q,
+      markedTowerPhysicalTreeRelation (children q fat) (some ⟨a,ha⟩) (some ⟨b,hb⟩)) ∨
+    (frame.owner a≠frame.owner b ∧ b=frame.entry (frame.owner b) ∧
+      ∃ arc : SelfcoreTowerArc frame.outer.val,∃ ha : frame.owner a=arc.val.1,
+        arc.val.2=frame.owner b ∧ (sources arc).val ⟨a,ha⟩)
+
+def markedTowerPhysicalTreePins {C : Type u} :
+    MarkedTowerPhysicalTreeCode C → C → (C → Prop) → Prop
+  | .node frame _ children => fun header marks => frame.entry frame.root=header ∧
+    ∀ q fat,markedTowerPhysicalTreePins (children q fat)
+      (some ⟨frame.entry q,frame.entryIn q⟩)
+      (fun v => match v with
+        | none => False
+        | some a => marks a.val ∧ a≠⟨frame.entry q,frame.entryIn q⟩)
+
+def MarkedTowerPhysicalTreeBodyAdmissible {C : Type u} : MarkedTowerPhysicalTreeCode C → Prop
+  | .node frame sources children => ∀ q fat,
+    (Strong (fun a b : SelfcoreTowerCell frame.owner q =>
+      markedTowerPhysicalTreeRelation (children q fat) (some a) (some b)) ∧
+    Loopless (fun a b : SelfcoreTowerCell frame.owner q =>
+      markedTowerPhysicalTreeRelation (children q fat) (some a) (some b)) ∧
+    T1T2Collapse (fun a b : SelfcoreTowerCell frame.owner q =>
+      markedTowerPhysicalTreeRelation (children q fat) (some a) (some b)) ⟨frame.entry q,frame.entryIn q⟩) ∧
+    MarkedTowerPhysicalTreeBodyAdmissible (children q fat)
+
+def MarkedTowerPhysicalTreeNativeLevels {C : Type u} :
+    MarkedTowerPhysicalTreeCode C → (C → Prop) → Option C → Prop
+  | .node frame sources children => fun marks ret =>
+    LevelMarkedFlatSpec frame.outer.val frame.root
+      (fun q => q≠frame.root ∧ ((∃ a,marks a ∧ frame.owner a=q) ∨ MarkedTowerPhysicalCellFat frame q))
+      (ret.map frame.owner) ∧
+    ∀ q fat,MarkedTowerPhysicalTreeNativeLevels (children q fat)
+      (fun v => match v with | none => False | some a => marks a.val ∧ a≠⟨frame.entry q,frame.entryIn q⟩)
+      (some none)
+
+def MarkedTowerPhysicalTreeFaithfulReturns {C : Type u} : MarkedTowerPhysicalTreeCode C → Prop
+  | .node frame sources children =>
+    ∀ q fat,
+      markedTowerPhysicalTreeRelation (children q fat)=
+        returnRelation (markedTowerPhysicalTreeRelation (.node frame sources children))
+          (fun a => frame.owner a=q) ⟨frame.entry q,frame.entryIn q⟩ ∧
+      MarkedTowerPhysicalTreeFaithfulReturns (children q fat)
+
+noncomputable def markedTowerPhysicalTreeInternal {C : Type u}
+    (frame : MarkedTowerPhysicalLevelFrame C)
+    (children : ∀ q,MarkedTowerPhysicalCellFat frame q →
+      MarkedTowerPhysicalTreeCode (Option (SelfcoreTowerCell frame.owner q))) (a b : C) : Prop :=
+  ∃ q,∃ ha : frame.owner a=q,∃ hb : frame.owner b=q,∃ fat : MarkedTowerPhysicalCellFat frame q,
+    markedTowerPhysicalTreeRelation (children q fat) (some ⟨a,ha⟩) (some ⟨b,hb⟩)
+
+def MarkedTowerPhysicalTreeIndependentCoreCells {C : Type u} :
+    MarkedTowerPhysicalTreeCode C → (C → Prop) → Prop
+  | .node frame _ children => fun marks =>
+    (∀ q,q≠frame.root → ∀ S e,
+      HierarchyDescent (markedTowerPhysicalTreeInternal frame children) (fun a => frame.owner a=q) (frame.entry q) S e →
+      (∀ a,S a → ¬ marks a) → ∃ a,S=fun b => b=a) ∧
+    ∀ q fat,MarkedTowerPhysicalTreeIndependentCoreCells (children q fat)
+      (fun v => match v with | none => False | some a => marks a.val ∧ a≠⟨frame.entry q,frame.entryIn q⟩)
+
+def cyclicPermutation (size : Nat) (positive : 0 < size) : LabelIso (Fin size) (Fin size) := by
+  letI : NeZero size := ⟨Nat.ne_of_gt positive⟩
+  exact {
+    forward := fun v => v + 1
+    backward := fun v => v - 1
+    left_inverse := fun v => by grind
+    right_inverse := fun v => by grind }
+
+abbrev ElectionModeOriginalUnlabeledLoopedGraphs (mode : ElectionMode) (V : Type) :=
+  Quotient (graphFamilyPlainSetoid ((ElectionModeValid mode) : (V→V→Prop)→Prop))
+
+abbrev ElectionModeOriginalUnlabeledGraphs (mode : ElectionMode) (V : Type) :=
+  Quotient (graphFamilyPlainSetoid (fun E : V→V→Prop => Loopless E ∧ ElectionModeValid mode E))
+
+def markedLevelRelation (state : MarkedStrongState.{u}) := quotientRelation state.relation (markedLevelLabel state)
+
+def CanonicalInflationFiber
+    {core : MarkedStrongState.{u}} {V : Type v}
+    (frame : CanonicalCoreInflationFrame core V) :=
+  {graph : StrongRootedGraph V (frame.entry core.header) //
+    (∀ a b, canonicalCleanSameFiber (canonicalInflationOriginalState frame graph) a b ↔
+      frame.label a = frame.label b) ∧
+    quotientRelation graph.val frame.label = core.relation ∧
+    ∀ q, CanonicalCoreVisible (canonicalInflationOriginalState frame graph) (frame.entry q)}
+
+theorem marked_level_partition (state : MarkedStrongState.{u}) :
+    StrongEntryPartition state.relation (markedLevelLabel state) (markedLevelEntry state) := by sorry
+
+noncomputable def markedLevelChildBlock (state : MarkedStrongState.{u}) (q : MarkedLevelVertex state)
+    (different : q ≠ markedLevelLabel state state.header) : MarkedPeelBlock state := by
+  have region := marked_level_child_region state q different
+  have entry := (marked_level_entry_spec state q).2.1
+  have sccEntry : ∀ a d, ¬ DeletedSCC state.relation state.header (markedLevelEntry state q) a →
+      DeletedSCC state.relation state.header (markedLevelEntry state q) d → state.relation a d →
+      d = markedLevelEntry state q := by rw [← region]; exact entry
+  refine ⟨(fun a => markedLevelLabel state a = q),
+    ⟨markedLevelEntry state q, (marked_level_entry_spec state q).1⟩,
+    (fun member => different member.symm), entry, ?_, ?_⟩
+  · intro a b ha hb
+    have path := (marked_level_partition state).fibers a b (ha.trans hb.symm)
+    rw [ha] at path
+    exact path
+  · intro a d ha hd edge xs path
+    have aIn := (Iff.of_eq (congrFun region a)).mp ha
+    have dOut : ¬ DeletedSCC state.relation state.header (markedLevelEntry state q) d :=
+      fun member => hd ((Iff.of_eq (congrFun region d)).mpr member)
+    exact (top_block_escape sccEntry
+      ⟨marked_level_child_entry_different state q different, sameSCC_refl _ _⟩ aIn dOut edge path).2
+
+inductive MarkedLevelTreeConditions : MarkedStrongState.{u} → Prop where
+  | node (state : MarkedStrongState.{u})
+      (level : ∀ q, MarkedLevelRoots state q → T1T2Collapse (markedLevelRelation state) q)
+      (children : ∀ q, ∀ different : q ≠ markedLevelLabel state state.header,
+        MarkedLevelFatChild state q →
+          MarkedLevelTreeConditions ((markedLevelChildBlock state q different).returnState state)) :
+      MarkedLevelTreeConditions state
+
+section
+variable {C : Type u}
+noncomputable def MarkedTowerFinitePhysicalCodes : Nat → {C : Type u} → FiniteListing C → Type u
+  | 0,_,_ => PEmpty
+  | fuel+1,D,vertices => Sigma (fun level : MarkedTowerFiniteEntryLevel D =>
+      let frame := markedTowerFiniteEntryLevelFrame vertices level
+      (∀ arc : SelfcoreTowerArc frame.outer.val,
+        {selected : SelfcoreTowerCell frame.owner arc.val.1 → Prop // ∃ a,selected a}) ×
+      (∀ q : {q : frame.quotient // MarkedTowerPhysicalCellFat frame q},
+        MarkedTowerFinitePhysicalCodes fuel (optionListing (subtypeListing vertices (fun a => frame.owner a=q.val)))))
+
+noncomputable def markedTowerFinitePhysicalCodesDecode : (fuel : Nat) → {C : Type u} →
+    (vertices : FiniteListing C) → MarkedTowerFinitePhysicalCodes fuel vertices → MarkedTowerPhysicalTreeCode C
+  | 0,_,_,code => PEmpty.elim code
+  | fuel+1,_,vertices,code =>
+      let frame := markedTowerFiniteEntryLevelFrame vertices code.fst
+      .node frame code.snd.1 (fun q fat => markedTowerFinitePhysicalCodesDecode fuel
+        (optionListing (subtypeListing vertices (fun a => frame.owner a=q))) (code.snd.2 ⟨q,fat⟩))
+
+noncomputable def MarkedTowerFiniteIndependentNativePopulation (fuel : Nat)
+    (vertices : FiniteListing C) (header : C) (marks : C → Prop) (ret : Option C) :=
+  {code : MarkedTowerFinitePhysicalCodes fuel vertices //
+    let physical := markedTowerFinitePhysicalCodesDecode fuel vertices code
+    MarkedTowerPhysicalTreeNativeLevels physical marks ret ∧
+      MarkedTowerPhysicalTreeBodyAdmissible physical ∧ MarkedTowerPhysicalTreeFaithfulReturns physical ∧
+        markedTowerPhysicalTreePins physical header marks ∧ MarkedTowerPhysicalTreeIndependentCoreCells physical marks}
+
+end
+
+section
+variable {I : Type u}
+noncomputable def remainingCycleListing (cycles : FiniteListing I) (anchor : I) :
+    FiniteListing (RootComplement anchor) := subtypeListing cycles (fun i => i ≠ anchor)
+
+abbrev CyclicAtlasVertex (sizes : I → Nat) := Sigma (fun i => Fin (sizes i))
+
+def cyclicAtlasPermutation (sizes : I → Nat) (positive : ∀ i, 0 < sizes i) :
+    LabelIso (CyclicAtlasVertex sizes) (CyclicAtlasVertex sizes) where
+  forward := fun v => ⟨v.fst, (cyclicPermutation (sizes v.fst) (positive v.fst)).forward v.snd⟩
+  backward := fun v => ⟨v.fst, (cyclicPermutation (sizes v.fst) (positive v.fst)).backward v.snd⟩
+  left_inverse := fun ⟨i, j⟩ => congrArg (Sigma.mk i) ((cyclicPermutation (sizes i) (positive i)).left_inverse j)
+  right_inverse := fun ⟨i, j⟩ => congrArg (Sigma.mk i) ((cyclicPermutation (sizes i) (positive i)).right_inverse j)
+
+def cyclicAtlasOrigin (sizes : I → Nat) (positive : ∀ i, 0 < sizes i) (i : I) : CyclicAtlasVertex sizes :=
+  ⟨i, ⟨0, positive i⟩⟩
+
+theorem cyclic_atlas_orbit_iff_index (sizes : I → Nat) (positive : ∀ i, 0 < sizes i)
+    (a b : CyclicAtlasVertex sizes) :
+    SamePermutationOrbit (cyclicAtlasPermutation sizes positive) a b ↔ a.fst = b.fst := by sorry
+
+end
+
+noncomputable def electionT2PhysicalChoiceRetainedWord {N : Type} (vertices : FiniteListing N)
+    (nodes : N→Nat×List Nat) (data : ElectionT2PhysicalRootRetainedChoice N) : List (Nat×List Nat) :=
+  ((subtypeListing (remainingCycleListing vertices data.fst) data.snd).elements.map (fun v => nodes v.val.val))
+
+noncomputable def electionT2PhysicalChoiceReturnedKey {N : Type} (vertices : FiniteListing N)
+    (nodes : N→Nat×List Nat) (data : ElectionT2PhysicalRootRetainedChoice N) : Nat×List Nat :=
+  electionT2EqSourceBlockReturnedOrbit (nodes data.fst) (electionT2PhysicalChoiceRetainedWord vertices nodes data)
+
+abbrev NumericCycleProfileVertex (profile : NumericCycleProfile) :=
+  CyclicAtlasVertex (numericCycleProfileIndexLength profile)
+
+def numericCycleProfilePermutation (profile : NumericCycleProfile) :
+    LabelIso (NumericCycleProfileVertex profile) (NumericCycleProfileVertex profile) :=
+  cyclicAtlasPermutation (numericCycleProfileIndexLength profile) (numeric_cycle_profile_index_positive profile)
+
+section
+variable {I : Type z}
+def cyclicAtlasOrbitIndexLabels (sizes : I → Nat) (positive : ∀ i, 0 < sizes i) :
+    LabelIso (PermutationOrbit (cyclicAtlasPermutation sizes positive)) I where
+  forward := Quotient.lift Sigma.fst (fun a b same => (cyclic_atlas_orbit_iff_index sizes positive a b).mp same)
+  backward := fun i => permutationOrbitOf (cyclicAtlasPermutation sizes positive) (cyclicAtlasOrigin sizes positive i)
+  left_inverse := by
+    intro orbit
+    induction orbit using Quotient.inductionOn with
+    | h v => exact Quotient.sound ((cyclic_atlas_orbit_iff_index sizes positive _ v).mpr rfl)
+  right_inverse := fun _ => rfl
+
+end
+
+section
+variable {C : Type w}
+def expandMassHistogram (labels : List C) (mass : C → Nat) (counts : C → Nat) : List Nat :=
+  labels.flatMap (fun c => List.replicate (counts c) (mass c))
+
+end
+
+def compactMassRemainder (weights selected : List Nat) : List Nat :=
+  sortedMassList (expandMassHistogram (sortedMassValues weights) id
+    (fun w => weights.count w - selected.count w))
+
+def standaloneUnlabeledMsSub (word selected : List Nat) : List Nat :=
+  compactMassRemainder word selected
+
+section
+variable {F : Type w} {V : Type q}
+structure LayerOptionalEdges (F : Type w) (V : Type q) where
+  freeEdges : F → V → Prop
+  direct : V → Bool
+
+end
+
+section
+variable {C : Type u} {F : Type w} {V : Type q}
+def LayerOptionalEdgesEligible (profiles : V → LayerIncomingProfile C F)
+    (data : LayerOptionalEdges F V) : Prop :=
+  ∀ f v, data.freeEdges f v → (profiles v).eligibleFrees f
+
+abbrev LayerEligibleOptionalEdges (profiles : V → LayerIncomingProfile C F) :=
+  {data : LayerOptionalEdges F V // LayerOptionalEdgesEligible profiles data}
+
+end
+
+section
+variable {F : Type w}
+structure LayerIncomingBits (F : Type w) where
+  direct : Bool
+  freeSources : F → Prop
+
+
+end
+
+section
+variable {C : Type u} {F : Type w}
+def LayerColumnEligible (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Prop :=
+  ∀ f, bits.freeSources f → profile.eligibleFrees f
+
+abbrev LayerEligibleColumn (profile : LayerIncomingProfile C F) :=
+  {bits : LayerIncomingBits F // LayerColumnEligible profile bits}
+
+def layerPrefixGraphFromOptional (plan : LayerPrefixPlan C F)
+    (data : LayerEligibleOptionalEdges (layerPrefixProfile plan)) :
+    Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop
+  | _, none => False
+  | none, some target => data.val.direct target = true
+  | some source, some target => match source.val with
+    | .inl c => layerPrefixForced plan target c
+    | .inr f => data.val.freeEdges f target
+
+
+def LayerOnlyRootIncoming (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Prop :=
+  bits.direct = true ∧ (∀ c, ¬ profile.forced c) ∧ ∀ f, ¬ bits.freeSources f
+
+def layerIncomingNeighborhood (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) :
+    Option (Sum C F) → Prop
+  | none => bits.direct = true
+  | some (.inl c) => profile.forced c
+  | some (.inr f) => bits.freeSources f
+
+def LayerOnlyConeIncoming (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Prop :=
+  ∃ c, layerIncomingNeighborhood profile bits (some (.inl c)) ∧
+    ∀ source, layerIncomingNeighborhood profile bits source → source = some (.inl c)
+
+def LayerChosenPrevious (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Prop :=
+  ∃ f, bits.freeSources f ∧ profile.previousFrees f
+
+def LayerColumnGood (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Prop :=
+  if profile.first then LayerOnlyRootIncoming profile bits else
+    (LayerForcedPrevious profile ∨ LayerChosenPrevious profile bits) ∧ ¬ LayerOnlyConeIncoming profile bits
+
+end
+
+section
+variable {C : Type u} {F : Type w} {V : Type q}
+abbrev LayerIncomingConfiguration (profiles : V → LayerIncomingProfile C F) :=
+  ∀ v, LayerEligibleColumn (profiles v)
+
+def layerIncomingOptionalEdgeLabels (profiles : V → LayerIncomingProfile C F) :
+    LabelIso (LayerIncomingConfiguration profiles) (LayerEligibleOptionalEdges profiles) where
+  forward := fun config => ⟨⟨fun f v => (config v).val.freeSources f, fun v => (config v).val.direct⟩,
+    fun f v edge => (config v).property f edge⟩
+  backward := fun data v => ⟨⟨data.val.direct v, fun f => data.val.freeEdges f v⟩,
+    fun f edge => data.property f v edge⟩
+  left_inverse := fun _ => funext (fun _ => Subtype.ext rfl)
+  right_inverse := fun _ => Subtype.ext rfl
+
+def LayerConfigurationGood (profiles : V → LayerIncomingProfile C F)
+    (config : LayerIncomingConfiguration profiles) : Prop := ∀ v, LayerColumnGood (profiles v) (config v).val
+
+end
+
+section
+variable {A : Type u} {B : A → Type w}
+def listSigma (xs : List A) (values : ∀ a, List (B a)) : List (Sigma B) :=
+  xs.flatMap (fun a => (values a).map (fun b => ⟨a, b⟩))
+
+theorem mem_listSigma {xs : List A} {values : ∀ a, List (B a)} {a : A} {b : B a} :
+    Sigma.mk a b ∈ listSigma xs values ↔ a ∈ xs ∧ b ∈ values a := by sorry
+
+theorem listSigma_nodup {xs : List A} {values : ∀ a, List (B a)}
+    (nodup : xs.Nodup) (rows : ∀ a, (values a).Nodup) : (listSigma xs values).Nodup := by sorry
+
+def sigmaListing (first : FiniteListing A) (second : ∀ a, FiniteListing (B a)) :
+    FiniteListing (Sigma B) where
+  elements := listSigma first.elements (fun a => (second a).elements)
+  nodup := listSigma_nodup first.nodup (fun a => (second a).nodup)
+  complete := fun value => mem_listSigma.mpr
+    ⟨first.complete value.fst, (second value.fst).complete value.snd⟩
+
+end
+
+def unrestrictedCycleProfileWord (profile : NumericCycleProfile) : List Nat :=
+  ((sigmaListing (finListing (profile.bound + 1))
+    (fun length => finListing (profile.multiplicity length.val))).elements.map
+      (numericCycleProfileIndexLength profile))
+
+section
+variable {K : Type u}
+def uniqueTermKeys [DecidableEq K] : List K → List K
+  | [] => []
+  | key :: keys => if key ∈ uniqueTermKeys keys then uniqueTermKeys keys else key :: uniqueTermKeys keys
+
+end
+
+def standaloneUnlabeledMsChoice (word selected : List Nat) : Nat :=
+  ((uniqueTermKeys selected).map (fun length =>
+    Binomial (word.count length) (selected.count length))).prod
+
+section
+variable {R : Type u}
+def levelRecursiveArithmeticReturn (roots : List R) (assemblyKey : Nat × Nat × Bool) (contentReturn : R → Nat) : Nat :=
+  bitValue assemblyKey.2.2 + (roots.map contentReturn).sum + assemblyKey.2.1
+
+def levelRecursiveArithmeticChildren (roots : List R) (isChild : R → Bool)
+    (contentKey : R → Nat × Bool) (interior : R → (Nat × Bool) → Nat)
+    (ownEscape : R → Bool) (tag : Nat × Bool) : Nat :=
+  (roots.map (fun root => interior root tag + bitValue (decide
+    (isChild root = true ∧ levelRecursiveArithmeticRootKey (contentKey root) (ownEscape root) = tag)))).sum
+
+end
+
+section
+variable {c : Nat}
+def levelSlotRecursiveFreeCount (parentSize : Nat) (signatures : Fin c → LevelSlotSignature) : Nat :=
+  parentSize - ((finListing c).elements.map (fun i => (signatures i).size - 1)).sum - c
+
+def levelSlotRecursiveAbsorbedCount (signatures : Fin c → LevelSlotSignature) : Nat :=
+  ((finListing c).elements.map (fun i => bitValue (signatures i).absorbed)).sum
+
+def levelSlotRecursiveResidualReturn (parentReturn : Bool) (signatures : Fin c → LevelSlotSignature) : Bool :=
+  decide (bitValue parentReturn - levelSlotRecursiveAbsorbedCount signatures = 1)
+
+end
+
+section
+variable {I : Type w}
+def numericColorPopulationCoefficient (total : Nat) (classes : List I) (counts : I → Nat) : Nat :=
+  if (classes.map counts).sum = total then
+    Factorial total / (classes.map (fun i => Factorial (counts i))).prod else 0
+
+end
+
+noncomputable def markedTowerOrderedNumericSignatureHardResidual {plain marks : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks) (depth : Nat) (hist : Fin depth → Nat)
+    (hard : Nat) (signatures : MarkedTowerOrderedNumericChildFullSignatures loop depth) : Nat :=
+  let prefixCount := fun j : Fin depth => ((finListing loop.children.length).elements.map
+    (fun i => (signatures i j.castSucc).val)).sum
+  if ∀ j,prefixCount j≤hist j then
+    numericColorPopulationCoefficient hard (finListing depth).elements (fun j => hist j-prefixCount j)
+  else 0
+
+section
+variable {V : Type u} {P : Type w}
+abbrev FlatMarkedLimboData (V : Type u) (P : Type w) :=
+  Sigma (fun dag : DAGraph V => CoverPredicate (Sink dag.val) × RequiredColumns P V (Source dag.val))
+
+end
+
+section
+variable {I : Type z}
+noncomputable def cyclicAtlasVertexListing (cycles : FiniteListing I) (sizes : I → Nat) :
+    FiniteListing (CyclicAtlasVertex sizes) := sigmaListing cycles (fun i => finListing (sizes i))
+
+end
+
+section
+variable {V : Type u} {W : Type w} {U : Type z}
+def LabelIso.trans (first : LabelIso V W) (second : LabelIso W U) : LabelIso V U where
+  forward := fun v => second.forward (first.forward v)
+  backward := fun v => first.backward (second.backward v)
+  left_inverse := by
+    intro v
+    rw [second.left_inverse, first.left_inverse]
+  right_inverse := by
+    intro v
+    rw [first.right_inverse, second.right_inverse]
+
+theorem transport_forest_composition (first : LabelIso V W) (second : LabelIso W U)
+    (forest : RootedFocusForest V) :
+    transportForest (first.trans second) forest = transportForest second (transportForest first forest) := by sorry
+
+end
+
+section
+variable {C : Type u}
+def focusShapeSetoid (C : Type u) : Setoid (RootedFocusForest C) where
+  r first second := ∃ labels : LabelIso C C, transportForest labels first = second
+  iseqv := {
+    refl := fun forest => ⟨LabelIso.identity C, transport_forest_identity forest⟩
+    symm := by
+      rintro first second ⟨labels, carried⟩
+      exact ⟨labels.symm, focus_transport_reverse labels first second carried⟩
+    trans := by
+      rintro first second third ⟨left, firstImage⟩ ⟨right, secondImage⟩
+      exact ⟨left.trans right, (transport_forest_composition left right first).trans
+        ((congrArg (transportForest right) firstImage).trans secondImage)⟩
+  }
+
+abbrev UnlabeledFocusShape (C : Type u) := Quotient (focusShapeSetoid C)
+
+def focusShapeClass (forest : RootedFocusForest C) : UnlabeledFocusShape C := Quotient.mk _ forest
+
+noncomputable def focusOrbitTag (forest : RootedFocusForest C) : UnlabeledFocusShape C × (C → Bool × Bool) :=
+  (focusShapeClass forest, focusChartTag forest)
+
+end
+
+section
+variable {A : Type u} {B : Type w}
+theorem nodup_map_on {xs : List A} {f : A → B} (nodup : xs.Nodup)
+    (injective : ∀ a, a ∈ xs → ∀ b, b ∈ xs → f a = f b → a = b) :
+    (xs.map f).Nodup := by sorry
+
+def sumListing (first : FiniteListing A) (second : FiniteListing B) : FiniteListing (Sum A B) where
+  elements := first.elements.map Sum.inl ++ second.elements.map Sum.inr
+  nodup := by
+    apply List.nodup_append.mpr
+    refine ⟨nodup_map_on first.nodup (fun _ _ _ _ same => Sum.inl.inj same),
+      nodup_map_on second.nodup (fun _ _ _ _ same => Sum.inr.inj same), ?_⟩
+    intro x left y right same
+    obtain ⟨a, _, aEq⟩ := List.mem_map.mp left
+    obtain ⟨b, _, bEq⟩ := List.mem_map.mp right
+    have impossible := aEq.trans (same.trans bEq.symm)
+    cases impossible
+  complete := by
+    intro value
+    cases value with
+    | inl a => exact List.mem_append_left _ (List.mem_map.mpr ⟨a, first.complete a, rfl⟩)
+    | inr b => exact List.mem_append_right _ (List.mem_map.mpr ⟨b, second.complete b, rfl⟩)
+
+end
+
+section
+variable {C : Type u} {F : Type w}
+noncomputable def levelPhysicalNodeListing (cones : FiniteListing C) (frees : FiniteListing F)
+    (ret : Option F) : FiniteListing {v : Sum C F // LevelPhysicalNode ret v} :=
+  subtypeListing (sumListing cones frees) (LevelPhysicalNode ret)
+
+noncomputable def levelNonReturnDegree (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) (f : F) : Nat :=
+  selectionSize (levelPhysicalNodeListing cones frees ret).elements (fun v => data.freeEdges f v.val)
+
+def LevelFreeEscapeRule (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) (escape : F → Bool) : Prop :=
+  ∀ f, levelNonReturnDegree cones frees data ret f = 0 → escape f = true
+
+abbrev FixedFocusEscapeAssembly (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) :=
+  {pair : FixedFocusLevelAssembly forest allowed ret × (F → Bool) //
+    LevelFreeEscapeRule cones frees pair.1.val.val ret pair.2}
+
+noncomputable def levelFreeBaseDegree (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (escape : F → Bool) (ret : Option F) (f : F) : Nat :=
+  bipartiteOutDegree (optionListing (levelPhysicalNodeListing cones frees ret))
+    (levelFreePhysicalEdges data escape ret) f
+
+noncomputable def layerPlacedNodeListing (cones : FiniteListing C) (frees : FiniteListing F)
+    (plan : LayerPrefixPlan C F) : FiniteListing (LayerPlacedNode plan) :=
+  subtypeListing (sumListing cones frees) (fun v => 0 < plan.position v)
+
+noncomputable def fullLayerDepth (cones : FiniteListing C) (frees : FiniteListing F) : Nat :=
+  (optionListing (sumListing cones frees)).elements.length
+
+def FullLayerPositionSpec (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C)
+    (position : Sum C F → Fin (fullLayerDepth cones frees + 1)) : Prop :=
+  (∀ v, 0 < (position v).val) ∧
+    (∀ a c, forest.val a = some c → (position (.inl a)).val < (position (.inl c)).val)
+
+abbrev FullLayerPosition (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) :=
+  {position : Sum C F → Fin (fullLayerDepth cones frees + 1) //
+    FullLayerPositionSpec cones frees forest position}
+
+
+noncomputable def fullLayerPositionPlan (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (ret : Option F)
+    (position : FullLayerPosition cones frees forest) : LayerPrefixPlan C F where
+  focus := forest.val
+  acyclic := forest.property
+  position := fun v => (position.val v).val
+  depth := fullLayerDepth cones frees
+  bounded := fun v => by have bound := (position.val v).isLt; omega
+  ret := ret
+  focusEarlier := fun a c edge _ => ⟨position.property.1 (.inl a), position.property.2 a c edge⟩
+
+def fullLayerRawAssemblyData (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (ret : Option F)
+    (position : FullLayerPosition cones frees forest)
+    (E : Option (LayerPlacedNode (fullLayerPositionPlan cones frees forest ret position)) →
+      Option (LayerPlacedNode (fullLayerPositionPlan cones frees forest ret position)) → Prop) :
+    LevelAssemblyData C F where
+  focus := forest.val
+  freeEdges := fun f v => E (some ⟨.inr f, position.property.1 (.inr f)⟩)
+    (some ⟨v, position.property.1 v⟩)
+  direct := fun v => E none (some ⟨v, position.property.1 v⟩)
+
+
+abbrev LevelFreeEscapeBits (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) :=
+  {escape : F → Bool // LevelFreeEscapeRule cones frees data ret escape}
+
+end
+
+def massValueClassListing (weights : List Nat) : FiniteListing (MassValueClass weights) where
+  elements := (sortedMassValues weights).attach.map (fun w =>
+    ⟨w.val, (mem_sorted_mass_values weights).mp w.property⟩)
+  nodup := by
+    have attached : (sortedMassValues weights).attach.Nodup := by
+      apply List.Pairwise.of_map (S := fun a b : Nat => a ≠ b) Subtype.val
+        (fun _ _ different same => different (congrArg Subtype.val same))
+      rw [List.attach_map_subtype_val]
+      exact sorted_mass_values_nodup weights
+    apply nodup_map_on attached
+    intro a _ b _ same
+    exact Subtype.ext (congrArg (fun w : MassValueClass weights => w.val) same)
+  complete w := by
+    apply List.mem_map.mpr
+    let representative : {w // w ∈ sortedMassValues weights} :=
+      ⟨w.val, (mem_sorted_mass_values weights).mpr w.property⟩
+    exact ⟨representative, List.mem_attach _ representative, rfl⟩
+
+noncomputable def canonicalInflationLabelFrame
+    (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (loopless : ∀ q, ¬ core.relation q q) (shape : CoreSelfcoreShape core)
+    (tag : A → {q // CanonicalInflatablePosition core q}) :
+    CanonicalCoreInflationFrame core (Sum core.carrier A) where
+  vertices := sumListing core.vertices extras
+  label a := match a with
+    | .inl q => q
+    | .inr a => (tag a).val
+  entry := Sum.inl
+  entry_in _ := rfl
+  noninflatable_singleton := by
+    intro q absent a member
+    cases a with
+    | inl r => exact congrArg Sum.inl member
+    | inr a => exact False.elim (absent (member ▸ (tag a).property))
+  core_loopless := loopless
+  core_shape := shape
+
+noncomputable def canonicalInflationLabeledFamily
+    (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (loopless : ∀ q, ¬ core.relation q q) (shape : CoreSelfcoreShape core) :=
+  Sigma (fun tag : A → {q // CanonicalInflatablePosition core q} =>
+    CanonicalInflationFiber (canonicalInflationLabelFrame core extras loopless shape tag))
+
+def canonicalInflationLabeledGraph
+    (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (loopless : ∀ q, ¬ core.relation q q) (shape : CoreSelfcoreShape core)
+    (graph : canonicalInflationLabeledFamily core extras loopless shape) :
+    StrongRootedGraph (Sum core.carrier A) (Sum.inl core.header) := graph.snd.val
+
+def CanonicalInflationUnframedGraphs
+    (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (loopless : ∀ q, ¬ core.relation q q) (shape : CoreSelfcoreShape core) :=
+  {graph : StrongRootedGraph (Sum core.carrier A) (Sum.inl core.header) //
+    ∃ framed : canonicalInflationLabeledFamily core extras loopless shape,
+      canonicalInflationLabeledGraph core extras loopless shape framed = graph}
+
+noncomputable def canonicalInflationLabeledState
+    (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (graph : StrongRootedGraph (Sum core.carrier A) (Sum.inl core.header)) : MarkedStrongState where
+  carrier := Sum core.carrier A
+  vertices := sumListing core.vertices extras
+  relation := graph.val
+  header := Sum.inl core.header
+  marks := Sum.elim core.marks (fun _ => False)
+  strong := graph.property.1
+  headerValid := graph.property.2.2
+
+end ReducibleFlow.Formal
+
+end NativeArithmeticInstances
+
+namespace ReducibleFlow.Statement
+open Classical
+open ReducibleFlow.Formal
+open scoped BigOperators
+abbrev GammaNode := Nat × List Nat
+
+
+def gammaParentWeight (parent : GammaNode) (childPeriod : Nat) : Nat :=
+  if childPeriod % parent.fst = 0 then
+    parent.fst * (2 ^ (parent.snd.map (fun d => Nat.gcd d (childPeriod / parent.fst))).sum - 1)
+  else 0
+
+
+def gammaMinor {n : Nat} (nodes : Fin (n+1) → GammaNode)
+    (parents : List (Fin (n+1))) (row column : Fin n) : Int :=
+  (parents.map (fun parent =>
+    if parent.val = row.val+1 then 0 else
+      (if column = row then (gammaParentWeight (nodes parent) (nodes row.succ).fst : Int) else 0) -
+      (if column.val+1 = parent.val then (gammaParentWeight (nodes parent) (nodes row.succ).fst : Int) else 0))).sum
+
+
+def standardGammaDeterminant {V : Type} [Finite V] (matrix : V → V → Int) : Int := by
+  letI := Fintype.ofFinite V
+  exact Matrix.det matrix
+
+
+def populationProduct {A : Type u} [Finite A] {R : Type v} [CommMonoid R] (weight : A → R) : R := by
+  classical
+  letI := Fintype.ofFinite A
+  exact ∏ a, weight a
+
+def gammaTreeWeight {V : Type} [Finite V] (nodes : V → GammaNode)
+    (root : V) (parent : V → V) : Nat :=
+  populationProduct (fun child : {v : V // v ≠ root} =>
+    gammaParentWeight (nodes (parent child.val)) (nodes child.val).fst)
+
+
+abbrev GammaTree (V : Type) (root : V) (allowed : V → Prop) :=
+  {parent : V → V // parent root = root ∧
+    Acyclic (fun a b => b ≠ root ∧ a = parent b) ∧
+    Flow (fun a b => b ≠ root ∧ a = parent b) root ∧
+    ∀ child, child ≠ root → allowed (parent child)}
+
+
+def populationSum {A : Type u} [Finite A] {R : Type v} [AddCommMonoid R] (weight : A → R) : R := by
+  classical
+  letI := Fintype.ofFinite A
+  exact ∑ a, weight a
+
+def gammaTreeSum {V : Type} [Finite V] (nodes : V → GammaNode)
+    (root : V) (allowed : V → Prop) : Nat :=
+  populationSum (fun tree : GammaTree V root allowed => gammaTreeWeight nodes root tree.val)
+
+
+structure StandardGammaDeterminantSpecification : Prop where
+  trees : ∀ (n : Nat) (nodes : Fin (n+1) → GammaNode) (parents : List (Fin (n+1))),
+    parents.Nodup → (∀ v, 0 < (nodes v).fst) →
+    (∀ v d, d ∈ (nodes v).snd → 0 < d) →
+    standardGammaDeterminant (gammaMinor nodes parents)=
+      (gammaTreeSum nodes (0 : Fin (n+1)) (fun v => v ∈ parents) : Int)
+  nonnegative : ∀ (n : Nat) (nodes : Fin (n+1) → GammaNode) (parents : List (Fin (n+1))),
+    parents.Nodup → (∀ v, 0 < (nodes v).fst) →
+    (∀ v d, d ∈ (nodes v).snd → 0 < d) →
+    0 ≤ standardGammaDeterminant (gammaMinor nodes parents)
+  forbidden : ∀ (n : Nat) (nodes : Fin (n+1) → GammaNode) (parents : List (Fin (n+1))),
+    parents.Nodup → (∀ v, 0 < (nodes v).fst) →
+    (∀ v d, d ∈ (nodes v).snd → 0 < d) →
+    (∃ v, ¬ (nodes 0).fst ∣ (nodes v).fst) →
+    standardGammaDeterminant (gammaMinor nodes parents)=0
+
+def somewhere (n : Nat) : Nat := Nat.card (SomewhereStrongGraph (Fin n))
+
+def RowDegreeLift (R : Type u) (F : Type v) (M : Type w) (degree : R → Nat) :=
+  {edges : R → Sum F M → Prop // (∀ r, ∃ t, edges r t) ∧
+    (∀ m, ∃ r, edges r (.inr m)) ∧ ∀ r, Nat.card {t // edges r t} = degree r}
+
+
+def LiftEscapeChoices (F : Type v) (internal : F → Nat) (chosen : Nat) :=
+  {escape : F → Bool // (∀ f, internal f = 0 → escape f = true) ∧
+    Nat.card {f // escape f = true} = chosen}
+
+
+def ExitDegreeLift (R : Type u) (T : Type v) (required : T → Prop) (degree : T → Nat) :=
+  {edges : T → R → Prop // (∀ r, ∃ t, edges t r) ∧
+    (∀ t, required t → ∃ r, edges t r) ∧ ∀ t, Nat.card {r // edges t r} = degree t}
+
+
+def ShiftedExitDegreeLift (R : Type u) (T : Type v) (required : T → Prop)
+    (base degree : T → Nat) :=
+  {edges : T → R → Prop // (∀ r, ∃ t, edges t r) ∧
+    (∀ t, required t → ∃ r, edges t r) ∧ ∀ t, base t + Nat.card {r // edges t r} = degree t}
+
+
+theorem focus_shape_finite {C : Type u} (cones : FiniteListing C)
+    (shape : RootedFocusForest C) (tag : C → Bool × Bool) : Finite (FocusMarkedShapeFamily shape tag) := by sorry
+
+def focusFreeProfile {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (escape : F → Bool) (ret : Option F) : List (Nat × Bool) :=
+  frees.elements.map (fun f => (levelFreeBaseDegree cones frees data escape ret f,
+    ret.elim false (fun r => decide (data.freeEdges f (.inr r)))))
+
+
+theorem focus_assemblies_finite {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) :
+    Finite (FixedFocusEscapeAssembly cones frees forest allowed ret) := by sorry
+
+def focusAssemblyKey {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) : LevelAssemblyOrbitKey C where
+  up := fun c => data.focus c = none
+  directSize := selectionSize (sumListing cones frees).elements data.direct
+  returnIndegree := ret.elim 0 (fun r => selectionSize frees.elements (fun f => data.freeEdges f (.inr r)))
+  returnDirect := ret.elim false (fun r => decide (data.direct (.inr r)))
+
+
+def focusAssemblyMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F)
+    (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat) : Nat :=
+  letI := focus_assemblies_finite cones frees forest allowed ret
+  populationSum (fun assembly : FixedFocusEscapeAssembly cones frees forest allowed ret =>
+    weight (focusAssemblyKey cones frees assembly.val.1.val.val ret,
+      focusFreeProfile cones frees assembly.val.1.val.val assembly.val.2 ret))
+
+
+def focusShapeMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (shape : RootedFocusForest C) (tag : C → Bool × Bool) (allowed : C → Prop) (ret : Option F)
+    (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat) : Nat :=
+  letI := focus_shape_finite cones shape tag
+  populationSum (fun forest : FocusMarkedShapeFamily shape tag =>
+    focusAssemblyMass cones frees forest.val allowed ret weight)
+
+
+abbrev FocusAutomorphisms {C : Type u} (shape : RootedFocusForest C) :=
+  {labels : LabelIso C C // FocusForestAutomorphism shape labels}
+
+
+def focusMultiplicity {C : Type u} (shape : RootedFocusForest C) : Nat :=
+  populationProduct (fun color : Bool × Bool =>
+    (Nat.card {c // focusChartTag shape c = color}).factorial) / Nat.card (FocusAutomorphisms shape)
+
+theorem focus_images_finite {C : Type u} (cones : FiniteListing C) :
+    Finite (FiniteTagImage (@focusOrbitTag C)) := by sorry
+
+def focusCompressedMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat) : Nat :=
+  letI := focus_images_finite cones
+  populationSum (fun image : FiniteTagImage (@focusOrbitTag C) =>
+    let forest := finiteTagImageRepresentative (@focusOrbitTag C) image
+    focusMultiplicity forest * focusAssemblyMass cones frees forest allowed ret weight)
+
+
+theorem focus_forests_finite {C : Type u} (cones : FiniteListing C) : Finite (RootedFocusForest C) := by sorry
+
+def focusWholeMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat) : Nat :=
+  letI := focus_forests_finite cones
+  populationSum (fun forest : RootedFocusForest C => focusAssemblyMass cones frees forest allowed ret weight)
+
+
+def focusPortalFactor {C : Type u} (up portals : C → Prop) (inside outside : Nat) : Nat :=
+  let upCount := Nat.card {c // up c}
+  let otherCount := Nat.card {c // ¬ up c}
+  let upForced := Nat.card {c : {c // up c} // portals c.val}
+  let otherForced := Nat.card {c : {c // ¬ up c} // portals c.val}
+  (if upForced ≤ inside then (upCount-upForced).choose (inside-upForced) else 0) *
+    (if otherForced ≤ outside then (otherCount-otherForced).choose (outside-otherForced) else 0)
+
+
+def sShift (f : RationalSeries) : RationalSeries | 0 => 0 | n+1 => f n
+
+def strongRoot : Nat → Nat
+  | 0 => 0
+  | n+1 => Nat.card (StrongRootedGraph (Fin (n+1)) ⟨0,Nat.zero_lt_succ n⟩)
+
+def ordinaryKernel (n : Nat) : Int := n * strongRoot n
+
+def everywhere (n : Nat) : Nat := Nat.card (RootSubsetGraph (Fin n) (fun _ => True))
+
+def electionStrong (mode : ElectionMode) : Nat → Nat :=
+  ElectionMode.casesOn (motive := fun _ => Nat → Nat) mode somewhere everywhere
+
+def correctionKernel (mode : ElectionMode) (n : Nat) : Int :=
+  (electionStrong mode n : Int) - ordinaryKernel n
+
+
+def election (mode : ElectionMode) (n : Nat) : Nat :=
+  Nat.card (SimpleCoreFamily (V := Fin n) (ElectionModeValid mode))
+
+structure ElectionSpecification (mode : ElectionMode) (B D : Nat → Nat → Nat → Int) : Prop where
+  blockEmpty : ∀ ku km, B 0 ku km = if ku=0 ∧ km=0 then 1 else 0
+  blockAbove : ∀ n ku km, n < ku+km → B n ku km = 0
+  blockZero : ∀ n, B (n+1) 0 0 = 0
+  blockStep : ∀ n ku km, B (n+1) ku km = ∑ i ∈ Finset.range (n+1), (n.choose i : Int) *
+    ((if 0 < ku then ordinaryKernel (i+1) * B (n-i) (ku-1) km else 0) +
+     (if 0 < km then correctionKernel mode (i+1) * B (n-i) ku (km-1) else 0))
+  dagEmpty : ∀ ku km, D 0 ku km = if ku=0 ∧ km=0 then 1 else 0
+  dagAbove : ∀ n ku km, n < ku+km → D n ku km = 0
+  dagZero : ∀ n, D (n+1) 0 0 = 0
+  dagStep : ∀ n ku km, ku ≤ n+1 → km ≤ n+1 → D (n+1) ku km =
+    ∑ a ∈ Finset.range (ku+1), ∑ b ∈ Finset.range (km+1), ∑ i ∈ Finset.range (n+1),
+      (if a+b=0 then 0 else (-1 : Int)^(a+b+1)) * ((n+1).choose (i+1) : Int) *
+      B (i+1) a b * (2^((i+1)*(ku-a)) : Nat) * D (n-i) (ku-a) (km-b)
+  graphCount : ∀ n, (election mode n : Int) =
+    ∑ ku ∈ Finset.range (n+1), ∑ km ∈ Finset.range (n+1), D n ku km
+
+
+abbrev TowerGraphs (C : Type u) (header : C) (marks : C → Prop) :=
+  {graph : StrongRootedGraph C header // TowerPhysicalJointCore graph.val header marks}
+
+
+theorem tower_graphs_finite {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop) :
+    Finite (TowerGraphs C header marks) := by sorry
+
+def towerGraphMass {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop)
+    (weight : (C → C → Prop) → Int) : Int :=
+  letI := tower_graphs_finite vertices header marks
+  populationSum (fun graph : TowerGraphs C header marks => weight graph.val.val)
+
+
+abbrev TowerTrees {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop) :=
+  MarkedTowerFiniteIndependentNativePopulation (2*vertices.elements.length+1) vertices header marks none
+
+
+theorem tower_trees_finite {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop) :
+    Finite (TowerTrees vertices header marks) := by sorry
+
+def towerGraph {C : Type u} (vertices : FiniteListing C) {header : C} {marks : C → Prop}
+    (tree : TowerTrees vertices header marks) : C → C → Prop :=
+  markedTowerPhysicalTreeRelation
+    (markedTowerFinitePhysicalCodesDecode (2*vertices.elements.length+1) vertices tree.val)
+
+def towerTreeMass {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop)
+    (weight : (C → C → Prop) → Int) : Int :=
+  letI := tower_trees_finite vertices header marks
+  populationSum (fun tree : TowerTrees vertices header marks => weight (towerGraph vertices tree))
+
+
+inductive TowerDepth : {C : Type u} → MarkedTowerPhysicalTreeCode C → Nat → Prop where
+  | node {C : Type u} (frame : MarkedTowerPhysicalLevelFrame C)
+      (sources : ∀ arc : SelfcoreTowerArc frame.outer.val,
+        {selected : SelfcoreTowerCell frame.owner arc.val.1 → Prop // ∃ a,selected a})
+      (children : ∀ q, MarkedTowerPhysicalCellFat frame q →
+        MarkedTowerPhysicalTreeCode (Option (SelfcoreTowerCell frame.owner q)))
+      {fuel : Nat} (nested : ∀ q fat, TowerDepth (children q fat) fuel) :
+      TowerDepth (.node frame sources children) (fuel+1)
+
+
+structure TowerPopulationSpecification : Prop where
+  localGrammar : ∀ {C : Type u} (vertices : FiniteListing C) (code : MarkedTowerPhysicalTreeCode C)
+    (header : C) (marks : C → Prop),
+    MarkedTowerPhysicalTreeBodyAdmissible code → MarkedTowerPhysicalTreeFaithfulReturns code →
+    markedTowerPhysicalTreePins code header marks →
+    (TowerPhysicalJointCore (markedTowerPhysicalTreeRelation code) header marks ↔
+      MarkedTowerPhysicalTreeNativeLevels code marks none ∧ MarkedTowerPhysicalTreeIndependentCoreCells code marks)
+  decode : ∀ {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop),
+    ∃ decoder : TowerTrees vertices header marks → TowerGraphs C header marks,
+      (∀ tree, (decoder tree).val.val=towerGraph vertices tree) ∧ Function.Bijective decoder
+  arbitrary : ∀ {C : Type u} (vertices : FiniteListing C) (code : MarkedTowerPhysicalTreeCode C)
+    (header : C) (marks : C → Prop),
+    MarkedTowerPhysicalTreeBodyAdmissible code → MarkedTowerPhysicalTreeFaithfulReturns code →
+    markedTowerPhysicalTreePins code header marks → MarkedTowerPhysicalTreeNativeLevels code marks none →
+    MarkedTowerPhysicalTreeIndependentCoreCells code marks →
+      TowerDepth code (2*vertices.elements.length+1) ∧
+      ∃ tree : TowerTrees vertices header marks, towerGraph vertices tree=markedTowerPhysicalTreeRelation code
+  weighted : ∀ {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop)
+    (weight : (C → C → Prop) → Int),
+    towerTreeMass vertices header marks weight=towerGraphMass vertices header marks weight
+  count : ∀ {C : Type u} (vertices : FiniteListing C) (header : C) (marks : C → Prop),
+    Nat.card (TowerTrees vertices header marks)=Nat.card (TowerGraphs C header marks)
+
+def coverageRows (rows free mandatory : Nat) : Int :=
+  ∑ z ∈ Finset.range (rows+1), (-1 : Int)^(rows-z) * (rows.choose z : Int) *
+    (2^(z*free) : Nat) * ((2^z-1)^mandatory : Nat)
+
+
+def flatStrongCount (n : Nat) : Nat :=
+  Nat.card {E : Option (Fin n) → Option (Fin n) → Prop //
+    Strong E ∧ Acyclic (deleteVertex E none) ∧ Loopless E}
+
+
+def dagPopulation (n sources sinks : Nat) :=
+  {graph : DAGraph (Fin n) // Nat.card {v // Source graph.val v} = sources ∧
+    Nat.card {v // Sink graph.val v} = sinks}
+
+
+def coverageCount (rows free mandatory : Nat) : Nat :=
+  Nat.card {E : Fin rows → Sum (Fin free) (Fin mandatory) → Prop //
+    (∀ row, ∃ column, E row column) ∧ ∀ column, ∃ row, E row (.inr column)}
+
+
+def coverageTargets (rows mandatory free : Nat) : Int :=
+  ∑ v ∈ Finset.range (mandatory+1), (-1 : Int)^(mandatory-v) *
+    (mandatory.choose v : Int) * ((2^(v+free)-1)^rows : Nat)
+
+
+def dagTable : Nat → Nat → Nat → Int
+  | 0, sources, sinks => if sources=0 ∧ sinks=0 then 1 else 0
+  | n+1, sources, sinks => if sources=0 ∨ n+1<sources ∨ n+1<sinks then 0 else
+      ((n+1).choose sources : Int) *
+      ∑ isolated ∈ Finset.range (sources+1),
+      ∑ lowerSources ∈ Finset.range (n+1-sources+1),
+      ∑ lowerSinks ∈ Finset.range (n+1-sources+1),
+        dagTable (n+1-sources) lowerSources lowerSinks *
+          ((sources.choose isolated : Int) *
+            coverageTargets (sources-isolated) lowerSources (n+1-sources-lowerSources) *
+            (if isolated+lowerSinks=sinks then 1 else 0))
+termination_by n => n
+decreasing_by all_goals omega
+
+
+def flatStrongFormula (n : Nat) : Int :=
+  ∑ sources ∈ Finset.range (n+1), ∑ sinks ∈ Finset.range (n+1),
+    dagTable n sources sinks * (2^(n-sources) : Nat) * (2^(n-sinks) : Nat)
+
+
+structure DagCoverageSpecification : Prop where
+  rows : ∀ rows free mandatory, (coverageCount rows free mandatory : Int) =
+    coverageRows rows free mandatory
+  targets : ∀ rows mandatory free, (coverageCount rows free mandatory : Int) =
+    coverageTargets rows mandatory free
+  dag : ∀ n sources sinks, dagTable n sources sinks = (Nat.card (dagPopulation n sources sinks) : Int)
+  nonnegative : ∀ n sources sinks, 0 ≤ dagTable n sources sinks
+  flat : ∀ n, (flatStrongCount n : Int) = flatStrongFormula n
+
+def gammaPeriod {V : Type} (action : LabelIso V V) (orbit : PermutationOrbit action) : Nat :=
+  Nat.card {v : V // permutationOrbitOf action v = orbit}
+
+
+abbrev GammaChoice (V : Type) := (root : V) × ({v : V // v ≠ root} → Prop)
+
+def gammaExcluded {V : Type} (choice : GammaChoice V) (v : V) : Prop :=
+  ∃ w : {v : V // v ≠ choice.fst}, w.val = v ∧ ¬ choice.snd w
+
+
+def gammaBlockCoefficient {V : Type} [Finite V] (vertices : FiniteListing V)
+    (nodes : V → GammaNode) (choice : GammaChoice V) : Int :=
+  (-1 : Int) ^ Nat.card {v : {v : V // v ≠ choice.fst} // ¬ choice.snd v} *
+    (gammaTreeSum nodes choice.fst (fun v => ¬ gammaExcluded choice v) : Int) *
+      (2 ^ ((electionT2PhysicalChoiceRetainedWord vertices nodes choice).map
+        (fun node => node.snd.length)).sum : Nat)
+
+
+instance gammaOrbitFinite {V : Type} [Finite V] (action : LabelIso V V) :
+    Finite (PermutationOrbit action) := by sorry
+
+def gammaPhysicalCycle {V : Type} [Finite V] (action : LabelIso V V) (base : V)
+    (gamma : PermutationOrbit action → List Nat) : Int :=
+  if 2 ≤ Nat.card V ∧ (∀ orbit, gammaPeriod action orbit =
+      gammaPeriod action (permutationOrbitOf action base)) then
+    (electionAVBlockPhi (gammaPeriod action (permutationOrbitOf action base)) *
+      (Nat.card (PermutationOrbit action) - 1).factorial *
+      (gammaPeriod action (permutationOrbitOf action base)) ^
+        (Nat.card (PermutationOrbit action) - 1) *
+      populationProduct (fun orbit : PermutationOrbit action => 2 ^ (gamma orbit).length - 1) : Nat)
+  else 0
+
+
+abbrev GammaFixedGraph {V : Type} (action : LabelIso V V) :=
+  {graph : SomewhereStrongGraph V // PermutationInvariant action graph.val.val}
+
+
+def gammaCrossingFactor {V : Type} (action : LabelIso V V)
+    (gamma : PermutationOrbit action → List Nat) (graph : GammaFixedGraph action)
+    (orbit : PermutationOrbit (action.product action)) : Nat :=
+  let pair := permutationOrbitRepresentative (action.product action) orbit
+  let first := permutationOrbitOf action pair.fst
+  if pair.fst = pair.snd then 1 else if graph.val.val.val pair.fst pair.snd then
+    2 ^ ((gamma first).map (fun d => Nat.gcd d
+      (gammaPeriod (action.product action) orbit / gammaPeriod action first))).sum - 1
+  else 1
+
+
+def gammaPartitionWord {I : Type} (cycles : FiniteListing I) (nodes : I → GammaNode)
+    (partition : Setoid I)
+    (choices : (block : Quotient partition) → GammaChoice (PartitionBlock partition block)) :
+    List GammaNode :=
+  (quotientListing cycles partition).elements.map (fun block =>
+    electionT2PhysicalChoiceReturnedKey (partitionBlockListing cycles partition block)
+      (fun v => nodes v.val) (choices block))
+
+
+def markedShot (rows mandatory free hits only : Nat) : Int :=
+  (rows.choose hits : Int) * (hits.choose only : Int) * coverageTargets (rows-only) mandatory free
+
+def markedDagTable : Nat → Nat → Nat → Nat → Nat → Int
+  | 0, _, _, _, _ => 0
+  | n+1, sources, sinks, degree, only =>
+      if sources=0 ∨ sinks=0 ∨ n+1<sources ∨ n+1<sinks ∨ n+1<degree ∨ n+1<only ∨ degree<only then 0 else
+      if degree=0 then dagTable n (sources-1) (sinks-1) else
+      if n+1≤sources then 0 else ((n.choose sources : Nat) : Int) *
+        ∑ lowerSources ∈ Finset.range (n+1-sources+1),
+        ∑ lowerSinks ∈ Finset.range (n+1-sources+1),
+        ∑ lowerDegree ∈ Finset.range (n+1-sources+1),
+        ∑ lowerOnly ∈ Finset.range (n+1-sources+1),
+          markedDagTable (n+1-sources) lowerSources lowerSinks lowerDegree lowerOnly *
+          ∑ isolated ∈ Finset.range (sources+1), (sources.choose isolated : Int) *
+          ∑ hits ∈ Finset.range (sources+1), ∑ monopolies ∈ Finset.range (sources+1),
+            (if lowerDegree=0 → 0<hits then markedShot (sources-isolated)
+              (lowerSources-(if lowerDegree=0 then 1 else 0))
+              ((n+1-sources-1)-(lowerSources-(if lowerDegree=0 then 1 else 0))) hits monopolies else 0) *
+            (if isolated+lowerSinks=sinks ∧ hits+lowerDegree=degree ∧ monopolies+lowerOnly=only then 1 else 0)
+termination_by n => n
+decreasing_by all_goals omega
+
+
+def markedSourceChoice (n sources indegree degree : Nat) (hit only : Bool) : Nat :=
+  if only = (hit && decide (degree=1)) ∧ (indegree=0 → hit=true) ∧
+      hit.toNat + (sources-(if indegree=0 then 1 else 0)) ≤ degree then
+    ((n-1)-(sources-(if indegree=0 then 1 else 0))).choose
+      ((degree-hit.toNat)-(sources-(if indegree=0 then 1 else 0))) else 0
+
+
+def markedSourceTable (n degree sinks indegree : Nat) (hit : Bool) (only : Nat) (sole : Bool) : Int :=
+  Nat.casesOn n 0 (fun prior => Nat.casesOn prior 0 (fun m =>
+    ∑ sources ∈ Finset.range (m+2), markedDagTable (m+1) sources sinks indegree only *
+      (markedSourceChoice (m+1) sources indegree degree hit sole : Int)))
+
+
+def sinkCard {V : Type} (E : V → V → Prop) : Nat := Nat.card {v // Sink E v}
+
+def singleSourcePopulation (n degree sinks : Nat) :=
+  {graph : FixedSingleSourceDAG (Fin n) //
+    Nat.card {v // graph.val.val (.inl ()) v} = degree ∧ sinkCard graph.val.val = sinks}
+
+def monopolyCard {V : Type} (E : V → V → Prop) (r : V) : Nat := Nat.card {v // OnlyOutputNeighbor E r v}
+
+
+def sourceCard {V : Type} (E : V → V → Prop) : Nat := Nat.card {v // Source E v}
+
+def incomingCard {V : Type} (E : V → V → Prop) (r : V) : Nat := Nat.card {v // E v r}
+
+def markedDagPopulation (n sources sinks degree only : Nat) :=
+  {graph : {graph : DAGraph (Option (Fin n)) // Sink graph.val none} //
+    sourceCard graph.val.val = sources ∧ sinkCard graph.val.val = sinks ∧
+    incomingCard graph.val.val none = degree ∧ monopolyCard graph.val.val none = only}
+
+def sourceDegreeChoice (n sources degree : Nat) : Nat :=
+  if sources ≤ degree then (n-sources).choose (degree-sources) else 0
+
+def singleSourceTable (n degree sinks : Nat) : Int :=
+  Nat.casesOn n 0 (fun prior => Nat.casesOn prior
+    (if degree=0 ∧ sinks=1 then 1 else 0) (fun m =>
+      ∑ sources ∈ Finset.range (m+2), dagTable (m+1) sources sinks *
+        (sourceDegreeChoice (m+1) sources degree : Int)))
+
+
+def markedSourcePopulation (n degree sinks indegree : Nat) (hit : Bool) (only : Nat) (sole : Bool) :=
+  {graph : FixedSourceMarkedSinkDAG (Option (Fin n)) none //
+    Nat.card {v // graph.val.val.val (.inl ()) v} = degree ∧ sinkCard graph.val.val.val = sinks ∧
+    incomingCard (fun a b => graph.val.val.val (.inr a) (.inr b)) none = indegree ∧
+    decide (graph.val.val.val (.inl ()) (.inr none)) = hit ∧
+    monopolyCard (fun a b => graph.val.val.val (.inr a) (.inr b)) none = only ∧
+    decide (OnlyOutputNeighbor graph.val.val.val (.inr none) (.inl ())) = sole}
+
+
+structure RefinedDagSpecification : Prop where
+  single : ∀ n degree sinks, singleSourceTable (n+1) degree sinks =
+    (Nat.card (singleSourcePopulation n degree sinks) : Int)
+  marked : ∀ n sources sinks degree only, markedDagTable (n+1) sources sinks degree only =
+    (Nat.card (markedDagPopulation n sources sinks degree only) : Int)
+  combined : ∀ n degree sinks indegree hit only sole,
+    markedSourceTable (n+2) degree sinks indegree hit only sole =
+      (Nat.card (markedSourcePopulation n degree sinks indegree hit only sole) : Int)
+  empty : ∀ degree sinks indegree hit only sole,
+    singleSourceTable 0 degree sinks = 0 ∧ markedSourceTable 0 degree sinks indegree hit only sole = 0 ∧
+      markedSourceTable 1 degree sinks indegree hit only sole = 0
+  nonnegative : ∀ n sources sinks degree indegree hit only sole,
+    0 ≤ singleSourceTable n degree sinks ∧ 0 ≤ markedDagTable n sources sinks degree only ∧
+      0 ≤ markedSourceTable n degree sinks indegree hit only sole
+
+def moment (n s : Nat) : Nat :=
+  Nat.card (RootSubsetGraph (Fin n) (fun h => h.val < s))
+
+abbrev GroupedMassChoice (weights : List Nat) :=
+  ∀ w : MassValueClass weights, Fin (weights.count w.val+1)
+
+def groupedMassExpansion (weights : List Nat) (counts : GroupedMassChoice weights) : List Nat :=
+  expandMassHistogram (massValueClassListing weights).elements Subtype.val (fun w => (counts w).val)
+
+instance grouped_mass_choices_finite (weights : List Nat) : Finite (GroupedMassChoice weights) := by sorry
+
+instance grouped_mass_classes_finite (weights : List Nat) : Finite (MassValueClass weights) := by sorry
+
+def groupedMassMultiplicity (weights : List Nat) (counts : GroupedMassChoice weights) : Int :=
+  populationProduct (fun w : MassValueClass weights => ((weights.count w.val).choose (counts w).val : Int))
+
+
+def groupedMassPairEvaluation (weights : List Nat) (value : List Nat → List Nat → Int) : Int :=
+  populationSum (fun counts : GroupedMassChoice weights =>
+    let selected := sortedMassList (groupedMassExpansion weights counts)
+    groupedMassMultiplicity weights counts*value selected (compactMassRemainder weights selected))
+
+def groupedMassMoment (weights : List Nat) (counts : GroupedMassChoice weights) (weight : Nat → Nat) : Nat :=
+  populationSum (fun w : MassValueClass weights => (counts w).val*weight w.val)
+
+
+def groupedProtectedMassFactor (root : Nat) (weights : List Nat) (counts : GroupedMassChoice weights) : Int :=
+  (-1 : Int)^(weights.length-groupedMassMoment weights counts (fun _ => 1)) *
+    ((if weights.length=0 then 1 else (2^root-1) *
+      ((2^root-1)+groupedMassMoment weights counts (fun w => 2^w-1))^(weights.length-1) *
+        2^(groupedMassMoment weights counts id) : Nat) : Int)
+
+
+def groupedProtectedMassKernel (root : Nat) (weights : List Nat) (total : Nat) : Int :=
+  populationSum (fun counts : GroupedMassChoice weights => groupedMassMultiplicity weights counts *
+    (if root+groupedMassMoment weights counts id=total then groupedProtectedMassFactor root weights counts else 0))
+
+def groupedMassFactor (weights : List Nat) (counts : GroupedMassChoice weights) : Int :=
+  (-1 : Int)^(weights.length-groupedMassMoment weights counts (fun _ => 1)) *
+    ((if weights.length=1 then groupedMassMoment weights counts (fun _ => 1) else
+      groupedMassMoment weights counts (fun w => 2^w-1)^(weights.length-2) *
+        groupedMassMoment weights counts (fun w => (2^w-1)*2^(groupedMassMoment weights counts id-w)) : Nat) : Int)
+
+
+def groupedMassKernel (weights : List Nat) (total : Nat) : Int :=
+  populationSum (fun counts : GroupedMassChoice weights => groupedMassMultiplicity weights counts *
+    (if groupedMassMoment weights counts id=total then groupedMassFactor weights counts else 0))
+
+def groupedMassAssemblyFuel : Nat → List Nat → (List Nat → Int) → Int
+  | 0, [], value => value []
+  | 0, _::_, _ => 0
+  | _+1, [], value => value []
+  | fuel+1, head::tail, value =>
+    groupedMassPairEvaluation tail (fun retained remainder =>
+      ((List.finRange (head+retained.sum+1)).map (fun total =>
+        groupedMassKernel (sortedMassList (head::retained)) total.val *
+          groupedMassAssemblyFuel fuel remainder (fun state => value (sortedMassList (total.val::state))))).sum)
+
+def groupedMassAssembly (weights : List Nat) (value : List Nat → Int) : Int :=
+  groupedMassAssemblyFuel weights.length weights value
+
+def groupedSingleProtectedAssembly (root : Nat) (weights : List Nat)
+    (value : Nat → List Nat → Int) : Int :=
+  groupedMassPairEvaluation weights (fun retained remainder =>
+    ((List.finRange (root+retained.sum+1)).map (fun total =>
+      groupedProtectedMassKernel root retained total.val * groupedMassAssembly remainder (value total.val))).sum)
+
+def groupedTwoProtectedAssembly (first second : Nat) (weights : List Nat)
+    (value : Nat → Nat → List Nat → Int) : Int :=
+  groupedMassPairEvaluation weights (fun retained remainder =>
+    ((List.finRange (first+retained.sum+1)).map (fun total =>
+      groupedProtectedMassKernel first retained total.val *
+        groupedSingleProtectedAssembly second remainder (value total.val))).sum)
+
+def twoHeaderMassCoordinates (first second : Nat) (weights : List Nat) : Option (Option (Fin weights.length)) → Nat :=
+  Option.rec first (fun rest => Option.rec second (fun i => weights[i.val]'i.isLt) rest)
+
+abbrev ClosedFanLookup := ∀ (V : Type) [Finite V], (V → Nat) → V → V → V → Nat
+
+
+structure TerminalSpecification : Prop where
+  structureTheorem : ∀ n (E : Fin n → Fin n → Prop) a b, TwoRootTerminal E a b →
+    ExactlyOnePredecessor E a ∧ ExactlyOnePredecessor E b ∧
+    (∀ v, v ≠ a → v ≠ b → ExactlyTwoPredecessors E v) ∧ (∀ root, T1T2Collapse E root)
+  count : ∀ n (a b : Fin n), b ≠ a →
+    Nat.card {E : Fin n → Fin n → Prop // TwoRootTerminal E a b} =
+      (n-2).factorial * 3^(n-2)
+
+
+def layerBooleanFactor {C : Type u} {F : Type v}
+    (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F) : Int :=
+  if profile.first then (if LayerOnlyRootIncoming profile bits then 1 else 0) else
+    (1-(if ¬LayerForcedPrevious profile ∧ ¬LayerChosenPrevious profile bits then 1 else 0))*
+      (1-(if LayerOnlyConeIncoming profile bits then 1 else 0))
+
+theorem layer_all_rows_finite {C : Type u} {F : Type v} {V : Type w}
+    (vertices : FiniteListing V) (frees : FiniteListing F) (profiles : V → LayerIncomingProfile C F) :
+    Finite (LayerEligibleOptionalEdges profiles) := by sorry
+
+def factoredLayerRows {C : Type u} {F : Type v} {V : Type w}
+    (vertices : FiniteListing V) (frees : FiniteListing F) (profiles : V → LayerIncomingProfile C F)
+    (weight : LayerIncomingConfiguration profiles → Int) : Int :=
+  letI := layer_all_rows_finite vertices frees profiles
+  populationSum (fun rows : LayerEligibleOptionalEdges profiles =>
+    let config := (layerIncomingOptionalEdgeLabels profiles).backward rows
+    (vertices.elements.map (fun target => layerBooleanFactor (profiles target) (config target).val)).prod*weight config)
+
+def factoredLayerRowPrefix {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (plan : LayerPrefixPlan C F)
+    (weight : (Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) → Int) : Int :=
+  factoredLayerRows (layerPlacedNodeListing cones frees plan) frees (layerPrefixProfile plan)
+    (fun config => weight (layerPrefixGraphFromOptional plan
+      ((layerIncomingOptionalEdgeLabels (layerPrefixProfile plan)).forward config)))
+
+theorem layer_assemblies_finite {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) :
+    Finite (FixedFocusLevelAssembly forest allowed ret) := by sorry
+
+def layerAssemblyMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F)
+    (weight : LevelAssemblyData C F → Int) : Int :=
+  letI := layer_assemblies_finite cones frees forest allowed ret
+  populationSum (fun assembly : FixedFocusLevelAssembly forest allowed ret => weight assembly.val.val)
+
+
+theorem layer_all_columns_finite {C : Type u} {F : Type v} {V : Type w}
+    (vertices : FiniteListing V) (frees : FiniteListing F) (profiles : V → LayerIncomingProfile C F) :
+    Finite (LayerIncomingConfiguration profiles) := by sorry
+
+def factoredLayerKernel {C : Type u} {F : Type v} {V : Type w}
+    (vertices : FiniteListing V) (frees : FiniteListing F) (profiles : V → LayerIncomingProfile C F)
+    (weight : LayerIncomingConfiguration profiles → Int) : Int :=
+  letI := layer_all_columns_finite vertices frees profiles
+  populationSum (fun config : LayerIncomingConfiguration profiles =>
+    (vertices.elements.map (fun target => layerBooleanFactor (profiles target) (config target).val)).prod*weight config)
+
+
+def factoredLayerPrefix {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (plan : LayerPrefixPlan C F)
+    (weight : (Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) → Int) : Int :=
+  factoredLayerKernel (layerPlacedNodeListing cones frees plan) frees (layerPrefixProfile plan)
+    (fun config => weight (layerPrefixGraphFromOptional plan
+      ((layerIncomingOptionalEdgeLabels (layerPrefixProfile plan)).forward config)))
+
+theorem layer_positions_finite {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) : Finite (FullLayerPosition cones frees forest) := by sorry
+
+def factoredLayerWhole {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (ret : Option F) (weight : LevelAssemblyData C F → Int) : Int :=
+  letI := layer_positions_finite cones frees forest
+  populationSum (fun position : FullLayerPosition cones frees forest =>
+    factoredLayerPrefix cones frees (fullLayerPositionPlan cones frees forest ret position)
+      (fun graph => weight (fullLayerRawAssemblyData cones frees forest ret position graph)))
+
+def factoredLayerEvaluator {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyData C F → Int) : Int :=
+  if ∀ c, ¬allowed c → ∃ a, forest.val a=some c then factoredLayerWhole cones frees forest ret weight else 0
+
+
+theorem layer_good_finite {C : Type u} {F : Type v} {V : Type w} (vertices : FiniteListing V)
+    (frees : FiniteListing F) (profiles : V → LayerIncomingProfile C F) :
+    Finite {config : LayerIncomingConfiguration profiles // LayerConfigurationGood profiles config} := by sorry
+
+def layerGoodMass {C : Type u} {F : Type v} {V : Type w} (vertices : FiniteListing V) (frees : FiniteListing F)
+    (profiles : V → LayerIncomingProfile C F) (weight : LayerIncomingConfiguration profiles → Int) : Int :=
+  letI := layer_good_finite vertices frees profiles
+  populationSum (fun config : {config : LayerIncomingConfiguration profiles // LayerConfigurationGood profiles config} =>
+    weight config.val)
+
+
+theorem layer_prefix_finite {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (plan : LayerPrefixPlan C F) : Finite {graph : LayerPrefixGraphFamily plan // LayerPrefixGraphGood plan graph.val} := by sorry
+
+def layerPrefixMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (plan : LayerPrefixPlan C F)
+    (weight : (Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) → Int) : Int :=
+  letI := layer_prefix_finite cones frees plan
+  populationSum (fun graph : {graph : LayerPrefixGraphFamily plan // LayerPrefixGraphGood plan graph.val} =>
+    weight graph.val.val)
+
+
+structure FactoredLayerSpecification : Prop where
+  column : ∀ {C : Type u} {F : Type v} (profile : LayerIncomingProfile C F) (bits : LayerIncomingBits F),
+    layerBooleanFactor profile bits=if LayerColumnGood profile bits then 1 else 0
+  configurations : ∀ {C : Type u} {F : Type v} {V : Type w} (vertices : FiniteListing V) (frees : FiniteListing F)
+    (profiles : V → LayerIncomingProfile C F) (weight : LayerIncomingConfiguration profiles → Int),
+    factoredLayerKernel vertices frees profiles weight=layerGoodMass vertices frees profiles weight
+  prefixGraphs : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F) (plan : LayerPrefixPlan C F)
+    (weight : (Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) → Int),
+    factoredLayerPrefix cones frees plan weight=layerPrefixMass cones frees plan weight
+  sourceRows : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F) (plan : LayerPrefixPlan C F)
+    (weight : (Option (LayerPlacedNode plan) → Option (LayerPlacedNode plan) → Prop) → Int),
+    factoredLayerRowPrefix cones frees plan weight=factoredLayerPrefix cones frees plan weight
+  whole : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyData C F → Int),
+    (∀ c, ¬allowed c → ∃ a, forest.val a=some c) →
+      factoredLayerWhole cones frees forest ret weight=layerAssemblyMass cones frees forest allowed ret weight
+  invalid : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyData C F → Int),
+    (¬∀ c, ¬allowed c → ∃ a, forest.val a=some c) → layerAssemblyMass cones frees forest allowed ret weight=0
+  evaluator : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyData C F → Int),
+    factoredLayerEvaluator cones frees forest allowed ret weight=layerAssemblyMass cones frees forest allowed ret weight
+  count : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F),
+    factoredLayerEvaluator cones frees forest allowed ret (fun _ => 1)=(Nat.card (FixedFocusLevelAssembly forest allowed ret) : Int)
+
+def groupedMassCycle (weights : List Nat) : Int :=
+  (-1 : Int)^(weights.length+1)*
+    ((weights.length-1).factorial*(weights.map (fun w => 2^w-1)).prod : Nat)
+
+def groupedHeaderMassFuel : Nat → List Nat → Int
+  | 0, _ => 0
+  | _+1, [] => 0
+  | _+1, [_] => 1
+  | fuel+1, first::second::rest =>
+    let weights := first::second::rest
+    groupedMassCycle weights + groupedMassAssembly weights (fun state =>
+      if state.length<weights.length then
+        (-1 : Int)^(weights.length-state.length+1)*groupedHeaderMassFuel fuel state else 0)
+
+
+def groupedHeaderMass (weights : List Nat) : Nat :=
+  (groupedHeaderMassFuel weights.length weights).toNat
+
+def electionStrongPhysical {V : Type} (mode : ElectionMode) (action : LabelIso V V) : Nat :=
+  ElectionMode.casesOn (motive := fun _ => Nat) mode
+    (Nat.card (GammaFixedGraph action))
+    (Nat.card {graph : RootSubsetGraph V (fun _ => True) // PermutationInvariant action graph.val})
+
+
+def electionValidPrimitive (mode : ElectionMode) (word : List Nat) : Int :=
+  if positive : ∀ d ∈ word, 0 < d then
+    (electionStrongPhysical mode
+      (numericCycleProfilePermutation (standaloneUnlabeledWordProfile word positive)) : Int)
+  else 0
+
+
+abbrev CycleFunctional := (List Nat → Rat) → Rat
+
+def cScale (bound : Nat) (scalar : Rat) (stock : CycleFunctional) : CycleFunctional :=
+  fun observe => scalar * stock (fun word => if word.sum ≤ bound then observe word else 0)
+
+def cMul (bound : Nat) (left right : CycleFunctional) : CycleFunctional :=
+  fun observe => left (fun p => right (fun q =>
+    if p.sum + q.sum ≤ bound then observe (sortedMassList (p ++ q)) else 0))
+
+def cAdd (bound : Nat) (stocks : List CycleFunctional) : CycleFunctional :=
+  fun observe => (stocks.map (fun stock => stock (fun word =>
+    if word.sum ≤ bound then observe word else 0))).sum
+
+def cX : CycleFunctional := fun observe => observe [1]
+
+def cPoint (bound : Nat) (stock : CycleFunctional) : CycleFunctional := fun observe =>
+  stock (fun word => if (word.erase 1).sum ≤ bound then
+    (word.count 1 : Rat) * observe (sortedMassList (word.erase 1)) else 0)
+
+
+def blockTreeBody (block : Nat → CycleFunctional) (pointed : Bool) (bound : Nat) : CycleFunctional :=
+  Bool.casesOn pointed (block bound) (cPoint bound (block (bound+1)))
+
+
+def cOne : CycleFunctional := fun observe => observe []
+
+def cPower (bound : Nat) (stock : CycleFunctional) (k : Nat) : CycleFunctional :=
+  Nat.rec cOne (fun _ previous => cMul bound previous stock) k
+
+def cExp (bound : Nat) (stock : CycleFunctional) : CycleFunctional :=
+  fun observe => ((List.range (bound+1)).map (fun k =>
+    mkRat 1 k.factorial * cPower bound stock k observe)).sum
+
+def cAdams (bound period : Nat) (stock : CycleFunctional) : CycleFunctional :=
+  fun observe => stock (fun word => if word.sum * period ≤ bound
+    then observe (word.map (fun d => d*period)) else 0)
+
+def cZero : CycleFunctional := fun _ => 0
+
+def cSetExponent (bound : Nat) (stock : CycleFunctional) (k : Nat) : CycleFunctional :=
+  Nat.rec cZero (fun index previous => cAdd bound [previous,
+    cScale bound (mkRat 1 (index+1)) (cAdams bound (index+1) stock)]) k
+
+def cSet (bound : Nat) (stock : CycleFunctional) : CycleFunctional :=
+  cExp bound (cSetExponent bound stock bound)
+
+def cPrefix (bound : Nat) (stock : CycleFunctional) (word : List Nat) : CycleFunctional :=
+  word.foldl (fun accumulator period => cMul bound accumulator (cAdams bound period stock)) cOne
+
+def cCompose (bound : Nat) (outer inner : CycleFunctional) : CycleFunctional :=
+  fun observe => outer (fun word => cPrefix bound inner word observe)
+
+def blockTreeStep (block : Nat → CycleFunctional) (bound : Nat) (root : CycleFunctional) : CycleFunctional :=
+  cMul bound cX (cSet bound (cCompose bound (blockTreeBody block true bound) root))
+
+
+def cIterate (step : CycleFunctional → CycleFunctional) (n : Nat) : CycleFunctional :=
+  Nat.rec cZero (fun _ previous => step previous) n
+
+def blockTreeRoot (block : Nat → CycleFunctional) (bound : Nat) : CycleFunctional :=
+  cIterate (blockTreeStep block bound) (bound+1)
+
+
+def blockTreeIndex (block : Nat → CycleFunctional) (bound : Nat) : CycleFunctional :=
+  let root := blockTreeRoot block bound
+  cAdd bound [root, cCompose bound (blockTreeBody block false bound) root,
+    cScale bound (-1) (cMul bound root (cCompose bound (blockTreeBody block true bound) root))]
+
+
+abbrev BareClass := ElectionOriginalElevenResidual
+
+def bareClassIndex : BareClass → Nat :=
+  ElectionOriginalElevenResidual.rec (motive := fun _ => Nat) 0 1 2 3 4 5 6 7 8 9 10
+
+
+abbrev BareCell := BareClass × BareClass × BareClass
+
+
+def bareSeriesRun (bound : Nat) (promoted joined : BareClass → CycleFunctional)
+    (cells : List BareCell) (initial : BareClass → CycleFunctional) : BareClass → CycleFunctional :=
+  cells.foldl (fun stored cell q => if bareClassIndex q=bareClassIndex cell.2.2 then
+    cAdd bound [stored q,cMul bound cX (cMul bound (promoted cell.1) (joined cell.2.1))]
+    else stored q) initial
+
+
+def barePromoted (bound : Nat) (primitive : BareClass → CycleFunctional) (q : BareClass) : CycleFunctional :=
+  if 8≤bareClassIndex q then cAdd bound [primitive q,cOne] else primitive q
+
+
+def bareSeriesCells : List BareCell :=
+  [(.c,.c,.c),(.c,.e,.ras1),(.c,.rap,.ras1),(.c,.ras0,.ras1),(.c,.ras1,.ras1),(.c,.ra1,.c),
+   (.d,.d,.d),(.d,.e,.rbs1),(.d,.rbp,.rbs1),(.d,.rbs0,.rbs1),(.d,.rbs1,.rbs1),(.d,.rb1,.d),
+   (.e,.c,.ra1),(.e,.d,.rb1),(.e,.ras1,.ras0),(.e,.rbs1,.rbs0),
+   (.rap,.c,.ra1),(.rap,.ras1,.ras0),(.rbp,.d,.rb1),(.rbp,.rbs1,.rbs0)]
+
+
+def barePrimitive (bound : Nat) (series : BareClass → CycleFunctional) : BareClass → CycleFunctional :=
+  let mc := cSet bound (series .c)
+  let md := cSet bound (series .d)
+  let a := cAdd bound [series .ras0,series .ras1,series .ra1]
+  let b := cAdd bound [series .rbs0,series .rbs1,series .rb1]
+  ElectionOriginalElevenResidual.rec (motive := fun _ => CycleFunctional)
+    (cMul bound a (cAdd bound [cScale bound 2 md,cScale bound (-1) cOne]))
+    cZero cZero cZero
+    (cMul bound b (cAdd bound [cScale bound 2 mc,cScale bound (-1) cOne]))
+    cZero cZero cZero
+    (cAdd bound [cScale bound 2 mc,cScale bound (-2) cOne,cScale bound (-1) (series .c)])
+    (cAdd bound [cScale bound 2 md,cScale bound (-2) cOne,cScale bound (-1) (series .d)])
+    (cAdd bound [cScale bound 4 (cMul bound mc md),cScale bound (-2) mc,cScale bound (-2) md])
+
+
+def bareStep (bound : Nat) (series : BareClass → CycleFunctional) : BareClass → CycleFunctional :=
+  let promoted := barePromoted bound (barePrimitive bound series)
+  let joined := fun q => cAdd bound [promoted q,series q]
+  bareSeriesRun bound promoted joined bareSeriesCells (fun _ => cZero)
+
+
+def bareIteration (bound fuel : Nat) : BareClass → CycleFunctional :=
+  Nat.rec (fun _ => cZero) (fun _ previous => bareStep bound previous) fuel
+
+def bareLetter (period : Nat) : CycleFunctional := fun observe=>observe [period]
+
+
+def bareExchange (bound : Nat) (series : BareClass→CycleFunctional) : CycleFunctional :=
+  let paired := cAdams bound 2 (series .c)
+  let onepair := cAdd bound [paired,cAdams bound 2 (series .d)]
+  cMul bound (bareLetter 2) (cAdd bound [cScale bound 2 (cSet bound paired),
+    cScale bound (-2) cOne,cScale bound (mkRat (-1) 2) onepair])
+
+
+def bareCycleOps (bound : Nat) : ElectionAVNetworkDualOps CycleFunctional where
+  zero := cZero
+  one := cOne
+  add := fun first rest=>cAdd bound (first::rest)
+  scale := fun stock scalar=>cScale bound scalar stock
+  mul := cMul bound
+
+
+structure BareMatrix where
+  aa : CycleFunctional
+  ab : CycleFunctional
+  ba : CycleFunctional
+  bb : CycleFunctional
+
+def bareMatrixMul (bound : Nat) (a b : BareMatrix) : BareMatrix :=
+  ⟨cAdd bound [cMul bound a.aa b.aa,cMul bound a.ab b.ba],
+   cAdd bound [cMul bound a.aa b.ab,cMul bound a.ab b.bb],
+   cAdd bound [cMul bound a.ba b.aa,cMul bound a.bb b.ba],
+   cAdd bound [cMul bound a.ba b.ab,cMul bound a.bb b.bb]⟩
+
+
+def bareMatrixOne : BareMatrix := ⟨cOne,cZero,cZero,cOne⟩
+
+def bareRingInner (bound period : Nat) (transfer : BareMatrix) (initial : CycleFunctional)
+    (steps : Nat) : BareMatrix×CycleFunctional :=
+  (List.range steps).foldl (fun stored index=>
+    let power := bareMatrixMul bound stored.1 transfer
+    let out := if 3≤period*(index+1) then cAdd bound [stored.2,
+      cScale bound (mkRat (electionAVBlockPhi period : Int) (period*(index+1)))
+        (cAdd bound [power.aa,power.bb])] else stored.2
+    (power,out)) (bareMatrixOne,initial)
+
+
+def bareRingTransfer (bound period : Nat) (promoted : BareClass→CycleFunctional) : BareMatrix :=
+  let boundary := bareLetter period
+  let empty := cMul bound boundary (cAdams bound period (promoted .c))
+  let occupied := cMul bound boundary (cAdd bound
+    [cAdams bound period (promoted .rap),cAdams bound period (promoted .e)])
+  ⟨empty,occupied,empty,cZero⟩
+
+
+def bareRingRun (bound : Nat) (promoted : BareClass→CycleFunctional)
+    (fuel : Nat) (initial : CycleFunctional) : CycleFunctional :=
+  Nat.rec initial (fun index previous=>
+    (bareRingInner bound (index+1) (bareRingTransfer bound (index+1) promoted) previous
+      (bound/(index+1)+(if index+1=1 then 1 else 0))).2) fuel
+
+
+def bareBlockTerms (bound : Nat) : ElectionAVBlockTermValues CycleFunctional :=
+  let series := bareIteration bound (bound+3)
+  let primitive := barePrimitive bound series
+  let promoted := barePromoted bound primitive
+  electionAVBlockLiteralTerms (bareCycleOps bound) cX (bareLetter 2)
+    (bareExchange bound series) (cSet bound (series .c)) (cSet bound (series .d))
+    series primitive (bareRingRun bound promoted bound cZero)
+
+def bareCompleteBlock (bound : Nat) : CycleFunctional :=
+  Nat.casesOn bound cZero (fun previous=>(bareBlockTerms (previous+1)).total)
+
+def bareEveryWordFraction (word : List Nat) : Rat :=
+  if positive : ∀ d ∈ word, 0<d then
+    let profile := standaloneUnlabeledWordProfile word positive
+    if numericCycleProfileWeight profile=0 then 1 else
+      blockTreeIndex bareCompleteBlock (numericCycleProfileWeight profile)
+        (fun key => if key=unrestrictedCycleProfileWord profile then 1 else 0) *
+          (numericCycleCentralizerFactor profile : Rat)
+  else 0
+
+
+def bareEveryWordCount (word : List Nat) : Int := (bareEveryWordFraction word).num
+
+
+def electionOrdinaryPrimitive (period : Nat) (word : List Nat) : Int :=
+  if positive : ∀ d ∈ word, 0 < d then
+    ((period^(word.length-1) * Nat.card (PointedEquivariantRegion
+      (numericCycleProfilePermutation (standaloneUnlabeledWordProfile word positive)))) : Nat)
+  else 0
+
+
+inductive CycleAddress where
+  | block (vertices output : NumericCycleProfile)
+  | acyclic (vertices output : NumericCycleProfile)
+  | marked (unmarked marked output : NumericCycleProfile)
+  | reachable (pools vertices output : NumericCycleProfile)
+  | markedReachable (unmarked marked output : NumericCycleProfile)
+  | header (vertices : NumericCycleProfile)
+
+
+def inventoryEdgePower (leftBound rightBound : Nat) (left right : NumericCycleProfile) : Int :=
+  (2 ^ OrbitInventoryEdgeKernel leftBound rightBound left.multiplicity right.multiplicity : Nat)
+
+
+def inventoryMatch (output left right : NumericCycleProfile) (coefficient : Int) : Int :=
+  if numericCycleInventoryEqual (numericCycleProfileSum left right) output = true
+  then coefficient else 0
+
+
+def properInventoryMatch (size : Nat) (output left right : NumericCycleProfile)
+    (coefficient : Int) : Int :=
+  if size = 0 then 0 else inventoryMatch output left right coefficient
+
+
+def cycleSplit (p : NumericCycleProfile)
+    (term : NumericCycleProfile → NumericCycleProfile → Int) : Int :=
+  populationSum (fun v : NumericCycleSelectionVector p =>
+    numericCycleSelectionBinomial p v *
+      term (numericCycleSelectedProfile p v) (numericCycleRemainderProfile p v))
+
+
+theorem cycle_partition_finite (n : Nat) : Finite (CyclePartition n) := by sorry
+
+attribute [local instance] cycle_partition_finite
+
+def partitionInventorySum (bound : Nat) (weight : NumericCycleProfile → Int) : Int :=
+  ((List.range (bound+1)).map (fun size => populationSum
+    (fun parts : CyclePartition size => weight (cyclePartitionNumericProfile size parts)))).sum
+
+def inventoryConvolution (leftSize rightSize : Nat)
+    (left right : NumericCycleProfile → Int)
+    (kernel : NumericCycleProfile → NumericCycleProfile → Int) : Int :=
+  partitionInventorySum leftSize (fun l =>
+    partitionInventorySum rightSize (fun r => left l * right r * kernel l r))
+
+
+def inventoryReachable (acyclic : NumericCycleProfile → NumericCycleProfile → Nat)
+    (reachable : NumericCycleProfile → NumericCycleProfile → NumericCycleProfile → Nat)
+    (pools p output : NumericCycleProfile) : Nat :=
+  ((acyclic p output : Int) * poolInventoryKernelCell pools p output -
+    cycleSplit p (fun selected rest =>
+      if numericCycleProfileWeight rest = 0 then 0 else
+        inventoryConvolution (numericCycleProfileWeight selected) (numericCycleProfileWeight rest)
+          (fun l => reachable pools selected l) (fun r => acyclic rest r)
+          (fun l r => properInventoryMatch (numericCycleProfileWeight rest) output l r
+            (inventoryEdgePower (numericCycleProfileWeight rest)
+              (numericCycleProfileWeight selected) rest l)))).toNat
+
+
+def inventoryMarked (blocks acyclic : NumericCycleProfile → NumericCycleProfile → Nat)
+    (unmarked marked output : NumericCycleProfile) : Int :=
+  inventoryConvolution (numericCycleProfileWeight marked) (numericCycleProfileWeight unmarked)
+    (fun l => blocks marked l) (fun r => acyclic unmarked r)
+    (fun l r => inventoryMatch output l r
+      (AlternatingSign (NatPrefixSum (numericCycleProfileWeight marked + 1) l.multiplicity) *
+        inventoryEdgePower (numericCycleProfileWeight unmarked)
+          (numericCycleProfileWeight marked) unmarked l))
+
+
+def inventoryMarkedReachable
+    (acyclic reachable : NumericCycleProfile → NumericCycleProfile → NumericCycleProfile → Int)
+    (unmarked marked output : NumericCycleProfile) : Int :=
+  acyclic unmarked marked output *
+    poolInventoryKernelCell unitPoolNumericProfile (numericCycleProfileSum unmarked marked) output -
+    cycleSplit unmarked (fun leftU rightU => cycleSplit marked (fun leftM rightM =>
+      if numericCycleProfileWeight rightU + numericCycleProfileWeight rightM = 0 then 0 else
+        inventoryConvolution (numericCycleProfileWeight leftU + numericCycleProfileWeight leftM)
+          (numericCycleProfileWeight rightU + numericCycleProfileWeight rightM)
+          (reachable leftU leftM) (acyclic rightU rightM)
+          (fun l r => properInventoryMatch
+            (numericCycleProfileWeight rightU + numericCycleProfileWeight rightM) output l r
+            (inventoryEdgePower (numericCycleProfileWeight rightU)
+              (numericCycleProfileWeight leftU + numericCycleProfileWeight leftM) rightU l))))
+
+
+def inventoryHeader
+    (reachable : NumericCycleProfile → NumericCycleProfile → NumericCycleProfile → Int)
+    (p : NumericCycleProfile) : Nat :=
+  (cycleSplit p (fun marked unmarked =>
+    (2 ^ numericCycleProfileCycleCount unmarked : Nat) *
+      partitionInventorySum (numericCycleProfileWeight unmarked + numericCycleProfileWeight marked)
+        (reachable unmarked marked))).toNat
+
+
+def inventoryAcyclic (blocks acyclic : NumericCycleProfile → NumericCycleProfile → Nat)
+    (p output : NumericCycleProfile) : Nat :=
+  if numericCycleProfileWeight p = 0 then emptyInventoryCoefficientCell output else
+    (cycleSplit p (fun selected rest =>
+      if numericCycleProfileWeight selected = 0 then 0 else
+        inventoryConvolution (numericCycleProfileWeight selected) (numericCycleProfileWeight rest)
+          (fun l => blocks selected l) (fun r => acyclic rest r)
+          (fun l r => inventoryMatch output l r
+            (nonemptySourceSign (NatPrefixSum (numericCycleProfileWeight selected + 1) l.multiplicity) *
+              inventoryEdgePower (numericCycleProfileWeight selected)
+                (numericCycleProfileWeight rest) selected r)))).toNat
+
+
+def cycleMass (p : NumericCycleProfile) : Nat :=
+  ((List.finRange (p.bound+1)).map (fun i => i.val*p.multiplicity i.val)).sum
+
+def cycleRank : CycleAddress → Nat
+  | .block p _ => 6*cycleMass p
+  | .acyclic p _ => 6*cycleMass p+1
+  | .marked p q _ => 6*(cycleMass p+cycleMass q)+2
+  | .reachable _ p _ => 6*cycleMass p+3
+  | .markedReachable p q _ => 6*(cycleMass p+cycleMass q)+4
+  | .header p => 6*cycleMass p+5
+
+
+abbrev KeyObservation := List Nat → Int
+
+abbrev ElectionStock := List Nat → KeyObservation → Int
+
+
+def electionSourceStep (ordinary : Nat → List Nat → Int) (valid : List Nat → Int)
+    (children : ElectionStock) (word : List Nat) (observe : KeyObservation) : Int :=
+  if word = [] then -observe [] else
+    let largest := word.getLast?.getD 0
+    let previous := standaloneUnlabeledMsSub word [largest];
+    -((List.range' 1 largest).map (fun period => if largest % period = 0 then
+      ((standaloneUnlabeledMsSubs (standaloneUnlabeledDivisibleWord period previous)).map (fun selected =>
+        let gamma := standaloneUnlabeledGamma period largest selected
+        let unmarked := ordinary period gamma
+        let marked := (period^(gamma.length-1) : Nat)*valid gamma-unmarked
+        (standaloneUnlabeledMsChoice previous selected : Int) *
+          (unmarked * children (standaloneUnlabeledMsSub previous selected)
+            (fun child => observe (sortedMassList (child++[period]))) +
+          marked * children (standaloneUnlabeledMsSub previous selected) observe))).sum else 0)).sum
+
+
+def electionSourceFunctional (ordinary : Nat → List Nat → Int) (valid : List Nat → Int)
+    (word : List Nat) (observe : KeyObservation) : Int :=
+  electionSourceStep ordinary valid
+    (fun child observation => if smaller : child.sum < word.sum then
+      electionSourceFunctional ordinary valid child observation else 0) word observe
+termination_by word.sum
+
+
+def electionAssemblyStep (blocks children : ElectionStock) (word : List Nat)
+    (observe : KeyObservation) : Int :=
+  if word = [] then observe [] else
+    ((standaloneUnlabeledMsSubs word).map (fun selected => if selected = [] then 0 else
+      (standaloneUnlabeledMsChoice word selected : Int) *
+        blocks selected (fun left => children (standaloneUnlabeledMsSub word selected) (fun right =>
+          (2^unrestrictedCycleCross selected right : Nat) * observe (sortedMassList (left++right)))))).sum
+
+
+def electionAssemblyFunctional (ordinary : Nat → List Nat → Int) (valid : List Nat → Int)
+    (word : List Nat) (observe : KeyObservation) : Int :=
+  electionAssemblyStep (electionSourceFunctional ordinary valid)
+    (fun child observation => if smaller : child.sum < word.sum then
+      electionAssemblyFunctional ordinary valid child observation else 0) word observe
+termination_by word.sum
+
+
+def electionFixedFunctional (ordinary : Nat → List Nat → Int) (valid : List Nat → Int)
+    (word : List Nat) : Int := electionAssemblyFunctional ordinary valid word (fun _ => 1)
+
+def electionPhysicalOrbitNumber (mode : ElectionMode) (loops : Bool) (n : Nat) : Nat :=
+  if loops then Nat.card (ElectionModeOriginalUnlabeledLoopedGraphs mode (Fin n))
+  else Nat.card (ElectionModeOriginalUnlabeledGraphs mode (Fin n))
+
+
+def orbitMultiplicity {V : Type} (action : LabelIso V V) (d : Nat) : Nat :=
+  Nat.card {orbit : PermutationOrbit action // gammaPeriod action orbit = d}
+
+theorem orbit_multiplicity_zero {V : Type} [Finite V] (action : LabelIso V V) :
+    orbitMultiplicity action 0 = 0 := by sorry
+
+theorem orbit_multiplicity_outside {V : Type} [Finite V] (action : LabelIso V V)
+    (d : Nat) (above : Nat.card V < d) : orbitMultiplicity action d = 0 := by sorry
+
+def orbitProfile {V : Type} [Finite V] (action : LabelIso V V) : NumericCycleProfile where
+  bound := Nat.card V
+  multiplicity := orbitMultiplicity action
+  zero := orbit_multiplicity_zero action
+  outside := orbit_multiplicity_outside action
+
+def recursiveChildHistogram {dimension children : Nat} (word : LevelChildDegreeWord dimension children)
+    (tag : LevelBoundedDegreeShot dimension) : Nat := Nat.card {child : Fin children // word child=tag}
+
+def recursiveWordMultiplicity {dimension children : Nat} (word : LevelChildDegreeWord dimension children) : Nat :=
+  Nat.card {candidate : LevelChildDegreeWord dimension children //
+    ∀ tag, recursiveChildHistogram candidate tag=recursiveChildHistogram word tag}
+
+def recursiveChildReturnCheck {dimension children : Nat} (word : LevelChildDegreeWord dimension children)
+    (returnIn : Nat) (key : LevelFiniteRefinedKey dimension children) : Bool :=
+  decide ((∀ tag, levelFiniteFullChildHistogram key tag=recursiveChildHistogram word tag) ∧ key.2.2.val=returnIn)
+
+abbrev RecursiveLevelLookup := ∀ parentSize marks children : Nat, ∀ returned : Bool,
+  LevelFiniteRefinedKey parentSize children → Nat
+
+
+theorem recursive_signatures_finite (bound cones : Nat) : Finite (LevelSlotSignatureWord bound cones) := by sorry
+
+abbrev ScalarPlainLookup (C : Type u) := LayerPlainProductionCacheData C → (Nat×Nat×Bool) → Int
+
+def populationMultinomial {I : Type u} [Finite I] (total : Nat)
+    (counts : I → Nat) : Nat :=
+  if populationSum counts=total then
+    total.factorial / populationProduct (fun i => (counts i).factorial)
+  else 0
+
+
+def populationKernel {I : Type u} [Finite I] (total : Nat)
+    (cellWeight : I → Nat) (observe : (I → Nat) → Int) : Int :=
+  populationSum (fun row : I → Fin (total+1) =>
+    ((populationMultinomial total (fun i => (row i).val) *
+      populationProduct (fun i => cellWeight i ^ (row i).val) : Nat) : Int) *
+        observe (fun i => (row i).val))
+
+def populationPlainClassMass (populations : Bool → Nat) (targets : Nat) (eligible : Bool)
+    (observe : (Bool → Nat) → Nat → Int) : Int :=
+  populationKernel (populations false) (layerNumericPlainCellCoefficient targets false eligible)
+    (fun first => populationKernel (populations true) (layerNumericPlainCellCoefficient targets true eligible)
+      (fun second =>
+        let counts : Bool → (Bool×Bool) → Nat := fun old => Bool.rec first second old
+        observe (fun positive => counts false (positive,false)+counts false (positive,true)+
+          counts true (positive,false)+counts true (positive,true))
+          (counts false (false,true)+counts false (true,true)+counts true (false,true)+counts true (true,true))))
+
+
+def populationVectorClassStep {C : Type u} (cache : LayerPlainProductionCacheData C)
+    (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool)
+    (summary : LayerPlainRegimeSummary) (lookup : ScalarPlainLookup C) (key : Nat×Nat×Bool) : Int :=
+  populationPlainClassMass (fun positive => if positive then 0 else cache.previousPhysical)
+    summary.previousTargets summary.previousReturn (fun previous previousShot =>
+      populationPlainClassMass cache.olderPhysical summary.olderTargets summary.olderReturn (fun older olderShot =>
+        layerPlainProductionShiftLookup (summary.direct,previousShot+olderShot,summary.returnDirect != 0) key
+          (lookup (layerPlainProductionCacheNext cache chosen fresh (fun flag => previous flag+older flag) pickedReturn))))
+
+
+def scalarPickerCell (kind : LayerConePickerKind) (base : Nat×Nat×Nat)
+    (observe : (Nat×Nat×Nat) → Int) : Int :=
+  let unrestricted := observe (layerConePickerKeyAdd base (1,0,0)) +
+    observe (layerConePickerKeyAdd base (1,0,1))
+  LayerConePickerKind.casesOn kind unrestricted (unrestricted-observe base)
+    (unrestricted-observe (layerConePickerKeyAdd base (0,1,0))-
+      observe (layerConePickerKeyAdd base (0,1,1)))
+
+
+def scalarPickerFold (kinds : List LayerConePickerKind) (observe : (Nat×Nat×Nat) → Int) : Int :=
+  List.rec (fun value => value (0,0,0))
+    (fun kind _ prior value => prior (fun base => scalarPickerCell kind base value)) kinds observe
+
+def scalarPacketTransition (plain single late : Nat) (returnPresent : Bool)
+    (fresh : LayerFreshPacketCounts) (observe : LayerPlainRegimeSummary → Int) : Int :=
+  scalarPickerFold (List.replicate plain .plain ++ List.replicate single .single ++ List.replicate late .late)
+    (fun cone =>
+      let continuation := fun ret => AlternatingSign (layerFreshPacketPinned fresh) *
+        observe (layerPlainPacketSummary cone fresh (layerReturnPacketPrevious ret)
+          (layerReturnPacketOlder ret) ret.snd.snd)
+      if returnPresent then scalarPickerCell .late (0,0,0) continuation else continuation (0,0,0))
+
+def populationIncomingMass {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool)
+    (observe : LayerPlainRegimeSummary → Int) : Int :=
+  let kinds := layerPlainProductionCacheConeKinds cones focus cache chosen
+  populationKernel fresh (fun _ : Bool×Bool => 1) (fun counts =>
+    scalarPacketTransition (layerConePickerKindCount .plain kinds) (layerConePickerKindCount .single kinds)
+      (layerConePickerKindCount .late kinds) pickedReturn counts observe)
+
+
+def populationTowerScalarRecord {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) (record : LayerPlainProductionRecord cones focus cache)
+    (lookup : ScalarPlainLookup C) (key : Nat×Nat×Bool) : Int :=
+  let chosen := record.val.fst.fst
+  let fresh := record.val.snd.val
+  let pickedReturn := record.val.fst.snd
+  if layerPlainProductionCacheFirstCheck cones cache=true then
+    let transition := layerPlainProductionInitialTransition cones cache chosen fresh pickedReturn
+    layerPlainProductionShiftLookup transition.snd key (lookup transition.fst)
+  else populationIncomingMass cones focus cache chosen fresh pickedReturn (fun summary =>
+    populationVectorClassStep cache chosen fresh pickedReturn summary lookup key)
+
+theorem scalar_records_finite {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) : Finite (LayerPlainProductionRecord cones focus cache) := by sorry
+
+def populationTowerScalarStep {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) (lookup : ScalarPlainLookup C) (key : Nat×Nat×Bool) : Int :=
+  letI := scalar_records_finite cones focus cache
+  populationSum (fun record : LayerPlainProductionRecord cones focus cache =>
+    if layerPlainProductionFedRecordCheck cones focus cache record.val=true then
+      (Binomial cache.unplacedPhysical record.val.snd.val : Int)*
+        populationTowerScalarRecord cones focus cache record lookup key else 0)
+
+def scalarTerminalValue {C : Type u} (cones : FiniteListing C) (cache : LayerPlainProductionCacheData C)
+    (key : Nat×Nat×Bool) : Int :=
+  if layerPlainProductionCacheTerminalCheck cones cache=true ∧ key=(0,0,false)
+    then (layerPlainProductionCacheTerminalWeight cache : Int) else 0
+
+def populationTowerScalarFuel {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (fuel : Nat) : ScalarPlainLookup C :=
+  Nat.rec (fun cache key => scalarTerminalValue cones cache key)
+    (fun _ prior cache key => scalarTerminalValue cones cache key+populationTowerScalarStep cones focus cache prior key) fuel
+
+def populationTowerScalarValue {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) (key : Nat×Nat×Bool) : Int :=
+  populationTowerScalarFuel cones focus (layerPlainProductionCacheRemaining cones cache) cache key
+
+def populationTowerMaskedFocus {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (forest : RootedFocusForest C) (allowed up : C → Bool) (physical : Nat)
+    (returned : Bool) (key : Nat×Nat×Bool) : Int :=
+  if ∀ c, ¬ allowed c=true → ∃ a,forest.val a=some c then
+    if (fun c => forest.val c=none)=(fun c => up c=true) then
+      populationTowerScalarValue cones forest.val (layerPlainProductionRootCache C physical returned) key else 0 else 0
+
+def populationTowerAllFocus {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (allowed up : C → Bool) (physical : Nat) (returned : Bool) (key : Nat×Nat×Bool) : Int :=
+  letI := focus_forests_finite cones
+  populationSum (fun forest : RootedFocusForest C => populationTowerMaskedFocus cones forest allowed up physical returned key)
+
+def populationTowerForcedAssembly (cones : Nat) (allowed forced : Fin cones → Bool)
+    (physical : Nat) (returned : Bool) (key : Nat×Nat×Bool) : Nat :=
+  (populationSum (fun up : Fin cones → Bool => if ∀ c,forced c=true → up c=true then
+    populationTowerAllFocus (finListing cones) allowed up physical returned key else 0)).toNat
+
+def populationTowerSlotAssembly {c : Nat} (signatures : Fin c → LevelSlotSignature)
+    (freeCount : Nat) (returned : Bool) (key : Nat×Nat×Bool) : Nat :=
+  populationTowerForcedAssembly c
+    (fun i => levelSlotRootMarkFlag (signatures i).rootColor || levelSlotRootChildFlag (signatures i).rootColor)
+    (fun i => (signatures i).absorbed) (freeCount-bitValue returned) returned key
+
+def RecursiveOwnSelection {c : Nat} (signatures : Fin c → LevelSlotSignature)
+    (assemblyKey : Nat×Nat×Bool) (word : ∀ i, LevelSlotRecursiveKey (signatures i))
+    {bound childBudget : Nat} (target : LevelFiniteRefinedKey bound childBudget) (own : Fin c → Bool) : Prop :=
+  (∀ i, (levelFiniteRefinedEntry (word i)).1-bitValue (levelFiniteRefinedEntry (word i)).2=0 → own i=true) ∧
+  ((levelRecursiveArithmeticEntry assemblyKey=levelFiniteRefinedEntry target ∧
+    ∀ tag : LevelBoundedDegreeShot bound,
+      levelRecursiveArithmeticChildren (finListing c).elements (fun i => levelSlotRootChildFlag (signatures i).rootColor)
+        (fun i => levelFiniteRefinedEntry (word i)) (fun i => levelFiniteRefinedHistogram (word i)) own
+        (tag.1.val,tag.2)=levelFiniteRefinedHistogram target (tag.1.val,tag.2)) ∧
+    levelRecursiveArithmeticReturn (finListing c).elements assemblyKey
+      (fun i => levelFiniteRefinedReturn (word i))=levelFiniteRefinedReturn target)
+
+
+def recursiveOwnMass {c : Nat} (signatures : Fin c → LevelSlotSignature)
+    (assemblyKey : Nat×Nat×Bool) (word : ∀ i, LevelSlotRecursiveKey (signatures i))
+    {bound childBudget : Nat} (target : LevelFiniteRefinedKey bound childBudget) : Nat :=
+  Nat.card {own : Fin c → Bool // RecursiveOwnSelection signatures assemblyKey word target own}
+
+def populationTowerLevelConvolution {c : Nat} (signatures : Fin c → LevelSlotSignature)
+    (freeCount : Nat) (returned : Bool) {bound childBudget : Nat}
+    (target : LevelFiniteRefinedKey bound childBudget)
+    (coefficients : ∀ i,LevelSlotRecursiveKey (signatures i) → Nat) : Nat :=
+  populationSum (fun key : LevelAssemblyFinitePlainKey c freeCount =>
+    populationTowerSlotAssembly signatures freeCount returned (levelAssemblyFinitePlainKeyValue key)*
+      populationSum (fun word : ∀ i,LevelSlotRecursiveKey (signatures i) =>
+        populationProduct (fun i : Fin c => coefficients i (word i))*
+          recursiveOwnMass signatures (levelAssemblyFinitePlainKeyValue key) word target))
+
+def recursiveSlotLabelWeight (marks children fillers : Nat) (present : Bool) (signature : LevelSlotSignature) : Nat :=
+  let m := signature.markCount
+  let x := signature.childCount
+  let z := levelSlotSignatureFiller signature
+  if m+x+bitValue signature.absorbed≤signature.size ∧ (!signature.absorbed || present)=true then
+    Binomial marks m * Binomial children x * Binomial fillers z *
+      LevelSlotRootColor.casesOn signature.rootColor m x z else 0
+
+def recursiveSequentialLabels (marks children fillers : Nat) (present : Bool) (signatures : List LevelSlotSignature) : Nat :=
+  List.rec (fun _ _ _ => 1)
+    (fun signature _ prior a b c => recursiveSlotLabelWeight a b c present signature *
+      prior (a-signature.markCount) (b-signature.childCount) (c-levelSlotSignatureFiller signature))
+    signatures marks children fillers
+
+def recursiveCompleteLabels (marks children fillers : Nat) (present : Bool) (signatures : List LevelSlotSignature) : Nat :=
+  if levelSlotSignatureBudgetGuard marks children present signatures=true then
+    recursiveSequentialLabels marks children fillers present signatures else 0
+
+def populationTowerLevelStratum (parentSize marks children : Nat) (returned : Bool) (cones : Nat)
+    {childBudget : Nat} (target : LevelFiniteRefinedKey parentSize childBudget)
+    (coefficients : ∀ word : LevelSlotSignatureWord parentSize cones,
+      ∀ i,LevelSlotRecursiveKey (word.val i).val → Nat) : Nat :=
+  letI := recursive_signatures_finite parentSize cones
+  populationSum (fun word : LevelSlotSignatureWord parentSize cones =>
+    recursiveCompleteLabels marks children (parentSize-marks-children-bitValue returned)
+      returned (levelSlotSignatureWordList word)*
+    populationTowerLevelConvolution (fun i => (word.val i).val)
+      (levelSlotRecursiveFreeCount parentSize (fun i => (word.val i).val))
+      (levelSlotRecursiveResidualReturn returned (fun i => (word.val i).val)) target (coefficients word))/cones.factorial
+
+def populationTowerLevelOuter (parentSize marks children : Nat) (returned : Bool)
+    {childBudget : Nat} (target : LevelFiniteRefinedKey parentSize childBudget)
+    (coefficients : ∀ cones : Fin (parentSize+1),∀ word : LevelSlotSignatureWord parentSize cones.val,
+      ∀ i,LevelSlotRecursiveKey (word.val i).val → Nat) : Nat :=
+  populationSum (fun cones : Fin (parentSize+1) =>
+    populationTowerLevelStratum parentSize marks children returned cones.val target (coefficients cones))
+
+def populationTowerLevelStep (prior : RecursiveLevelLookup) : RecursiveLevelLookup :=
+  fun parentSize marks children returned target => if marks+children+bitValue returned≤parentSize then
+    populationTowerLevelOuter parentSize marks children returned target (fun _ word i key =>
+      prior ((word.val i).val.size-1) (levelSlotRecursiveMarkBudget (word.val i).val)
+        (levelSlotRecursiveChildBudget (word.val i).val) (word.val i).val.absorbed key) else 0
+
+def populationTowerLevelFuel (fuel : Nat) : RecursiveLevelLookup :=
+  Nat.rec (fun _ _ _ _ _ => 0) (fun _ prior => populationTowerLevelStep prior) fuel
+
+def populationTowerLevelMarginal (dimension marks children : Nat) (returned : Bool)
+    (selected : LevelFiniteRefinedKey dimension children → Bool) : Nat :=
+  populationSum (fun key : LevelFiniteRefinedKey dimension children =>
+    if selected key then populationTowerLevelFuel (dimension+1) dimension marks children returned key else 0)
+
+
+def populationTowerNamedCoefficient (dimension marks children : Nat) (returned : Bool)
+    (word : LevelChildDegreeWord dimension children) (returnIn : Nat) : Nat :=
+  populationTowerLevelMarginal dimension marks children returned (recursiveChildReturnCheck word returnIn)/recursiveWordMultiplicity word
+
+def towerSignatureLift {plain marks : Nat} (loop : MarkedTowerNumericReturnedProfileLoop plain marks)
+    (depth : Nat) (inputs : Fin loop.children.length → Nat×Bool)
+    (signatures : MarkedTowerOrderedNumericChildFullSignatures loop depth) (i : Fin loop.children.length) : Int :=
+  let signature := fun j => (signatures i j).val
+  let prefixTotal := markedTowerFullExitSignaturePrefix depth signature
+  if (0 < prefixTotal ↔ (inputs i).2=true) then
+    standaloneSelfcoreLift (inputs i).1 prefixTotal (signature (Fin.last depth)) else 0
+
+
+def towerSignatureConvolution {plain marks : Nat} (table : MarkedTowerNumericWTable)
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks)
+    (free proper depth : Nat) (hist : Fin depth → Nat) (hard : Nat)
+    (inputs : Fin loop.children.length → Nat×Bool) : Int :=
+  populationSum (fun signatures : MarkedTowerOrderedNumericChildFullSignatures loop depth =>
+    (markedTowerOrderedNumericSignatureHardResidual loop depth hist hard signatures : Int)*
+      markedTowerNumericChildRemainingPoolProduct (finListing loop.children.length).elements free proper
+        (markedTowerNumericReturnedProfileRow loop) (fun i =>
+          let row := markedTowerNumericReturnedProfileRow loop i
+          (((if row.2.2 then row.2.1 else 1)*
+            table row.1 row.2.1 row.2.2 (depth+1) (fun j => (signatures i j).val) : Nat) : Int)*
+            towerSignatureLift loop depth inputs signatures i))
+
+
+def populationClosedTowerKey {plain marks : Nat} (table : MarkedTowerNumericWTable)
+    (loop : MarkedTowerNumericReturnedProfileLoop plain marks)
+    (free proper depth : Nat) (hist : Fin depth → Nat) : Nat :=
+  populationSum (fun key : MarkedTowerOrderedNumericFullKey loop =>
+    ((populationTowerNamedCoefficient (markedTowerOrderedNumericParentSize loop) loop.sigma loop.children.length true key.1 key.2.val : Int)*
+      towerSignatureConvolution table loop free proper depth hist
+        (key.2.val-levelChildDegreeWordShots key.1)
+        (markedTowerOrderedNumericFullKeySourceInputs loop key)).toNat)
+
+def populationClosedTowerTerm (table : MarkedTowerNumericWTable) (size marks : Nat) (entry : Bool)
+    (loop : MarkedTowerNumericReturnedProfileLoop
+      (size-marks-bitValue (!entry)+1) (marks-bitValue entry))
+    (depth : Nat) (hist : Fin depth → Nat) : Nat :=
+  if ∀ row ∈ loop.children,0<row.2.1 then
+    markedTowerNumericWParentLabelFactor size marks entry loop.sigma loop.sing *
+      populationClosedTowerKey table loop (size-marks-(loop.sing+bitValue (!entry)))
+        (marks-bitValue entry-loop.sigma) depth hist else 0
+
+def populationClosedTowerChildren (plain marks : Nat) : List MarkedTowerNumericChildRow :=
+  (List.range (plain+marks+1)).flatMap (fun size =>
+    (List.range (marks+1)).flatMap (fun marked => [false,true].map (fun bit => (size,marked,bit))))
+
+
+def towerWords {A : Type} (alphabet : List A) (length : Nat) : List (List A) :=
+  Nat.rec [[]] (fun _ prior => alphabet.flatMap (fun a => prior.map (fun rest => a::rest))) length
+
+
+def populationClosedTowerNumerator (table : MarkedTowerNumericWTable) (size marks : Nat) (entry : Bool)
+    (sigma arity sing depth : Nat) (hist : Fin depth → Nat) : Nat :=
+  ((towerWords (populationClosedTowerChildren
+    (size-marks-bitValue (!entry)+1) (marks-bitValue entry)) arity).map
+    (fun rows => if valid : MarkedTowerReturnedArithmeticLoopCandidateValid
+        (size-marks-bitValue (!entry)+1) (marks-bitValue entry) (sing,sigma,rows) then
+      populationClosedTowerTerm table size marks entry (markedTowerReturnedArithmeticLoopFromRaw ⟨(sing,sigma,rows),valid⟩)
+        depth hist else 0)).sum
+
+
+def populationClosedTowerStep (table : MarkedTowerNumericWTable) (size marks : Nat) (entry : Bool)
+    (depth : Nat) (hist : Fin depth → Nat) : Nat :=
+  if bitValue entry≤marks ∧ marks+bitValue (!entry)≤size then
+    ((List.range (marks-bitValue entry+1)).map (fun sigma =>
+      ((List.range (marks-bitValue entry+1)).map (fun arity =>
+        ((List.range size).map (fun sing =>
+          populationClosedTowerNumerator table size marks entry sigma arity sing depth hist / arity.factorial)).sum)).sum)).sum
+  else 0
+
+def populationClosedTowerFuel (fuel : Nat) : MarkedTowerNumericWTable :=
+  Nat.rec (fun _ _ _ _ _ => 0) (fun _ prior => populationClosedTowerStep prior) fuel
+
+
+def populationClosedTowerW : MarkedTowerNumericWTable :=
+  fun size marks entry depth hist => populationClosedTowerFuel size size marks entry depth hist
+
+def populationTowerRootLevelCoefficient (vertices children marks : Nat) (degrees : Fin children → Fin (vertices-1+1)) : Nat :=
+  if vertices=0 then 0 else populationTowerNamedCoefficient (vertices-1) marks children false (fun child => (degrees child,false)) 0
+
+def towerRootSignatureConvolution {plain proper : Nat}
+    (loop : MarkedTowerNumericReturnedProfileLoop plain proper) (depth : Nat) (hist : Fin depth → Nat)
+    (hard : Nat) (inputs : Fin loop.children.length → Nat×Bool)
+    (table : ∀ _size _marks : Nat,Bool → (d : Nat) → (Fin d → Nat) → Int) : Int :=
+  populationSum (fun signatures : MarkedTowerOrderedNumericChildFullSignatures loop depth =>
+    ((finListing loop.children.length).elements.map (fun i =>
+      let row := markedTowerNumericReturnedProfileRow loop i
+      ((if row.2.2 then row.2.1 else 1 : Nat) : Int)*
+        table row.1 row.2.1 row.2.2 (depth+1) (fun j => (signatures i j).val))).prod *
+      ((markedTowerOrderedNumericSignatureHardResidual loop depth hist hard signatures : Int)*
+        ((finListing loop.children.length).elements.map (towerSignatureLift loop depth inputs signatures)).prod))
+
+
+def populationClosedTowerRootCoefficient {plain proper : Nat} (loop : MarkedTowerNumericRootProfileLoop plain proper) : Nat :=
+  populationSum (fun degrees : Fin loop.children.length → Fin (markedTowerOrderedNumericParentSize loop-1+1) =>
+    populationTowerRootLevelCoefficient (markedTowerOrderedNumericParentSize loop) loop.children.length loop.sigma degrees *
+      (if ∀ row ∈ loop.children,0<row.2.1 then
+        towerRootSignatureConvolution loop 0 (fun i => Fin.elim0 i) 0
+          (fun i => ((degrees i).val,false))
+          (fun size marks entry depth hist => (populationClosedTowerW size marks entry depth hist : Int)) else 0).toNat)
+
+def populationClosedTowerRootNumerator (plain proper sigma arity sing : Nat) : Nat :=
+  ((towerWords (populationClosedTowerChildren plain proper) arity).map (fun rows =>
+    if valid : MarkedTowerReturnedArithmeticLoopCandidateValid (plain+1) proper (sing,sigma,rows) then
+      let loop := markedTowerReturnedArithmeticLoopFromRaw ⟨(sing,sigma,rows),valid⟩
+      markedTowerNumericRootOrderedAllocationFactor loop * populationClosedTowerRootCoefficient loop else 0)).sum
+
+
+def populationClosedTowerCore (plain proper : Nat) : Nat :=
+  ((List.range (proper+1)).map (fun sigma =>
+    ((List.range (proper+1)).map (fun arity =>
+      ((List.range (plain+1)).map (fun sing => populationClosedTowerRootNumerator plain proper sigma arity sing / arity.factorial)).sum)).sum)).sum
+
+def closedTowerPoolSize {C : Type} (vertices : FiniteListing C) (header : C) (marks : C → Prop) (color : Bool) : Nat :=
+  Nat.card {a : C // a≠header ∧ decide (marks a)=color}
+
+theorem closed_tower_scc_equivalence {C : Type} (E : C → C → Prop) : Equivalence (SameSCC E) := by sorry
+
+def closedTowerComponentOf {C : Type} (E : C → C → Prop) (vertex : C) :=
+  Quotient.mk (⟨SameSCC E,closed_tower_scc_equivalence E⟩ : Setoid C) vertex
+
+
+def ClosedTowerQuotientReturn {C : Type} (E : C → C → Prop) (header : C) (marks : C → Prop) (fresh : C) : Prop :=
+  let label := closedTowerComponentOf (deleteVertex E header)
+  let relation := quotientRelation E label
+  label fresh≠label header ∧ (∀ a,marks a → label a≠label fresh) ∧
+    Strong (inducedRelation relation (fun v => v≠label fresh)) ∧
+      ∀ v,relation (label fresh) v ↔ v=label header
+
+abbrev ClosedTowerTagFiber {C : Type} (_vertices : FiniteListing C) (entry : C) (marks : C → Prop)
+    (depth : Nat) (hist : Fin (depth+1) → Nat) :=
+  Sigma (fun graph : {graph : TowerGraphs (Option C) (some entry) (markedTowerReturnedPointedCellMarks entry marks) //
+      ClosedTowerQuotientReturn graph.val.val (some entry) (markedTowerReturnedPointedCellMarks entry marks) none} =>
+    {tag : Option C → Option (Fin (depth+1)) //
+      (∀ a,graph.val.val.val a none ↔ tag a≠none) ∧
+        ∀ i,Nat.card {a : Option C // tag a=some i}=hist i})
+
+
+abbrev ClosedTowerReturnedStock {C : Type} (vertices : FiniteListing C) (entry : C) (marks : C → Prop)
+    (depth : Nat) (hist : Fin (depth+1) → Nat) :=
+  Sigma (fun chosen : {a : C // if marks entry then a=entry else ¬ marks a} =>
+    ClosedTowerTagFiber vertices chosen.val marks depth hist)
+
+
+structure PopulationClosedTowerSpecification : Prop where
+  recurrence : ∀ size marks entry depth hist,
+    populationClosedTowerW size marks entry depth hist=populationClosedTowerStep populationClosedTowerW size marks entry depth hist
+  fuel : ∀ fuel size marks entry depth hist, size≤fuel →
+    populationClosedTowerFuel fuel size marks entry depth hist=populationClosedTowerW size marks entry depth hist
+  smaller : ∀ size marks entry, bitValue entry≤marks ∧ marks+bitValue (!entry)≤size →
+    ∀ loop : MarkedTowerNumericReturnedProfileLoop (size-marks-bitValue (!entry)+1) (marks-bitValue entry),
+      ∀ row ∈ loop.children,row.1<size
+  returned : ∀ {C : Type} (vertices : FiniteListing C) (entry : C) (marks : C → Prop)
+    (depth : Nat) (hist : Fin (depth+1) → Nat),
+    Nat.card (ClosedTowerReturnedStock vertices entry marks depth hist)=
+      populationClosedTowerW vertices.elements.length (selectionSize vertices.elements marks) (decide (marks entry)) (depth+1) hist
+  core : ∀ {C : Type} (vertices : FiniteListing C) (header : C) (marks : C → Prop),
+    Nat.card (TowerGraphs C header marks)=populationClosedTowerCore
+      (closedTowerPoolSize vertices header marks false) (closedTowerPoolSize vertices header marks true)
+  rootDivisible : ∀ {C : Type} (vertices : FiniteListing C) (header : C) (marks : C → Prop) (sigma arity sing : Nat),
+    let plain := closedTowerPoolSize vertices header marks false
+    let proper := closedTowerPoolSize vertices header marks true
+    sigma<proper+1 → arity<proper+1 → sing<plain+1 → populationClosedTowerRootNumerator plain proper sigma arity sing % arity.factorial=0
+
+structure DenseRefinedCache (C : Type u) where
+  previousCones : C → Bool
+  olderCones : C → Bool
+  previousPhysical : Nat
+  olderPhysical : (Nat×Bool) → Nat
+  unplacedPhysical : Nat
+  returnStatus : Nat
+
+
+def densePlainCounts (cap : Nat) (histogram : (Nat×Bool) → Nat) (positive : Bool) : Nat :=
+  populationSum (fun tag : Fin (cap+1)×Bool =>
+    histogram (tag.fst.val,tag.snd) * if (tag.fst.val != 0)=positive then 1 else 0)
+
+
+def denseRefinedPlain {C : Type u} (width : Nat) (cache : DenseRefinedCache C) :
+    LayerPlainProductionCacheData C where
+  previousCones := cache.previousCones
+  olderCones := cache.olderCones
+  previousPhysical := cache.previousPhysical
+  olderPhysical := densePlainCounts width cache.olderPhysical
+  unplacedPhysical := cache.unplacedPhysical
+  returnStatus := cache.returnStatus
+
+
+abbrev DenseRefinedLookup (C : Type u) := DenseRefinedCache C →
+  (Nat×Nat×Bool) → ((Nat×Bool) → Nat) → Int
+
+
+abbrev DensePopulation := ((Nat×Bool) → Nat)×Nat
+
+
+def denseDegreeClip (cap : Nat) (histogram : (Nat×Bool) → Nat) : (Nat×Bool) → Nat :=
+  fun tag => if tag.fst≤cap then histogram tag else 0
+
+
+def denseDegreeTags (cap : Nat) : List (Nat×Bool) :=
+  (List.finRange (cap+1)).flatMap (fun degree => [(degree.val,false),(degree.val,true)])
+
+
+abbrev DenseDegreeCell (targets : Nat) (oldShot eligible : Bool) :=
+  {cell : Fin (targets+1)×Bool // cell.snd=true → oldShot=false ∧ eligible=true}
+
+
+def denseDegreePush (targets : Nat) (old : Nat×Bool) (eligible : Bool)
+    (counts : DenseDegreeCell targets old.snd eligible → Nat) : DensePopulation :=
+  (fun tag => populationSum (fun cell : DenseDegreeCell targets old.snd eligible =>
+    if (old.fst+cell.val.fst.val,old.snd || cell.val.snd)=tag then counts cell else 0),
+   populationSum (fun cell : DenseDegreeCell targets old.snd eligible =>
+     (if cell.val.snd then 1 else 0)*counts cell))
+
+
+def denseDegreeMass (targets : Nat) (eligible : Bool) (entry : (Nat×Bool)×Nat)
+    (observe : DensePopulation → Int) : Int :=
+  populationKernel entry.snd (fun cell : DenseDegreeCell targets entry.fst.snd eligible =>
+    targets.choose cell.val.fst.val) (fun counts => observe (denseDegreePush targets entry.fst eligible counts))
+
+
+def densePopulationAdd (first second : DensePopulation) : DensePopulation :=
+  (fun tag => first.fst tag+second.fst tag,first.snd+second.snd)
+
+def densePopulationZero : DensePopulation := (fun _ => 0,0)
+
+
+def denseClassFold (targets : Nat) (eligible : Bool) :
+    List ((Nat×Bool)×Nat) → (DensePopulation → Int) → Int
+  | [],observe => observe densePopulationZero
+  | entry::rest,observe => denseDegreeMass targets eligible entry (fun output =>
+      denseClassFold targets eligible rest (fun tail => observe (densePopulationAdd output tail)))
+
+
+def denseOutgoingMass (cap targets : Nat) (eligible : Bool) (histogram : (Nat×Bool) → Nat)
+    (observe : DensePopulation → Int) : Int :=
+  denseClassFold targets eligible ((denseDegreeTags cap).map (fun tag => (tag,histogram tag))) observe
+
+
+def denseTwoCohortMass (cap jointCap childCap previousTargets olderTargets : Nat)
+    (previousReturn olderReturn : Bool) (previous : Nat) (older : (Nat×Bool) → Nat)
+    (observe : DensePopulation → Int) : Int :=
+  denseOutgoingMass cap previousTargets previousReturn (fun tag => if tag=(0,false) then previous else 0)
+    (fun first => denseOutgoingMass cap olderTargets olderReturn older (fun second =>
+      let full := densePopulationAdd first second
+      observe (denseDegreeClip (min childCap jointCap) full.fst,full.snd)))
+
+def denseRefinedNext {C : Type u} (cache : DenseRefinedCache C)
+    (chosen : C → Bool) (fresh : Nat) (histogram : (Nat×Bool) → Nat)
+    (pickedReturn : Bool) : DenseRefinedCache C where
+  previousCones := chosen
+  olderCones c := cache.previousCones c || cache.olderCones c
+  previousPhysical := fresh
+  olderPhysical := histogram
+  unplacedPhysical := cache.unplacedPhysical-fresh
+  returnStatus := if pickedReturn then 2 else cache.returnStatus
+
+
+def denseRefinedRemaining {C : Type u} (cones : FiniteListing C)
+    (width : Nat) (cache : DenseRefinedCache C) : Nat :=
+  layerPlainProductionCacheRemaining cones (denseRefinedPlain width cache)
+
+
+def denseRefinedRecord {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (width : Nat) (cache : DenseRefinedCache C)
+    (chosen : C → Bool) (fresh : Nat) (pickedReturn : Bool)
+    (lookup : DenseRefinedLookup C) (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) : Int :=
+  if layerPlainProductionCacheFirstCheck cones (denseRefinedPlain width cache)=true then
+    layerPlainProductionShiftLookup (layerPlainProductionSelectedSize cones chosen fresh pickedReturn,0,pickedReturn) key
+      (fun leaf => lookup (denseRefinedNext cache chosen fresh (fun _ => 0) pickedReturn) leaf histogram)
+  else populationIncomingMass cones focus (denseRefinedPlain width cache) chosen fresh pickedReturn (fun summary =>
+    let cap := width-denseRefinedRemaining cones width cache
+    let jointCap := cap+max summary.previousTargets summary.olderTargets
+    let childCap := width-denseRefinedRemaining cones width
+      (denseRefinedNext cache chosen fresh (fun _ => 0) pickedReturn)
+    denseTwoCohortMass cap jointCap childCap summary.previousTargets summary.olderTargets
+      summary.previousReturn summary.olderReturn cache.previousPhysical cache.olderPhysical (fun output =>
+        layerPlainProductionShiftLookup (summary.direct,output.snd,summary.returnDirect != 0) key
+          (fun leaf => lookup (denseRefinedNext cache chosen fresh output.fst pickedReturn) leaf histogram)))
+
+
+def denseRefinedStep {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (width : Nat) (cache : DenseRefinedCache C)
+    (lookup : DenseRefinedLookup C) (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) : Int :=
+  letI := scalar_records_finite cones focus (denseRefinedPlain width cache)
+  populationSum (fun record : LayerPlainProductionRecord cones focus (denseRefinedPlain width cache) =>
+    (cache.unplacedPhysical.choose record.val.snd.val : Int)*
+      denseRefinedRecord cones focus width cache record.val.fst.fst record.val.snd.val record.val.fst.snd
+        lookup key histogram)
+
+
+def denseReturnBin (status : Nat) (tag : Nat×Bool) : Nat :=
+  if status=1 ∨ status=2 then if tag=(1,false) then 1 else 0 else 0
+
+
+def denseEscapeSplit (entry : (Nat×Bool)×Nat) (picked : Nat) : DensePopulation :=
+  (fun tag => (if entry.fst=tag then entry.snd-picked else 0)+
+    (if (entry.fst.fst+1,entry.fst.snd)=tag then picked else 0),0)
+
+
+def denseEscapeMass (entry : (Nat×Bool)×Nat) (observe : DensePopulation → Int) : Int :=
+  populationSum (fun picked : Fin (entry.snd+1) =>
+    ((if entry.fst.fst=0 ∧ picked.val≠entry.snd then 0 else entry.snd.choose picked.val : Nat) : Int)*
+      observe (denseEscapeSplit entry picked.val))
+
+
+def denseEscapeFold : List ((Nat×Bool)×Nat) → (DensePopulation → Int) → Int
+  | [],observe => observe densePopulationZero
+  | entry::rest,observe => denseEscapeMass entry (fun output =>
+      denseEscapeFold rest (fun tail => observe (densePopulationAdd output tail)))
+
+
+def denseEscapeOutgoingMass (cap : Nat) (histogram : (Nat×Bool) → Nat)
+    (observe : DensePopulation → Int) : Int :=
+  denseEscapeFold ((denseDegreeTags cap).map (fun tag => (tag,histogram tag))) observe
+
+
+def denseTerminalEscapeMass (cap previous : Nat) (older : (Nat×Bool) → Nat)
+    (observe : DensePopulation → Int) : Int :=
+  denseEscapeOutgoingMass cap older (fun tail =>
+    observe (densePopulationAdd (denseEscapeSplit ((0,false),previous) previous) tail))
+
+def denseTerminalValue {C : Type u} (cones : FiniteListing C) (width : Nat)
+    (cache : DenseRefinedCache C) (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) : Int :=
+  if layerPlainProductionCacheTerminalCheck cones (denseRefinedPlain width cache)=true then
+    denseTerminalEscapeMass width cache.previousPhysical cache.olderPhysical (fun output =>
+      if (0,0,false)=key then
+        if (fun tag => output.fst tag+denseReturnBin cache.returnStatus tag)=histogram then 1 else 0
+      else 0)
+  else 0
+
+def denseRefinedFuel {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (width fuel : Nat) : DenseRefinedLookup C :=
+  Nat.rec (fun cache key histogram => denseTerminalValue cones width cache key histogram)
+    (fun _ prior cache key histogram => denseTerminalValue cones width cache key histogram+
+      denseRefinedStep cones focus width cache prior key histogram) fuel
+
+def denseRefinedValue {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (width : Nat) (cache : DenseRefinedCache C)
+    (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) : Int :=
+  denseRefinedFuel cones focus width (denseRefinedRemaining cones width cache) cache key histogram
+
+
+def DenseDegreeSupport (cap : Nat) (histogram : (Nat×Bool) → Nat) : Prop :=
+  ∀ tag, cap<tag.fst → histogram tag=0
+
+
+structure DenseRefinedValid {C : Type u} (cones : FiniteListing C)
+    (focus : C → Option C) (width : Nat) (cache : DenseRefinedCache C) : Prop where
+  plain : LayerPlainProductionCacheValid focus (denseRefinedPlain width cache)
+  returnSupport : ∀ tag, 0<cache.olderPhysical tag → tag.snd=true → cache.returnStatus=2
+  remainingBound : denseRefinedRemaining cones width cache≤width
+  degreeBound : DenseDegreeSupport (width-denseRefinedRemaining cones width cache) cache.olderPhysical
+
+def denseRefinedRoot (C : Type u) (physical : Nat) (returnPresent : Bool) : DenseRefinedCache C where
+  previousCones := fun _ => false
+  olderCones := fun _ => false
+  previousPhysical := 0
+  olderPhysical := fun _ => 0
+  unplacedPhysical := physical
+  returnStatus := if returnPresent then 1 else 0
+
+
+def denseRefinedRootValue {C : Type u} {F : Type} [DecidableEq C]
+    (cones : FiniteListing C) (frees : FiniteListing F) (forest : RootedFocusForest C)
+    (allowed : C → Prop) (ret : Option F) (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) : Int :=
+  let cache := denseRefinedRoot C (frees.elements.length-bitValue ret.isSome) ret.isSome
+  let width := denseRefinedRemaining cones 0 cache
+  if ∀ c, ¬allowed c → ∃ a, forest.val a=some c then
+    denseRefinedValue cones forest.val width cache key histogram else 0
+
+theorem refined_escapes_finite {C : Type u} {F : Type} (cones : FiniteListing C)
+    (frees : FiniteListing F) (data : LevelAssemblyData C F) (ret : Option F) :
+    Finite (LevelFreeEscapeBits cones frees data ret) := by sorry
+
+def plainOutputKey {C : Type u} {F : Type} (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) : Nat×Nat×Bool :=
+  (selectionSize cones.elements (fun c => data.direct (.inl c)) +
+      selectionSize frees.elements (fun f => data.direct (.inr f)),
+    Option.rec 0 (fun r => selectionSize frees.elements (fun f => data.freeEdges f (.inr r))) ret,
+    Option.rec false (fun r => decide (data.direct (.inr r))) ret)
+
+
+def refinedGraphHistogram {C : Type u} {F : Type} (cones : FiniteListing C) (frees : FiniteListing F)
+    (data : LevelAssemblyData C F) (ret : Option F) (escape : LevelFreeEscapeBits cones frees data ret) : (Nat×Bool) → Nat :=
+  fun tag => selectionSize frees.elements (fun f =>
+    (levelNonReturnDegree cones frees data ret f+bitValue (escape.val f),
+      Option.rec false (fun r => decide (data.freeEdges f (.inr r))) ret)=tag)
+
+
+def refinedGraphWeight {C : Type u} {F : Type} (cones : FiniteListing C) (frees : FiniteListing F)
+    (ret : Option F) (key : Nat×Nat×Bool) (histogram : (Nat×Bool) → Nat) (data : LevelAssemblyData C F) : Int :=
+  letI := refined_escapes_finite cones frees data ret
+  if plainOutputKey cones frees data ret=key then
+    populationSum (fun escape : LevelFreeEscapeBits cones frees data ret =>
+      if refinedGraphHistogram cones frees data ret escape=histogram then (1 : Int) else 0)
+  else 0
+
+
+structure DenseHistogramSpecification : Prop where
+  recurrence : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C),
+    Acyclic (fun a b => focus a=some b) → ∀ width (cache : DenseRefinedCache C)
+    (valid : DenseRefinedValid cones focus width cache) key histogram,
+    denseRefinedValue cones focus width cache key histogram=denseTerminalValue cones width cache key histogram+
+      denseRefinedStep cones focus width cache (denseRefinedValue cones focus width) key histogram
+  fuel : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C),
+    Acyclic (fun a b => focus a=some b) → ∀ width fuel (cache : DenseRefinedCache C)
+    (valid : DenseRefinedValid cones focus width cache) key histogram,
+    denseRefinedRemaining cones width cache≤fuel →
+      denseRefinedFuel cones focus width fuel cache key histogram=denseRefinedValue cones focus width cache key histogram
+  smaller : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C) width
+    (cache : DenseRefinedCache C) (valid : DenseRefinedValid cones focus width cache)
+    (first second : DenseRefinedLookup C),
+    (∀ child (childValid : DenseRefinedValid cones focus width child),
+      denseRefinedRemaining cones width child<denseRefinedRemaining cones width cache →
+      ∀ key histogram, first child key histogram=second child key histogram) →
+    ∀ key histogram, denseRefinedStep cones focus width cache first key histogram=
+      denseRefinedStep cones focus width cache second key histogram
+  root : ∀ {C : Type u} {F : Type} [DecidableEq C] (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) key histogram,
+    denseRefinedRootValue cones frees forest allowed ret key histogram=
+      layerAssemblyMass cones frees forest allowed ret (refinedGraphWeight cones frees ret key histogram)
+
+structure LevelConjunctionSpecification : Prop where
+  oneLevel : ∀ state : MarkedStrongState.{u}, state.AllMarksValid ↔
+    (∀ q, MarkedLevelRoots state q → T1T2Collapse (markedLevelRelation state) q) ∧
+      (∀ q, ∀ different : q ≠ markedLevelLabel state state.header,
+        MarkedLevelFatChild state q →
+          ((markedLevelChildBlock state q different).returnState state).AllMarksValid)
+  wholeTree : ∀ state : MarkedStrongState.{u}, state.AllMarksValid ↔ MarkedLevelTreeConditions state
+  originalChild : ∀ state : MarkedStrongState.{u}, ∀ q,
+    q ≠ markedLevelLabel state state.header →
+      HierarchyDescent state.relation (fun _ => True) state.header
+        (fun a => markedLevelLabel state a = q) (markedLevelEntry state q)
+  strictReturn : ∀ state : MarkedStrongState.{u}, ∀ context : MarkedReturnContext state,
+    ∀ q, ∀ different : q ≠ markedLevelLabel state state.header, MarkedLevelFatChild state q →
+      ((markedLevelChildBlock state q different).returnState state).vertices.elements.length - 1 <
+        state.vertices.elements.length - 1
+  freshSingleton : ∀ state : MarkedStrongState.{u}, ∀ block : MarkedPeelBlock state,
+    ∀ v : (block.returnState state).carrier,
+      markedLevelLabel (block.returnState state) v = markedLevelLabel (block.returnState state) none ↔ v = none
+  soleExit : ∀ state : MarkedStrongState.{u}, ∀ block : MarkedPeelBlock state,
+    ∀ q : MarkedLevelVertex (block.returnState state),
+      markedLevelRelation (block.returnState state) (markedLevelLabel (block.returnState state) none) q ↔
+        q = markedLevelLabel (block.returnState state) (block.returnState state).header
+  returnSurvivors : ∀ state : MarkedStrongState.{u}, ∀ block : MarkedPeelBlock state,
+    Strong (inducedRelation (markedLevelRelation (block.returnState state))
+      (fun q => q ≠ markedLevelLabel (block.returnState state) none))
+  returnBases : ∀ state : MarkedStrongState.{u}, ∀ block : MarkedPeelBlock state,
+    T1T2Collapse (block.returnState state).relation (block.returnState state).header ∧
+      T1T2Collapse (block.returnState state).relation none
+  returnOldSCC : ∀ state : MarkedStrongState.{u}, ∀ block : MarkedPeelBlock state,
+    ∀ a q, DeletedSCC (block.returnState state).relation (block.returnState state).header (some a) q ↔
+      ∃ d, q = some d ∧ DeletedSCC (inducedRelation state.relation block.region) block.entry a d
+
+structure QuotientCoreCoordinates (state core : MarkedStrongState.{u})
+    (label : state.carrier → core.carrier) : Prop where
+  onto : Function.Surjective label
+  fibers : ∀ a b, label a=label b ↔ canonicalCleanSameFiber state a b
+  edges : core.relation=quotientRelation state.relation label
+  header : core.header=label state.header
+  marks : ∀ q, core.marks q ↔ ∃ a, state.marks a ∧ label a=q
+
+
+def CoreMarkedFrameFiber {core : MarkedStrongState.{u}} {V : Type v}
+    (frame : CanonicalCoreInflationFrame core V) :=
+  {graph : CanonicalInflationFiber frame //
+    ∀ a, core.marks (frame.label a) → T1T2Collapse graph.val.val a}
+
+
+abbrev CorePopulations (core : MarkedStrongState.{u}) (added : Nat) :=
+  {q // CanonicalInflatablePosition core q} → Fin (added+1)
+
+
+theorem core_positions_finite (core : MarkedStrongState.{u}) :
+    Finite {q // CanonicalInflatablePosition core q} := by sorry
+
+def coreMultinomial (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (counts : CorePopulations core extras.elements.length) : Nat :=
+  letI := core_positions_finite core
+  if ∃ tag : A → {q // CanonicalInflatablePosition core q},
+      ∀ q, Nat.card {a : A // tag a = q} = (counts q).val then
+    extras.elements.length.factorial / populationProduct (fun q => (counts q).val.factorial)
+  else 0
+
+
+def coreExtraCount (core : MarkedStrongState.{u}) {added : Nat} (counts : CorePopulations core added)
+    (q : core.carrier) : Nat :=
+  if position : CanonicalInflatablePosition core q then (counts ⟨q, position⟩).val else 0
+
+
+def corePointedCount (size : Nat) : Nat :=
+  Nat.casesOn size 0 (fun n => Nat.card (StrongRootedGraph (Fin (n+1)) ⟨0, Nat.zero_lt_succ n⟩))
+
+
+def coreCellFactor (size degree : Nat) : Nat := corePointedCount size * (2^size-1)^degree
+
+
+structure QuotientCoreGeometryLaw (state core : MarkedStrongState.{u})
+    (label : state.carrier → core.carrier) : Prop where
+  header : ∀ a, label state.header=label a → state.header=a
+  marks : ∀ a b, state.marks a → label a=label b → a=b
+  maximal : ∀ S e, MaximalMarkedCleanHierarchyRegion state S e →
+    ∀ a, label a=label e ↔ S a
+  eachRoot : ∀ a, (a=state.header ∨ state.marks a) →
+    (T1T2Collapse state.relation a ↔ T1T2Collapse core.relation (label a))
+  joint : state.AllMarksValid ↔ core.AllMarksValid
+  shape : CoreSelfcoreShape core
+  maximalPosition : ∀ region : CanonicalCleanRegion state,
+    CanonicalInflatablePosition core (label region.val.2)
+  positions : ∀ q, CanonicalInflatablePosition core q →
+    ∃ region : CanonicalCleanRegion state, label region.val.2=q ∧
+      ∀ other : CanonicalCleanRegion state, label other.val.2=q → other=region
+
+
+def CoreMarkedUnframedFiber (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A)
+    (loopless : Loopless core.relation) (shape : CoreSelfcoreShape core) :=
+  {graph : CanonicalInflationUnframedGraphs core extras loopless shape //
+    (canonicalInflationLabeledState core extras graph.val).AllMarksValid}
+
+
+def populationTowerLevelValue (dimension marks children : Nat) (returned : Bool)
+    (target : LevelFiniteRefinedKey dimension children) : Nat :=
+  populationTowerLevelFuel (dimension+1) dimension marks children returned target
+
+theorem tower_return_vertex_bound (dimension marks children : Nat) :
+    0 < levelNumericInputPopulation dimension marks children true (.inl true) := by sorry
+
+def towerLevelReturn (dimension marks children : Nat) (returned : Bool) :
+    Option (LevelNumericInputVertex dimension marks children returned) :=
+  Bool.rec (motive := fun flag => Option (LevelNumericInputVertex dimension marks children flag))
+    none (some ⟨.inl true,⟨0,tower_return_vertex_bound dimension marks children⟩⟩) returned
+
+
+abbrev TowerLevelGraph (dimension marks children : Nat) (returned : Bool) :=
+  LevelMarkedFlatGraph (LevelNumericInputVertex dimension marks children returned)
+    (levelNumericInputEntry dimension marks children returned)
+    (fun vertex => LevelNumericInputMark vertex ∨ LevelNumericInputChild vertex)
+    (towerLevelReturn dimension marks children returned)
+
+
+def TowerLevelSelection (dimension marks children : Nat) (returned : Bool)
+    (word : LevelChildDegreeWord dimension children) (q : Nat)
+    (edges : LevelNumericInputVertex dimension marks children returned →
+      LevelNumericInputVertex dimension marks children returned → Prop) : Prop :=
+  (∀ child, (Nat.card {target // edges (levelNumericChildVertex dimension marks children returned child) target},
+    decide (∃ r, towerLevelReturn dimension marks children returned=some r ∧
+      edges (levelNumericChildVertex dimension marks children returned child) r)) =
+      ((word child).1.val,(word child).2)) ∧
+  Nat.card {source // ∃ r, towerLevelReturn dimension marks children returned=some r ∧ edges source r}=q
+
+
+abbrev TowerLevelFiber (dimension marks children : Nat) (returned : Bool)
+    (word : LevelChildDegreeWord dimension children) (q : Nat) :=
+  {graph : TowerLevelGraph dimension marks children returned //
+    TowerLevelSelection dimension marks children returned word q graph.val}
+
+
+def towerLevelCoefficient (dimension marks children : Nat) (returned : Bool)
+    (word : LevelChildDegreeWord dimension children) (q : Nat) : Nat :=
+  if marks+children+returned.toNat≤dimension then
+    Nat.card (TowerLevelFiber dimension marks children returned word q) else 0
+
+
+def towerRootCoefficient (vertices children marks : Nat)
+    (degrees : Fin children → Fin (vertices-1+1)) : Nat :=
+  if vertices=0 then 0 else towerLevelCoefficient (vertices-1) marks children false
+    (fun child => (degrees child,false)) 0
+
+structure PopulationTowerRecursiveSpecification : Prop where
+  recurrence : ∀ dimension marks children returned target,
+    populationTowerLevelValue dimension marks children returned target=
+      populationTowerLevelStep populationTowerLevelValue dimension marks children returned target
+  smaller : ∀ dimension marks children returned target (first second : RecursiveLevelLookup),
+    (∀ size, size<dimension → ∀ a b flag key, first size a b flag key=second size a b flag key) →
+    populationTowerLevelStep first dimension marks children returned target=
+      populationTowerLevelStep second dimension marks children returned target
+  fuel : ∀ fuel dimension, dimension<fuel → ∀ marks children returned target,
+    populationTowerLevelFuel fuel dimension marks children returned target=
+      populationTowerLevelValue dimension marks children returned target
+  invalid : ∀ dimension marks children returned target,
+    ¬ marks+children+bitValue returned≤dimension → populationTowerLevelValue dimension marks children returned target=0
+  graph : ∀ {V : Type u} (listing : FiniteListing V) {h : V} {marks children : V → Prop} {ret : Option V},
+    LevelSlotColorSpec h marks children ret →
+    ∀ target : LevelFiniteRefinedKey (listing.elements.length-1) (selectionSize listing.elements children),
+    Nat.card {graph : LevelMarkedFlatGraph V h (fun vertex => marks vertex ∨ children vertex) ret //
+      levelActualRefinedKeySelection listing h children ret (levelFiniteRefinedEntry target)
+        (levelFiniteRefinedHistogram target) (levelFiniteRefinedReturn target) graph.val}=
+      populationTowerLevelValue (listing.elements.length-1) (selectionSize listing.elements marks)
+        (selectionSize listing.elements children) ret.isSome target
+  named : ∀ dimension marks children returned word returnIn,
+    populationTowerNamedCoefficient dimension marks children returned word returnIn=
+      towerLevelCoefficient dimension marks children returned word returnIn
+  root : ∀ vertices children marks degrees,
+    populationTowerRootLevelCoefficient vertices children marks degrees=towerRootCoefficient vertices children marks degrees
+  orbit_positive : ∀ {dimension children : Nat} (word : LevelChildDegreeWord dimension children),
+    0<recursiveWordMultiplicity word
+  exact_division : ∀ dimension marks children returned word returnIn,
+    marks+children+bitValue returned≤dimension → recursiveWordMultiplicity word ∣
+      populationTowerLevelMarginal dimension marks children returned (recursiveChildReturnCheck word returnIn)
+
+def flatMasterGroups (profile : List (Nat × Nat)) (core : Nat) : List Nat :=
+  List.casesOn profile [core-1] (fun first rest =>
+    [first.1,first.2] ++ rest.flatMap (fun pair => [1,pair.1,pair.2]) ++ [core-1])
+
+
+def flatMasterCone (n : Nat) : Nat :=
+  (∑ degree ∈ Finset.range (n+1), ∑ sinks ∈ Finset.range (n+1),
+    singleSourceTable n degree sinks * (2^(n-sinks) : Nat)).toNat
+
+
+abbrev FlatMasterGraphs (V : Type u) (entry second : V) :=
+  {graph : FlatStrongGraph V entry // T1T2Collapse graph.val second}
+
+
+def flatMasterMultinomial : Nat → List Nat → Nat
+  | _, [] => 1
+  | total, first::rest => total.choose first * flatMasterMultinomial (total-first) rest
+
+
+def flatMasterCore : Nat → Nat
+  | 0 => 0
+  | n+1 => (flatStrongFormula n).toNat
+
+
+def flatMasterTails : Nat → List (List (Nat × Nat) × Nat)
+  | 0 => []
+  | remaining+1 => ([],remaining+1) :: (List.range remaining).flatMap (fun cone =>
+      (List.range (remaining-cone)).flatMap (fun limbo =>
+        (flatMasterTails (remaining-cone-limbo)).map
+          (fun rest => ((cone,limbo)::rest.1,rest.2))))
+termination_by remaining => remaining
+
+
+def flatMasterProfiles (size : Nat) : List (List (Nat × Nat) × Nat) :=
+  (flatMasterTails size).filter (fun profile => !profile.1.isEmpty)
+
+
+def flatMasterLimbo (size pool : Nat) : Nat :=
+  ∑ sources ∈ Finset.range (size+1), ∑ sinks ∈ Finset.range (size+1),
+    (dagTable size sources sinks).toNat * 2^(size-sinks) *
+      (2^pool-1)^sources * 2^(pool*(size-sources))
+
+
+def flatMasterShell (cone limbo pool : Nat) : Nat :=
+  flatMasterCone cone * flatMasterLimbo limbo pool *
+    (2^pool - if limbo=0 then 1 else 0)
+
+
+def flatMasterProduct (core : Nat) : List (Nat × Nat) → Nat
+  | [] => flatMasterCore core
+  | (cone,limbo)::rest => flatMasterProduct core rest *
+      flatMasterShell (1+cone) limbo (core+(rest.map Prod.snd).sum)
+
+
+def flatMaster (size : Nat) : Nat :=
+  ((flatMasterProfiles size).map (fun profile =>
+    flatMasterMultinomial (size-2) (flatMasterGroups profile.1 profile.2) *
+      flatMasterProduct profile.2 profile.1)).sum
+
+
+structure FlatMasterSpecification : Prop where
+  profiles : ∀ size profile core, (profile,core) ∈ flatMasterProfiles size ↔
+    profile ≠ [] ∧ 0<core ∧ size=core+(profile.map (fun pair => 1+pair.1+pair.2)).sum
+  unique : ∀ size, (flatMasterProfiles size).Nodup
+  allocation : ∀ size profile core, (profile,core) ∈ flatMasterProfiles size →
+    flatMasterMultinomial (size-2) (flatMasterGroups profile core) *
+      ((flatMasterGroups profile core).map Nat.factorial).prod = (size-2).factorial
+  count : ∀ (V : Type u) (vertices : FiniteListing V) (entry second : V), second ≠ entry →
+    Nat.card (FlatMasterGraphs V entry second) = flatMaster vertices.elements.length
+  limbo : ∀ size pool, Nat.card (FlatMarkedLimboData (Fin size) (Fin pool)) = flatMasterLimbo size pool
+  cone : ∀ size, Nat.card (FlatMarkedConeData (Sum Unit (Fin size)) (.inl ())) = flatMasterCone (size+1)
+  empty : flatMaster 0 = 0 ∧ flatMaster 1 = 0
+
+abbrev GammaEarlier (word : List GammaNode) :=
+  (next : List GammaNode) → next.length < word.length → Int
+
+
+def GammaWordValid (word : List GammaNode) : Prop :=
+  ∀ node ∈ word, 0 < node.fst ∧ node.snd ≠ [] ∧ ∀ d ∈ node.snd, 0 < d
+
+
+def populationTowerPlainRoot {C : Type u} {F : Type} [DecidableEq C]
+    (cones : FiniteListing C) (frees : FiniteListing F) (forest : RootedFocusForest C)
+    (allowed : C → Prop) (ret : Option F) (key : Nat×Nat×Bool) : Int :=
+  if ∀ c, ¬allowed c → ∃ a, forest.val a=some c then
+    populationTowerScalarValue cones forest.val
+      (layerPlainProductionRootCache C (frees.elements.length-bitValue ret.isSome) ret.isSome) key
+  else 0
+
+
+def populationTowerCheckedStep {C : Type u} [DecidableEq C] (cones : FiniteListing C)
+    (focus : C → Option C) (cache : LayerPlainProductionCacheData C)
+    (_valid : LayerPlainProductionCacheValid focus cache)
+    (lookup : LayerPlainProductionLookup focus) (key : Nat×Nat×Bool) : Int :=
+  populationTowerScalarStep cones focus cache (fun child leaf =>
+    if valid : LayerPlainProductionCacheValid focus child then lookup child valid leaf else 0) key
+
+
+def plainOutputWeight {C : Type u} {F : Type} (cones : FiniteListing C) (frees : FiniteListing F)
+    (ret : Option F) (key : Nat×Nat×Bool) (data : LevelAssemblyData C F) : Int :=
+  if plainOutputKey cones frees data ret=key then (levelPlainTerminalWeight frees data ret : Int) else 0
+
+
+structure PopulationTowerPlainSpecification : Prop where
+  recurrence : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C),
+    Acyclic (fun a b => focus a=some b) →
+    ∀ (cache : LayerPlainProductionCacheData C) (valid : LayerPlainProductionCacheValid focus cache) key,
+      populationTowerScalarValue cones focus cache key=scalarTerminalValue cones cache key +
+        populationTowerCheckedStep cones focus cache valid (fun child _ leaf => populationTowerScalarValue cones focus child leaf) key
+  fuel : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C),
+    Acyclic (fun a b => focus a=some b) →
+    ∀ fuel (cache : LayerPlainProductionCacheData C) (valid : LayerPlainProductionCacheValid focus cache) key,
+      layerPlainProductionCacheRemaining cones cache≤fuel →
+        populationTowerScalarFuel cones focus fuel cache key=populationTowerScalarValue cones focus cache key
+  smaller : ∀ {C : Type u} [DecidableEq C] (cones : FiniteListing C) (focus : C → Option C)
+    (cache : LayerPlainProductionCacheData C) (valid : LayerPlainProductionCacheValid focus cache)
+    (first second : LayerPlainProductionLookup focus),
+    (∀ child childValid leaf, layerPlainProductionCacheRemaining cones child<layerPlainProductionCacheRemaining cones cache →
+      first child childValid leaf=second child childValid leaf) →
+    ∀ key, populationTowerCheckedStep cones focus cache valid first key=populationTowerCheckedStep cones focus cache valid second key
+  root : ∀ {C : Type u} {F : Type} [DecidableEq C] (cones : FiniteListing C) (frees : FiniteListing F)
+    (forest : RootedFocusForest C) (allowed : C → Prop) (ret : Option F) key,
+    populationTowerPlainRoot cones frees forest allowed ret key=
+      layerAssemblyMass cones frees forest allowed ret (plainOutputWeight cones frees ret key)
+
+def strong (n : Nat) : Nat := Nat.card (StrongSimpleGraph (Fin n))
+
+def headers {n : Nat} (E : Fin n → Fin n → Prop) : Nat :=
+  Nat.card {h : Fin n // T1T2Collapse E h}
+
+def inventoryAnchoredBlock (headers : NumericCycleProfile → Nat)
+    (blocks : NumericCycleProfile → NumericCycleProfile → Nat)
+    (p : NumericCycleProfile) (anchor : NumericCycleProfileIndex p) (output : NumericCycleProfile) : Nat :=
+  (populationSum (fun v : NumericCycleSelectionVector (numericAnchorIndexRemainder p anchor) =>
+    numericCycleSelectionBinomial (numericAnchorIndexRemainder p anchor) v *
+      (profileAnchorContentCell headers blocks
+        (numericAnchoredSelectedProfile p anchor.fst.val (numeric_anchor_index_cycle_present p anchor) v)
+        (numericAnchoredRemainderProfile p anchor.fst.val (numeric_anchor_index_cycle_present p anchor) v)
+        output : Int))).toNat
+
+
+def inventoryBlock (headers : NumericCycleProfile → Nat)
+    (blocks : NumericCycleProfile → NumericCycleProfile → Nat)
+    (p output : NumericCycleProfile) : Nat :=
+  match numericFirstCycleAnchor p with
+  | none => emptyInventoryCoefficientCell output
+  | some anchor => inventoryAnchoredBlock headers blocks p anchor output
+
+
+def inventoryTransition (values : CycleAddress → Int) : CycleAddress → Int
+  | .block p o => inventoryBlock
+      (fun q => (values (.header q)).toNat) (fun q r => (values (.block q r)).toNat) p o
+  | .acyclic p o => inventoryAcyclic
+      (fun q r => (values (.block q r)).toNat) (fun q r => (values (.acyclic q r)).toNat) p o
+  | .marked p q o => inventoryMarked
+      (fun q r => (values (.block q r)).toNat) (fun q r => (values (.acyclic q r)).toNat) p q o
+  | .reachable a p o => inventoryReachable
+      (fun q r => (values (.acyclic q r)).toNat) (fun a q r => (values (.reachable a q r)).toNat) a p o
+  | .markedReachable p q o => inventoryMarkedReachable
+      (fun p q r => values (.marked p q r)) (fun p q r => values (.markedReachable p q r)) p q o
+  | .header p => inventoryHeader (fun p q r => values (.markedReachable p q r)) p
+
+
+def inventoryRun : Nat → CycleAddress → Int
+  | 0, _ => 0
+  | n+1, address => inventoryTransition (inventoryRun n) address
+
+def inventoryTable (address : CycleAddress) : Int := inventoryRun (cycleRank address+1) address
+
+def cOrdinaryPrimitive (period : Nat) (word : List Nat) : Int :=
+  if positive : ∀ d ∈ word, 0 < d then
+    let profile := standaloneUnlabeledWordProfile word positive
+    (period^(word.length-1) * word.count 1 : Nat) *
+      inventoryTable (.header (numericCycleProfileRemoveUnit profile))
+  else 0
+
+def bareEveryElectionFixed (word : List Nat) : Int :=
+  electionFixedFunctional cOrdinaryPrimitive bareEveryWordCount word
+
+
+def bareEveryElectionNumerator (loops : Bool) (n : Nat) : Int :=
+  populationSum (fun parts : CyclePartition n =>
+    let profile := cyclePartitionNumericProfile n parts
+    ((arithmeticCycleClassWeight profile *
+      2^(if loops then (unrestrictedCycleProfileWord profile).length else 0) : Nat) : Int) *
+      bareEveryElectionFixed (unrestrictedCycleProfileWord profile))
+
+
+structure BareEveryElectionSpecification : Prop where
+  integral : ∀ word, (bareEveryWordFraction word).den=1
+  primitive : ∀ word, bareEveryWordCount word=electionValidPrimitive .every word
+  ordinary : ∀ period word, cOrdinaryPrimitive period word=electionOrdinaryPrimitive period word
+  fixed : ∀ (V : Type) [Finite V] (action : LabelIso V V),
+    bareEveryElectionFixed (unrestrictedCycleProfileWord (orbitProfile action))=
+      (Nat.card (FixedElectionGraph .every action) : Int)
+  classes : ∀ n loops, bareEveryElectionNumerator loops n=
+    ((electionPhysicalOrbitNumber .every loops n*n.factorial : Nat) : Int)
+
+def distribution (n j : Nat) : Nat :=
+  Nat.card {E : Fin n → Fin n → Prop // Strong E ∧ Loopless E ∧ headers E = j}
+
+structure MomentSpecification : Prop where
+  binomial : ∀ n s, s ≤ n → n.choose s * moment n s =
+    ∑ j ∈ Finset.range (n+1), j.choose s * distribution n j
+  inversion : ∀ n j, j ≤ n → (distribution n j : Int) =
+    ∑ t ∈ Finset.range (n-j+1), (-1 : Int)^t * ((j+t).choose j : Int) *
+      (n.choose (j+t) : Int) * (moment n (j+t) : Int)
+  noSingleHeader : ∀ n, 2 ≤ n → ∀ E : Fin n → Fin n → Prop, Strong E → headers E ≠ 1
+  singletonClassEmpty : ∀ n, 2 ≤ n → distribution n 1 = 0
+  somewhereCount : ∀ n, (somewhere n : Int) = ∑ t ∈ Finset.range n,
+    (-1 : Int)^(t+2) * (n.choose (t+1) : Int) * (moment n (t+1) : Int)
+  oneRoot : ∀ n, 1 ≤ n → moment n 1 = strongRoot n
+  allRoots : ∀ n, moment n n = everywhere n
+  everywhereClass : ∀ n, everywhere n = distribution n n
+  total : ∀ n, (∑ j ∈ Finset.range (n+1), distribution n j) = strong n
+
+
+theorem standard_gamma_block_determinant {V : Type} [Finite V] (vertices : FiniteListing V)
+    (nodes : V → GammaNode) (choice : GammaChoice V)
+    (periods : ∀ v, 0 < (nodes v).fst) (payloads : ∀ v d, d ∈ (nodes v).snd → 0 < d) :
+    let retained := (electionT2ActualRetainedNonrootWord vertices choice.fst (gammaExcluded choice)).map nodes
+    let absent := (electionT2ActualExcludedWord vertices (gammaExcluded choice)).map nodes
+    standardGammaDeterminant
+      (gammaMinor (electionT2EqSourceTreeTupleNodes (nodes choice.fst) retained absent)
+        ((List.finRange (retained.length+absent.length+1)).take (retained.length+1)))=
+      (gammaTreeSum nodes choice.fst (fun v => ¬gammaExcluded choice v) : Int) := by sorry
+
+theorem gamma_partition_word_length {I : Type} [Finite I]
+    (cycles : FiniteListing I) (nodes : I → GammaNode) (partition : Setoid I)
+    (choices : (block : Quotient partition) → GammaChoice (PartitionBlock partition block)) :
+    (gammaPartitionWord cycles nodes partition choices).length = Nat.card (Quotient partition) := by sorry
+
+theorem gamma_partition_word_strictly_shorter {I : Type} [Finite I]
+    (cycles : FiniteListing I) (nodes : I → GammaNode) (partition : Setoid I)
+    (different : partition ≠ discretePartition I)
+    (choices : (block : Quotient partition) → GammaChoice (PartitionBlock partition block)) :
+    (gammaPartitionWord cycles nodes partition choices).length < Nat.card I := by sorry
+
+theorem gamma_choice_finite (V : Type) [Finite V] : Finite (GammaChoice V) := by sorry
+
+attribute [local instance] gamma_choice_finite
+
+theorem focus_portals_finite {C : Type u} (cones : FiniteListing C)
+    (up portals : C → Prop) (inside outside : Nat) : Finite (PortalTargetSet cones up portals inside outside) := by sorry
+
+def focusPortalMass {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (up allowed : C → Prop) (inside outside : Nat) (shape : RootedFocusForest C)
+    (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat) : Nat :=
+  letI := focus_portals_finite cones up (fun c => ¬ allowed c) inside outside
+  populationSum (fun targeted : PortalTargetSet cones up (fun c => ¬ allowed c) inside outside =>
+    focusShapeMass cones frees shape (portalTargetTag up targeted.val) allowed ret weight)
+
+
+structure FocusOrbitSpecification : Prop where
+  graft : ∀ {C : Type u} (cones : FiniteListing C) (forest : RootedFocusForest C),
+    ∃ tree : RootedParentTree (Sum Unit C) (.inl ()), tree.parent = focusGraftParent forest
+  inverse : ∀ {C : Type u} (cones : FiniteListing C) (tree : RootedParentTree (Sum Unit C) (.inl ())),
+    ∃! forest : RootedFocusForest C, focusGraftParent forest = tree.parent
+  factorial : ∀ {C : Type u} (cones : FiniteListing C) (shape : RootedFocusForest C) (tag : C → Bool × Bool),
+    (∀ color, Nat.card {c // focusChartTag shape c = color} = Nat.card {c // tag c = color}) →
+      Nat.card (FocusMarkedShapeFamily shape tag) = focusMultiplicity shape
+  weighted : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (shape : RootedFocusForest C) (tag : C → Bool × Bool) (base : FocusMarkedShapeFamily shape tag)
+    (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat),
+    (∀ color, Nat.card {c // focusChartTag shape c = color} = Nat.card {c // tag c = color}) →
+      focusShapeMass cones frees shape tag allowed ret weight =
+        focusMultiplicity shape * focusAssemblyMass cones frees base.val allowed ret weight
+  complete : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (allowed : C → Prop) (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat),
+    focusWholeMass cones frees allowed ret weight = focusCompressedMass cones frees allowed ret weight
+  portals : ∀ {C : Type u} (cones : FiniteListing C) (up portals : C → Prop) (inside outside : Nat),
+    Nat.card (PortalTargetSet cones up portals inside outside) = focusPortalFactor up portals inside outside
+  portalWeighted : ∀ {C : Type u} {F : Type v} (cones : FiniteListing C) (frees : FiniteListing F)
+    (up allowed : C → Prop) (inside outside : Nat)
+    (base : PortalTargetSet cones up (fun c => ¬ allowed c) inside outside)
+    (shape : RootedFocusForest C) (tags : ∀ c, focusChartTag shape c = portalTargetTag up base.val c)
+    (ret : Option F) (weight : LevelAssemblyOrbitKey C × List (Nat × Bool) → Nat),
+    focusPortalMass cones frees up allowed inside outside shape ret weight =
+      focusPortalFactor up (fun c => ¬ allowed c) inside outside * focusMultiplicity shape *
+        focusAssemblyMass cones frees shape allowed ret weight
+
+theorem core_listing_finite {A : Type u} (vertices : FiniteListing A) : Finite A := by sorry
+
+def coreFrameProduct {core : MarkedStrongState.{u}} {V : Type v}
+    (frame : CanonicalCoreInflationFrame core V) : Nat :=
+  letI := core_listing_finite core.vertices
+  populationProduct (fun q => coreCellFactor (Nat.card {a : V // frame.label a = q})
+    (Nat.card {r : core.carrier // core.relation q r}))
+
+
+def corePopulationProduct (core : MarkedStrongState.{u}) {added : Nat} (counts : CorePopulations core added) : Nat :=
+  letI := core_listing_finite core.vertices
+  populationProduct (fun q => coreCellFactor (1+coreExtraCount core counts q)
+    (Nat.card {r : core.carrier // core.relation q r}))
+
+
+def coreInflationSum (core : MarkedStrongState.{u}) {A : Type v} (extras : FiniteListing A) : Int :=
+  letI := core_positions_finite core
+  populationSum (fun counts : CorePopulations core extras.elements.length =>
+    (coreMultinomial core extras counts : Int) * (corePopulationProduct core counts : Int))
+
+
+structure QuotientCoreCountingSpecification : Prop where
+  existsCore : ∀ state : MarkedStrongState.{u},
+    ∃ core : MarkedStrongState.{u}, ∃ label, QuotientCoreCoordinates state core label
+  geometry : ∀ (state core : MarkedStrongState.{u}) (label : state.carrier → core.carrier),
+    QuotientCoreCoordinates state core label → QuotientCoreGeometryLaw state core label
+  frameCount : ∀ (core : MarkedStrongState.{u}) (V : Type v) (frame : CanonicalCoreInflationFrame core V),
+    Nat.card (CanonicalInflationFiber frame)=coreFrameProduct frame
+  markedFrameCount : ∀ (core : MarkedStrongState.{u}) (V : Type v) (frame : CanonicalCoreInflationFrame core V),
+    Nat.card (CoreMarkedFrameFiber frame)=if core.AllMarksValid then coreFrameProduct frame else 0
+  allocationCount : ∀ (core : MarkedStrongState.{u}) (A : Type v) (extras : FiniteListing A)
+    (loopless : Loopless core.relation) (shape : CoreSelfcoreShape core),
+    (Nat.card (CanonicalInflationUnframedGraphs core extras loopless shape) : Int)=coreInflationSum core extras
+  markedAllocationCount : ∀ (core : MarkedStrongState.{u}) (A : Type v) (extras : FiniteListing A)
+    (loopless : Loopless core.relation) (shape : CoreSelfcoreShape core),
+    (Nat.card (CoreMarkedUnframedFiber core extras loopless shape) : Int)=
+      if core.AllMarksValid then coreInflationSum core extras else 0
+
+section
+variable {V : Type u} [Finite V]
+instance finitePartitions [Finite V] : Finite (Setoid V) := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def massWeight (capacity : V → Nat) (E : V → V → Prop) : Nat :=
+  populationProduct (fun v => capacity v ^ Nat.card {w : V // E v w})
+
+end
+
+section
+variable {V : Type u} [Finite V]
+instance finiteSomewhereGraphs [Finite V] : Finite (SomewhereStrongGraph V) := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def headerMass (capacity : V → Nat) : Nat :=
+  populationSum (fun graph : SomewhereStrongGraph V => massWeight capacity graph.val.val)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def retainedMass (weight : V → Nat) (allowed : V → Prop) : Nat :=
+  populationSum (fun v : {v : V // allowed v} => weight v.val)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+instance finitePartitionBlock [Finite V] (partition : Setoid V) (block : Quotient partition) :
+    Finite (PartitionBlock partition block) := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def partitionCapacity (partition : Setoid V) (weight : V → Nat) (allowed : V → Prop)
+    (block : Quotient partition) : Nat :=
+  2^retainedMass (fun v : PartitionBlock partition block => weight v.val) (fun v => allowed v.val)-1
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def unsignedBlock (weight : V → Nat) (allowed : V → Prop) : Nat :=
+  if Nat.card V=1 then Nat.card {v : V // allowed v} else
+    populationSum (fun v : {v : V // allowed v} => 2^weight v.val-1) ^ (Nat.card V-2) *
+      populationSum (fun v : {v : V // allowed v} =>
+        (2^weight v.val-1)*2^(retainedMass weight allowed-weight v.val))
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def partitionFactor (partition : Setoid V) (weight : V → Nat) (allowed : V → Prop) : Nat :=
+  populationProduct (fun block : Quotient partition =>
+    unsignedBlock (fun v : PartitionBlock partition block => weight v.val) (fun v => allowed v.val)) *
+      headerMass (partitionCapacity partition weight allowed)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def partitionSign (partition : Setoid V) : Int :=
+  if Nat.card (Quotient partition)=Nat.card V then 0 else
+    (-1 : Int)^(Nat.card V-Nat.card (Quotient partition)+1)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+structure MassSpecification : Prop where
+  recurrence : ∀ (V : Type) [Finite V] (_base : V) (weight : V → Nat), 2 ≤ Nat.card V →
+    (headerMass (fun v => 2^weight v-1) : Int) =
+      (-1 : Int)^(Nat.card V+1) *
+        ((Nat.card V-1).factorial * populationProduct (fun v => 2^weight v-1) : Nat) +
+      populationSum (fun partition : Setoid V => partitionSign partition *
+        populationSum (fun allowed : V → Prop => (-1 : Int)^(Nat.card V-Nat.card {v : V // allowed v}) *
+          (partitionFactor partition weight allowed : Int)))
+  decreases : ∀ (V : Type) [Finite V] (partition : Setoid V), partitionSign partition≠0 →
+    Nat.card (Quotient partition)<Nat.card V
+  singleton : ∀ (V : Type) [Finite V], Nat.card V=1 → ∀ capacity : V → Nat, headerMass capacity=1
+  unit : ∀ n, headerMass (fun _ : Fin n => 1)=somewhere n
+
+end
+
+section
+attribute [local instance 2000] Zero.ofOfNat0 One.ofOfNat1 instPowNat
+def degreeColumnFactor (slots degree : Nat) (required : Bool) : Int :=
+  if required=true → 0<degree then (slots.choose degree : Int) else 0
+
+
+def degreeCoverKernel (free mandatory : Nat) (columns : List (Nat×Bool)) : Int :=
+  IntPrefixSum (mandatory+1) (fun kept =>
+    (mandatory.choose kept : Int)*(-1 : Int)^(mandatory-kept)*
+      (columns.map (fun column => degreeColumnFactor (free+kept) column.1 column.2)).prod)
+
+def scalarExitLift {R : Type u} {T : Type v}
+    (rows : FiniteListing R) (targets : FiniteListing T) (required : T → Prop) (degree : T → Nat) : Int :=
+  degreeCoverKernel 0 rows.elements.length
+    (targets.elements.map (fun t => (degree t,decide (required t))))
+
+def ScalarColumnFiber (R : Type u) (T : Type v) (target : T) (needed : Prop) (degree : T → Nat) :=
+  {chosen : R → Prop // (needed → ∃ r, chosen r) ∧
+    ∀ t, (if t=target then Nat.card {r // chosen r} else 0)=degree t}
+
+def scalarRowLift {R : Type u} {F : Type v} {M : Type w}
+    (rows : FiniteListing R) (free : FiniteListing F) (mandatory : FiniteListing M) (degree : R → Nat) : Int :=
+  degreeCoverKernel free.elements.length mandatory.elements.length
+    (rows.elements.map (fun r => (degree r,true)))
+
+def scalarShiftedExitLift {R : Type u} {T : Type v}
+    (rows : FiniteListing R) (targets : FiniteListing T) (required : T → Prop) (base degree : T → Nat) : Int :=
+  if ∀ t, base t≤degree t then scalarExitLift rows targets required (fun t => degree t-base t) else 0
+
+
+structure ScalarRefinedLiftSpecification : Prop where
+  rows : ∀ {R : Type u} {F : Type v} {M : Type w} (rows : FiniteListing R)
+    (free : FiniteListing F) (mandatory : FiniteListing M) (degree : R → Nat),
+    scalarRowLift rows free mandatory degree=(Nat.card (RowDegreeLift R F M degree) : Int)
+  exits : ∀ {R : Type u} {T : Type v} (rows : FiniteListing R) (targets : FiniteListing T)
+    (required : T → Prop) (degree : T → Nat),
+    scalarExitLift rows targets required degree=(Nat.card (ExitDegreeLift R T required degree) : Int)
+  shifted : ∀ {R : Type u} {T : Type v} (rows : FiniteListing R) (targets : FiniteListing T)
+    (required : T → Prop) (base degree : T → Nat),
+    scalarShiftedExitLift rows targets required base degree=(Nat.card (ShiftedExitDegreeLift R T required base degree) : Int)
+  column : ∀ {R : Type u} {T : Type v} (rows : FiniteListing R) (t : T)
+    (needed : Prop) (degree : T → Nat),
+    (Nat.card (ScalarColumnFiber R T t needed degree) : Int)=
+      if (∀ other, other≠t → degree other=0) ∧ (needed → 0<degree t)
+      then (rows.elements.length.choose (degree t) : Int) else 0
+  bound : ∀ {R : Type u} {F : Type v} {M : Type w} (rows : FiniteListing R)
+    (free : FiniteListing F) (mandatory : FiniteListing M) (degree : R → Nat) (r : R),
+    free.elements.length+mandatory.elements.length<degree r → scalarRowLift rows free mandatory degree=0
+  add : ∀ {R : Type u} {F : Type v} {M : Type w} (free : FiniteListing F) (mandatory : FiniteListing M)
+    (edges : R → Sum F M → Prop) (r : R), Nat.card {t // edges r t}=
+      Nat.card {t // edges r (.inl t)}+Nat.card {t // edges r (.inr t)}
+  escapes : ∀ {F : Type v} (frees : FiniteListing F) (internal : F → Nat) (chosen : Nat),
+    Nat.card (LiftEscapeChoices F internal chosen)=
+      if Nat.card {f // internal f=0}≤chosen then
+        (frees.elements.length-Nat.card {f // internal f=0}).choose
+          (chosen-Nat.card {f // internal f=0}) else 0
+
+end
+
+def gammaPartitionCensus {V : Type} [Finite V] (vertices : FiniteListing V)
+    (nodes : V → GammaNode) (partition : Setoid V) (observe : List GammaNode → Int) : Int :=
+  populationSum (fun choices : (block : Quotient partition) → GammaChoice (PartitionBlock partition block) =>
+    populationProduct (fun block : Quotient partition =>
+      gammaBlockCoefficient (partitionBlockListing vertices partition block)
+        (fun v => nodes v.val) (choices block)) *
+      observe ((quotientListing vertices partition).elements.map (fun block =>
+        electionT2PhysicalChoiceReturnedKey (partitionBlockListing vertices partition block)
+          (fun v => nodes v.val) (choices block))))
+
+
+def gammaInverseSum {I : Type} [Finite I] (cycles : FiniteListing I)
+    (nodes : I → GammaNode) (lookup : List GammaNode → Int) : Int :=
+  populationSum (fun partition : {P : Setoid I // P ≠ discretePartition I} =>
+    (-1 : Int) ^ (Nat.card I - Nat.card (Quotient partition.val) + 1) *
+      gammaPartitionCensus cycles nodes partition.val lookup)
+
+
+def gammaPhysicalCensus {V : Type} [Finite V] (action : LabelIso V V)
+    (gamma : PermutationOrbit action → List Nat) : Int :=
+  populationSum (fun graph : GammaFixedGraph action =>
+    ((populationProduct (fun orbit : PermutationOrbit (action.product action) =>
+      gammaCrossingFactor action gamma graph orbit) : Nat) : Int))
+
+
+def gammaNumericCensus (word : List GammaNode) : Int :=
+  if positive : ∀ i : Fin word.length, 0 < (word[i.val]).fst then
+    gammaPhysicalCensus
+      (cyclicAtlasPermutation (fun i : Fin word.length => (word[i.val]).fst) positive)
+      (fun orbit => (word[((cyclicAtlasOrbitIndexLabels
+        (fun i : Fin word.length => (word[i.val]).fst) positive).forward orbit).val]).snd)
+  else 0
+
+
+structure GammaPhysicalSpecification : Prop where
+  recurrence : ∀ (V : Type) [Finite V] (vertices : FiniteListing V) (base : V)
+    (action : LabelIso V V), 2 ≤ Nat.card V → ∀ gamma : PermutationOrbit action → List Nat,
+    (∀ orbit d, d ∈ gamma orbit → 0 < d) →
+    gammaPhysicalCensus action gamma =
+      (-1 : Int) ^ (Nat.card (PermutationOrbit action) + 1) * gammaPhysicalCycle action base gamma +
+      gammaInverseSum (permutationOrbitListing vertices action)
+        (fun orbit => (gammaPeriod action orbit, gamma orbit)) gammaNumericCensus
+  decreases : ∀ (I : Type) [Finite I] (cycles : FiniteListing I) (nodes : I → GammaNode)
+    (partition : Setoid I), partition ≠ discretePartition I →
+    ∀ choices : (block : Quotient partition) → GammaChoice (PartitionBlock partition block),
+      (gammaPartitionWord cycles nodes partition choices).length < Nat.card I
+
+def retainedSubsetKernel (weights : List Nat) (total : Nat) : Int :=
+  let mass := fun i : Fin weights.length => weights[i.val]'i.isLt
+  populationSum (fun allowed : Fin weights.length → Prop =>
+    if retainedMass mass allowed=total then
+      (-1 : Int)^(weights.length-Nat.card {i : Fin weights.length // allowed i}) *
+        (unsignedBlock mass allowed : Int) else 0)
+
+structure GroupedMassKernelSpecification : Prop where
+  exact : ∀ weights total,groupedMassKernel weights total=retainedSubsetKernel weights total
+  above : ∀ weights total,weights.sum<total → groupedMassKernel weights total=0
+  singleton : ∀ weight total,groupedMassKernel [weight] total=if total=weight then 1 else 0
+
+structure GroupedMassEvaluationSpecification : Prop where
+  kernel : GroupedMassKernelSpecification
+  fuel : ∀ fuel weights,weights.length≤fuel → groupedHeaderMassFuel fuel weights=
+    (headerMass (fun i : Fin weights.length => 2^(weights[i.val]'i.isLt)-1) : Int)
+  count : ∀ weights,groupedHeaderMass weights=
+    headerMass (fun i : Fin weights.length => 2^(weights[i.val]'i.isLt)-1)
+  nonnegative : ∀ fuel weights,weights.length≤fuel → 0≤groupedHeaderMassFuel fuel weights
+  unit : ∀ n,groupedHeaderMass (List.replicate n 1)=somewhere n
+
+def gammaCompilerStep (word : List GammaNode) (previous : GammaEarlier word) : Int :=
+  if positive : ∀ i : Fin word.length, 0 < (word[i.val]).fst then
+    let sizes := fun i : Fin word.length => (word[i.val]).fst
+    let vertices := cyclicAtlasVertexListing (finListing word.length) sizes
+    let action := cyclicAtlasPermutation sizes positive
+    let payload := fun orbit => (word[((cyclicAtlasOrbitIndexLabels sizes positive).forward orbit).val]).snd
+    match vertices.elements with
+    | [] => 0
+    | base :: rest => if rest = [] then 1 else
+      (-1 : Int) ^ (Nat.card (PermutationOrbit action) + 1) * gammaPhysicalCycle action base payload +
+        gammaInverseSum (permutationOrbitListing vertices action)
+          (fun orbit => (gammaPeriod action orbit, payload orbit))
+          (fun next => if smaller : next.length < word.length then previous next smaller else 0)
+  else 0
+
+
+def gammaCompiler (word : List GammaNode) : Int :=
+  gammaCompilerStep word (fun next smaller => gammaCompiler next)
+termination_by word.length
+decreasing_by omega
+
+
+def compiledSomePrimitive (word : List Nat) : Int :=
+  if ∀ d ∈ word, 0 < d then gammaCompiler (electionT2EqInitial word) else 0
+
+def compiledSomeElectionFixed (word : List Nat) : Int :=
+  electionFixedFunctional cOrdinaryPrimitive compiledSomePrimitive word
+
+
+def compiledSomeElectionNumerator (loops : Bool) (n : Nat) : Int :=
+  populationSum (fun parts : CyclePartition n =>
+    let profile := cyclePartitionNumericProfile n parts
+    ((arithmeticCycleClassWeight profile *
+      2^(if loops then (unrestrictedCycleProfileWord profile).length else 0) : Nat) : Int) *
+      compiledSomeElectionFixed (unrestrictedCycleProfileWord profile))
+
+
+structure CompiledSomeElectionSpecification : Prop where
+  gamma : ∀ word, GammaWordValid word → gammaCompiler word = gammaNumericCensus word
+  primitive : ∀ word, compiledSomePrimitive word = electionValidPrimitive .some word
+  ordinary : ∀ period word, cOrdinaryPrimitive period word = electionOrdinaryPrimitive period word
+  fixed : ∀ (V : Type) [Finite V] (action : LabelIso V V),
+    compiledSomeElectionFixed (unrestrictedCycleProfileWord (orbitProfile action)) =
+      (Nat.card (FixedElectionGraph .some action) : Int)
+  classes : ∀ n loops, compiledSomeElectionNumerator loops n =
+    ((electionPhysicalOrbitNumber .some loops n * n.factorial : Nat) : Int)
+
+theorem gamma_compiler_equation (word : List GammaNode) :
+    gammaCompiler word = gammaCompilerStep word (fun next smaller => gammaCompiler next) := by sorry
+
+theorem gamma_unit_census {V : Type} [Finite V] (action : LabelIso V V) :
+    gammaPhysicalCensus action (fun _ => [1]) = (Nat.card (GammaFixedGraph action) : Int) := by sorry
+
+theorem gamma_empty_census (action : LabelIso (Fin 0) (Fin 0))
+    (gamma : PermutationOrbit action → List Nat) : gammaPhysicalCensus action gamma = 0 := by sorry
+
+theorem gamma_singleton_census {V : Type} [Finite V] [Subsingleton V] (base : V)
+    (action : LabelIso V V) (gamma : PermutationOrbit action → List Nat) :
+    gammaPhysicalCensus action gamma = 1 := by sorry
+
+section
+variable {V : Type u} [Finite V]
+def ordinaryListing (V : Type u) [Finite V] : FiniteListing V := by
+  classical
+  letI := Fintype.ofFinite V
+  exact ⟨Finset.univ.toList,Finset.nodup_toList _,by intro v; simp⟩
+
+end
+
+section
+variable {V : Type u} [Finite V]
+instance finiteFanBlocks [Finite V] (a b : V) : Finite (AnchoredBlock V a b) := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def fanEndpoint (root : V) (fallback : Nat) (observe : V → Nat) : Nat :=
+  if Nat.card {v : V // v≠root}=0 then fallback else
+    (Nat.card {v : V // v≠root}-1).factorial *
+      populationSum (fun v : {v : V // v≠root} => observe v.val)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def flatFanMass (capacity : V → Nat) (a b : V) (different : b≠a)
+    (observe : V → Nat) : Nat :=
+  capacity a^(Nat.card V-1) *
+    populationProduct (fun v : {v : V // v≠a} => capacity v.val) *
+    fanEndpoint (⟨b,different⟩ : {v : V // v≠a}) (observe b) (fun v => observe v.val)
+
+end
+
+def closedFanBlock (prior : ClosedFanLookup) {V : Type} [Finite V] (capacity : V → Nat)
+    {a b : V} (block : AnchoredBlock V a b) (observe : V → Nat) : Nat :=
+  let outside := {v : V // ¬block.val v}
+  let first : outside := ⟨a,block.property.1⟩
+  capacity a^Nat.card outside *
+    populationProduct (fun v : {v : outside // v≠first} => capacity v.val.val) *
+    populationSum (fun entry : {v : V // block.val v} =>
+      populationSum (fun p : {v : V // block.val v} =>
+        prior {v : V // block.val v} (fun v => capacity v.val) entry ⟨b,block.property.2⟩ p *
+          fanEndpoint first (capacity entry.val*observe entry.val+capacity p.val*observe p.val)
+            (fun v => (capacity entry.val+capacity p.val)*observe v.val)))
+
+def closedFanStep (prior : ClosedFanLookup) : ClosedFanLookup :=
+  fun V _ capacity a b p => if different : b≠a then
+    flatFanMass capacity a b different (fun v => if v=p then 1 else 0) +
+      populationSum (fun block : AnchoredBlock V a b =>
+        closedFanBlock prior capacity block (fun v => if v=p then 1 else 0)) else 0
+
+
+def closedFanFuel (fuel : Nat) : ClosedFanLookup :=
+  Nat.rec (fun _ _ _ _ _ _ => 0) (fun _ prior => closedFanStep prior) fuel
+
+
+def closedFanPredecessor {V : Type} [Finite V] (capacity : V → Nat) (a b p : V) : Nat :=
+  closedFanFuel (Nat.card V) V capacity a b p
+
+def closedFanTotal {V : Type} [Finite V] (capacity : V → Nat) (a b : V) : Nat :=
+  populationSum (fun p : V => closedFanPredecessor capacity a b p)
+
+def closedTwoHeaderTerminal (first second : Nat) (weights : List Nat) : Nat :=
+  closedFanTotal (fun v => 2^(twoHeaderMassCoordinates first second weights v)-1) none (some none)
+
+def closedTwoHeaderFuel : Nat → Nat → Nat → List Nat → Int
+  | 0, _, _, _ => 0
+  | fuel+1, first, second, weights =>
+    (closedTwoHeaderTerminal first second weights : Int) +
+      groupedTwoProtectedAssembly first second weights (fun left right state =>
+        if state.length<weights.length then
+          (-1 : Int)^((2+weights.length)-(2+state.length)+1)*closedTwoHeaderFuel fuel left right state else 0)
+
+
+def closedTwoHeaderMass (first second : Nat) (weights : List Nat) : Nat :=
+  (closedTwoHeaderFuel (weights.length+1) first second weights).toNat
+
+def closedCanonicalTwoHeaderMass (first second : Nat) (weights : List Nat) : Nat :=
+  if first≤second then closedTwoHeaderMass first second (sortedMassList weights)
+  else closedTwoHeaderMass second first (sortedMassList weights)
+
+section
+variable {V : Type u} [Finite V]
+instance finiteTwoRootGraphs [Finite V] (a b : V) : Finite (TwoHeaderStrongGraph V a b) := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def twoRootMass (capacity : V → Nat) (a b : V) : Nat :=
+  populationSum (fun graph : TwoHeaderStrongGraph V a b => massWeight capacity graph.val)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+instance finiteTerminalGraphs [Finite V] (a b : V) : Finite {E : V → V → Prop // TwoRootTerminal E a b} := by sorry
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def predecessorMass (capacity : V → Nat) (a b p : V) : Nat :=
+  populationSum (fun graph : TwoRootTerminalGraph V a b =>
+    if graph.val p a then massWeight capacity graph.val else 0)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def terminalMass (capacity : V → Nat) (a b : V) : Nat :=
+  populationSum (fun graph : {E : V → V → Prop // TwoRootTerminal E a b} => massWeight capacity graph.val)
+
+end
+
+section
+variable {V : Type u} [Finite V]
+def fanBlockMass (capacity : V → Nat) {a b : V} (block : AnchoredBlock V a b)
+    (observe : V → Nat) : Nat :=
+  let outside := {v : V // ¬block.val v}
+  let first : outside := ⟨a,block.property.1⟩
+  capacity a^Nat.card outside *
+    populationProduct (fun v : {v : outside // v≠first} => capacity v.val.val) *
+    populationSum (fun entry : {v : V // block.val v} =>
+      populationSum (fun p : {v : V // block.val v} =>
+        predecessorMass (fun v : {v : V // block.val v} => capacity v.val)
+          entry ⟨b,block.property.2⟩ p *
+        fanEndpoint first (capacity entry.val*observe entry.val+capacity p.val*observe p.val)
+          (fun v => (capacity entry.val+capacity p.val)*observe v.val)))
+
+end
+
+section
+variable {V : Type u} [Finite V]
+structure FanSpecification : Prop where
+  recurrence : ∀ (V : Type) [Finite V] (capacity : V → Nat) (a b p : V) (different : b≠a),
+    predecessorMass capacity a b p = flatFanMass capacity a b different (fun v => if v=p then 1 else 0) +
+      populationSum (fun block : AnchoredBlock V a b =>
+        fanBlockMass capacity block (fun v => if v=p then 1 else 0))
+  decreases : ∀ (V : Type) [Finite V] (a b : V) (block : AnchoredBlock V a b),
+    Nat.card {v : V // block.val v}<Nat.card V
+  total : ∀ (V : Type) [Finite V] (capacity : V → Nat) (a b : V),
+    populationSum (fun p => predecessorMass capacity a b p)=terminalMass capacity a b
+
+end
+
+structure ClosedFanSpecification : Prop where
+  structureAndCount : TerminalSpecification
+  fan : FanSpecification
+  fuel : ∀ fuel (V : Type) [Finite V] (capacity : V → Nat) (a b p : V), Nat.card V≤fuel →
+    closedFanFuel fuel V capacity a b p=predecessorMass capacity a b p
+  total : ∀ (V : Type) [Finite V] (capacity : V → Nat) (a b : V),
+    closedFanTotal capacity a b=terminalMass capacity a b
+
+structure ClosedTwoHeaderSpecification : Prop where
+  terminal : ClosedFanSpecification
+  protectedRootOnly : ∀ root total,groupedProtectedMassKernel root [] total=if total=root then 1 else 0
+  fuel : ∀ fuel first second weights,weights.length+1≤fuel →
+    closedTwoHeaderFuel fuel first second weights=
+      (twoRootMass (fun v => 2^(twoHeaderMassCoordinates first second weights v)-1) none (some none) : Int)
+  count : ∀ first second weights,closedTwoHeaderMass first second weights=
+    twoRootMass (fun v => 2^(twoHeaderMassCoordinates first second weights v)-1) none (some none)
+  allLabels : ∀ (V : Type) [Finite V] (mass : V → Nat) (a b : V),a≠b →
+    closedCanonicalTwoHeaderMass (mass a) (mass b)
+      ((ordinaryTwoMarkListing (ordinaryListing V) a b).elements.map (fun v => mass v.val))=
+      twoRootMass (fun v => 2^(mass v)-1) a b
+  nonnegative : ∀ fuel first second weights,weights.length+1≤fuel → 0≤closedTwoHeaderFuel fuel first second weights
+  secondMoment : ∀ n,2≤n → closedCanonicalTwoHeaderMass 1 1 (List.replicate (n-2) 1)=moment n 2
+
+structure StandardStatisticsSpecification : Prop where
+  normalForm : ∀ n (E : Fin n → Fin n → Prop), Loopless E → Strong E →
+    ∃ N, Reach (PartitionStep E) (discretePartition (Fin n)) N ∧ PartitionNormal E N ∧
+      (∀ T, Reach (PartitionStep E) (discretePartition (Fin n)) T →
+        PartitionNormal E T → T=N) ∧ (PartitionOneCell N ↔ HasUnpointedHeader E)
+  someComponents : ∀ n (E : Fin n → Fin n → Prop), SomeElectionReducible E ↔
+    NonSourceElectionRegions E ∧
+      ∀ C : SourceComponent E, ∃ h, T1T2Collapse (componentRelation E C.val) h
+  everyComponents : ∀ n (E : Fin n → Fin n → Prop), EveryElectionReducible E ↔
+    NonSourceElectionRegions E ∧
+      ∀ C : SourceComponent E, ∀ h, T1T2Collapse (componentRelation E C.val) h
+  moments : MomentSpecification
+  labeledElections : ∀ mode, ∃ B D, ElectionSpecification mode B D
+  massRecurrence : MassSpecification
+  massEvaluation : GroupedMassEvaluationSpecification
+  twoProtectedRoots : ClosedTwoHeaderSpecification
+  gamma : GammaPhysicalSpecification
+  determinant : StandardGammaDeterminantSpecification
+  someProducer : CompiledSomeElectionSpecification
+  everyProducer : BareEveryElectionSpecification
+  core : QuotientCoreCountingSpecification.{u,v}
+  levels : LevelConjunctionSpecification.{u}
+  dagTables : DagCoverageSpecification ∧ RefinedDagSpecification
+  flatMaster : FlatMasterSpecification.{u}
+  refinedLifts : ScalarRefinedLiftSpecification.{u,v,w}
+  focusOrbits : FocusOrbitSpecification.{u,v}
+  layerSieve : FactoredLayerSpecification.{u,v,w}
+  plainTransfer : PopulationTowerPlainSpecification.{u}
+  refinedTransfer : DenseHistogramSpecification.{u}
+  recursiveLevels : PopulationTowerRecursiveSpecification.{u}
+  physicalTowers : TowerPopulationSpecification.{u}
+  closedTowers : PopulationClosedTowerSpecification
+
+theorem standard_statistics_package : StandardStatisticsSpecification.{u,v,w} := by sorry
+
+section
+variable {V : Type u}
+theorem focus_parents_exist {E : V → V → Prop} {h : V}
+    (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E h) :
+    Nonempty (DominatorParents E h) := by sorry
+
+theorem focus_longest_path_layers (vertices : FiniteListing V) {E : V → V → Prop}
+    (acyclic : Acyclic E) {root : V} (flow : Flow E root) :
+    ∃ rank : V → Nat, rank root = 0 ∧ (∀ a b, E a b → rank a < rank b) ∧
+      (∀ v, v ≠ root → ∃ u, E u v ∧ rank v = rank u + 1) ∧
+      (∀ v, (∀ xs, Path E root xs v → xs.length ≤ rank v) ∧
+        ∃ xs, Path E root xs v ∧ xs.length = rank v) ∧
+      ∀ other : V → Nat, (∀ v xs, Path E root xs v → xs.length ≤ other v) →
+        (∀ v, ∃ xs, Path E root xs v ∧ xs.length = other v) → other = rank := by sorry
+
+end
+
+end ReducibleFlow.Statement

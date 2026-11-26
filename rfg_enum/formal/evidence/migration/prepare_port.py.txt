@@ -1,0 +1,615 @@
+"""Reproducible, non-destructive module-system export of the frozen enum corpus.
+
+Never edits the verified source tree. The export records module/import and
+visibility scaffolding, helper disambiguation, proof-syntax modernizations,
+and balanced namespace-boundary splits. Claims are not weakened. A fresh
+kernel build and complete axiom audit are mandatory for the migrated sources.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+
+REPORT_SHA = "87c73987353f85dca25a0537009227dcbda66a0c1f08b47d5d1091ac55561673"
+LIMIT = 9000
+PORT_RULES_REVISION = 4
+PROOF_SCOPE_WRAPPERS = {
+    "SelfcoreTowerReturnCells": [
+        ("(returnBodyHU returned.graph.val root (collapse_hu returned.graph.property.2.2))",
+         "(by exact returnBodyHU returned.graph.val root (collapse_hu returned.graph.property.2.2))")
+    ]
+}
+VISIBILITY_EDITS = {
+    "FlatMarkedTerminalCoreFrame": [
+        ("private def flatMarkedTerminalCastLabels", "public def flatMarkedTerminalCastLabels")
+    ],
+    "FlatMarkedTerminalCoordinates": [
+        ("private def flatMarkedPhysicalFrameGraphCast", "public def flatMarkedPhysicalFrameGraphCast")
+    ],
+}
+for _module, _name in [
+    ("FlatMarkedFirstDegreeSelectedSource", "firstDegreeSourceListingCarrier"),
+    ("FlatMarkedCanonicalTerminalJointCount", "flatMarkedListingCarrier"),
+    ("FlatMarkedFirstDegreeCohortPartition", "firstPartitionCarrier"),
+    ("FlatMarkedFirstDegreeRemainingStrong", "firstDegreeRemainingCarrier"),
+    ("FlatMarkedFirstDegreeCoreObservation", "firstCoreObservationCarrier"),
+    ("FlatMarkedCoreReturnCohortPartition", "fmmCohortCarrier"),
+    ("FlatMarkedLastConeOriginalGraphCount", "lastGraphListingCarrier"),
+    ("FlatMarkedMCoreOriginalGraphs", "mCoreGraphCarrier"),
+    ("FlatMarkedOriginalReturnProfileGraphs", "fmmReturnListingCarrier"),
+    ("StandaloneValidHeaderFMMIsCoreRows", "fmmIsCoreListingCarrier"),
+    ("StandaloneValidHeaderFMMReturnCompletion", "fmmCompletionListingCarrier"),
+]:
+    VISIBILITY_EDITS[_module] = [("private abbrev " + _name, "public abbrev " + _name)]
+
+# This second, identical local carrier alias must not collide with the first
+# module's newly public alias. Only its identifier is renamed; its value A is
+# unchanged. Long exact identifiers avoid touching bound variables or fields.
+WORD_RENAMES = {
+    "FlatMarkedCanonicalRemainingStrongCount": {
+        "flatMarkedListingCarrier": "flatMarkedRemainingListingCarrier"
+    }
+}
+EQUATION_REWRITES = {
+    "FlatMarkedLastConeRecursiveCount": [
+        ("rw [flatMarkedLastConeAncestorNative,Int.natCast_one,Int.one_mul]",
+         "rw [flatMarkedLastConeAncestorNative.eq_def,Int.natCast_one,Int.one_mul]"),
+        ("rw [flatMarkedLastConeAncestorNative,Int.natCast_mul,Int.mul_assoc]",
+         "rw [flatMarkedLastConeAncestorNative.eq_def,Int.natCast_mul,Int.mul_assoc]")
+    ]
+}
+PROOF_SYNTAX_EDITS = {
+    "ElectionRMTCyclicOrientedGraphProducts": [
+        ("    left_inverse:=by intro word;apply Subtype.ext;apply Subtype.ext;rfl\n",
+         "    left_inverse:=?_\n"),
+        ("    right_inverse:=by\n      intro word\n      apply Subtype.ext\n      funext orbit\n      induction orbit using Quotient.inductionOn with\n      | h i=>rfl }",
+         "    right_inverse:=?_ }"),
+        ("    exact congrArg (fun orbit=>electionRMTRingForwardLetterPrimitive (word.val orbit)) (permutation_orbit_forward slots i)\n",
+         "    exact congrArg (fun orbit=>electionRMTRingForwardLetterPrimitive (word.val orbit)) (permutation_orbit_forward slots i)\n  · intro word\n    apply Subtype.ext\n    apply Subtype.ext\n    rfl\n  · intro word\n    apply Subtype.ext\n    funext orbit\n    induction orbit using Quotient.inductionOn with\n    | h i=>rfl\n"),
+        ("    left_inverse:=by\n      intro power\n      apply Subtype.ext\n      apply Fin.ext\n      exact (Nat.mul_comm _ _).trans (Nat.div_mul_cancel (gcdDivides power))\n",
+         "    left_inverse:=?_\n"),
+        ("    right_inverse:=by\n      intro u\n      apply Subtype.ext\n      apply Fin.ext\n      exact Nat.mul_div_cancel_left u.val.val gPositive }",
+         "    right_inverse:=?_ }"),
+        ("      _=g:=by rw [u.property,Nat.mul_one]\n",
+         "      _=g:=by rw [u.property,Nat.mul_one]\n  · intro power\n    apply Subtype.ext\n    apply Fin.ext\n    exact (Nat.mul_comm _ _).trans (Nat.div_mul_cancel (gcdDivides power))\n  · intro u\n    apply Subtype.ext\n    apply Fin.ext\n    exact Nat.mul_div_cancel_left u.val.val gPositive\n")
+    ],
+    "TowerOriginalRawWholeSourceCaller": [
+        ("public import TowerOriginalIndependentPhysicalGraft\n",
+         "public import TowerOriginalIndependentPhysicalGraft\nimport all Init.Data.Int.Bitwise.Basic\nimport all Init.Data.Repr\n"),
+        ("    change Int.negSucc ((1:Nat) <<< v)=Int.negSucc (2^v)\n    simp only [Nat.shiftLeft_eq,Nat.one_mul]",
+         "    simp only [Complement.complement,HShiftLeft.hShiftLeft,ShiftLeft.shiftLeft,Int.not,Int.shiftLeft]\n    apply congrArg Int.negSucc\n    exact (Nat.shiftLeft_eq 1 v).trans (Nat.one_mul (2^v))")
+    ],
+    "SelfcoreWholeOriginalTerminalListingRecovery": [
+        ("public import SelfcoreOriginalOuterACompleteMatrixUnique\n",
+         "public import SelfcoreOriginalOuterACompleteMatrixUnique\nimport all SelfcoreWholeMarkedMExtractionReadiness\n"),
+        ("(primitive : FlatMarkedWholeValidGraph (Fin (size+2)) ⟨0,by omega⟩ ⟨1,by omega⟩)",
+         "(primitive : FlatMarkedWholeValidGraph (Fin (size+2)) ⟨0,Nat.zero_lt_succ (size+1)⟩ ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩)"),
+        ("(fun q => primitive.val.val ⟨1,by omega⟩ q)",
+         "(fun q => primitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩ q)"),
+        ("selectionSize (finListing (oldSize+2)).elements (fun q => primitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩ q)",
+         "selectionSize (finListing (oldSize+2)).elements (fun q => primitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ oldSize)⟩ q)"),
+        ("selectionSize (finListing (counts 0+2)).elements (fun q => primitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩ q)",
+         "selectionSize (finListing (counts 0+2)).elements (fun q => primitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ (counts 0))⟩ q)"),
+        ("theorem selfcore_M_WHOLE_original_ENTIRE_canonical_native_step_parent_recovered\n",
+         "set_option maxHeartbeats 1000000 in\ntheorem selfcore_M_WHOLE_original_ENTIRE_canonical_native_step_parent_recovered\n")
+    ],
+    "SelfcoreWholeMarkedMExtractionReadiness": [
+        ("public import SelfcoreNativeChainMarkValidity\n",
+         "public import SelfcoreNativeChainMarkValidity\nimport all SelfcoreActualMarkedARoleRecovery\n"),
+        ("⟨0,by omega⟩", "⟨0,Nat.zero_lt_succ (size+1)⟩"),
+        ("⟨1,by omega⟩", "⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩")
+    ],
+    "SelfcoreLiteralOuterAWholeRecovery": [
+        ("(firstPrimitive : FlatMarkedWholeValidGraph (Fin (firstSize+2)) ⟨0,by omega⟩ ⟨1,by omega⟩)",
+         "(firstPrimitive : FlatMarkedWholeValidGraph (Fin (firstSize+2)) ⟨0,Nat.zero_lt_succ (firstSize+1)⟩ ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ firstSize)⟩)"),
+        ("(secondPrimitive : FlatMarkedWholeValidGraph (Fin (secondSize+2)) ⟨0,by omega⟩ ⟨1,by omega⟩)",
+         "(secondPrimitive : FlatMarkedWholeValidGraph (Fin (secondSize+2)) ⟨0,Nat.zero_lt_succ (secondSize+1)⟩ ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ secondSize)⟩)"),
+        ("(fun q => firstPrimitive.val.val ⟨1,by omega⟩ q)",
+         "(fun q => firstPrimitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ firstSize)⟩ q)"),
+        ("(fun q => secondPrimitive.val.val ⟨1,by omega⟩ q)",
+         "(fun q => secondPrimitive.val.val ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ secondSize)⟩ q)"),
+        ("(⟨1,by omega⟩ : Fin (firstSize+2))", "(⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ firstSize)⟩ : Fin (firstSize+2))"),
+        ("(⟨1,by omega⟩ : Fin (secondSize+2))", "(⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ secondSize)⟩ : Fin (secondSize+2))"),
+        ("((selfcoreLiteralNativeChainProduce firstLevels firstState first)).point ⟨0,by omega⟩",
+         "((selfcoreLiteralNativeChainProduce firstLevels firstState first)).point ⟨0,Nat.zero_lt_succ (firstSize+1)⟩"),
+        ("((selfcoreLiteralNativeChainProduce secondLevels secondState second)).point ⟨0,by omega⟩",
+         "((selfcoreLiteralNativeChainProduce secondLevels secondState second)).point ⟨0,Nat.zero_lt_succ (secondSize+1)⟩")
+    ],
+    "SelfcoreCanonicalAPrimitiveRecovery": [
+        ("⟨0,by omega⟩", "⟨0,Nat.zero_lt_succ (n+1)⟩"),
+        ("⟨1,by omega⟩", "⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ n)⟩")
+    ],
+    "SelfcoreOriginalCanonicalWholeRecoveryUnique": [
+        ("public import SelfcoreOriginalCanonicalRecoveryStepUnique\n",
+         "public import SelfcoreOriginalCanonicalRecoveryStepUnique\nimport all SelfcoreOriginalCanonicalRecoveryStepUnique\n")
+    ],
+    "SelfcorePrimitiveNativeLevelLabels": [
+        ("      have source := member\n      have target := graph.property.1 b (member ▸ edge)\n      exact source ▸ target ▸ edge",
+         "      have entryEdge : graph.val.val.val returned b := by simpa only [member] using edge\n      have target : b = h := graph.property.1 b entryEdge\n      exact (congrArg (graph.val.val.val returned) target).mp entryEdge")
+    ],
+    "SelfcoreLiteralNativeOwnerCoordinates": [
+        ("∀ a : SelfcoreNativeOneChildCarrier (Fin (size+2)) (⟨1,by omega⟩ : Fin (size+2)) final.carrier,",
+         "∀ a : SelfcoreNativeOneChildCarrier (Fin (size+2)) (⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ size)⟩ : Fin (size+2)) final.carrier,")
+    ],
+    "SelfcorePhysicalTaggedCodeRowRelabel": [
+        ("    let qualified := fun tag : Fin (entry.1.headD 0) → Fin (rest.length+1) => by\n      have counts := selection_size_marked_relabel sourceRows targetRows merged\n        (fun a => (Sum.elim first tag a).val<rest.length)\n        (fun a => (Sum.elim second tag a).val<rest.length)\n        (fun a => by rw [tagsSame tag a])\n      exact markedSubtypeLabels (matrices tag)",
+         "    let qualified := fun tag : Fin (entry.1.headD 0) → Fin (rest.length+1) =>\n      markedSubtypeLabels (matrices tag)"),
+        ("        (fun _ => by rw [counts])\n    let retained :=",
+         "        (fun _ => by\n          have counts := selection_size_marked_relabel sourceRows targetRows merged\n            (fun a => (Sum.elim first tag a).val<rest.length)\n            (fun a => (Sum.elim second tag a).val<rest.length)\n            (fun a => by rw [tagsSame tag a])\n          rw [counts])\n    let retained :=")
+    ],
+    "SelfcoreOriginalAncestorValidity": [
+        ("noncomputable def selfcoreOriginalAncestorNativeMLevels : List SelfcoreLiteralMLevel :=",
+         "@[implicit_reducible] noncomputable def selfcoreOriginalAncestorNativeMLevels : List SelfcoreLiteralMLevel :=")
+    ],
+}
+VISIBILITY_EDITS["FlatMarkedCanonicalRemainingStrongCount"] = [
+    ("private abbrev flatMarkedRemainingListingCarrier", "public abbrev flatMarkedRemainingListingCarrier")
+]
+
+
+def replay_nanoda_proof_repairs(generated):
+    """Replay the two same-statement proof refactorings after stable splits.
+
+    Applying these after splitting preserves all module boundaries. Exact
+    before/after hashes reject drift; this is not a trusted-kernel workaround.
+    Already regenerated revision-4 sources are accepted unchanged.
+    """
+    name = 'EquivariantElectionSCCAssemblyPart08.lean'
+    before_sha = '860df0618795234c0fa6ff94c04b04875c139ed359e98a162a667fc3c087465d'
+    after_sha = '0c78f5d40cc12effb6cf16debbc2f018fa062b67648fca8ea43f3436a37006e4'
+    text = generated[name]
+    actual = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    if actual != after_sha:
+        assert actual == before_sha, ('Unexpected proof-repair input', name, actual)
+        old = '''noncomputable def electionRMTOriginalRealReferenceFilterLabels (vertices : FiniteListing U) :
+    LabelIso {code : ElectionRMTParallelCode U // ElectionRMTOriginalReferenceCodeAccept vertices code}
+      {code : ElectionRMTRealReferenceParallelCode U // electionOriginalExecutableStateAccept (electionRMTParallelCodeNative vertices code.val)=true} where
+  forward code := ⟨⟨code.val,code.property.2⟩,code.property.1⟩
+  backward code := ⟨code.val.val,code.property,code.val.property⟩
+  left_inverse _ := rfl
+  right_inverse _ := rfl'''
+        new = '''universe referenceFilterUniverse
+
+/-- Reassociate two predicates as nested subtype conditions without changing
+the underlying value. Keeping the inverse proofs generic avoids reducing a
+concrete predicate merely to prove equality of its subtype witnesses. -/
+def subtypeConjunctionLabels {A : Type referenceFilterUniverse} (P Q : A → Prop) :
+    LabelIso {value // P value ∧ Q value} {value : {value // Q value} // P value.val} where
+  forward value := ⟨⟨value.val,value.property.2⟩,value.property.1⟩
+  backward value := ⟨value.val.val,value.property,value.val.property⟩
+  left_inverse value := Subtype.ext rfl
+  right_inverse value := Subtype.ext (Subtype.ext rfl)
+
+noncomputable def electionRMTOriginalRealReferenceFilterLabels (vertices : FiniteListing U) :
+    LabelIso {code : ElectionRMTParallelCode U // ElectionRMTOriginalReferenceCodeAccept vertices code}
+      {code : ElectionRMTRealReferenceParallelCode U // electionOriginalExecutableStateAccept (electionRMTParallelCodeNative vertices code.val)=true} :=
+  subtypeConjunctionLabels
+    (fun code => electionOriginalExecutableStateAccept (electionRMTParallelCodeNative vertices code)=true)
+    (fun code => (electionRMTParallelCodeRealPoleFlags code).fst=true ∨
+      (electionRMTParallelCodeRealPoleFlags code).snd=true)'''
+        assert text.count(old) == 1
+        text = text.replace(old, new)
+        old = '''      ((electionRMTOriginalNormalizedReferenceGraphCodeLabels vertices).forward graph).val).val).val=graph.val :=
+  congrArg Subtype.val ((electionRMTOriginalNormalizedReferenceGraphCodeLabels vertices).left_inverse graph)'''
+        new = '''      ((electionRMTOriginalNormalizedReferenceGraphCodeLabels vertices).forward graph).val).val).val=graph.val := by
+  funext first second
+  exact congrArg (fun value : {G : Sum (Fin 2) U→Sum (Fin 2) U→Prop //
+      ElectionOriginalProperBlockCondition G ∧ UndirectedSupport G (Sum.inl 0) (Sum.inl 1)} =>
+      value.val first second)
+    ((electionRMTOriginalNormalizedReferenceGraphCodeLabels vertices).left_inverse graph)'''
+        assert text.count(old) == 1
+        text = text.replace(old, new)
+        assert hashlib.sha256(text.encode('utf-8')).hexdigest() == after_sha
+        assert len(text.splitlines()) <= LIMIT
+        generated[name] = text
+    return [{
+        'module': name, 'previous_sha256': before_sha, 'current_sha256': after_sha,
+        'description': 'Factor nested-subtype conjunction reassociation into a predicate-generic bijection; prove recovered graph equality pointwise rather than projecting an entire dependent subtype equality. The underlying forward/backward values and every existing theorem statement are unchanged; only proof construction is refactored.',
+        'new_definition': 'ReducibleFlow.Formal.subtypeConjunctionLabels',
+        'validation': 'Same-type/data-map probe and pointwise recovered-graph proof passed Lean 4.35.0-rc3 and its unchanged bundled NanoDa (diagnostic rounds 261 and 264). Full repaired-package verification remains required.'
+    }]
+
+
+def digest(path):
+    result = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024*1024), b""):
+            result.update(block)
+    return result.hexdigest()
+
+
+def masked(source):
+    """Mask nested comments and quoted strings, preserving line positions."""
+    result = list(source)
+    depth, string, line_comment = 0, False, False
+    i = 0
+    while i < len(source):
+        ch, two = source[i], source[i:i+2]
+        if ch == "\n":
+            line_comment = False
+            i += 1
+            continue
+        if line_comment:
+            result[i] = " "
+        elif depth:
+            if two == "/-":
+                depth += 1
+                result[i:i+2] = [" ", " "]
+                i += 2
+                continue
+            if two == "-/":
+                depth -= 1
+                result[i:i+2] = [" ", " "]
+                i += 2
+                continue
+            result[i] = " "
+        elif string:
+            result[i] = "~"
+            if ch == "\\" and i+1 < len(source):
+                if source[i+1] != "\n":
+                    result[i+1] = "~"
+                i += 2
+                continue
+            if ch == '"':
+                string = False
+        elif two == "--":
+            result[i:i+2] = [" ", " "]
+            line_comment = True
+            i += 2
+            continue
+        elif two == "/-":
+            result[i:i+2] = [" ", " "]
+            depth = 1
+            i += 2
+            continue
+        elif ch == '"':
+            result[i] = "~"
+            string = True
+        i += 1
+    if depth or string:
+        raise ValueError("Unclosed comment/string: do not guess split positions")
+    return "".join(result)
+
+
+def split_body(source, imports_end, target=LIMIT):
+    lines = source.splitlines(keepends=True)
+    code = masked(source).splitlines()
+    # The proof corpus uses column-zero commands and indented proof bodies.
+    # Track sections and their scoped declarations, so long single namespaces
+    # can be closed/reopened without altering any original declaration text.
+    words = r"(?:namespace|section|noncomputable|end|universe|variable|open|include|omit|set_option|attribute|local|scoped|theorem|lemma|def|abbrev|inductive|structure|class|instance|private|protected|public|opaque|example|export|mutual|initialize|elab|syntax|macro)"
+    starts, pending, last_syntax = [], None, imports_end-1
+    for i in range(imports_end, len(lines)):
+        line = code[i]
+        if not line.strip():
+            continue
+        if line.startswith("@[") and pending is None:
+            pending = last_syntax+1
+        hit = re.match(r"^(?:@\[[^\n]*?\]\s*)*(" + words + r")\b", line)
+        if hit is None and line.startswith(" ") and not line.startswith("  "):
+            hit = re.match(r"^ (?:@\[[^\n]*?\]\s*)*(theorem|lemma|def|abbrev|private|protected|noncomputable)\b", line)
+        if hit:
+            first = pending if pending is not None else last_syntax+1
+            starts.append((first, i, line.strip()))
+            pending = None
+        last_syntax = i
+    if pending is not None:
+        raise ValueError("Dangling attribute block")
+    if not starts or starts[0][0] != imports_end:
+        raise ValueError("Unrecognized initial source command")
+    grouped, j = [], 0
+    while j < len(starts):
+        first, at, command = starts[j]
+        if command == "mutual":
+            stop = j+1
+            while stop < len(starts) and starts[stop][2] != "end":
+                if starts[stop][2] == "mutual":
+                    raise ValueError("Nested mutual command needs an explicit split")
+                stop += 1
+            if stop == len(starts):
+                raise ValueError("Unterminated mutual block")
+            grouped.append((first, at, "mutual-block"))
+            j = stop+1
+        elif re.match(r"^(include|omit|open|set_option)\b.*\bin\s*$", command):
+            if j+1 == len(starts):
+                raise ValueError("Missing body of scoped-in command")
+            grouped.append((first, at, "scoped-in-declaration"))
+            stop = j+1
+            while stop < len(starts) and re.match(r"^(include|omit|open|set_option)\b.*\bin\s*$", starts[stop][2]):
+                stop += 1
+            # A few original scoped declarations are indented by one space.
+            # They already belong to the wrapper's command text; never consume
+            # a following section end as if it were that declaration.
+            if stop < len(starts) and re.match(r"^(?:@\[[^\n]*?\]\s*)*(?:theorem|lemma|def|abbrev|private|protected|noncomputable|instance)\b", starts[stop][2]):
+                j = stop+1
+            else:
+                j = stop
+        else:
+            grouped.append(starts[j])
+            j += 1
+    starts = grouped
+    stack, contexts = [], [[]]
+    snapshots = {}
+    for j, (first, at, command) in enumerate(starts):
+        stop = starts[j+1][0] if j+1 < len(starts) else len(lines)
+        text = "".join(lines[first:stop])
+        snapshots[first] = ("".join(s for scope in contexts for s in scope), list(stack))
+        match = re.fullmatch(r"(namespace|(?:noncomputable )?section)(?:\s+([\w.']+))?", command)
+        if match:
+            name = match[2] or ""
+            stack.append(name)
+            contexts.append([text])
+        elif re.fullmatch(r"end(?:\s+[\w.']+)?", command):
+            if not stack:
+                raise ValueError(f"Unmatched end at line {at+1}")
+            name = stack.pop()
+            contexts.pop()
+            if command[3:].strip() and command[3:].strip() != name:
+                recent = [(a+1, c) for _, a, c in starts[max(0, j-6):j+1]]
+                raise ValueError(f"Mismatched end at line {at+1}: {command}/{name}; commands={recent}")
+        elif re.match(r"^(universe|variable|include|omit|open|set_option)\b", command):
+            if re.search(r"\bin\s*$", command):
+                raise ValueError(f"Scoped-in command needs explicit grouping at line {at+1}")
+            contexts[-1].append(text)
+        elif re.match(r"^local\s+(notation|infix|infixl|infixr|prefix|postfix)\b", command):
+            contexts[-1].append(text)
+        elif command not in {"mutual-block", "scoped-in-declaration"} and re.match(r"^(local|scoped|mutual)\b", command):
+            raise ValueError(f"Unsupported scoped command at line {at+1}; explicit split required")
+    if stack:
+        raise ValueError("Unclosed namespace/section in original source")
+    snapshots[len(lines)] = ("", [])
+    chunks, start = [], imports_end
+    while start < len(lines):
+        replay, _ = snapshots[start]
+        allowed = []
+        for stop, (_, active) in snapshots.items():
+            closers = "".join("end" + (" " + name if name else "") + "\n" for name in reversed(active))
+            if start < stop and stop-start+len(replay.splitlines())+len(active) <= target:
+                allowed.append((stop, closers))
+        if not allowed:
+            raise ValueError(f"Indivisible command/context after line {start+1} exceeds split limit")
+        stop, closers = max(allowed)
+        body = "".join(lines[start:stop])
+        chunks.append((start, stop, body, replay, closers))
+        start = stop
+    assert "".join(chunk[2] for chunk in chunks) == "".join(lines[imports_end:])
+    return chunks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--refresh-generated", action="store_true")
+    args = parser.parse_args()
+    previous_generated = {}
+    previous_mapping = {}
+    if args.refresh_generated and args.output and (args.output/'PORT_MANIFEST.json').is_file():
+        previous_manifest = json.loads((args.output/'PORT_MANIFEST.json').read_text(encoding='utf-8'))
+        if previous_manifest.get('port_rules_revision') == PORT_RULES_REVISION:
+            previous_generated = previous_manifest['generated_sha256']
+            previous_mapping = previous_manifest['source_mapping']
+    formal = args.repo.resolve() / "enum_paper/formal"
+    report_file = formal / "verified_checkpoint/report.json"
+    assert digest(report_file) == REPORT_SHA
+    frozen = json.loads(report_file.read_text(encoding="utf-8"))
+    sources = {p.stem: p for p in formal.glob("*.lean") if p.name != "lakefile.lean"}
+    assert {name: digest(path) for name, path in sources.items()} == frozen["source_sha256"]
+    # Exposed module-system declarations cannot mention private helpers in
+    # their types or computational values (including transported proof terms).
+    # Promote globally unique helper identifiers unchanged. Disambiguate repeated
+    # private identifiers with a recorded module-specific identifier, so their
+    # exported names cannot collide. This is a
+    # visibility migration, not a proof simplification or compatibility option.
+    declaration = re.compile(r"(?m)^(?:(?:private|protected|public|noncomputable|unsafe|partial)\s+)*(?:def|abbrev|structure|inductive|theorem)\s+([\w']+)")
+    private_computation = re.compile(r"(?m)^private ((?:noncomputable )?(?:def|abbrev|structure|inductive|theorem)\s+([\w']+))(?=\s|:)")
+    frequencies = Counter()
+    helper_matches = {}
+    for name, path in sources.items():
+        source = path.read_text(encoding="utf-8")
+        frequencies.update(declaration.findall(source))
+        helper_matches[name] = list(private_computation.finditer(source))
+    for name, matches in helper_matches.items():
+        for match in matches:
+            helper = match[2]
+            if frequencies[helper] == 1:
+                edit = ("private " + match[1], "public " + match[1])
+            else:
+                aliases = WORD_RENAMES.setdefault(name, {})
+                exported = aliases.setdefault(helper, "portPrivate_" + name + "_" + helper)
+                assert frequencies[exported] == 0, (name, exported)
+                declaration_header = match[1][:-len(helper)] + exported
+                edit = ("private " + declaration_header, "public " + declaration_header)
+            edits = VISIBILITY_EDITS.setdefault(name, [])
+            if edit not in edits:
+                edits.append(edit)
+    generated, provenance = {}, {}
+    errors = []
+    for name, path in sorted(sources.items()):
+        if name == "Audit":
+            continue  # replaced by a complete actual-environment audit below
+        previous_row = previous_mapping.get(name)
+        fields = {'proof_scope_wrappers': PROOF_SCOPE_WRAPPERS.get(name, []),
+                  'visibility_edits': VISIBILITY_EDITS.get(name, []),
+                  'private_helper_identifier_renames': WORD_RENAMES.get(name, {}),
+                  'explicit_public_equation_rewrites': EQUATION_REWRITES.get(name, []),
+                  'proof_syntax_edits': PROOF_SYNTAX_EDITS.get(name, [])}
+        # JSON encodes tuples as lists; normalize the rule record before exact
+        # comparison. Reuse is byte-checked generation, never reused kernel
+        # evidence. Unchanged original source hashes were checked above.
+        fields = json.loads(json.dumps(fields))
+        if previous_row and previous_row['original_sha256'] == digest(path) and all(previous_row.get(k) == v for k,v in fields.items()):
+            files = [part+'.lean' for part in previous_row['parts']]
+            if len(files)>1:
+                files.append(name+'.lean')
+            for filename in files:
+                prior = args.output/filename
+                assert digest(prior) == previous_generated[filename], ('Changed generated source', filename)
+                generated[filename] = prior.read_text(encoding='utf-8')
+            provenance[name] = previous_row
+            continue
+        source = path.read_text(encoding="utf-8")
+        lines = source.splitlines(keepends=True)
+        code = masked(source).splitlines()
+        import_indices = [i for i, line in enumerate(code) if re.match(r"^import\s", line)]
+        end = max(import_indices, default=-1)+1
+        imports = "".join(lines[:end])
+        imports = re.sub(r"(?m)^import\s+", "public import ", imports)
+        meta_imports = bool(re.search(r"(?m)^#eval\b", source))
+        if meta_imports:
+            imports = re.sub(r"(?m)^public import ", "public meta import ", imports)
+        private_core_imports = []
+        # Legacy imports exposed mergeSort's implementation to both explicit
+        # rewrites and kernel cbv controls. The module-system import otherwise
+        # hides it, including in callers that only mention compactHeaderMass.
+        if re.search(r"\bList\.mergeSort\b|\bcbv\b", source):
+            imports += "import all Init.Data.List.Sort.Basic\n"
+            private_core_imports.append("Init.Data.List.Sort.Basic")
+        header = "module\n" + imports + "\n@[expose] public section\n"
+        try:
+            chunks = split_body(source, end, LIMIT-len(header.splitlines())-4) if len(lines) > LIMIT else [(end, len(lines), "".join(lines[end:]), "", "")]
+        except ValueError as error:
+            errors.append({"module": name, "error": str(error)})
+            continue
+        parts = []
+        for number, (first, last, body, replay, closers) in enumerate(chunks, 1):
+            module = name if len(chunks) == 1 else f"{name}Part{number:02}"
+            prefix = "module\n" + imports
+            if parts:
+                prefix += f"public import {parts[-1]}\nimport all {parts[-1]}\n"
+            text = prefix + "\n@[expose] public section\n" + replay + body + "\n" + closers
+            # The new module system makes exposed definition bodies public.
+            # Isolate an existing private proof term in a proof scope rather
+            # than exporting private helpers or enabling compatibility flags.
+            # The exact original proof term remains inside `by exact`.
+            for before, after in PROOF_SCOPE_WRAPPERS.get(name, []):
+                if before in text:
+                    assert text.count(before) == 1
+                    text = text.replace(before, after)
+            for before, after in WORD_RENAMES.get(name, {}).items():
+                # Keep explicit field/namespace-qualified identifiers unchanged;
+                # unqualified helper occurrences and any same-named local binder
+                # receive the same (alpha-)renaming. A fresh build is mandatory.
+                text = re.sub(r"(?<![\w.])" + re.escape(before) + r"\b", after, text)
+            for before, after in VISIBILITY_EDITS.get(name, []):
+                pattern = r"(?m)^" + re.escape(before) + r"(?=\s|[:{(])"
+                matches = list(re.finditer(pattern, text))
+                if matches:
+                    assert len(matches) == 1, (name, before)
+                    text = re.sub(pattern, lambda _: after, text)
+            for before, after in EQUATION_REWRITES.get(name, []):
+                if before in text:
+                    assert text.count(before) == 1
+                    text = text.replace(before, after)
+            for before, after in PROOF_SYNTAX_EDITS.get(name, []):
+                if before in text:
+                    expected = (69 if name == 'SelfcoreCanonicalAPrimitiveRecovery' else
+                                2 if name == 'SelfcoreLiteralNativeOwnerCoordinates' else 1)
+                    if name == 'SelfcoreWholeMarkedMExtractionReadiness':
+                        expected = {'⟨0,by omega⟩':3,'⟨1,by omega⟩':4}.get(before,1)
+                    if name == 'SelfcoreWholeOriginalTerminalListingRecovery':
+                        if before.startswith('(primitive : FlatMarkedWholeValidGraph'):
+                            expected = {1:58,2:35,3:0,4:0}[number]
+                        elif before.startswith('(fun q => primitive.val.val'):
+                            expected = {1:62,2:71,3:0,4:0}[number]
+                    assert text.count(before) == expected, (name, before, text.count(before))
+                    text = text.replace(before, after)
+            assert len(text.splitlines()) <= LIMIT
+            generated[module + ".lean"] = text
+            parts.append(module)
+        if len(chunks) > 1:
+            generated[name + ".lean"] = "module\npublic import " + parts[-1] + "\n"
+        provenance[name] = {"original_sha256": digest(path), "parts": parts,
+                            "original_lines": len(lines),
+                            "proof_only_private_core_imports": private_core_imports,
+                            "execution_controls_require_meta_imports": meta_imports,
+                            "proof_scope_wrappers": PROOF_SCOPE_WRAPPERS.get(name, []),
+                            "visibility_edits": VISIBILITY_EDITS.get(name, []),
+                            "private_helper_identifier_renames": WORD_RENAMES.get(name, {}),
+                            "explicit_public_equation_rewrites": EQUATION_REWRITES.get(name, []),
+                            "proof_syntax_edits": PROOF_SYNTAX_EDITS.get(name, []),
+                            "ranges_half_open_zero_based": [[chunk[0], chunk[1]] for chunk in chunks],
+                            "proof_body_lf_normalized_unchanged": not bool(PROOF_SCOPE_WRAPPERS.get(name) or VISIBILITY_EDITS.get(name) or WORD_RENAMES.get(name) or EQUATION_REWRITES.get(name) or PROOF_SYNTAX_EDITS.get(name)),
+                            "proof_syntax_modernization_fully_recorded": True}
+    if errors:
+        print(json.dumps({"success": False, "errors": errors}, indent=2))
+        return 1
+    proof_refactorings = replay_nanoda_proof_repairs(generated)
+    audit_path = formal / "verified_checkpoint/AllPublicDeclarations.lean"
+    assert digest(audit_path) == frozen["audit_source_sha256"]
+    audit = audit_path.read_text(encoding="utf-8")
+    names = re.findall(r"^#print axioms (\S+)$", audit, re.M)
+    assert len(names) == len(set(names)) == 93883
+    inventory_file = formal / "STATEMENT_INVENTORY.json"
+    inventory = json.loads(inventory_file.read_text(encoding="utf-8"))
+    semantic_names = sorted({name if name.startswith("ReducibleFlow.") else "ReducibleFlow.Formal."+name
+                             for row in inventory for name in row["lean_theorems"]})
+    assert len(inventory) == 74 and len(semantic_names) == 9399
+    audit_template = (formal / "tools/AuditMigratedEnvironment.lean").read_text(encoding="utf-8")
+    audit_body = audit_template[audit_template.index("open Lean Elab Command"):]
+    mathematical_modules = sorted(name[:-5] for name in generated if name.endswith(".lean"))
+    generated["Audit.lean"] = ("module\npublic meta import Lean\npublic import Solution\n" +
+        "".join("import all " + name + "\n" for name in mathematical_modules) + "\n" + audit_body)
+    audit_modules = ["Audit"]
+    generated["lean-toolchain"] = (formal / "lean-toolchain").read_text()
+    # Every proof module is top-level, not a DyngraphFormal.* submodule. Lake
+    # must know all roots for the official Solution build, not just our serial
+    # kernel driver's LEAN_PATH. Keep Challenge a distinct library root.
+    lake_roots = sorted(name[:-5] for name in generated if name.endswith('.lean')) + ['Solution']
+    generated["lakefile.toml"] = ('name = "enumFormal"\nversion = "0.1.0"\ndefaultTargets = ["DyngraphFormal"]\n\n'
+        '[[lean_lib]]\nname = "DyngraphFormal"\nroots = ' + json.dumps(lake_roots) +
+        '\n\n[[lean_lib]]\nname = "Challenge"\nroots = ["Challenge"]\n')
+    generated["lake-manifest.json"] = json.dumps({"version": "1.2.0", "packagesDir": ".lake/packages", "packages": [], "name": "enumFormal", "lakeDir": ".lake", "fixedToolchain": False}, indent=2) + "\n"
+    generated["LICENSE"] = (args.repo / "LICENSE").read_text()
+    manifest = {"schema": "enum_module_port_v1", "port_rules_revision": PORT_RULES_REVISION,
+                "proof_refactorings": proof_refactorings, "original_report_sha256": REPORT_SHA,
+                "proof_modules_original": len(sources), "original_public_audit_names": names,
+                "audit_modules": audit_modules, "source_mapping": provenance,
+                "audit_method": "complete_actual_environment_including_private_declarations",
+                "statement_inventory_sha256": digest(inventory_file),
+                "semantic_proof_names": semantic_names,
+                "retired_legacy_audit_modules": [f"CompleteAuditPart{i:02}" for i in range(1,14)],
+                "generated_sha256": {name: hashlib.sha256(text.encode("utf-8")).hexdigest() for name, text in generated.items()},
+                "port_kernel_verified": False, "official_Palomar_verified": False}
+    total_bytes = sum(len(text.encode("utf-8")) for text in generated.values())
+    if args.output:
+        output = args.output.resolve()
+        assert output != formal and not formal.is_relative_to(output)
+        output.mkdir(parents=True, exist_ok=True)
+        previous_file = output / "PORT_MANIFEST.json"
+        previous = json.loads(previous_file.read_text()) if previous_file.exists() else {}
+        if args.refresh_generated:
+            for name, expected in previous.get("generated_sha256", {}).items():
+                owned = output / name
+                assert owned.resolve().parent == output
+                if not owned.is_file() or digest(owned) != expected:
+                    raise ValueError("Generated file changed independently; refusing refresh: " + str(owned))
+        for name, text in generated.items():
+            path = output / name
+            wanted = text.encode("utf-8")
+            existing = path.read_bytes() if path.exists() else None
+            if existing == wanted:
+                continue
+            if existing is not None and not (args.refresh_generated and name in previous.get("generated_sha256", {})):
+                raise ValueError("Refusing to overwrite a changed package file: " + str(path))
+            path.write_bytes(wanted)
+        if args.refresh_generated:
+            for name in set(previous.get("generated_sha256", {}))-set(generated):
+                obsolete = output / name
+                assert obsolete.resolve().parent == output
+                obsolete.unlink()
+        (output / "PORT_MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"success": True, "proof_modules_original": len(sources),
+                      "generated_Lean_files": sum(name.endswith(".lean") for name in generated),
+                      "split_modules": {name: len(row["parts"]) for name, row in provenance.items() if len(row["parts"]) > 1},
+                      "maximum_Lean_lines": max(len(text.splitlines()) for name, text in generated.items() if name.endswith(".lean")),
+                      "generated_source_bytes": total_bytes, "output": str(args.output),
+                      "kernel_rebuild_required": True}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

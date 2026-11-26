@@ -1,0 +1,639 @@
+{
+  "whole_paper_complete": false,
+  "roots": [
+    "ReducibleFlow.Statement.standard_gamma_determinant_package",
+    "ReducibleFlow.Statement.standard_gamma_block_determinant"
+  ],
+  "root_axioms": [
+    {
+      "name": "ReducibleFlow.Statement.standard_gamma_determinant_package",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ReducibleFlow.Statement.standard_gamma_block_determinant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "permitted_axioms_only": true,
+  "declarations": [
+    {
+      "source_module": "StandardGammaDeterminantPackages",
+      "name": "ReducibleFlow.Statement.standard_gamma_determinant_package",
+      "kind": "theorem",
+      "dependencies": [
+        "ReducibleFlow.Statement.StandardGammaDeterminantSpecification"
+      ]
+    },
+    {
+      "source_module": "StandardGammaDeterminantModels",
+      "name": "ReducibleFlow.Statement.StandardGammaDeterminantSpecification",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Statement.StandardGammaDeterminantSpecification.mk"
+      ]
+    },
+    {
+      "source_module": "StandardGammaDeterminantModels",
+      "name": "ReducibleFlow.Statement.StandardGammaDeterminantSpecification.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.StandardGammaDeterminantSpecification",
+        "Nat.cast",
+        "Membership.mem",
+        "Fin",
+        "List.instMembership",
+        "List",
+        "Fin.fintype",
+        "Finite.of_fintype",
+        "Prod.fst",
+        "Nat.instNeZeroSucc",
+        "ReducibleFlow.Statement.gammaMinor",
+        "instOfNatNat",
+        "ReducibleFlow.Statement.standardGammaDeterminant",
+        "Int.instLEInt",
+        "List.Nodup",
+        "Eq",
+        "instNatCastInt",
+        "Not",
+        "ReducibleFlow.Statement.GammaNode",
+        "instLTNat",
+        "Exists",
+        "Dvd.dvd",
+        "instHAdd",
+        "Fin.instOfNat",
+        "Prod.snd",
+        "instNeZeroNatHAdd_1",
+        "OfNat.ofNat",
+        "Int",
+        "LT.lt",
+        "HAdd.hAdd",
+        "ReducibleFlow.Statement.gammaTreeSum",
+        "Nat",
+        "instOfNat",
+        "LE.le",
+        "Nat.instDvd"
+      ]
+    },
+    {
+      "source_module": "GammaDeterminantModels",
+      "name": "ReducibleFlow.Statement.gammaMinor",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Int.instSub",
+        "instMulZeroClassOfSemiring",
+        "Nat.cast",
+        "Fin",
+        "List",
+        "Prod.fst",
+        "Fin.val",
+        "instOfNatNat",
+        "Int.instAdd",
+        "HSub.hSub",
+        "Eq",
+        "instNatCastInt",
+        "ReducibleFlow.Statement.GammaNode",
+        "ReducibleFlow.Statement.gammaParentWeight",
+        "instDecidableEqFin",
+        "instHAdd",
+        "ite",
+        "List.map",
+        "OfNat.ofNat",
+        "Int",
+        "HAdd.hAdd",
+        "Nat",
+        "instOfNat",
+        "MulZeroClass.toZero",
+        "Int.instSemiring",
+        "List.sum",
+        "instDecidableEqNat",
+        "instHSub",
+        "Fin.succ"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.GammaNode",
+      "kind": "definition",
+      "dependencies": [
+        "Prod",
+        "Nat",
+        "List"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaParentWeight",
+      "kind": "definition",
+      "dependencies": [
+        "instAddNat",
+        "Nat.instDiv",
+        "HMul.hMul",
+        "List",
+        "instHDiv",
+        "Prod.fst",
+        "Nat.instMod",
+        "HDiv.hDiv",
+        "instOfNatNat",
+        "instMulNat",
+        "HSub.hSub",
+        "Nat.instMulZeroClass",
+        "Eq",
+        "ReducibleFlow.Statement.GammaNode",
+        "instHPow",
+        "HMod.hMod",
+        "ite",
+        "List.map",
+        "Nat.gcd",
+        "Prod.snd",
+        "HPow.hPow",
+        "OfNat.ofNat",
+        "Nat",
+        "Nat.instMonoid",
+        "instSubNat",
+        "MulZeroClass.toZero",
+        "List.sum",
+        "instDecidableEqNat",
+        "instHMul",
+        "instHMod",
+        "instHSub",
+        "NPow.toPow",
+        "Monoid.toNPow"
+      ]
+    },
+    {
+      "source_module": "StandardGammaDeterminantModels",
+      "name": "ReducibleFlow.Statement.standardGammaDeterminant",
+      "kind": "definition",
+      "dependencies": [
+        "Fintype.ofFinite",
+        "Int.instCommRing",
+        "Matrix.det",
+        "Classical.propDecidable",
+        "Eq",
+        "Finite",
+        "Int"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaTreeSum",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.GammaNode",
+        "ReducibleFlow.Statement.gammaTreeWeight",
+        "ReducibleFlow.Formal.Flow",
+        "ReducibleFlow.Statement.gammaTreeSum._proof_1",
+        "And",
+        "ReducibleFlow.Statement.GammaTree",
+        "ReducibleFlow.Statement.populationSum",
+        "Nat.instAddCommMonoid",
+        "Subtype.val",
+        "Nat",
+        "ReducibleFlow.Formal.Acyclic",
+        "Ne",
+        "Finite",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaTreeWeight",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Statement.GammaNode",
+        "ReducibleFlow.Statement.gammaParentWeight",
+        "Nat",
+        "Subtype",
+        "Nat.instCommMonoid",
+        "ReducibleFlow.Statement.populationProduct",
+        "List",
+        "ReducibleFlow.Statement.gammaTreeWeight._proof_1",
+        "Ne",
+        "Finite",
+        "Subtype.val",
+        "Prod.fst"
+      ]
+    },
+    {
+      "source_module": "PopulationSums",
+      "name": "ReducibleFlow.Statement.populationProduct",
+      "kind": "definition",
+      "dependencies": [
+        "Fintype.ofFinite",
+        "Finset.univ",
+        "Finset.prod",
+        "CommMonoid",
+        "Finite"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaTreeWeight._proof_1",
+      "kind": "auxiliary_proof",
+      "dependencies": [
+        "Subtype",
+        "Ne",
+        "Finite"
+      ]
+    },
+    {
+      "source_module": "StrongHeader",
+      "name": "ReducibleFlow.Formal.Flow",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.tail",
+        "ReducibleFlow.Formal.Reach.below.refl",
+        "ReducibleFlow.Formal.Reach.refl",
+        "ReducibleFlow.Formal.Reach.below.tail"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.tail",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below.refl",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.Reach.refl"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below.refl",
+        "ReducibleFlow.Formal.Reach",
+        "ReducibleFlow.Formal.Reach.below.tail"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.below.tail",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach.below",
+        "ReducibleFlow.Formal.Reach.tail",
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "Graph",
+      "name": "ReducibleFlow.Formal.Reach.refl",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaTreeSum._proof_1",
+      "kind": "auxiliary_proof",
+      "dependencies": [
+        "Subtype",
+        "ReducibleFlow.Formal.Flow",
+        "And",
+        "ReducibleFlow.Formal.Acyclic",
+        "Ne",
+        "Eq",
+        "Finite"
+      ]
+    },
+    {
+      "source_module": "Reducibility",
+      "name": "ReducibleFlow.Formal.Acyclic",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "ReducibleFlow.Formal.Reach"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.GammaTree",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "ReducibleFlow.Formal.Flow",
+        "And",
+        "ReducibleFlow.Formal.Acyclic",
+        "Ne",
+        "Eq"
+      ]
+    },
+    {
+      "source_module": "PopulationSums",
+      "name": "ReducibleFlow.Statement.populationSum",
+      "kind": "definition",
+      "dependencies": [
+        "Fintype.ofFinite",
+        "Finset.univ",
+        "AddCommMonoid",
+        "Finset.sum",
+        "Finite"
+      ]
+    },
+    {
+      "source_module": "StandardGammaDeterminantPackages",
+      "name": "ReducibleFlow.Statement.standard_gamma_block_determinant",
+      "kind": "theorem",
+      "dependencies": [
+        "instAddNat",
+        "ReducibleFlow.Statement.gammaExcluded",
+        "Nat.cast",
+        "Subtype",
+        "ReducibleFlow.Formal.electionT2ActualRetainedNonrootWord",
+        "Membership.mem",
+        "List.instMembership",
+        "Fin",
+        "List",
+        "Fin.fintype",
+        "Sigma.fst",
+        "Finite.of_fintype",
+        "Prod.fst",
+        "ReducibleFlow.Statement.gammaMinor",
+        "instOfNatNat",
+        "ReducibleFlow.Formal.FiniteListing",
+        "ReducibleFlow.Statement.standardGammaDeterminant",
+        "Finite",
+        "Eq",
+        "instNatCastInt",
+        "Not",
+        "ReducibleFlow.Statement.GammaNode",
+        "instLTNat",
+        "instHAdd",
+        "List.map",
+        "Prod.snd",
+        "ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes",
+        "OfNat.ofNat",
+        "Int",
+        "Prod",
+        "HAdd.hAdd",
+        "LT.lt",
+        "ReducibleFlow.Statement.gammaTreeSum",
+        "List.finRange",
+        "Nat",
+        "List.take",
+        "Ne",
+        "ReducibleFlow.Statement.GammaChoice",
+        "ReducibleFlow.Formal.electionT2ActualExcludedWord",
+        "List.length"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.gammaExcluded",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "Subtype",
+        "Exists",
+        "And",
+        "Ne",
+        "Eq",
+        "ReducibleFlow.Statement.GammaChoice",
+        "Subtype.val",
+        "Sigma.fst",
+        "Sigma.snd"
+      ]
+    },
+    {
+      "source_module": "GammaForestModels",
+      "name": "ReducibleFlow.Statement.GammaChoice",
+      "kind": "definition",
+      "dependencies": [
+        "Subtype",
+        "Sigma",
+        "Ne"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTCyclicOrientedGraphProductsPart06",
+      "name": "ReducibleFlow.Formal.electionT2ActualRetainedNonrootWord",
+      "kind": "definition",
+      "dependencies": [
+        "Not",
+        "List.filter",
+        "instDecidableAnd",
+        "ReducibleFlow.Formal.FiniteListing",
+        "Classical.propDecidable",
+        "And",
+        "Ne",
+        "List",
+        "Eq",
+        "ReducibleFlow.Formal.FiniteListing.elements",
+        "Decidable.decide",
+        "instDecidableNot"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing",
+      "kind": "inductive",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing.mk"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing.mk",
+      "kind": "constructor",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing",
+        "Membership.mem",
+        "List.instMembership",
+        "List.Nodup",
+        "List"
+      ]
+    },
+    {
+      "source_module": "FiniteCounting",
+      "name": "ReducibleFlow.Formal.FiniteListing.elements",
+      "kind": "definition",
+      "dependencies": [
+        "ReducibleFlow.Formal.FiniteListing",
+        "List"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTCyclicOrientedGraphProductsPart05",
+      "name": "ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes",
+      "kind": "definition",
+      "dependencies": [
+        "instHAppendOfAppend",
+        "HAppend.hAppend",
+        "instAddNat",
+        "List.instGetElemNatLtLength",
+        "instLTNat",
+        "instHAdd",
+        "Fin",
+        "List",
+        "GetElem.getElem",
+        "List.instAppend",
+        "OfNat.ofNat",
+        "Prod",
+        "HAdd.hAdd",
+        "LT.lt",
+        "Nat",
+        "Fin.val",
+        "ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes._proof_1",
+        "instOfNatNat",
+        "List.cons",
+        "List.length"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTCyclicOrientedGraphProductsPart05",
+      "name": "ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes._proof_1",
+      "kind": "auxiliary_proof",
+      "dependencies": [
+        "instHAppendOfAppend",
+        "HAppend.hAppend",
+        "instAddNat",
+        "instLTNat",
+        "instHAdd",
+        "Fin",
+        "List",
+        "List.instAppend",
+        "OfNat.ofNat",
+        "Prod",
+        "HAdd.hAdd",
+        "LT.lt",
+        "Nat",
+        "Fin.val",
+        "instOfNatNat",
+        "List.cons",
+        "List.length"
+      ]
+    },
+    {
+      "source_module": "ElectionRMTCyclicOrientedGraphProductsPart06",
+      "name": "ReducibleFlow.Formal.electionT2ActualExcludedWord",
+      "kind": "definition",
+      "dependencies": [
+        "List.filter",
+        "ReducibleFlow.Formal.FiniteListing",
+        "Classical.propDecidable",
+        "List",
+        "ReducibleFlow.Formal.FiniteListing.elements",
+        "Decidable.decide"
+      ]
+    }
+  ],
+  "port_derivation": {
+    "raw_main_roots_preserved": true,
+    "raw_main_declarations_preserved": true,
+    "original_roots": [
+      "ReducibleFlow.Statement.standard_gamma_determinant_package",
+      "ReducibleFlow.Statement.standard_gamma_block_determinant"
+    ],
+    "added_source_dependencies": [],
+    "supporting_roots": [
+      "ReducibleFlow.Formal.rooted_iso_refl",
+      "ReducibleFlow.Formal.rooted_iso_symm",
+      "ReducibleFlow.Formal.rooted_iso_trans",
+      "ReducibleFlow.Formal.root_exit_iso_refl",
+      "ReducibleFlow.Formal.root_exit_iso_symm",
+      "ReducibleFlow.Formal.root_exit_iso_trans",
+      "ReducibleFlow.Statement.cycle_vertex_positive",
+      "ReducibleFlow.Formal.same_permutation_orbit_refl",
+      "ReducibleFlow.Formal.same_permutation_orbit_symm",
+      "ReducibleFlow.Formal.same_permutation_orbit_trans",
+      "ReducibleFlow.Formal.listSigma_nodup",
+      "ReducibleFlow.Formal.mem_listSigma",
+      "ReducibleFlow.Formal.election_mso_series_ENTIRE_three_boundary_cases",
+      "ReducibleFlow.Formal.election_mso_series_ENTIRE_two_pole_cases",
+      "ReducibleFlow.Formal.election_sp_states_ENTIRE_swap_coordinate_twice",
+      "ReducibleFlow.Statement.gamma_choice_finite",
+      "ReducibleFlow.Statement.gamma_listing_finite",
+      "ReducibleFlow.Statement.gamma_label_iso_finite",
+      "ReducibleFlow.Statement.cycle_partition_finite",
+      "ReducibleFlow.Statement.finiteSomewhereGraphs",
+      "ReducibleFlow.Statement.finitePartitions",
+      "ReducibleFlow.Statement.grouped_mass_classes_finite",
+      "ReducibleFlow.Statement.grouped_mass_choices_finite",
+      "ReducibleFlow.Statement.core_listing_finite",
+      "ReducibleFlow.Statement.core_positions_finite",
+      "ReducibleFlow.Statement.recursive_signatures_finite",
+      "ReducibleFlow.Statement.scalar_records_finite",
+      "ReducibleFlow.Statement.scalar_four_rows_finite",
+      "ReducibleFlow.Statement.refined_escapes_finite",
+      "ReducibleFlow.Statement.refined_degree_rows_finite",
+      "ReducibleFlow.Statement.refined_fresh_rows_finite",
+      "ReducibleFlow.Statement.layer_regimes_finite",
+      "ReducibleFlow.Statement.layer_assignments_finite",
+      "ReducibleFlow.Statement.layer_configurations_finite",
+      "ReducibleFlow.Statement.layer_good_finite",
+      "ReducibleFlow.Statement.layer_prefix_finite",
+      "ReducibleFlow.Statement.layer_positions_finite",
+      "ReducibleFlow.Statement.layer_assemblies_finite",
+      "ReducibleFlow.Statement.layer_rows_finite",
+      "ReducibleFlow.Statement.focus_forests_finite",
+      "ReducibleFlow.Statement.focus_images_finite",
+      "ReducibleFlow.Statement.focus_assemblies_finite",
+      "ReducibleFlow.Statement.focus_shape_finite",
+      "ReducibleFlow.Statement.focus_portals_finite",
+      "ReducibleFlow.Formal.mem_uniqueList",
+      "ReducibleFlow.Formal.uniqueList_nodup",
+      "ReducibleFlow.Formal.subtypeVertices_complete",
+      "ReducibleFlow.Formal.nodup_map_on",
+      "ReducibleFlow.Formal.mem_sorted_mass_values",
+      "ReducibleFlow.Formal.sorted_mass_values_nodup",
+      "ReducibleFlow.Formal.listProduct_nodup",
+      "ReducibleFlow.Formal.mem_listProduct",
+      "ReducibleFlow.Formal.sum_map_single_weight",
+      "ReducibleFlow.Formal.sameSCC_refl",
+      "ReducibleFlow.Formal.sameSCC_symm",
+      "ReducibleFlow.Formal.sameSCC_trans"
+    ],
+    "raw_Lean_report": false,
+    "additional_audited_roots": [
+      [
+        "ReducibleFlow.Formal.mem_listSigma",
+        "ReducibleFlow.Formal.listSigma_nodup"
+      ]
+    ],
+    "note": "Only current audited supporting declarations supplement lexical source prerequisites; principal roots and all original data bodies remain unchanged.",
+    "literal_sigma_source_proof_prerequisites": [
+      "ReducibleFlow.Formal.mem_listSigma",
+      "ReducibleFlow.Formal.listSigma_nodup"
+    ],
+    "source_theorem_kind_from_explicit_current_audit": [
+      "ReducibleFlow.Formal.listSigma_nodup",
+      "ReducibleFlow.Formal.mem_listSigma"
+    ],
+    "input_sha256": {
+      "STATEMENT_DEPENDENCIES.json": "3a47dd382728f1a7e65a4cdcbc0c9a411814208a94aa6817d400291b0512e046",
+      "SUPPORT_DEPENDENCIES.json": "d0b337fcbc89e6d8663b98573d9ebfaedd6012df6baa614f2aad2683ad2847fb",
+      "SIGMA_SOURCE_DEPENDENCIES.json": "5ef79db7a625a55d581b010edded12a622f563f6e416c6788a951c8ce1a73058",
+      "prepare_sigma_port_report.py": "92dae631ce5b1d77a609d5403c1042eda225dd4240a19dcc34cb7c4833b56192",
+      "prepare_registry_port_report.py": "bb2d329487863915eac1ec24bcb44640565c6ea26288dd196192644e8051d518"
+    }
+  }
+}

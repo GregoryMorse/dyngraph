@@ -1,0 +1,5 @@
+module
+public meta import IndependentChallengeAudit
+import all CoordinatePrincipalChallenge
+set_option maxHeartbeats 0
+#audit_independent CoordinatePrincipalChallenge to "coordinate_principal_data.json"

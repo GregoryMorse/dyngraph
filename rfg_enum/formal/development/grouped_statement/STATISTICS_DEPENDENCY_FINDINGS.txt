@@ -1,0 +1,48 @@
+STATISTICS STATEMENT: MEASURED REWRITE TARGET
+===========================================
+
+Input: the fixed 5228-line standard_statistics Challenge and its compiled
+PORT_DEPENDENCIES report, with hashes bound to BUILD_REPORT.json.
+Reproduce: python -B measure_statistics_dependencies.py
+Full result: STATISTICS_DEPENDENCY_FOOTPRINT.json.
+
+The measurement follows all 24 contract fields and the other 35 principal
+roots. It counts literal top-level declaration spans once per dependency
+closure. The test suite rejects missing project dependencies and ensures a
+shared declaration is not reported as a unique saving for both consumers.
+All actual declarations/targets, original proofs and current scope remain.
+
+Largest unique per-field spans:
+  layered sieve          308 lines
+  every-election producer 273 lines
+  closed tower evaluator 267 lines
+  refined transfer       257 lines
+The extra principal roots have a combined 298 unique lines. None of these
+isolated surfaces is close to explaining the 4228-line gap. These are not
+estimates of the actual source after deleting a field: scopes, lexical proof
+prerequisites and dependency scheduling have NOT been regenerated.
+
+At the complete-workflow level, the twelve refined marked-level fields have
+3012 lines of literal declaration spans, 2787 unique against the other
+workflow and extra roots. The twelve inverse-contraction/election fields
+have 1937 lines, 1507 unique on that same comparison. Thus a mathematical
+rewrite spanning several related fields is the relevant target; another
+small standalone determinant/sign or proof-field port cannot close the gap.
+This does not establish a lower bound on a new mathematical formulation.
+
+Faithfulness boundary:
+The paper advertises exact refined evaluation and termination, not merely a
+finite graph-count existence statement. Its layered evaluator is specified
+by states, signed transitions, output keys, class multiplicities, portal
+guards and termination. Replacing it by naive graph scanning, an unspecified
+counter, or an unrelated easier recurrence would not preserve that claim.
+No such substitution was made. Any extension of the current helper split
+to implementation cache/fuel/encoding laws remains an author scope decision;
+all mathematical recurrences, algorithm claims and complexity bounds must
+remain explicit in the final statement and every original proof is retained.
+
+Other verified gate, kept distinct:
+LEAN_SOURCE_LIMITS_20261105.json records the read-only scan at exact commit
+4d3dc81e95549bdb465c86e08a54e82f8e5b9a85. All 14235 committed Lean files pass
+the 10000-physical-line limit. This is not a module-header check, a fresh
+kernel build, Challenge-cap compliance, a repository-size pass or public CI.

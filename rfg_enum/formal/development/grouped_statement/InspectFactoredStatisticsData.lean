@@ -1,0 +1,5 @@
+module
+public meta import IndependentChallengeAudit
+import all FactoredStatisticsChallenge
+set_option maxHeartbeats 0
+#audit_independent FactoredStatisticsChallenge to "factored_statistics_data.json"

@@ -1,0 +1,4 @@
+module
+public meta import IndependentChallengeAudit
+import all StockStructureChallenge
+#audit_independent StockStructureChallenge to "stock_structure_data.json"

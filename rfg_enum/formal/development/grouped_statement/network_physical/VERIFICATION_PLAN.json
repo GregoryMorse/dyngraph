@@ -1,0 +1,33 @@
+{
+  "prefix": "network-physical",
+  "compile_modules": ["InspectNetworkPhysical"],
+  "source_modules": ["NetworkRecognitionModels", "NetworkAlgebraModels", "NetworkAlgebraPackages", "NetworkCellModels", "NetworkCellPackages", "NetworkPhysicalModels", "NetworkPhysicalPackages", "NetworkPhysicalSolutionRoot", "NetworkConstructorEquations", "StatementDependencyAudit", "InspectNetworkPhysical"],
+  "constructor_contracts": {
+    "ReducibleFlow.Formal.ElectionSPNetworkInterior": [
+      "ReducibleFlow.Formal.network_interior_unit", "ReducibleFlow.Formal.network_interior_edge",
+      "ReducibleFlow.Formal.network_interior_series", "ReducibleFlow.Formal.network_interior_parallel",
+      "ReducibleFlow.Formal.network_interior_add", "ReducibleFlow.Formal.network_interior_exchange"
+    ],
+    "ReducibleFlow.Formal.electionSPNetworkGraph": [
+      "ReducibleFlow.Formal.network_graph_unit", "ReducibleFlow.Formal.network_graph_edge",
+      "ReducibleFlow.Formal.network_graph_series", "ReducibleFlow.Formal.network_graph_parallel",
+      "ReducibleFlow.Formal.network_graph_add", "ReducibleFlow.Formal.network_graph_exchange"
+    ],
+    "ReducibleFlow.Formal.electionMSOSeriesLeftEmbedding": [
+      "ReducibleFlow.Formal.network_series_left_pole", "ReducibleFlow.Formal.network_series_left_value"
+    ],
+    "ReducibleFlow.Formal.electionMSOSeriesRightEmbedding": [
+      "ReducibleFlow.Formal.network_series_right_pole", "ReducibleFlow.Formal.network_series_right_value"
+    ],
+    "ReducibleFlow.Formal.electionSPPoleSwapCoordinate": [
+      "ReducibleFlow.Formal.network_swap_pole", "ReducibleFlow.Formal.network_swap_value"
+    ],
+    "ReducibleFlow.Formal.electionSPSeriesNormalization": [
+      "ReducibleFlow.Formal.network_normalize_zero", "ReducibleFlow.Formal.network_normalize_one",
+      "ReducibleFlow.Formal.network_normalize_two", "ReducibleFlow.Formal.network_normalize_left",
+      "ReducibleFlow.Formal.network_normalize_right",
+      "ReducibleFlow.Formal.election_mso_series_ENTIRE_three_boundary_cases"
+    ]
+  },
+  "scope": "A finite reachable constructor algebra with exact physical block tests, all four pole closures, associative series and commutative parallel laws, pole exchange, representation completeness and consistency, and the full Gamma disjoint correction for every finite private carrier and actual graph action. Does not close the S/SET recursion, R/M/RM compiler, full unpointed family, whole paper, or clean release build."
+}

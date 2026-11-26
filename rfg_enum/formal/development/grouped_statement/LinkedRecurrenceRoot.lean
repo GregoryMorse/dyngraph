@@ -1,0 +1,3 @@
+module
+public import AuthorScopePackages
+public import LinkedProducerBindings

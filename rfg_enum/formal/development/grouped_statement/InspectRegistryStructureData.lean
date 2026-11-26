@@ -1,0 +1,4 @@
+module
+public meta import IndependentChallengeAudit
+import all RegistryStructureChallenge
+#audit_independent RegistryStructureChallenge to "registry_structure_data.json"

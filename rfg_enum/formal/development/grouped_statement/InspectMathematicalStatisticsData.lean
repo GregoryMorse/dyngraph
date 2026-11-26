@@ -1,0 +1,5 @@
+module
+public meta import IndependentChallengeAudit
+import all MathematicalStatisticsChallenge
+set_option maxHeartbeats 0
+#audit_independent MathematicalStatisticsChallenge to "mathematical_statistics_data.json"

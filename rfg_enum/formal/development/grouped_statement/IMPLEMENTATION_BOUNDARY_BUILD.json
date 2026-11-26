@@ -1,0 +1,168 @@
+{
+  "authorization": "2026-11-05: user explicitly approved separating internal cache/fuel/row-encoding laws; preserve all principal results and proofs.",
+  "partitions": {
+    "layerSieve": {
+      "source_module": "FactoredLayerModels",
+      "original_contract": "FactoredLayerSpecification",
+      "principal_contract": "MathematicalLayerSpecification",
+      "supporting_contract": "LayerImplementationLaws",
+      "original_fields": [
+        "column",
+        "configurations",
+        "prefixGraphs",
+        "sourceRows",
+        "whole",
+        "invalid",
+        "evaluator",
+        "count"
+      ],
+      "principal_fields": [
+        "column",
+        "configurations",
+        "prefixGraphs",
+        "whole",
+        "invalid",
+        "evaluator",
+        "count"
+      ],
+      "supporting_fields": [
+        "sourceRows"
+      ],
+      "explicit_iteration_equations_added": []
+    },
+    "plainTransfer": {
+      "source_module": "PopulationPlainModels",
+      "original_contract": "PopulationTowerPlainSpecification",
+      "principal_contract": "MathematicalPlainSpecification",
+      "supporting_contract": "PlainImplementationLaws",
+      "original_fields": [
+        "recurrence",
+        "fuel",
+        "smaller",
+        "root"
+      ],
+      "principal_fields": [
+        "root"
+      ],
+      "supporting_fields": [
+        "recurrence",
+        "fuel",
+        "smaller"
+      ],
+      "explicit_iteration_equations_added": [
+        "initial",
+        "successor"
+      ]
+    },
+    "refinedTransfer": {
+      "source_module": "DenseHistogramSpecificationModels",
+      "original_contract": "DenseHistogramSpecification",
+      "principal_contract": "MathematicalRefinedSpecification",
+      "supporting_contract": "RefinedImplementationLaws",
+      "original_fields": [
+        "recurrence",
+        "fuel",
+        "smaller",
+        "root"
+      ],
+      "principal_fields": [
+        "root"
+      ],
+      "supporting_fields": [
+        "recurrence",
+        "fuel",
+        "smaller"
+      ],
+      "explicit_iteration_equations_added": [
+        "initial",
+        "successor"
+      ]
+    },
+    "recursiveLevels": {
+      "source_module": "PopulationRecursiveModels",
+      "original_contract": "PopulationTowerRecursiveSpecification",
+      "principal_contract": "MathematicalRecursiveSpecification",
+      "supporting_contract": "RecursiveImplementationLaws",
+      "original_fields": [
+        "recurrence",
+        "smaller",
+        "fuel",
+        "invalid",
+        "graph",
+        "named",
+        "root",
+        "orbit_positive",
+        "exact_division"
+      ],
+      "principal_fields": [
+        "recurrence",
+        "smaller",
+        "invalid",
+        "graph",
+        "named",
+        "root",
+        "orbit_positive",
+        "exact_division"
+      ],
+      "supporting_fields": [
+        "fuel"
+      ],
+      "explicit_iteration_equations_added": []
+    },
+    "closedTowers": {
+      "source_module": "PopulationClosedTowerModels",
+      "original_contract": "PopulationClosedTowerSpecification",
+      "principal_contract": "MathematicalClosedTowerSpecification",
+      "supporting_contract": "ClosedTowerImplementationLaws",
+      "original_fields": [
+        "recurrence",
+        "fuel",
+        "smaller",
+        "returned",
+        "core",
+        "rootDivisible"
+      ],
+      "principal_fields": [
+        "recurrence",
+        "smaller",
+        "returned",
+        "core",
+        "rootDivisible"
+      ],
+      "supporting_fields": [
+        "fuel"
+      ],
+      "explicit_iteration_equations_added": []
+    }
+  },
+  "separated_laws": 9,
+  "all_24_principal_subjects_preserved": true,
+  "original_sources_modified": false,
+  "reconstruction": "Each original field is projected/reassembled from the exact principal/support conjunction.",
+  "inputs": {
+    "FactoredLayerModels.lean": "73381eb8bfe7a4a419616fb261b2bd39ba8545a6963cfed9fa0b3c116857851d",
+    "PopulationPlainModels.lean": "73014aa6402c273545b95193e48fd879f5cb756cff5e64c6e5ffa26480c54795",
+    "DenseHistogramSpecificationModels.lean": "882a7a40eb6e3d207aa38eee3bbab3321adf88cfdb8d8661017f5ffe3e54de5b",
+    "PopulationRecursiveModels.lean": "ef7a48be192fd549e983739e4001c82dfde58079585fa8a53e4f5750a1983e3f",
+    "PopulationClosedTowerModels.lean": "89113e7048a87e1c947abf9851e3a2dcc15b119efbf5238472cbb9a26881d5b0",
+    "StandardStatisticsModels.lean": "f77e1f28c3ede76a73623e28cf0a1b4d7dd938b0bb87cc824ba1bed78664406e",
+    "build_implementation_boundary.py": "643792ca289dad876e8249fb25d33536c90e4f8a7cc4587726c5947ab492c183"
+  },
+  "outputs": {
+    "ImplementationBoundaryModels.lean": {
+      "sha256": "9b9e8dcbc887b14c0c686f38de7d02065bb79f1b33f7a682bb374136f7c6f05d",
+      "lines": 146
+    },
+    "ImplementationBoundarySupportModels.lean": {
+      "sha256": "d7a789cfb557ef92f6caee63956fbc396f181ede06aa8e1f9ca560bff4c11930",
+      "lines": 76
+    },
+    "ImplementationBoundaryPackages.lean": {
+      "sha256": "a32f368737ef55aef2186b246dfa1daa5982d2f60c9e0a730aebd8e5711dce99",
+      "lines": 125
+    }
+  },
+  "native_compilation_pass": false,
+  "independent_comparison_pass": false,
+  "whole_paper_complete": false
+}

@@ -1,0 +1,3147 @@
+{
+  "prototype": true,
+  "lines": 1000,
+  "bytes": 76466,
+  "sha256": "0d07cc27f9707d7d91472e99036dca30b0885521ca2b253550c326a525c4d868",
+  "within_caps": true,
+  "public_declarations": [
+    "ReducibleFlow.Formal.Acyclic",
+    "ReducibleFlow.Formal.AnchoredBlock",
+    "ReducibleFlow.Formal.AtLeastTwoPredecessors",
+    "ReducibleFlow.Formal.Binomial",
+    "ReducibleFlow.Formal.Component",
+    "ReducibleFlow.Formal.Condensation",
+    "ReducibleFlow.Formal.CyclePartition",
+    "ReducibleFlow.Formal.CyclicAtlasVertex",
+    "ReducibleFlow.Formal.ElectionGraph",
+    "ReducibleFlow.Formal.ElectionMode",
+    "ReducibleFlow.Formal.ElectionModeOriginalUnlabeledGraphs",
+    "ReducibleFlow.Formal.ElectionModeOriginalUnlabeledLoopedGraphs",
+    "ReducibleFlow.Formal.ElectionModeValid",
+    "ReducibleFlow.Formal.ElectionT2EqOrbitWord",
+    "ReducibleFlow.Formal.ElectionT2PhysicalRootRetainedChoice",
+    "ReducibleFlow.Formal.EquivariantStrongRootedGraph",
+    "ReducibleFlow.Formal.EveryElectionReducible",
+    "ReducibleFlow.Formal.Factorial",
+    "ReducibleFlow.Formal.FiniteListing",
+    "ReducibleFlow.Formal.FixedElectionGraph",
+    "ReducibleFlow.Formal.Flow",
+    "ReducibleFlow.Formal.GraphIso",
+    "ReducibleFlow.Formal.HeaderElection",
+    "ReducibleFlow.Formal.LabelIso",
+    "ReducibleFlow.Formal.LabelIso.product",
+    "ReducibleFlow.Formal.Loopless",
+    "ReducibleFlow.Formal.NumericCycleProfile",
+    "ReducibleFlow.Formal.NumericCycleProfileIndex",
+    "ReducibleFlow.Formal.NumericCycleProfileVertex",
+    "ReducibleFlow.Formal.OrdinaryTwoMark",
+    "ReducibleFlow.Formal.PartitionBlock",
+    "ReducibleFlow.Formal.PermutationFixedPoint",
+    "ReducibleFlow.Formal.PermutationInvariant",
+    "ReducibleFlow.Formal.PermutationOrbit",
+    "ReducibleFlow.Formal.PermutationStep",
+    "ReducibleFlow.Formal.PointedEquivariantRegion",
+    "ReducibleFlow.Formal.ProtectedLocalRoot",
+    "ReducibleFlow.Formal.Reach",
+    "ReducibleFlow.Formal.RootComplement",
+    "ReducibleFlow.Formal.RootSubsetGraph",
+    "ReducibleFlow.Formal.SamePermutationOrbit",
+    "ReducibleFlow.Formal.SameSCC",
+    "ReducibleFlow.Formal.SimpleCoreFamily",
+    "ReducibleFlow.Formal.SomeElectionReducible",
+    "ReducibleFlow.Formal.SomewhereStrongGraph",
+    "ReducibleFlow.Formal.Source",
+    "ReducibleFlow.Formal.SourceComponent",
+    "ReducibleFlow.Formal.Strong",
+    "ReducibleFlow.Formal.StrongRootedGraph",
+    "ReducibleFlow.Formal.StrongSimpleGraph",
+    "ReducibleFlow.Formal.Survivors",
+    "ReducibleFlow.Formal.T1T2Collapse",
+    "ReducibleFlow.Formal.TwoHeaderStrongGraph",
+    "ReducibleFlow.Formal.TwoRootTerminal",
+    "ReducibleFlow.Formal.TwoRootTerminalGraph",
+    "ReducibleFlow.Formal.componentOf",
+    "ReducibleFlow.Formal.componentRelation",
+    "ReducibleFlow.Formal.contractRelation",
+    "ReducibleFlow.Formal.cyclePartitionNumericProfile",
+    "ReducibleFlow.Formal.cyclePartitionWeight",
+    "ReducibleFlow.Formal.cyclicAtlasOrbitIndexLabels",
+    "ReducibleFlow.Formal.cyclicAtlasOrigin",
+    "ReducibleFlow.Formal.cyclicAtlasPermutation",
+    "ReducibleFlow.Formal.cyclicAtlasVertexListing",
+    "ReducibleFlow.Formal.cyclicPermutation",
+    "ReducibleFlow.Formal.cyclic_atlas_orbit_iff_index",
+    "ReducibleFlow.Formal.discretePartition",
+    "ReducibleFlow.Formal.dropLoop",
+    "ReducibleFlow.Formal.electionRelation",
+    "ReducibleFlow.Formal.electionRelationFixed",
+    "ReducibleFlow.Formal.electionT2EqSourceBlockPayloadLoop",
+    "ReducibleFlow.Formal.finListing",
+    "ReducibleFlow.Formal.finRange_nodup",
+    "ReducibleFlow.Formal.graphFamilyPlainSetoid",
+    "ReducibleFlow.Formal.inducedRelation",
+    "ReducibleFlow.Formal.listSigma",
+    "ReducibleFlow.Formal.listingFromCover",
+    "ReducibleFlow.Formal.mem_uniqueList",
+    "ReducibleFlow.Formal.mergeMap",
+    "ReducibleFlow.Formal.nat_member_le_list_sum",
+    "ReducibleFlow.Formal.numericCycleProfileIndexLength",
+    "ReducibleFlow.Formal.numericCycleProfilePermutation",
+    "ReducibleFlow.Formal.numeric_cycle_profile_index_positive",
+    "ReducibleFlow.Formal.ordinaryTwoMarkListing",
+    "ReducibleFlow.Formal.partitionBlockListing",
+    "ReducibleFlow.Formal.permutationOrbitListing",
+    "ReducibleFlow.Formal.permutationOrbitOf",
+    "ReducibleFlow.Formal.permutationOrbitRepresentative",
+    "ReducibleFlow.Formal.permutationOrbitSetoid",
+    "ReducibleFlow.Formal.permutation_orbit_representative_exists",
+    "ReducibleFlow.Formal.quotientListing",
+    "ReducibleFlow.Formal.remainingCycleListing",
+    "ReducibleFlow.Formal.sccSetoid",
+    "ReducibleFlow.Formal.sigmaListing",
+    "ReducibleFlow.Formal.standaloneUnlabeledCounterSubsets",
+    "ReducibleFlow.Formal.standaloneUnlabeledWordProfile",
+    "ReducibleFlow.Formal.subtypeListing",
+    "ReducibleFlow.Formal.subtypeVertices",
+    "ReducibleFlow.Formal.subtypeVertices_complete",
+    "ReducibleFlow.Formal.uniqueList",
+    "ReducibleFlow.Formal.uniqueList_nodup",
+    "ReducibleFlow.Formal.uniqueMassValues",
+    "ReducibleFlow.Formal.uniqueTermKeys",
+    "ReducibleFlow.Statement.ElectionStock",
+    "ReducibleFlow.Statement.GammaChoice",
+    "ReducibleFlow.Statement.GammaEarlier",
+    "ReducibleFlow.Statement.GammaFixedGraph",
+    "ReducibleFlow.Statement.GammaNode",
+    "ReducibleFlow.Statement.GammaTree",
+    "ReducibleFlow.Statement.KeyObservation",
+    "ReducibleFlow.Statement.cycle_partition_finite",
+    "ReducibleFlow.Statement.election",
+    "ReducibleFlow.Statement.finiteFanBlocks",
+    "ReducibleFlow.Statement.finitePartitionBlock",
+    "ReducibleFlow.Statement.finitePartitions",
+    "ReducibleFlow.Statement.finiteSomewhereGraphs",
+    "ReducibleFlow.Statement.finiteTwoRootGraphs",
+    "ReducibleFlow.Statement.gammaOrbitFinite",
+    "ReducibleFlow.Statement.gammaPeriod",
+    "ReducibleFlow.Statement.orbitMultiplicity",
+    "ReducibleFlow.Statement.orbitProfile",
+    "ReducibleFlow.Statement.orbit_multiplicity_outside",
+    "ReducibleFlow.Statement.orbit_multiplicity_zero",
+    "ReducibleFlow.Statement.ordinaryListing",
+    "ReducibleFlow.Statement.populationProduct",
+    "ReducibleFlow.Statement.populationSum",
+    "ReducibleFlow.Statement.strong"
+  ],
+  "scalar_fields": [
+    {
+      "name": "ReducibleFlow.Formal.ComponentEntryAt",
+      "field": "ComponentEntryAt",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(E : V \u2192 V \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ],
+        [
+          "(C : Component E)",
+          [
+            "C"
+          ],
+          "("
+        ],
+        [
+          "(h : {v : V // componentOf E v = C})",
+          [
+            "h"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "E",
+        "C",
+        "h"
+      ],
+      "constructor": "ComponentEntryAt {V : Type u} (E : V \u2192 V \u2192 Prop) (C : Component E) (h : {v : V // componentOf E v = C}) := \u27e8@ReducibleFlow.Formal.ComponentEntryAt V E C h, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.ExactlyOnePredecessor",
+      "field": "ExactlyOnePredecessor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(E : V \u2192 V \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ],
+        [
+          "(v : V)",
+          [
+            "v"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "E",
+        "v"
+      ],
+      "constructor": "ExactlyOnePredecessor {V : Type u} (E : V \u2192 V \u2192 Prop) (v : V) := \u27e8@ReducibleFlow.Formal.ExactlyOnePredecessor V E v, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.ExactlyTwoPredecessors",
+      "field": "ExactlyTwoPredecessors",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(E : V \u2192 V \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ],
+        [
+          "(v : V)",
+          [
+            "v"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "E",
+        "v"
+      ],
+      "constructor": "ExactlyTwoPredecessors {V : Type u} (E : V \u2192 V \u2192 Prop) (v : V) := \u27e8@ReducibleFlow.Formal.ExactlyTwoPredecessors V E v, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionAVBlockPhi",
+      "field": "electionAVBlockPhi",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n"
+      ],
+      "constructor": "electionAVBlockPhi (n : Nat) := \u27e8@ReducibleFlow.Formal.electionAVBlockPhi n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2ActualExcludedWord",
+      "field": "electionT2ActualExcludedWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "{N : Type}",
+          [
+            "N"
+          ],
+          "{"
+        ],
+        [
+          "(vertices : FiniteListing N)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(excluded : N\u2192 Prop)",
+          [
+            "excluded"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "N",
+        "vertices",
+        "excluded"
+      ],
+      "constructor": "electionT2ActualExcludedWord {N : Type} (vertices : FiniteListing N) (excluded : N\u2192 Prop) := \u27e8@ReducibleFlow.Formal.electionT2ActualExcludedWord N vertices excluded, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2ActualRetainedNonrootWord",
+      "field": "electionT2ActualRetainedNonrootWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "{N : Type}",
+          [
+            "N"
+          ],
+          "{"
+        ],
+        [
+          "(vertices : FiniteListing N)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(root : N)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(excluded : N\u2192 Prop)",
+          [
+            "excluded"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "N",
+        "vertices",
+        "root",
+        "excluded"
+      ],
+      "constructor": "electionT2ActualRetainedNonrootWord {N : Type} (vertices : FiniteListing N) (root : N) (excluded : N\u2192 Prop) := \u27e8@ReducibleFlow.Formal.electionT2ActualRetainedNonrootWord N vertices root excluded, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes",
+      "field": "electionT2EqSourceTreeTupleNodes",
+      "kind": "equation",
+      "binders": [
+        [
+          "(root : Nat\u00d7List Nat)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(retained excluded : List (Nat\u00d7List Nat))",
+          [
+            "retained",
+            "excluded"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "root",
+        "retained",
+        "excluded"
+      ],
+      "constructor": "electionT2EqSourceTreeTupleNodes (root : Nat\u00d7List Nat) (retained excluded : List (Nat\u00d7List Nat)) := \u27e8@ReducibleFlow.Formal.electionT2EqSourceTreeTupleNodes root retained excluded, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2PhysicalChoiceRetainedWord",
+      "field": "electionT2PhysicalChoiceRetainedWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "{N : Type}",
+          [
+            "N"
+          ],
+          "{"
+        ],
+        [
+          "(vertices : FiniteListing N)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(nodes : N\u2192 Nat\u00d7List Nat)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(data : ElectionT2PhysicalRootRetainedChoice N)",
+          [
+            "data"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "N",
+        "vertices",
+        "nodes",
+        "data"
+      ],
+      "constructor": "electionT2PhysicalChoiceRetainedWord {N : Type} (vertices : FiniteListing N) (nodes : N\u2192 Nat\u00d7List Nat) (data : ElectionT2PhysicalRootRetainedChoice N) := \u27e8@ReducibleFlow.Formal.electionT2PhysicalChoiceRetainedWord N vertices nodes data, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.expandMassHistogram",
+      "field": "expandMassHistogram",
+      "kind": "equation",
+      "binders": [
+        [
+          "{C : Type w}",
+          [
+            "C"
+          ],
+          "{"
+        ],
+        [
+          "(labels : List C)",
+          [
+            "labels"
+          ],
+          "("
+        ],
+        [
+          "(mass : C \u2192 Nat)",
+          [
+            "mass"
+          ],
+          "("
+        ],
+        [
+          "(counts : C \u2192 Nat)",
+          [
+            "counts"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "C",
+        "labels",
+        "mass",
+        "counts"
+      ],
+      "constructor": "expandMassHistogram {C : Type w} (labels : List C) (mass : C \u2192 Nat) (counts : C \u2192 Nat) := \u27e8@ReducibleFlow.Formal.expandMassHistogram C labels mass counts, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.numericCycleCentralizerFactor",
+      "field": "numericCycleCentralizerFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "(profile : NumericCycleProfile)",
+          [
+            "profile"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "profile"
+      ],
+      "constructor": "numericCycleCentralizerFactor (profile : NumericCycleProfile) := \u27e8@ReducibleFlow.Formal.numericCycleCentralizerFactor profile, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.numericCycleProfileWeight",
+      "field": "numericCycleProfileWeight",
+      "kind": "equation",
+      "binders": [
+        [
+          "(profile : NumericCycleProfile)",
+          [
+            "profile"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "profile"
+      ],
+      "constructor": "numericCycleProfileWeight (profile : NumericCycleProfile) := \u27e8@ReducibleFlow.Formal.numericCycleProfileWeight profile, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.sortedMassList",
+      "field": "sortedMassList",
+      "kind": "equation",
+      "binders": [
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "weights"
+      ],
+      "constructor": "sortedMassList (weights : List Nat) := \u27e8@ReducibleFlow.Formal.sortedMassList weights, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.standaloneUnlabeledDivisibleWord",
+      "field": "standaloneUnlabeledDivisibleWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "(period : Nat)",
+          [
+            "period"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "period",
+        "word"
+      ],
+      "constructor": "standaloneUnlabeledDivisibleWord (period : Nat) (word : List Nat) := \u27e8@ReducibleFlow.Formal.standaloneUnlabeledDivisibleWord period word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.standaloneUnlabeledMsChoice",
+      "field": "standaloneUnlabeledMsChoice",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word selected : List Nat)",
+          [
+            "word",
+            "selected"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word",
+        "selected"
+      ],
+      "constructor": "standaloneUnlabeledMsChoice (word selected : List Nat) := \u27e8@ReducibleFlow.Formal.standaloneUnlabeledMsChoice word selected, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.unrestrictedCycleCross",
+      "field": "unrestrictedCycleCross",
+      "kind": "equation",
+      "binders": [
+        [
+          "(left right : List Nat)",
+          [
+            "left",
+            "right"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "left",
+        "right"
+      ],
+      "constructor": "unrestrictedCycleCross (left right : List Nat) := \u27e8@ReducibleFlow.Formal.unrestrictedCycleCross left right, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Formal.unrestrictedCycleProfileWord",
+      "field": "unrestrictedCycleProfileWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "(profile : NumericCycleProfile)",
+          [
+            "profile"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "profile"
+      ],
+      "constructor": "unrestrictedCycleProfileWord (profile : NumericCycleProfile) := \u27e8@ReducibleFlow.Formal.unrestrictedCycleProfileWord profile, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Statement.GammaWordValid",
+      "field": "GammaWordValid",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List GammaNode)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "GammaWordValid (word : List GammaNode) := \u27e8@ReducibleFlow.Statement.GammaWordValid word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionOrdinaryPrimitive",
+      "field": "electionOrdinaryPrimitive",
+      "kind": "equation",
+      "binders": [
+        [
+          "(period : Nat)",
+          [
+            "period"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "period",
+        "word"
+      ],
+      "constructor": "electionOrdinaryPrimitive (period : Nat) (word : List Nat) := \u27e8@ReducibleFlow.Statement.electionOrdinaryPrimitive period word, by\n    classical\n    unfold ReducibleFlow.Statement.electionOrdinaryPrimitive\n    split_ifs <;> rfl\u27e9",
+      "equation_proof": "by\n    classical\n    unfold ReducibleFlow.Statement.electionOrdinaryPrimitive\n    split_ifs <;> rfl",
+      "stage": 0
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionPhysicalOrbitNumber",
+      "field": "electionPhysicalOrbitNumber",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(loops : Bool)",
+          [
+            "loops"
+          ],
+          "("
+        ],
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode",
+        "loops",
+        "n"
+      ],
+      "constructor": "electionPhysicalOrbitNumber (mode : ElectionMode) (loops : Bool) (n : Nat) := \u27e8@ReducibleFlow.Statement.electionPhysicalOrbitNumber mode loops n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionStrongPhysical",
+      "field": "electionStrongPhysical",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(action : LabelIso V V)",
+          [
+            "action"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "mode",
+        "action"
+      ],
+      "constructor": "electionStrongPhysical {V : Type} (mode : ElectionMode) (action : LabelIso V V) := \u27e8@ReducibleFlow.Statement.electionStrongPhysical V mode action, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.everywhere",
+      "field": "everywhere",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n"
+      ],
+      "constructor": "everywhere (n : Nat) := \u27e8@ReducibleFlow.Statement.everywhere n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.fanEndpoint",
+      "field": "fanEndpoint",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(root : V)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(fallback : Nat)",
+          [
+            "fallback"
+          ],
+          "("
+        ],
+        [
+          "(observe : V \u2192 Nat)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "root",
+        "fallback",
+        "observe"
+      ],
+      "constructor": "fanEndpoint {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (root : V) (fallback : Nat) (observe : V \u2192 Nat) := \u27e8@ReducibleFlow.Statement.fanEndpoint V fieldInstance1 root fallback observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaCrossingFactor",
+      "field": "gammaCrossingFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(action : LabelIso V V)",
+          [
+            "action"
+          ],
+          "("
+        ],
+        [
+          "(gamma : PermutationOrbit action \u2192 List Nat)",
+          [
+            "gamma"
+          ],
+          "("
+        ],
+        [
+          "(graph : GammaFixedGraph action)",
+          [
+            "graph"
+          ],
+          "("
+        ],
+        [
+          "(orbit : PermutationOrbit (action.product action))",
+          [
+            "orbit"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "action",
+        "gamma",
+        "graph",
+        "orbit"
+      ],
+      "constructor": "gammaCrossingFactor {V : Type} (action : LabelIso V V) (gamma : PermutationOrbit action \u2192 List Nat) (graph : GammaFixedGraph action) (orbit : PermutationOrbit (action.product action)) := \u27e8@ReducibleFlow.Statement.gammaCrossingFactor V action gamma graph orbit, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaExcluded",
+      "field": "gammaExcluded",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(choice : GammaChoice V)",
+          [
+            "choice"
+          ],
+          "("
+        ],
+        [
+          "(v : V)",
+          [
+            "v"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "choice",
+        "v"
+      ],
+      "constructor": "gammaExcluded {V : Type} (choice : GammaChoice V) (v : V) := \u27e8@ReducibleFlow.Statement.gammaExcluded V choice v, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaParentWeight",
+      "field": "gammaParentWeight",
+      "kind": "equation",
+      "binders": [
+        [
+          "(parent : GammaNode)",
+          [
+            "parent"
+          ],
+          "("
+        ],
+        [
+          "(childPeriod : Nat)",
+          [
+            "childPeriod"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "parent",
+        "childPeriod"
+      ],
+      "constructor": "gammaParentWeight (parent : GammaNode) (childPeriod : Nat) := \u27e8@ReducibleFlow.Statement.gammaParentWeight parent childPeriod, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.headers",
+      "field": "headers",
+      "kind": "equation",
+      "binders": [
+        [
+          "{n : Nat}",
+          [
+            "n"
+          ],
+          "{"
+        ],
+        [
+          "(E : Fin n \u2192 Fin n \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n",
+        "E"
+      ],
+      "constructor": "headers {n : Nat} (E : Fin n \u2192 Fin n \u2192 Prop) := \u27e8@ReducibleFlow.Statement.headers n E, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.massWeight",
+      "field": "massWeight",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "(E : V \u2192 V \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "E"
+      ],
+      "constructor": "massWeight {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) (E : V \u2192 V \u2192 Prop) := \u27e8@ReducibleFlow.Statement.massWeight V fieldInstance1 capacity E, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.moment",
+      "field": "moment",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n s : Nat)",
+          [
+            "n",
+            "s"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n",
+        "s"
+      ],
+      "constructor": "moment (n s : Nat) := \u27e8@ReducibleFlow.Statement.moment n s, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.partitionSign",
+      "field": "partitionSign",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "partition"
+      ],
+      "constructor": "partitionSign {V : Type u} (partition : Setoid V) := \u27e8@ReducibleFlow.Statement.partitionSign V partition, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.retainedMass",
+      "field": "retainedMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "weight",
+        "allowed"
+      ],
+      "constructor": "retainedMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (weight : V \u2192 Nat) (allowed : V \u2192 Prop) := \u27e8@ReducibleFlow.Statement.retainedMass V fieldInstance1 weight allowed, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.somewhere",
+      "field": "somewhere",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n"
+      ],
+      "constructor": "somewhere (n : Nat) := \u27e8@ReducibleFlow.Statement.somewhere n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.standardGammaDeterminant",
+      "field": "standardGammaDeterminant",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(matrix : V \u2192 V \u2192 Int)",
+          [
+            "matrix"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "matrix"
+      ],
+      "constructor": "standardGammaDeterminant {V : Type} [fieldInstance1 : Finite V] (matrix : V \u2192 V \u2192 Int) := \u27e8@ReducibleFlow.Statement.standardGammaDeterminant V fieldInstance1 matrix, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.strongRoot",
+      "field": "strongRoot",
+      "kind": "equation",
+      "binders": [],
+      "arguments": [],
+      "constructor": "strongRoot := \u27e8@ReducibleFlow.Statement.strongRoot, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Statement.twoHeaderMassCoordinates",
+      "field": "twoHeaderMassCoordinates",
+      "kind": "equation",
+      "binders": [
+        [
+          "(first second : Nat)",
+          [
+            "first",
+            "second"
+          ],
+          "("
+        ],
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "first",
+        "second",
+        "weights"
+      ],
+      "constructor": "twoHeaderMassCoordinates (first second : Nat) (weights : List Nat) := \u27e8@ReducibleFlow.Statement.twoHeaderMassCoordinates first second weights, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Formal.NonSourceElectionRegions",
+      "field": "NonSourceElectionRegions",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "(E : V \u2192 V \u2192 Prop)",
+          [
+            "E"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "E"
+      ],
+      "constructor": "NonSourceElectionRegions {V : Type u} (E : V \u2192 V \u2192 Prop) := \u27e8@ReducibleFlow.Formal.NonSourceElectionRegions V E, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Formal.arithmeticCycleClassWeight",
+      "field": "arithmeticCycleClassWeight",
+      "kind": "equation",
+      "binders": [
+        [
+          "(profile : NumericCycleProfile)",
+          [
+            "profile"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "profile"
+      ],
+      "constructor": "arithmeticCycleClassWeight (profile : NumericCycleProfile) := \u27e8@ReducibleFlow.Formal.arithmeticCycleClassWeight profile, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 1
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2EqInitial",
+      "field": "electionT2EqInitial",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "electionT2EqInitial (word : List Nat) := \u27e8@ReducibleFlow.Formal.electionT2EqInitial word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2EqSourceBlockReturnedOrbit",
+      "field": "electionT2EqSourceBlockReturnedOrbit",
+      "kind": "equation",
+      "binders": [
+        [
+          "(root : Nat\u00d7List Nat)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(retained : List (Nat\u00d7List Nat))",
+          [
+            "retained"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "root",
+        "retained"
+      ],
+      "constructor": "electionT2EqSourceBlockReturnedOrbit (root : Nat\u00d7List Nat) (retained : List (Nat\u00d7List Nat)) := \u27e8@ReducibleFlow.Formal.electionT2EqSourceBlockReturnedOrbit root retained, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Formal.sortedMassValues",
+      "field": "sortedMassValues",
+      "kind": "equation",
+      "binders": [
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "weights"
+      ],
+      "constructor": "sortedMassValues (weights : List Nat) := \u27e8@ReducibleFlow.Formal.sortedMassValues weights, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Formal.standaloneUnlabeledGamma",
+      "field": "standaloneUnlabeledGamma",
+      "kind": "equation",
+      "binders": [
+        [
+          "(period largest : Nat)",
+          [
+            "period",
+            "largest"
+          ],
+          "("
+        ],
+        [
+          "(selected : List Nat)",
+          [
+            "selected"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "period",
+        "largest",
+        "selected"
+      ],
+      "constructor": "standaloneUnlabeledGamma (period largest : Nat) (selected : List Nat) := \u27e8@ReducibleFlow.Formal.standaloneUnlabeledGamma period largest selected, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.cOrdinaryPrimitive",
+      "field": "cOrdinaryPrimitive",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.ordinary_component_port_unique",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.distribution",
+      "field": "distribution",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n j : Nat)",
+          [
+            "n",
+            "j"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n",
+        "j"
+      ],
+      "constructor": "distribution (n j : Nat) := \u27e8@ReducibleFlow.Statement.distribution n j, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionStrong",
+      "field": "electionStrong",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode"
+      ],
+      "constructor": "electionStrong (mode : ElectionMode) := \u27e8@ReducibleFlow.Statement.electionStrong mode, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionValidPrimitive",
+      "field": "electionValidPrimitive",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode",
+        "word"
+      ],
+      "constructor": "electionValidPrimitive (mode : ElectionMode) (word : List Nat) := \u27e8@ReducibleFlow.Statement.electionValidPrimitive mode word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.fixedRootFactor",
+      "field": "fixedRootFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ],
+        [
+          "(root : V)",
+          [
+            "root"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "weight",
+        "allowed",
+        "root"
+      ],
+      "constructor": "fixedRootFactor {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (weight : V \u2192 Nat) (allowed : V \u2192 Prop) (root : V) := \u27e8@ReducibleFlow.Statement.fixedRootFactor V fieldInstance1 weight allowed root, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.flatFanMass",
+      "field": "flatFanMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "(a b : V)",
+          [
+            "a",
+            "b"
+          ],
+          "("
+        ],
+        [
+          "(different : b\u2260a)",
+          [
+            "different"
+          ],
+          "("
+        ],
+        [
+          "(observe : V \u2192 Nat)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "a",
+        "b",
+        "different",
+        "observe"
+      ],
+      "constructor": "flatFanMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) (a b : V) (different : b\u2260a) (observe : V \u2192 Nat) := \u27e8@ReducibleFlow.Statement.flatFanMass V fieldInstance1 capacity a b different observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaMinor",
+      "field": "gammaMinor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{n : Nat}",
+          [
+            "n"
+          ],
+          "{"
+        ],
+        [
+          "(nodes : Fin (n+1) \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(parents : List (Fin (n+1)))",
+          [
+            "parents"
+          ],
+          "("
+        ],
+        [
+          "(row column : Fin n)",
+          [
+            "row",
+            "column"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "parents",
+        "row",
+        "column"
+      ],
+      "constructor": "gammaMinor {n : Nat} (nodes : Fin (n+1) \u2192 GammaNode) (parents : List (Fin (n+1))) (row column : Fin n) := \u27e8@ReducibleFlow.Statement.gammaMinor n nodes parents row column, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaPhysicalCensus",
+      "field": "gammaPhysicalCensus",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(action : LabelIso V V)",
+          [
+            "action"
+          ],
+          "("
+        ],
+        [
+          "(gamma : PermutationOrbit action \u2192 List Nat)",
+          [
+            "gamma"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "action",
+        "gamma"
+      ],
+      "constructor": "gammaPhysicalCensus {V : Type} [fieldInstance1 : Finite V] (action : LabelIso V V) (gamma : PermutationOrbit action \u2192 List Nat) := \u27e8@ReducibleFlow.Statement.gammaPhysicalCensus V fieldInstance1 action gamma, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaPhysicalCycle",
+      "field": "gammaPhysicalCycle",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(action : LabelIso V V)",
+          [
+            "action"
+          ],
+          "("
+        ],
+        [
+          "(base : V)",
+          [
+            "base"
+          ],
+          "("
+        ],
+        [
+          "(gamma : PermutationOrbit action \u2192 List Nat)",
+          [
+            "gamma"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "action",
+        "base",
+        "gamma"
+      ],
+      "constructor": "gammaPhysicalCycle {V : Type} [fieldInstance1 : Finite V] (action : LabelIso V V) (base : V) (gamma : PermutationOrbit action \u2192 List Nat) := \u27e8@ReducibleFlow.Statement.gammaPhysicalCycle V fieldInstance1 action base gamma, by\n    classical\n    unfold ReducibleFlow.Statement.gammaPhysicalCycle\n    split_ifs <;> rfl\u27e9",
+      "equation_proof": "by\n    classical\n    unfold ReducibleFlow.Statement.gammaPhysicalCycle\n    split_ifs <;> rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaTreeWeight",
+      "field": "gammaTreeWeight",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(nodes : V \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(root : V)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(parent : V \u2192 V)",
+          [
+            "parent"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "nodes",
+        "root",
+        "parent"
+      ],
+      "constructor": "gammaTreeWeight {V : Type} [fieldInstance1 : Finite V] (nodes : V \u2192 GammaNode) (root : V) (parent : V \u2192 V) := \u27e8@ReducibleFlow.Statement.gammaTreeWeight V fieldInstance1 nodes root parent, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.headerMass",
+      "field": "headerMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity"
+      ],
+      "constructor": "headerMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) := \u27e8@ReducibleFlow.Statement.headerMass V fieldInstance1 capacity, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.ordinaryKernel",
+      "field": "ordinaryKernel",
+      "kind": "equation",
+      "binders": [
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "n"
+      ],
+      "constructor": "ordinaryKernel (n : Nat) := \u27e8@ReducibleFlow.Statement.ordinaryKernel n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.partitionCapacity",
+      "field": "partitionCapacity",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ],
+        [
+          "(block : Quotient partition)",
+          [
+            "block"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "partition",
+        "weight",
+        "allowed",
+        "block"
+      ],
+      "constructor": "partitionCapacity {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (partition : Setoid V) (weight : V \u2192 Nat) (allowed : V \u2192 Prop) (block : Quotient partition) := \u27e8@ReducibleFlow.Statement.partitionCapacity V fieldInstance1 partition weight allowed block, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.predecessorMass",
+      "field": "predecessorMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "(a b p : V)",
+          [
+            "a",
+            "b",
+            "p"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "a",
+        "b",
+        "p"
+      ],
+      "constructor": "predecessorMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) (a b p : V) := \u27e8@ReducibleFlow.Statement.predecessorMass V fieldInstance1 capacity a b p, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 2
+    },
+    {
+      "name": "ReducibleFlow.Statement.terminalMass",
+      "field": "terminalMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "(a b : V)",
+          [
+            "a",
+            "b"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "a",
+        "b"
+      ],
+      "constructor": "terminalMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) (a b : V) := \u27e8@ReducibleFlow.Statement.terminalMass V fieldInstance1 capacity a b, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.twoRootMass",
+      "field": "twoRootMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "(a b : V)",
+          [
+            "a",
+            "b"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "a",
+        "b"
+      ],
+      "constructor": "twoRootMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) (a b : V) := \u27e8@ReducibleFlow.Statement.twoRootMass V fieldInstance1 capacity a b, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.unsignedBlock",
+      "field": "unsignedBlock",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "weight",
+        "allowed"
+      ],
+      "constructor": "unsignedBlock {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (weight : V \u2192 Nat) (allowed : V \u2192 Prop) := \u27e8@ReducibleFlow.Statement.unsignedBlock V fieldInstance1 weight allowed, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Formal.compactMassRemainder",
+      "field": "compactMassRemainder",
+      "kind": "equation",
+      "binders": [
+        [
+          "(weights selected : List Nat)",
+          [
+            "weights",
+            "selected"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "weights",
+        "selected"
+      ],
+      "constructor": "compactMassRemainder (weights selected : List Nat) := \u27e8@ReducibleFlow.Formal.compactMassRemainder weights selected, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionT2PhysicalChoiceReturnedKey",
+      "field": "electionT2PhysicalChoiceReturnedKey",
+      "kind": "equation",
+      "binders": [
+        [
+          "{N : Type}",
+          [
+            "N"
+          ],
+          "{"
+        ],
+        [
+          "(vertices : FiniteListing N)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(nodes : N\u2192 Nat\u00d7List Nat)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(data : ElectionT2PhysicalRootRetainedChoice N)",
+          [
+            "data"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "N",
+        "vertices",
+        "nodes",
+        "data"
+      ],
+      "constructor": "electionT2PhysicalChoiceReturnedKey {N : Type} (vertices : FiniteListing N) (nodes : N\u2192 Nat\u00d7List Nat) (data : ElectionT2PhysicalRootRetainedChoice N) := \u27e8@ReducibleFlow.Formal.electionT2PhysicalChoiceReturnedKey N vertices nodes data, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Formal.massCounterRows",
+      "field": "massCounterRows",
+      "kind": "equation",
+      "binders": [
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "weights"
+      ],
+      "constructor": "massCounterRows (weights : List Nat) := \u27e8@ReducibleFlow.Formal.massCounterRows weights, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.bareEveryWordFraction",
+      "field": "bareEveryWordFraction",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.every_root_fraction_port_unique",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.closedFanTotal",
+      "field": "closedFanTotal",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.fan_total_output_unique",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.closedTwoHeaderMass",
+      "field": "closedTwoHeaderMass",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.two_root_mass_output_unique",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.correctionKernel",
+      "field": "correctionKernel",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode",
+        "n"
+      ],
+      "constructor": "correctionKernel (mode : ElectionMode) (n : Nat) := \u27e8@ReducibleFlow.Statement.correctionKernel mode n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.fanBlockMass",
+      "field": "fanBlockMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(capacity : V \u2192 Nat)",
+          [
+            "capacity"
+          ],
+          "("
+        ],
+        [
+          "{a b : V}",
+          [
+            "a",
+            "b"
+          ],
+          "{"
+        ],
+        [
+          "(block : AnchoredBlock V a b)",
+          [
+            "block"
+          ],
+          "("
+        ],
+        [
+          "(observe : V \u2192 Nat)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "capacity",
+        "a",
+        "b",
+        "block",
+        "observe"
+      ],
+      "constructor": "fanBlockMass {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (capacity : V \u2192 Nat) {a b : V} (block : AnchoredBlock V a b) (observe : V \u2192 Nat) := \u27e8@ReducibleFlow.Statement.fanBlockMass V fieldInstance1 capacity a b block observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaNumericCensus",
+      "field": "gammaNumericCensus",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List GammaNode)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "gammaNumericCensus (word : List GammaNode) := \u27e8@ReducibleFlow.Statement.gammaNumericCensus word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaTreeSum",
+      "field": "gammaTreeSum",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(nodes : V \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(root : V)",
+          [
+            "root"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "nodes",
+        "root",
+        "allowed"
+      ],
+      "constructor": "gammaTreeSum {V : Type} [fieldInstance1 : Finite V] (nodes : V \u2192 GammaNode) (root : V) (allowed : V \u2192 Prop) := \u27e8@ReducibleFlow.Statement.gammaTreeSum V fieldInstance1 nodes root allowed, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.groupedHeaderMass",
+      "field": "groupedHeaderMass",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.header_mass_output_unique",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.partitionFactor",
+      "field": "partitionFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "partition",
+        "weight",
+        "allowed"
+      ],
+      "constructor": "partitionFactor {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (partition : Setoid V) (weight : V \u2192 Nat) (allowed : V \u2192 Prop) := \u27e8@ReducibleFlow.Statement.partitionFactor V fieldInstance1 partition weight allowed, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.protectedBlockFactor",
+      "field": "protectedBlockFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ],
+        [
+          "(a b : V)",
+          [
+            "a",
+            "b"
+          ],
+          "("
+        ],
+        [
+          "(block : Quotient partition)",
+          [
+            "block"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "partition",
+        "weight",
+        "allowed",
+        "a",
+        "b",
+        "block"
+      ],
+      "constructor": "protectedBlockFactor {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (partition : Setoid V) (weight : V \u2192 Nat) (allowed : V \u2192 Prop) (a b : V) (block : Quotient partition) := \u27e8@ReducibleFlow.Statement.protectedBlockFactor V fieldInstance1 partition weight allowed a b block, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Statement.retainedSubsetKernel",
+      "field": "retainedSubsetKernel",
+      "kind": "equation",
+      "binders": [
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ],
+        [
+          "(total : Nat)",
+          [
+            "total"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "weights",
+        "total"
+      ],
+      "constructor": "retainedSubsetKernel (weights : List Nat) (total : Nat) := \u27e8@ReducibleFlow.Statement.retainedSubsetKernel weights total, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Formal.standaloneUnlabeledMsSub",
+      "field": "standaloneUnlabeledMsSub",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word selected : List Nat)",
+          [
+            "word",
+            "selected"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word",
+        "selected"
+      ],
+      "constructor": "standaloneUnlabeledMsSub (word selected : List Nat) := \u27e8@ReducibleFlow.Formal.standaloneUnlabeledMsSub word selected, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 3
+    },
+    {
+      "name": "ReducibleFlow.Formal.standaloneUnlabeledMsSubs",
+      "field": "standaloneUnlabeledMsSubs",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "standaloneUnlabeledMsSubs (word : List Nat) := \u27e8@ReducibleFlow.Formal.standaloneUnlabeledMsSubs word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.bareEveryWordCount",
+      "field": "bareEveryWordCount",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "bareEveryWordCount (word : List Nat) := \u27e8@ReducibleFlow.Statement.bareEveryWordCount word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.closedCanonicalTwoHeaderMass",
+      "field": "closedCanonicalTwoHeaderMass",
+      "kind": "equation",
+      "binders": [
+        [
+          "(first second : Nat)",
+          [
+            "first",
+            "second"
+          ],
+          "("
+        ],
+        [
+          "(weights : List Nat)",
+          [
+            "weights"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "first",
+        "second",
+        "weights"
+      ],
+      "constructor": "closedCanonicalTwoHeaderMass (first second : Nat) (weights : List Nat) := \u27e8@ReducibleFlow.Statement.closedCanonicalTwoHeaderMass first second weights, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaBlockCoefficient",
+      "field": "gammaBlockCoefficient",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(vertices : FiniteListing V)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(nodes : V \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(choice : GammaChoice V)",
+          [
+            "choice"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "vertices",
+        "nodes",
+        "choice"
+      ],
+      "constructor": "gammaBlockCoefficient {V : Type} [fieldInstance1 : Finite V] (vertices : FiniteListing V) (nodes : V \u2192 GammaNode) (choice : GammaChoice V) := \u27e8@ReducibleFlow.Statement.gammaBlockCoefficient V fieldInstance1 vertices nodes choice, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaPartitionWord",
+      "field": "gammaPartitionWord",
+      "kind": "equation",
+      "binders": [
+        [
+          "{I : Type}",
+          [
+            "I"
+          ],
+          "{"
+        ],
+        [
+          "(cycles : FiniteListing I)",
+          [
+            "cycles"
+          ],
+          "("
+        ],
+        [
+          "(nodes : I \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(partition : Setoid I)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(choices : (block : Quotient partition) \u2192 GammaChoice (PartitionBlock partition block))",
+          [
+            "choices"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "I",
+        "cycles",
+        "nodes",
+        "partition",
+        "choices"
+      ],
+      "constructor": "gammaPartitionWord {I : Type} (cycles : FiniteListing I) (nodes : I \u2192 GammaNode) (partition : Setoid I) (choices : (block : Quotient partition) \u2192 GammaChoice (PartitionBlock partition block)) := \u27e8@ReducibleFlow.Statement.gammaPartitionWord I cycles nodes partition choices, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.groupedMassKernel",
+      "field": "groupedMassKernel",
+      "kind": "specified_program",
+      "binders": [],
+      "uniqueness": "ReducibleFlow.Statement.retained_kernel_output_unique",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.protectedFactor",
+      "field": "protectedFactor",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type u}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite.{u + 1} V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(weight : V \u2192 Nat)",
+          [
+            "weight"
+          ],
+          "("
+        ],
+        [
+          "(allowed : V \u2192 Prop)",
+          [
+            "allowed"
+          ],
+          "("
+        ],
+        [
+          "(a b : V)",
+          [
+            "a",
+            "b"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "partition",
+        "weight",
+        "allowed",
+        "a",
+        "b"
+      ],
+      "constructor": "protectedFactor {V : Type u} [fieldInstance1 : Finite.{u + 1} V] (partition : Setoid V) (weight : V \u2192 Nat) (allowed : V \u2192 Prop) (a b : V) := \u27e8@ReducibleFlow.Statement.protectedFactor V fieldInstance1 partition weight allowed a b, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionAssemblyStep",
+      "field": "electionAssemblyStep",
+      "kind": "equation",
+      "binders": [
+        [
+          "(blocks children : ElectionStock)",
+          [
+            "blocks",
+            "children"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ],
+        [
+          "(observe : KeyObservation)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "blocks",
+        "children",
+        "word",
+        "observe"
+      ],
+      "constructor": "electionAssemblyStep (blocks children : ElectionStock) (word : List Nat) (observe : KeyObservation) := \u27e8@ReducibleFlow.Statement.electionAssemblyStep blocks children word observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionSourceStep",
+      "field": "electionSourceStep",
+      "kind": "equation",
+      "binders": [
+        [
+          "(ordinary : Nat \u2192 List Nat \u2192 Int)",
+          [
+            "ordinary"
+          ],
+          "("
+        ],
+        [
+          "(valid : List Nat \u2192 Int)",
+          [
+            "valid"
+          ],
+          "("
+        ],
+        [
+          "(children : ElectionStock)",
+          [
+            "children"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ],
+        [
+          "(observe : KeyObservation)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "ordinary",
+        "valid",
+        "children",
+        "word",
+        "observe"
+      ],
+      "constructor": "electionSourceStep (ordinary : Nat \u2192 List Nat \u2192 Int) (valid : List Nat \u2192 Int) (children : ElectionStock) (word : List Nat) (observe : KeyObservation) := \u27e8@ReducibleFlow.Statement.electionSourceStep ordinary valid children word observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaPartitionCensus",
+      "field": "gammaPartitionCensus",
+      "kind": "equation",
+      "binders": [
+        [
+          "{V : Type}",
+          [
+            "V"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite V]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(vertices : FiniteListing V)",
+          [
+            "vertices"
+          ],
+          "("
+        ],
+        [
+          "(nodes : V \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(partition : Setoid V)",
+          [
+            "partition"
+          ],
+          "("
+        ],
+        [
+          "(observe : List GammaNode \u2192 Int)",
+          [
+            "observe"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "V",
+        "fieldInstance1",
+        "vertices",
+        "nodes",
+        "partition",
+        "observe"
+      ],
+      "constructor": "gammaPartitionCensus {V : Type} [fieldInstance1 : Finite V] (vertices : FiniteListing V) (nodes : V \u2192 GammaNode) (partition : Setoid V) (observe : List GammaNode \u2192 Int) := \u27e8@ReducibleFlow.Statement.gammaPartitionCensus V fieldInstance1 vertices nodes partition observe, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaInverseSum",
+      "field": "gammaInverseSum",
+      "kind": "equation",
+      "binders": [
+        [
+          "{I : Type}",
+          [
+            "I"
+          ],
+          "{"
+        ],
+        [
+          "[fieldInstance1 : Finite I]",
+          [
+            "fieldInstance1"
+          ],
+          "["
+        ],
+        [
+          "(cycles : FiniteListing I)",
+          [
+            "cycles"
+          ],
+          "("
+        ],
+        [
+          "(nodes : I \u2192 GammaNode)",
+          [
+            "nodes"
+          ],
+          "("
+        ],
+        [
+          "(lookup : List GammaNode \u2192 Int)",
+          [
+            "lookup"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "I",
+        "fieldInstance1",
+        "cycles",
+        "nodes",
+        "lookup"
+      ],
+      "constructor": "gammaInverseSum {I : Type} [fieldInstance1 : Finite I] (cycles : FiniteListing I) (nodes : I \u2192 GammaNode) (lookup : List GammaNode \u2192 Int) := \u27e8@ReducibleFlow.Statement.gammaInverseSum I fieldInstance1 cycles nodes lookup, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.sccPrograms",
+      "field": "sccPrograms",
+      "kind": "scc_program",
+      "binders": [],
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionFixedFunctional",
+      "field": "electionFixedFunctional",
+      "kind": "equation",
+      "binders": [
+        [
+          "(ordinary : Nat \u2192 List Nat \u2192 Int)",
+          [
+            "ordinary"
+          ],
+          "("
+        ],
+        [
+          "(valid : List Nat \u2192 Int)",
+          [
+            "valid"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "ordinary",
+        "valid",
+        "word"
+      ],
+      "constructor": "electionFixedFunctional (ordinary : Nat \u2192 List Nat \u2192 Int) (valid : List Nat \u2192 Int) (word : List Nat) := \u27e8@ReducibleFlow.Statement.electionFixedFunctional ordinary valid word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaCompilerStep",
+      "field": "gammaCompilerStep",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List GammaNode)",
+          [
+            "word"
+          ],
+          "("
+        ],
+        [
+          "(previous : GammaEarlier word)",
+          [
+            "previous"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word",
+        "previous"
+      ],
+      "constructor": "gammaCompilerStep (word : List GammaNode) (previous : GammaEarlier word) := \u27e8@ReducibleFlow.Statement.gammaCompilerStep word previous, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.gammaCompiler",
+      "field": "gammaCompiler",
+      "kind": "gamma_program",
+      "binders": [],
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.compiledSomePrimitive",
+      "field": "compiledSomePrimitive",
+      "kind": "equation",
+      "binders": [
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "word"
+      ],
+      "constructor": "compiledSomePrimitive (word : List Nat) := \u27e8@ReducibleFlow.Statement.compiledSomePrimitive word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionPrimitiveCompiler",
+      "field": "electionPrimitiveCompiler",
+      "kind": "equation",
+      "binders": [],
+      "arguments": [],
+      "constructor": "electionPrimitiveCompiler := \u27e8@ReducibleFlow.Statement.electionPrimitiveCompiler, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionModeFixed",
+      "field": "electionModeFixed",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(word : List Nat)",
+          [
+            "word"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode",
+        "word"
+      ],
+      "constructor": "electionModeFixed (mode : ElectionMode) (word : List Nat) := \u27e8@ReducibleFlow.Statement.electionModeFixed mode word, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 4
+    },
+    {
+      "name": "ReducibleFlow.Statement.electionModeNumerator",
+      "field": "electionModeNumerator",
+      "kind": "equation",
+      "binders": [
+        [
+          "(mode : ElectionMode)",
+          [
+            "mode"
+          ],
+          "("
+        ],
+        [
+          "(loops : Bool)",
+          [
+            "loops"
+          ],
+          "("
+        ],
+        [
+          "(n : Nat)",
+          [
+            "n"
+          ],
+          "("
+        ]
+      ],
+      "arguments": [
+        "mode",
+        "loops",
+        "n"
+      ],
+      "constructor": "electionModeNumerator (mode : ElectionMode) (loops : Bool) (n : Nat) := \u27e8@ReducibleFlow.Statement.electionModeNumerator mode loops n, rfl\u27e9",
+      "equation_proof": "rfl",
+      "stage": 5
+    }
+  ],
+  "data_stage_count": 6,
+  "mathematical_claim_fields": [
+    "someComponents",
+    "everyComponents",
+    "moments_binomial",
+    "moments_inversion",
+    "moments_noSingleHeader",
+    "moments_singletonClassEmpty",
+    "moments_somewhereCount",
+    "moments_oneRoot",
+    "moments_allRoots",
+    "moments_everywhereClass",
+    "moments_total",
+    "labeledElections",
+    "massRecurrence_recurrence",
+    "massRecurrence_decreases",
+    "massRecurrence_singleton",
+    "massRecurrence_unit",
+    "gamma_recurrence",
+    "gamma_decreases",
+    "determinant",
+    "producers_gamma",
+    "producers_primitive",
+    "producers_fixed",
+    "producers_classes",
+    "massKernel_above",
+    "massKernel_singleton",
+    "massUnit",
+    "terminalStructure_structureTheorem",
+    "terminalStructure_count",
+    "terminalFans_recurrence",
+    "terminalFans_decreases",
+    "terminalFans_total",
+    "twoAllLabels",
+    "twoSecondMoment",
+    "twoRootRecurrence_recurrence",
+    "standard_gamma_block_determinant",
+    "gamma_partition_word_length",
+    "gamma_partition_word_strictly_shorter",
+    "gamma_unit_census",
+    "gamma_empty_census",
+    "gamma_singleton_census"
+  ],
+  "moved_without_demotion": [
+    "normalForm",
+    "selfcore"
+  ],
+  "native_witness_pass": false,
+  "full_value_uniqueness_pass": false,
+  "official_pass": false,
+  "note": "All scalar equations and principal assertions are explicit in the record type."
+}

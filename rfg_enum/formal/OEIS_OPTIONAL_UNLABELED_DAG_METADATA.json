@@ -1,0 +1,133 @@
+{
+  "schema": "oeis_optional_unlabeled_DAG_metadata_v1",
+  "retrieved_utc": "2026-10-29T23:50:33.815925+00:00",
+  "entries": [
+    {
+      "id": "A003087",
+      "name": "All plain unlabeled directed acyclic graphs.",
+      "name_is_paraphrase": true,
+      "offset": "0,3",
+      "offset_index": 0,
+      "source_url": "https://oeis.org/A003087/internal",
+      "normalized_selected_records": "%N A003087 Number of acyclic digraphs with n unlabeled nodes.\n%O A003087 0,3\n",
+      "chosen_graph_interpretation": "DAGraph(Fin n) modulo ordinary graph isomorphism, with no distinguished vertices. The empty graph gives one class.",
+      "source_field_hash_scope": "Normalized N/O records only; no full-remote-page hash claim.",
+      "selected_records_sha256": "08e039df3df236a05cdeffcea3db737795a474d1fe43dd9a67418db9fa9c6926"
+    },
+    {
+      "id": "A122078",
+      "name": "A row triangle counting plain unlabeled DAGs of order n by n-k sources, including row zero and trailing zero cells.",
+      "name_is_paraphrase": true,
+      "offset": "0,8",
+      "offset_index": 0,
+      "source_url": "https://oeis.org/A122078/internal",
+      "source_revision": "#21 Jan 09 2022 12:59:17",
+      "normalized_selected_records": "%O A122078 0,8\n",
+      "source_field_hash_scope": "Normalized O record only; graph contract is separately paraphrased. No full-remote-page hash claim.",
+      "selected_records_sha256": "4332f49f2f5e6ea11536bf00c0b6f0565b77b684fef83f5278b428d67318c7c4",
+      "chosen_graph_interpretation": "For every n>=0 and 0<=k<=n, the ordinary graph-isomorphism quotient of all DAGs on Fin n with exactly n-k physical indegree-zero vertices. Row n contains k=0,...,n; flatten index n*(n+1)/2+k.",
+      "empty_and_boundary": "Row0=[1]. Every row starts with1; every positive row ends with0. Invalid k>n native cells are0.",
+      "regression_rows_0_through_6": [
+        [
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          11,
+          16,
+          0
+        ],
+        [
+          1,
+          4,
+          25,
+          108,
+          164,
+          0
+        ],
+        [
+          1,
+          5,
+          47,
+          422,
+          2168,
+          3341,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "A350415",
+      "name": "Plain unlabeled DAGs with a vertex from which every vertex is reachable.",
+      "name_is_paraphrase": true,
+      "offset": "1,3",
+      "offset_index": 1,
+      "source_url": "https://oeis.org/A350415/internal",
+      "source_revision": "#17 Sep 11 2026 07:09:00",
+      "normalized_selected_records": "%N A350415 Number of acyclic digraphs on n unlabeled nodes with a global source (or sink).\n%O A350415 1,3\n",
+      "source_field_hash_scope": "Normalized N/O records only; no full-remote-page hash claim.",
+      "selected_records_sha256": "0f314c248e5c2627fcd6d913d03f9ff60f910a0397ad9753226dc94ee288856a",
+      "chosen_graph_interpretation": "Ordinary unrooted graph-isomorphism classes of DAGs with a global source. Proved equivalent on every finite DAG to exactly one local indegree-zero source. The structurally unique root is carried by every plain isomorphism. No extra pointing or division by n.",
+      "published_native_orders_1_through_7": [
+        1,
+        1,
+        3,
+        16,
+        164,
+        3341,
+        138101
+      ],
+      "empty_and_offset": "Published offset1. Table at bound0 is empty. This literal graph family has no order0 member, so its own native0=0. No claim equating the frozen core bootstrap at0."
+    },
+    {
+      "id": "A345258",
+      "name": "Plain unlabeled DAGs with exactly one indegree-zero vertex and exactly one outdegree-zero vertex.",
+      "name_is_paraphrase": true,
+      "offset": "1,3",
+      "offset_index": 1,
+      "source_url": "https://oeis.org/A345258/internal",
+      "source_revision": "#31 Jun 09 2022 17:56:32",
+      "normalized_selected_records": "%N A345258 Number of acyclic digraphs (or DAGs) on n unlabeled vertices with one source and one sink.\n%O A345258 1,3\n",
+      "selected_records_sha256": "2d827efbf361976ae6121dfd9ac5dbd76129fd447d3f4208964c25a8bd5a9e60",
+      "source_field_hash_scope": "Normalized N/O records only; no full-remote-page hash claim.",
+      "chosen_graph_interpretation": "Ordinary graph-isomorphism quotient of all DAGs on Fin n with exactly one physical local source and exactly one physical local sink. Proved equivalent to global reach-all source and sink; every plain isomorphism carries both structurally unique endpoints. Singleton permits the same vertex as both endpoints; no distinguished-root choice or extra factor n*(n-1).",
+      "published_native_orders_1_through_6": [
+        1,
+        1,
+        2,
+        10,
+        98,
+        1960
+      ],
+      "empty_and_offset": "Published offset1. Native table below offset is empty. Literal graph family order0 is empty and own native0=0; no frozen core bootstrap claim.",
+      "native_scope": "New all-order arithmetic kernel for the genuine joint count. Complete source-support Mobius inversion inside the actual one-sink population; BOTH graph/source-core-cross maps, exact sink statistics, all empty-core/singleton branches, complete empty-row-orbit signed sieve and gcd/binomial numeric factors. Full class sum and ordinary unrooted Burnside quotient, own native memo and exact-ID exporter."
+    }
+  ],
+  "regression_terms": [
+    1,
+    1,
+    2,
+    6,
+    31,
+    302,
+    5984,
+    243668
+  ],
+  "native_scope": "Genuine unrestricted and source/one-sink fixed-DAG arithmetic kernels; complete subset/orbit inversions, BOTH original graph/data maps, full cycle-vector gcd/binomial inventories, complete permutation-class sums and ordinary unrooted Burnside quotients. Each own memo history, literal graph count, whole-offset exporter and exact-ID selector is proved. Frozen Python bodies, external programs and unrelated interpretations are not claimed."
+}

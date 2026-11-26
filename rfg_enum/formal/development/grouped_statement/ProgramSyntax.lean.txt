@@ -1,0 +1,33 @@
+namespace ReducibleFlow.Formal
+universe u
+/-- Finite arithmetic trees with literals, table reads and three ring operations. -/
+inductive CachedIntExpr (Address : Type u) where
+  | literal : Int → CachedIntExpr Address
+  | read : Address → CachedIntExpr Address
+  | add : CachedIntExpr Address → CachedIntExpr Address → CachedIntExpr Address
+  | sub : CachedIntExpr Address → CachedIntExpr Address → CachedIntExpr Address
+  | mul : CachedIntExpr Address → CachedIntExpr Address → CachedIntExpr Address
+def CachedIntExpr.eval {Address : Type u} (values : Address → Int) : CachedIntExpr Address → Int
+  | .literal value => value
+  | .read address => values address
+  | .add first second => first.eval values+second.eval values
+  | .sub first second => first.eval values-second.eval values
+  | .mul first second => first.eval values*second.eval values
+def CachedIntExpr.operations {Address : Type u} : CachedIntExpr Address → Nat
+  | .literal _ => 0
+  | .read _ => 0
+  | .add first second => first.operations+second.operations+1
+  | .sub first second => first.operations+second.operations+1
+  | .mul first second => first.operations+second.operations+1
+inductive LabeledTableAddress where
+  | binomial : Nat → Nat → LabeledTableAddress
+  | dyadic : Nat → LabeledTableAddress
+  | strong : Nat → LabeledTableAddress
+  | blocks : Nat → Nat → LabeledTableAddress
+  | acyclic : Nat → Nat → LabeledTableAddress
+  | reachable : Nat → Nat → Nat → LabeledTableAddress
+  | marked : Nat → Nat → Nat → LabeledTableAddress
+  | markedReachable : Nat → Nat → Nat → Nat → LabeledTableAddress
+  | source : Nat → LabeledTableAddress
+  | rooted : Nat → LabeledTableAddress
+end ReducibleFlow.Formal

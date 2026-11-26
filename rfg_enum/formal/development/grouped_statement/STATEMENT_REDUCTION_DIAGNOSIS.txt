@@ -1,0 +1,43 @@
+STATEMENT REDUCTION DIAGNOSIS -- 2026-11-05
+==========================================
+
+Fixed input: standard_statistics/StandardStatisticsChallenge.lean
+SHA-256: be629ecc871695d28a27c3478515d241d5c3a91af39fe2cab36a0b87d840e874
+5228 physical lines / 264530 bytes. The file and its exact native/standalone
+scope are frozen in commit 00e595e9eb; this is not a new generated candidate.
+
+Before attempting more proof-position ports, a deliberately generous syntax
+census was made. For every top-level non-theorem declaration containing a
+`by` token, count every following physical line up to the next declaration.
+Include computational instances as well as definitions/structures, and count
+data-valued tactics, scope lines and blank lines too. Do NOT actually remove
+any of those lines. This exaggerates the possible saving from replacing
+existing tactic tails by proposition holes: some counted lines are data and
+cannot legally be removed, and existing proof-instance holes are already short.
+
+46 declarations contribute a total of 239 candidate tail lines. Even the
+illegal optimistic deletion of every counted tail would leave 4989 lines.
+The earlier 206-line subcount excluded instances; it is not the full bound.
+This measurement concerns this tactic-tail repair strategy only, not arbitrary
+new mathematical formulations, non-tactic proof expressions, or another layout.
+It is NOT a lower bound on the length of a faithful mathematical interface.
+
+The current source also has 1185 blank lines and 182 scope/directive lines.
+Deleting those is not an authorized mathematical rewrite and would not solve
+the remaining cap anyway. No minification, definition weakening, computational
+hole, target omission, or supporting-proof deletion was performed.
+
+Reproduction outline (physical lines are zero-indexed during calculation):
+  1. Read the fixed UTF-8 file and verify its SHA-256.
+  2. Find top-level declaration starts matching
+       ^(?:(?:noncomputable|public|private) )*(def|abbrev|structure|inductive|class|theorem|instance)\s
+  3. For each non-theorem span, find its first line matching \bby\b.
+  4. Add next_declaration_index - first_by_line_index - 1, or use EOF as
+     next_declaration_index for the last span. Count contributing spans.
+  5. Count blank and scope/directive lines separately; do not subtract them
+     from an accepted Challenge or promote this diagnostic to a verification.
+
+Consequence: further small proof-field ports cannot be the main completion
+strategy. A substantially different mathematical presentation is required.
+The current principal/helper distinction and all 74 proofs remain unchanged;
+no further scope reclassification is inferred from this negative diagnostic.

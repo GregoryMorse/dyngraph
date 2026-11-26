@@ -1,0 +1,31 @@
+{"whole_paper_complete": false,
+ "roots":
+ ["ReducibleFlow.Formal.mem_listSigma", "ReducibleFlow.Formal.listSigma_nodup"],
+ "root_axioms":
+ [{"name": "ReducibleFlow.Formal.mem_listSigma",
+   "axioms": ["propext", "Quot.sound"]},
+  {"name": "ReducibleFlow.Formal.listSigma_nodup",
+   "axioms": ["propext", "Quot.sound"]}],
+ "permitted_axioms_only": true,
+ "declarations":
+ [{"source_module": "SigmaCounting",
+   "name": "ReducibleFlow.Formal.mem_listSigma",
+   "kind": "theorem",
+   "dependencies":
+   ["Iff",
+    "Sigma.mk",
+    "Membership.mem",
+    "And",
+    "ReducibleFlow.Formal.listSigma",
+    "List.instMembership",
+    "Sigma",
+    "List"]},
+  {"source_module": "SigmaCounting",
+   "name": "ReducibleFlow.Formal.listSigma",
+   "kind": "definition",
+   "dependencies": ["Sigma.mk", "List.map", "Sigma", "List", "List.flatMap"]},
+  {"source_module": "SigmaCounting",
+   "name": "ReducibleFlow.Formal.listSigma_nodup",
+   "kind": "theorem",
+   "dependencies":
+   ["ReducibleFlow.Formal.listSigma", "Sigma", "List.Nodup", "List"]}]}

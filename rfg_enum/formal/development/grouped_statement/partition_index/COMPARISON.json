@@ -1,0 +1,244 @@
+{
+  "success": true,
+  "whole_paper_complete": false,
+  "clean_release_build": false,
+  "started": 1793821229.964279,
+  "limits": {
+    "memory.max": "7864320000",
+    "memory.swap.max": "0",
+    "pids.max": "64"
+  },
+  "cli_source_sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+  "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "verifier_sha256": "9ff190bcae6219275484486017334d5baafd5338436651f338435949a080c9f1",
+  "protected_comparator": {
+    "challenge_module": "PartitionIndexChallenge",
+    "solution_module": "PartitionIndexSolution",
+    "theorem_names": [
+      "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_1",
+      "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_2",
+      "ReducibleFlow.Formal.finListing._proof_1",
+      "ReducibleFlow.Formal.finRange_nodup",
+      "ReducibleFlow.Formal.listSigma_nodup",
+      "ReducibleFlow.Formal.mem_listSigma",
+      "ReducibleFlow.Formal.nat_member_le_list_sum",
+      "ReducibleFlow.Formal.pythonPartitionsSource._unary._proof_1",
+      "ReducibleFlow.Formal.sigmaListing._proof_1",
+      "ReducibleFlow.Formal.sigmaListing._proof_2",
+      "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_1",
+      "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_2",
+      "ReducibleFlow.Statement.c_count_index_bridge",
+      "ReducibleFlow.Statement.cycle_partition_finite"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "external_kernels": {
+      "nanoda": [
+        "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin"
+      ]
+    }
+  },
+  "plan": {
+    "prefix": "partition-index",
+    "compile_modules": [
+      "InspectPartitionIndex"
+    ],
+    "source_modules": [
+      "RationalPartitionIndexModels",
+      "RationalPartitionIndexBridges",
+      "StatementDependencyAudit",
+      "InspectPartitionIndex"
+    ],
+    "scope": "Exact algebraic replacement of complete positive-word dictionary component assembly by an enumeration-independent rational sum over integer partitions, for every arbitrary component weight and cutoff. This validates a normalization operator, not a completed unpointed counting family, whole-paper Challenge or clean release build."
+  },
+  "sources": {
+    "RationalPartitionIndexModels.lean": "43b4175527d58c468a148653bd84c1828e7467dacce88a8d018ee52591927753",
+    "RationalPartitionIndexBridges.lean": "776ebf9ee6a4e38784f2c4bf53f720f78a23c17d777a6627c3c23a9b52f4cdc5",
+    "StatementDependencyAudit.lean": "948ecd57ac747dd819171d5268341d60827c145427b8c695ef4ae0b6588d1d7c",
+    "InspectPartitionIndex.lean": "bf3ca27e2b6bbb45c16c5794553fe89604b7b2cfe67da7ff32c438631b408a7b",
+    "PartitionIndexChallenge.lean": "bd5d8b971e8a06e6e643c3b10c7917d27ea43a579cba790d1b486b87845b246d",
+    "PartitionIndexSolution.lean": "15b7acadd3b1e9806d43b95f089d17164787b0ba89813a3c1ded2fdd607474c8",
+    "partition-index-comparator.json": "18d24736874fe48c719d320a154235c7a96c33eec708685a6e03f2951d9271f3",
+    "partition-index-build-report.json": "0dd7baaf3b978ea1e2b2e8d442ce02b7090f810ab7057b12fbdcb08ca5ee210e",
+    "partition-index-plan.json": "a6b5756104e082ee8cffb6dc73c64a9ebb03690b3b1e82a8f3c778fcb7431732"
+  },
+  "commands": [
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/InspectPartitionIndex.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/InspectPartitionIndex.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 5.776850938796997,
+      "output_bytes": 58
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/PartitionIndexChallenge.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/PartitionIndexChallenge.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6187167167663574,
+      "output_bytes": 695
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/PartitionIndexSolution.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/PartitionIndexSolution.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.9197657108306885,
+      "output_bytes": 0
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "PartitionIndexChallenge",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_1",
+        "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_2",
+        "ReducibleFlow.Formal.finListing._proof_1",
+        "ReducibleFlow.Formal.finRange_nodup",
+        "ReducibleFlow.Formal.listSigma_nodup",
+        "ReducibleFlow.Formal.mem_listSigma",
+        "ReducibleFlow.Formal.nat_member_le_list_sum",
+        "ReducibleFlow.Formal.pythonPartitionsSource._unary._proof_1",
+        "ReducibleFlow.Formal.sigmaListing._proof_1",
+        "ReducibleFlow.Formal.sigmaListing._proof_2",
+        "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_1",
+        "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_2",
+        "ReducibleFlow.Statement.c_count_index_bridge",
+        "ReducibleFlow.Statement.cycle_partition_finite",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 4.12463903427124,
+      "output_bytes": 10049299
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "PartitionIndexSolution",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_1",
+        "ReducibleFlow.Formal.cyclePartitionNumericProfile._proof_2",
+        "ReducibleFlow.Formal.finListing._proof_1",
+        "ReducibleFlow.Formal.finRange_nodup",
+        "ReducibleFlow.Formal.listSigma_nodup",
+        "ReducibleFlow.Formal.mem_listSigma",
+        "ReducibleFlow.Formal.nat_member_le_list_sum",
+        "ReducibleFlow.Formal.pythonPartitionsSource._unary._proof_1",
+        "ReducibleFlow.Formal.sigmaListing._proof_1",
+        "ReducibleFlow.Formal.sigmaListing._proof_2",
+        "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_1",
+        "ReducibleFlow.Formal.standaloneUnlabeledWordProfile._proof_2",
+        "ReducibleFlow.Statement.c_count_index_bridge",
+        "ReducibleFlow.Statement.cycle_partition_finite",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 3.723231554031372,
+      "output_bytes": 20833772
+    },
+    {
+      "executable": "lake",
+      "arguments": [
+        "comparator",
+        "--config=/home/morse/dyngraph-enum-compact-20261103-01/protected-partition-index-comparator.json",
+        "--challenge-from-export=/home/morse/dyngraph-enum-compact-20261103-01/PartitionIndexChallenge.ndjson",
+        "--solution-from-export=/home/morse/dyngraph-enum-compact-20261103-01/PartitionIndexSolution.ndjson"
+      ],
+      "exit_code": 0,
+      "seconds": 5.226318359375,
+      "output_bytes": 173
+    }
+  ],
+  "finished": 1793821252.3548312,
+  "memory_peak": "1508851712"
+}

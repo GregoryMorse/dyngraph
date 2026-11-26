@@ -1,0 +1,211 @@
+{
+  "reviewer": "agent; not independent human expert endorsement",
+  "core_only": true,
+  "Challenge_sha256": "cf47b183e40652d0c57ce9ccf7e827bff0af263b1d6d80d2aa70370123070132",
+  "definitions": "Explicit graph populations, finite cardinalities, signed sums, exact cached algorithm/cost model, hierarchy/assembly/return/peel, elections, rational series and inverse-mass coefficients. 49 selected implementations have complete constraints: 42 have exhaustive value equations/projections/population cardinalities; seven finite enumerators specify complete duplicate-free populations, with only order left unspecified and observation invariance proven. Nine longer implementations are deliberately unspecified in Challenge, with all defining equations selected; actual Solution supplies admission-free values. No unconstrained counting or algorithm oracle.",
+  "definition_names_option": "49 reviewed declarations, fully constrained as recorded in CONSTRAINED_IMPLEMENTATIONS.json; not a blanket exemption from comparison.",
+  "boundaries": [
+    "Finite coverage list need not be duplicate-free.",
+    "SEM/reversal assume strong connectivity; edge deletion assumes retained rooted reachability.",
+    "Loops are allowed; T1 removes an existing loop.",
+    "T2 requires an actual unique predecessor and never removes the root.",
+    "Terminal graph is the edgeless singleton.",
+    "Insertion adds only an edge whose target dominates its tail.",
+    "Counts are ordinary cardinalities of explicitly specified finite graph populations.",
+    "finListing fixes List.finRange; its holes are only duplicate-freeness and completeness proofs.",
+    "No unconstrained counting function is selected through definition_names.",
+    "Orbit populations are quotients by root-fixing ordinary graph isomorphisms; the encoding and decoding relation maps are fixed formulas, not holes.",
+    "Cycles are nonempty nodup closed walks. Path lists omit the final vertex; the full simple path is xs ++ [target].",
+    "The strongly connected vertex set is explicitly nonempty; deleted SCCs exclude the deleted vertex.",
+    "Existence of root : Fin n enforces positive order; source/sink counts allow coincident distinguished vertices and use natural truncated subtraction."
+  ],
+  "moment_boundary_review": "All s,j sums have explicit finite support. R_s uses the initial s labeled vertices; permutation invariance is a selected theorem. W(0)=0. R_m and N_m endpoints, total strong mass, inclusion-exclusion, signed inversion and the m>=2 no-single-header bound are all selected, together with the actual sink-SCC reroot theorem. No recurrence for the difficult R_s kernels has been smuggled into a premise.",
+  "new_payload_review": "Hierarchy includes global SCC identity, descendant domination, standalone collapse, internal/global domination equivalence and least cycle block. Detours include exact retained-vertex traces in BOTH directions and path-containment equivalence. Election predicates quantify actual source-SCC representatives; DAG equivalence and first difference at order three are exposed. Two-colour kernels use actual strong graph counts and all zero/empty/above-bound cases. Rational series count explicit flat, return and SESE-block populations; the complete system has all-order coefficient identities and uniqueness over arbitrary rational series. No fixed-prefix substitution.",
+  "mass_and_population_review": "Mass is the sum over actual strong loopless graphs with a valid root, weighted by the product of capacities to actual outdegrees. Block kernels include every retained subset and explicit signed tree factor, including singleton and zero/above-total boundaries. Nonzero partition terms strictly decrease vertex count; every mass vector has no greater total mass. Relabeling proves mass-state symmetry. Unpointed contraction retains actual original-label partitions and proves a unique terminal partition, singleton iff a valid root exists. Coverage lift uses an explicit bijection between the stated bipartite edge sets and the original required-column/row-hit population. Flat-strong counting uses actual DAG populations with the exact numbers of sources and sinks. These all-order interfaces do not assert the still-unexposed protected/equivariant recurrence.",
+  "enumeration_representation_review": "Seven selected values are exhaustive duplicate-free enumerators of explicitly fixed finite populations, not numeric counters or production algorithms. Their dependent FiniteListing types and selected completeness/nodup clauses constrain the whole populations. The selected generic permutation and Nat-sum/Nat-product/Int-sum/cardinality invariance theorems prove that their unspecified order cannot change any count or coefficient. Literal list ordering is deliberately not claimed or certified.",
+  "region_return_review": "The region formula sums over all actual loopless single-source reducible cores on the original labels. Each sink SCC contributes its nonempty return-tail choice count; other non-root labels contribute free return bits. Enumeration order is removed by an explicit identity-label weighted-sum relabeling. The singleton seed is part of the already selected joint recurrence. Return attachment adds exactly u->fresh->h; root attachment is always valid and arbitrary attachment is valid exactly when every escape from every old cone containing u returns to h. This is the manuscript's resolved-target (all-UP) criterion, with no chosen grammar oracle.",
+  "implementation_abstraction_review": "Palomar CONTRIBUTING 2.3 permits definitions supplied by Solution. Nine longer, fully characterized implementations omit their duplicate executable bodies only in Challenge. All complete defining equations remain selected and unchanged. The fail-closed checker permits data holes only in explicitly reviewed selected names with selected constraints; every other data hole is forbidden. Concrete Solution and its transitive proof closure still permit only the three standard axioms. Short concrete definitions are retained to preserve dependent export metadata. The official Comparator is not modified.",
+  "rows": {
+    "prop:loops": [
+      "labeled_unrestricted_loop_factor",
+      "labeled_reducible_loop_factor",
+      "labeled_source_loop_factor",
+      "labeled_source_sink_loop_factor"
+    ],
+    "prop:entry": "labeled_entry_edge_factor",
+    "prop:bij": [
+      "family_decode_encode",
+      "family_encode_decode",
+      "encoding_respects_iso",
+      "decoding_respects_iso",
+      "loop_encoding_unlabeled_counts"
+    ],
+    "lem:cychead": "cycle_header_characterization",
+    "lem:subhead": "reducible_strong_set_header",
+    "lem:uentry": [
+      "reducible_scc_header",
+      "common_entry_path_split"
+    ],
+    "cert:sem": "sem_characterization",
+    "cor:reversal": "everywhere_reversal",
+    "cor:edgedel": "reducible_under_deletion",
+    "cor:edgeadd": "reducible_backedge_insertion",
+    "prop:moments": [
+      "root_subset_number_equal_size",
+      "root_moment_independent_subset",
+      "root_moment_binomial_identity",
+      "header_distribution_binomial_inversion",
+      "somewhere_strong_inclusion_exclusion",
+      "root_moment_one",
+      "root_moment_all",
+      "everywhere_strong_number_distribution",
+      "header_distribution_total_mass"
+    ],
+    "cert:sinkhop": [
+      "sink_scc_header_reducible",
+      "second_valid_header",
+      "valid_header_number_not_one",
+      "header_distribution_one_zero",
+      "one_header_moment_identity"
+    ],
+    "prop:Btable": "labeled_recurrence_specification_exists",
+    "prop:Dtable": "labeled_recurrence_specification_exists",
+    "prop:Atable": "labeled_recurrence_specification_exists",
+    "prop:Wtable": "labeled_recurrence_specification_exists",
+    "thm:labeledsys": [
+      "labeled_recurrence_specification_exists",
+      "labeled_table_cached_strong_count",
+      "labeled_table_cached_source_count",
+      "labeled_table_cached_rooted_count",
+      "labeled_table_arithmetic_work_bound",
+      "labeled_table_operands_all_quadratic",
+      "labeled_table_bit_complexity"
+    ],
+    "prop:G2table": "publication_labeled_endpoint_recurrences",
+    "prop:G3table": "publication_labeled_endpoint_recurrences",
+    "thm:edgebound": [
+      "publication_everywhere_edge_bound",
+      "publication_doubled_tree_edge_number",
+      "doubled_tree_everywhere",
+      "doubled_tree_strong",
+      "doubled_tree_loopless"
+    ],
+    "thm:hier": [
+      "hierarchy_characterization",
+      "descendant_header_dominates",
+      "descendant_standalone",
+      "descendant_dominates_iff",
+      "child_region_global_scc",
+      "hierarchy_least_cycle_block"
+    ],
+    "thm:decomp": [
+      "canonical_assembly_exists",
+      "assembly_reducible",
+      "assembly_scc_iff",
+      "assembly_edge_split",
+      "assembly_partition_unique",
+      "assembly_headers_unique"
+    ],
+    "prop:election": [
+      "election_structure_iff",
+      "election_mode_component_iff",
+      "acyclic_every_election",
+      "acyclic_some_every_election_iff",
+      "election_first_difference_at_three",
+      "election_no_difference_below_three"
+    ],
+    "thm:twocolor": "publication_election_recurrence",
+    "lem:detour": [
+      "exit_return_segment",
+      "exit_detour_path",
+      "exit_detour_cycle",
+      "return_path_compression",
+      "return_path_expansion",
+      "return_path_contains_iff"
+    ],
+    "lem:quot": [
+      "quotient_reducible",
+      "strong_block_quotient_reducible"
+    ],
+    "lem:unquot": [
+      "common_entry_unquotient_reducible",
+      "hierarchy_block_quotient_iff"
+    ],
+    "thm:peel": [
+      "peel_reducible_iff",
+      "top_block_peel"
+    ],
+    "lem:gap": "top_block_escape",
+    "cert:ret": "return_composition_iff",
+    "lem:flatsem": [
+      "flat_sem_iff",
+      "flat_cone_escape_target",
+      "cone_common_entry"
+    ],
+    "prop:flatclosed": "publication_everywhere_series_system",
+    "lem:uret": "unique_return_irreducible",
+    "cert:sese": [
+      "top_block_unique_exit",
+      "descendant_unique_exit",
+      "root_condensation_edge_unique",
+      "root_condensation_edge_realization"
+    ],
+    "lem:sinkdel": [
+      "sink_deletion_reducible",
+      "return_deletion_everywhere"
+    ],
+    "prop:phiclosed": "publication_everywhere_series_system",
+    "thm:vall": "publication_everywhere_series_system",
+    "lem:unpointed-t2": "unpointed_contraction_theorem",
+    "thm:t2-mass": [
+      "canonical_inverse_mass_recurrence",
+      "singleton_header_mass",
+      "unit_input_existential_count",
+      "integer_mass_state_relabel",
+      "block_mass_kernel_zero",
+      "block_mass_kernel_above_total",
+      "publication_mass_decreases",
+      "publication_mass_total_bound"
+    ],
+    "lem:lift": [
+      "publication_coverage_source_sieve",
+      "publication_coverage_target_sieve"
+    ],
+    "prop:fsclosed": "publication_flat_strong_count",
+    "thm:W": [
+      "publication_region_count",
+      "labeled_recurrence_specification_exists"
+    ],
+    "lem:retattach": "publication_return_attachment"
+  },
+  "theorem_source_modules": [
+    "StrongHeader",
+    "Reduction",
+    "StructuralTheorems",
+    "Reversal",
+    "BasicIdentities",
+    "LoopFactors",
+    "FiniteCounting",
+    "LoopEncoding"
+  ],
+  "definition_source_modules": [
+    "Graph",
+    "GraphIso",
+    "Paths",
+    "CycleHeader",
+    "StrongHeader",
+    "Reduction",
+    "Contraction",
+    "Perturbation",
+    "FiniteCounting",
+    "SelectedCounting",
+    "LoopEncoding",
+    "LoopFactors",
+    "BasicIdentities"
+  ],
+  "source_type_review": "Matching declarations copied from the fixed original graph definitions; Solution re-exports the checked proof library, without importing Challenge.",
+  "official_Comparator_pass": true,
+  "default_kernel_and_NanoDa_pass": true,
+  "public_full_Palomar_workflow_pass": false,
+  "whole_paper_interface_complete": false
+}

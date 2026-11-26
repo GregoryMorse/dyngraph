@@ -1,0 +1,53 @@
+name: Enum Palomar official preflight
+
+# Deliberately manual: not an intake request, registration, or automatic rerun.
+# Known source/interface defects must be repaired before a passing report is possible.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-interface-coverage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the entire fresh checkout before any Lean build
+        run: python3 -B rfg_enum/formal/scripts/check_checkout_size.py --root . --enforce
+      - name: Respect the author's private-manuscript publication boundary
+        if: always()
+        run: python3 -B rfg_enum/formal/scripts/check_private_manuscripts.py --root . --enforce
+      - name: Require complete principal and author-approved supporting scope
+        if: always()
+        run: python3 -B rfg_enum/formal/scripts/check_interface_coverage.py
+  palomar-preflight:
+    needs: full-interface-coverage
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - subject: rooted
+            comparator: rfg_enum/formal/development/referee_revision/rooted-comparator.json
+            metadata: rfg_enum/formal/palomar/rooted-formalization.yaml
+            request_id: enumrootd001
+          - subject: structure
+            comparator: rfg_enum/formal/development/referee_revision/structure-comparator.json
+            metadata: rfg_enum/formal/palomar/structure-formalization.yaml
+            request_id: enumstruc001
+          - subject: arithmetic
+            comparator: rfg_enum/formal/development/referee_revision/arithmetic-comparator.json
+            metadata: rfg_enum/formal/palomar/arithmetic-formalization.yaml
+            request_id: enumelect001
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+      request_id: ${{ matrix.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"rfg_enum/formal","comparator_config_path":"${{ matrix.comparator }}","formalization_metadata_path":"${{ matrix.metadata }}","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,0 +1,13 @@
+module
+public meta import SpecifiedValueStatementAudit
+import all LevelRecurrenceCharacterization
+set_option maxHeartbeats 0
+
+#audit_specified [
+  ReducibleFlow.Statement.complete_level_recurrence_characterization,
+  ReducibleFlow.Statement.complete_level_recurrence_exists_unique
+] using ReducibleFlow.Statement.populationTowerLevelValue :
+  ReducibleFlow.Statement.CompleteLevelRecurrence
+by ReducibleFlow.Statement.complete_level_recurrence_native
+unique ReducibleFlow.Statement.complete_level_recurrence_unique
+to "specified_level_value_dependencies.json"

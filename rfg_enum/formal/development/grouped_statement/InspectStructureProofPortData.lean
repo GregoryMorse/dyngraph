@@ -1,0 +1,4 @@
+module
+public meta import IndependentChallengeAudit
+import all StructureProofPortChallenge
+#audit_independent StructureProofPortChallenge to "structure_proof_port_data.json"

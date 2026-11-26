@@ -1,0 +1,816 @@
+{
+  "schema": "enum_entire_unlabeled_CFG_mathematical_PROGRAM_certificate_v1",
+  "status": "independently_verified_FR1241_complete_entire_mathematical_source_domain_PROGRAM",
+  "whole_program_gate": "CLOSED_mathematical_source_domain_FR1241_21e657be7132bae7508a01e9f00101e22edb6ba0",
+  "program": "unlabeled_reducible_cfgs",
+  "source": {
+    "path": "/home/morse/dyngraph-enum-proof-20261006/control/operator_inputs/unlabeled_reducible_cfgs.py",
+    "sha256": "6bcec36816ed69797e1ac1f93ad935adaecc68f3dde2463dfabede9fbf09c796",
+    "bytes": 11567,
+    "lines": 354,
+    "source_unchanged": true,
+    "pinning_is_not_correctness_by_itself": true
+  },
+  "kernel_module": "ElectionSharedPartsNativeRuntime.lean",
+  "kernel_module_sha256": "e45259b932cb8d611f70aa5cb2bd9a1bbbbe1ed4acb95367b1333274cafc58a5",
+  "existing_kernel_proof_checkpoint": "f9a3bb9f918a7cf0d77c0c82fd3450b9b1c976a9",
+  "scope": "Entire ORIGINAL standalone unlabeled CFG mathematical source-domain PROGRAM:26 definitions (25 top-level,1 nested), sole seven-field cold global assignment,6 standard imports, all3 counters/raw dispatcher and8 named sequence selectors. Original independent whole graph/native/cache/representation counts at ALL orders, both endpoint/loop conventions and exact signed branches. No CPython interpreter/ABI or arbitrary malformed private-object claim.",
+  "definitions": [
+    {
+      "qualified_name": "_partitions",
+      "kind": "function",
+      "start_line": 17,
+      "end_line": 24,
+      "source_sha256": "e1267a8e3973a3da8b250f32e8c7656ed793bfb4a5c7bb5867a4f91dc2f12930",
+      "ast_sha256": "03b226d06175d9c6849730a2013b2b407dc7cc8b53d2e91de4abd162d4d02134",
+      "decorators": [],
+      "defaults": [
+        "None"
+      ],
+      "native_definitions": [
+        "ReducibleFlow.Formal.pythonPartitionsSource"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.python_partitions_source_nodup",
+        "ReducibleFlow.Formal.python_parts_source_exact_reverse"
+      ],
+      "domain": "Nonnegative mathematical n/maxpart, default maxpart=n; actual signed PARTS queries additionally derive the exact negative empty-generator branch.",
+      "reviewed_source_clauses": [
+        "If maxpart is None set n; n==0 yields [] and returns. Full descending first=min(n,maxpart)..1 and recursive child(n-first,first), prepend first. Actual original PARTS loop is not replaced by a prefix table."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_parts",
+      "kind": "function",
+      "start_line": 26,
+      "end_line": 28,
+      "source_sha256": "b0acf98f40f4ea323ad4ff06b1e9c7606e95e77c3261c7853d0fab4b03a42ec8",
+      "ast_sha256": "e695283a0378d05ab19941c474550fc1335788ada6fb0e430f5aac4053d36d2c",
+      "decorators": [
+        "lru_cache(maxsize=None)"
+      ],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGPartsQuery",
+        "ReducibleFlow.Formal.pythonPartsSource"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_PARTS_ENTIRE_signed_source_tuple_VALUE_IS_literal_complete_PARTS_enumeration",
+        "ReducibleFlow.Formal.election_CFG_PARTS_ENTIRE_actual_QUERY_returns_complete_source_tuple_STORES_raw_key_and_preserves_native_state_ALL_models_and_immediate_hit"
+      ],
+      "domain": "Every integer n on the actual shared unbounded PARTS memo; no external cache mutation.",
+      "reviewed_source_clauses": [
+        "Own unbounded successful-result lru memo at original signed key. Build tuple(tuple(reversed(p)) for p in complete _partitions(n)); negative empty, zero singleton empty, all positive ascending partitions in exact source order; same imported/election PARTS cache."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_permcount",
+      "kind": "function",
+      "start_line": 30,
+      "end_line": 36,
+      "source_sha256": "9c4b6303f48faf8319ec20434211b1a26f986c7ef2f5b3272a4d23fb4a786f63",
+      "ast_sha256": "938269acb539772c6905aa8780546ef4013caa7258ae06b881dc3bf40e7cdd79",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.pythonCycleWordPermcount"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.python_graph_ci_source_word_permcount"
+      ],
+      "domain": "All original positive partition words; empty included. Source-produced complete Counter domains.",
+      "reviewed_source_clauses": [
+        "Visit EVERY length occurrence to form multiplicities; multiply length**m*factorial(m) once per distinct key, then factorial(sum(p))//denom. Complete original conjugacy-class count, not a truncated multiplicity factor."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_ms_subs",
+      "kind": "function",
+      "start_line": 48,
+      "end_line": 60,
+      "source_sha256": "5268b3addc617d47ac97967763d4c709ab12571351803a5eda316748bbd7e1ac",
+      "ast_sha256": "667dc11ed7cdb8f679ddcd340f98be16674cc0a9462c0f4f0259f84c0024ce93",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.standaloneUnlabeledMsSubs"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_subs_whole_vectors",
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_subs_nodup",
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_subs_support"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "Sorted Counter items; actual nested rec starts0; emit all sorted sub-multisets, including empty/full and each multiplicity. No subset permutation/change of cache call order."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_ms_subs.rec",
+      "kind": "nested_function",
+      "start_line": 51,
+      "end_line": 58,
+      "source_sha256": "d7346980623b2bd3e5b755db0af697cbcc5a7546d0b4e0bdbcc3a7660777f48f",
+      "ast_sha256": "f686a6e6cabbba5b5c69542a3fefe268876e08d4b7d0bad69605a079e00d1a66",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.standaloneUnlabeledCounterSubsets"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.standalone_unlabeled_counter_subsets_vectors"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "At i==len(items), yield () and return. Otherwise visit suffix rec(i+1) FIRST, then k=0..m, prepend L repeated k. Tail-before-current-multiplicity order is literal, unlike T2 product order."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_ms_choice",
+      "kind": "function",
+      "start_line": 62,
+      "end_line": 66,
+      "source_sha256": "6b5627752e8c05a83d5e03a3a1cacad1058e6da3f38a20c3b8f856e1ff699cba",
+      "ast_sha256": "889df576af697832f05b2d0bd13fd237497aa268efd3e4a90c3c25d4c98ec9aa",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.standaloneUnlabeledMsChoice"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_choice_available",
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_choice_vector"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "Counter(V),Counter(U), empty product1, product comb(cv[l],m) over each selected distinct key; actual producer selections derive availability."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_ms_sub",
+      "kind": "function",
+      "start_line": 68,
+      "end_line": 73,
+      "source_sha256": "a6da772b4c2478582cda58c66c033c483d439ac743292ecf6316888c58c4ee26",
+      "ast_sha256": "2de314b8711610a4ecf841adadb698f4764f1188687f67260ad8794b689b835f",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.standaloneUnlabeledMsSub"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_sub_count",
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_sub_actual"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "Copy Counter(V), subtract U, append each surviving positive multiplicity and sort. All excluded/non-selected lengths remain; no default source empty-count assumption."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_ms_kappa",
+      "kind": "function",
+      "start_line": 75,
+      "end_line": 76,
+      "source_sha256": "21113f2ddf5be566a72de87671c8108b1313fd558958dc42339f242859ab4206",
+      "ast_sha256": "3a548c7ea85bcbfea7af3e8f25173769db8c9acc8658d67c0b4b841ce28983b1",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.unrestrictedCycleCross"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_word_inventory_ENTIRE_literal_ms_kappa"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "Full ordered occurrence-pair sum gcd(p,q) for EVERY p in V and q in K, retaining both multiplicities and empty sums."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_content",
+      "kind": "function",
+      "start_line": 78,
+      "end_line": 85,
+      "source_sha256": "6cc6534ae86a637dc95c41936ac40474487ed66c1dcd7ba2335cb9a208004ae2",
+      "ast_sha256": "b50a3976c39e8f86a26cee917e780dce21625c1224129153906264a0c6272562",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody",
+        "ReducibleFlow.Formal.standaloneUnlabeledContentNative"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME cont dictionary/raw (l,gamma) key; own hit bypasses entire body. On miss, count f1; ifzero store0 without W. Otherwise l**(len(gamma)-1)*f1*shared W(remove exactly one1); source result store/return retains all nested effects."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".content period gamma"
+    },
+    {
+      "qualified_name": "_eq_B",
+      "kind": "function",
+      "start_line": 87,
+      "end_line": 108,
+      "source_sha256": "5c9b913f8eeff4384b2281f6347116da4f7a4bb6df2c8714977f5d6d74ebc2fa",
+      "ast_sha256": "66b220021fc09798fe531fa43ad25cf22db749adae3fe3e73b2af5a8c09cf97d",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME B/raw V memo. Empty stores {():1}. Otherwise LAST L/remove one, complete divisor scan1..L; Vdiv from actual Vp divisibility, every subset U, complete sorted gamma. Query content BEFORE zero skip.",
+        "Only nonzero content computes choice*content and queries B(Vp-U); EACH returned item appends l/sorts and accumulates into actual dictionary, including any retained zero-valued key. Store exact complete result, no final zero filtering absent in source."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".blocks word"
+    },
+    {
+      "qualified_name": "_eq_D",
+      "kind": "function",
+      "start_line": 110,
+      "end_line": 129,
+      "source_sha256": "ff65c9736b2da988c810712f42489a0029acc78dfe522609985f9455ccb8f28b",
+      "ast_sha256": "7622d747b2181054f18465eefe0146330409b5f444945dd5831c72f179b55a60",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME D/raw V memo; empty {():1}. Every nonempty P: compute actual choice and query D(R) BEFORE querying B(P). Iterate every B item, zero b skip, sign by len(Kp), every child item with zero dr skip; sorted union, gcd shift and collision writes. Preserve actual dictionary zeros and store."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".dag word"
+    },
+    {
+      "qualified_name": "_eq_A",
+      "kind": "function",
+      "start_line": 131,
+      "end_line": 153,
+      "source_sha256": "51bf6bdcf8ab587688beff5b131a8b2915b3b6a84d837655e4601e60b669e49e",
+      "ast_sha256": "b1c033d948bf84d889b981d21a64932badccfa3c7e4e6df6efe3dae6418076a3",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGAReachQuery",
+        "ReducibleFlow.Formal.electionCFGAReachBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_A_ENTIRE_UNFUELLED_QUERY_returns_literal_A_and_preserves_ALL_seven_cache_models",
+        "ReducibleFlow.Formal.election_CFG_A_ENTIRE_actual_QUERY_STORES_returned_table_at_exact_raw_vertices_then_POOL_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME A memo/raw (V,rho) tuple with literal argument order; empty {():1}. Query D(V), add only nonzero entries shifted by kappa(rho,K).",
+        "Every PROPER Vp, derive remainder/choice, query D(rest) BEFORE recursive A(Vp,rho), skip zero operands, sorted key union, subtract exact choice*a*d*2^kappa(rest,Kp); retain all resulting dictionary keys/zeros and store."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_dm",
+      "kind": "function",
+      "start_line": 155,
+      "end_line": 169,
+      "source_sha256": "51eac0998a84722ce06e4d12cc4bdda6e86d40b8be00888996b2c1e5544294ab",
+      "ast_sha256": "8821ef044b17843d6308ec0bf9cdb94d7cb2862a4ce2dcfa943c9f8292adf10c",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME dm memo/raw (Vu,Vm). Query B(Vm) FIRST, then D(Vu); for every nonzero D/B item use parity of len(Km), full sorted union and 2^kappa(Vu,Km), accumulating ALL writes before store; no invented empty shortcut or final zero filtering."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".markedDag unmarked marked"
+    },
+    {
+      "qualified_name": "_eq_Am",
+      "kind": "function",
+      "start_line": 171,
+      "end_line": 194,
+      "source_sha256": "c686394978b22240290bb3813c5dea2428ab4acef383b6326a93098a9c66596b",
+      "ast_sha256": "847a1671bdcc150d46de036c86de3a6c0189259773482096ea8d9bdbf840c4ed",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME Am memo/raw (Vu,Vm); both-empty {():1}. Query dm first, seed nonzero entries with actual shift len(K). Complete ordered nested subsets Vup/Vmp, skip ONLY both full; derive ru/rm and choice product.",
+        "Query dm(ru,rm) BEFORE recursive Am(Vup,Vmp), then each nonzero pair, subtract choice*a*d*2^kappa(ru,Kp) at actual sorted union key. All resulting zeros/keys and emitted shared state are retained."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".markedReach unmarked marked"
+    },
+    {
+      "qualified_name": "_eq_W",
+      "kind": "function",
+      "start_line": 196,
+      "end_line": 208,
+      "source_sha256": "80b9c5f85ccd7b8c3feaab4bb1bc1b7226842b7e770c602e2077c67659c87523",
+      "ast_sha256": "4594aa8dff56afcabc3a8c3b0433a1d1a7707b10209e2c7d6956061e0f23dcef",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGKernelQuery",
+        "ReducibleFlow.Formal.electionCFGKernelBody"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key",
+        "ReducibleFlow.Formal.election_CFG_PUBLIC_ENTIRE_ALL_FIVE_native_fixed_VALUES_ARE_original_COMPLETE_profile_formulas"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "SAME W/raw delta memo, empty stores1. EVERY Vm subset computes Vu, queries actual Am(Vu,Vm), sums ALL returned dictionary values; only nonzero subtotal adds choice*2^len(Vu)*subtotal. Store exact total after all calls; entire original fixed rooted-region graph population is counted."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": ".headers word"
+    },
+    {
+      "qualified_name": "_eq_G2",
+      "kind": "function",
+      "start_line": 210,
+      "end_line": 230,
+      "source_sha256": "0e9f3eb02362c10336e2cac17366153c77474875cde31666a687ec14143a101c",
+      "ast_sha256": "781f84c9272fa8d610bb8fd3928b40cce1f6fb91e368adf721f40e208c1a0312",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGG2Query"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_G2_ENTIRE_actual_ROW_A_FIRST_then_nested_children_projects_literal_row_AND_ALL_models",
+        "ReducibleFlow.Formal.election_CFG_G2_ENTIRE_actual_QUERY_materializes_lazy_namespace_and_STORES_exact_returned_table",
+        "ReducibleFlow.Formal.election_CFG_G2_ENTIRE_actual_UNFUELLED_after_ANY_COLD_mixed_G2_S2_SR_ELECTION_history_COUNTS_EVERY_original_PHYSICAL_co_reaching_inventory_AND_ALL_cache_effects"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "Execute setdefault(G2,{}) BEFORE own lookup; initial seven-field state has no G2. Exact raw V memo. Query A(V,(1,)) FIRST; nonzero a is assigned a<<len(V).",
+        "Every proper U, literal rest/choice, recursive G2(U) THEN for EACH nonzero gu call actual A(rest,(1,)+U) on current shared cache. Every nonzero ar subtracts choice*gu*ar at sorted union; preserve zeros and final memo. Repeated A calls inside left items remain real calls."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_G3",
+      "kind": "function",
+      "start_line": 232,
+      "end_line": 252,
+      "source_sha256": "1e0520e35e42dc00d06756afeaa3c455261644fd55942bce5b1da4a20a0b8703",
+      "ast_sha256": "fe70bf2eb3d504732c08211c738ebdb4a1b80bc9ac9d41acd3a9cd59414b90cb",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGG3Query"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_G3_ENTIRE_actual_ROW_A_FIRST_then_nested_children_projects_literal_row_AND_ALL_models",
+        "ReducibleFlow.Formal.election_CFG_G3_ENTIRE_UNFUELLED_QUERY_returns_complete_literal_table_AND_ALL_shared_models_and_G2_other_frame",
+        "ReducibleFlow.Formal.election_CFG_G3_ENTIRE_actual_UNFUELLED_after_ANY_COLD_mixed_history_COUNTS_EVERY_original_independent_PHYSICAL_POOL_fixed_EXIT_inventory_AND_ALL_cache_effects"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise. V includes the designated fixed exit unit, derived from original R2 and recursive G3 producers.",
+      "reviewed_source_clauses": [
+        "Lazy setdefault(G3,{}) before own raw (V,rho) lookup. Initial out is exact NONZERO item comprehension of A(V,rho), not a different support.",
+        "Remove exactly one exit unit to Vp, every proper U0, sorted U=U0+(1,), actual choice/rest, recursive G3(U,rho), EACH nonzero gu calls A(rest,sorted(rho+U)). Full right items/zero skips/sorted union/subtraction, retained resulting dictionary zeros and exact successful store."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_S2",
+      "kind": "function",
+      "start_line": 254,
+      "end_line": 255,
+      "source_sha256": "8373752b4fca2bc8ca88de2cf171c4fd2c846ec5e970ef6b03aa024f67cbffa3",
+      "ast_sha256": "0b9ce8144c3df7da901bbac4e7853dfcf0dc419302952dec329cb5a76ebbff2b",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGG2S2Query"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_G2_S2_ENTIRE_actual_QUERY_returns_original_count_AND_preserves_ALL_models_and_other_state",
+        "ReducibleFlow.Formal.election_CFG_G2_S2_ENTIRE_actual_QUERY_retains_lazy_namespace_exact_G2_store_and_repeat_state"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "No own extra memo. Call SAME G2(mu), sum EVERY returned value and multiply by (2 if mu else1). Lazy namespace/store effects and original source/sink loop conventions are retained."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_R2",
+      "kind": "function",
+      "start_line": 257,
+      "end_line": 264,
+      "source_sha256": "ef89b5a3691bcf1bbd6a51fb3a49ab1001de41074c682e55302bb1d84a9b1660",
+      "ast_sha256": "c5318505eba3e7dd4f1f70e63ff31cf96b4e10e14504ec539d04062f44043edd",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGR2NativeQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_R2_ENTIRE_actual_QUERY_initial_W_then_complete_LOOP_returns_literal_count_AND_ALL_shared_models_and_frame",
+        "ReducibleFlow.Formal.election_CFG_R2_ENTIRE_native_VALUE_COUNTS_original_PHYSICAL_fixed_ROOT_and_distinct_fixed_EXIT_graphs",
+        "ReducibleFlow.Formal.election_CFG_R2_ENTIRE_actual_G3_raw_argument_tuple_IS_literal_source_tuple"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "No own memo. Query W(sorted((1,)+mu)) FIRST even at empty mu; then all subsets g0 query W(g0) BEFORE zero guard, preserve source effects. Nonzero W derives V=sorted((1,)+remainder); query G3(V,(1,)+g0) with EXACT raw pool tuple; add choice*w*sum ALL values. Whole original fixed root/exit graph census and all effects are joined."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_S",
+      "kind": "function",
+      "start_line": 266,
+      "end_line": 267,
+      "source_sha256": "e83ff644d04e68b1a6999a2492d8205f1dc2b3988cdf533021dab8b7a76ee6ce",
+      "ast_sha256": "523d0f24bcf52bcef03d84314643eb62687a6ab61d045bdf14a908c5bb80b557",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGSRNativeSQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_SR_ENTIRE_actual_S_QUERY_returns_FULL_A_dictionary_SUM_AND_preserves_ALL_seven_models",
+        "ReducibleFlow.Formal.election_CFG_SR_ENTIRE_native_S_and_R_VALUES_COUNT_original_PHYSICAL_fixed_SOURCE_and_ROOTED_graphs"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "No own extra memo. Call SAME A(mu,(1,)) and sum ALL returned values, retaining entire shared A/ordinary cache; whole original fixed single-source graphs are counted."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_eq_R",
+      "kind": "function",
+      "start_line": 269,
+      "end_line": 276,
+      "source_sha256": "e3e6c0bc5efca8b8005d40157ae6a869d3f50aafd256982832c724f58511856d",
+      "ast_sha256": "21277032355b76dc2b1711003af487e8fe45cf5f4fd49b7fd8afcc65682458c9",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGSRNativeRQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_SR_ENTIRE_actual_R_LOOP_preserves_W_BEFORE_A_and_zero_guard_AND_ALL_seven_models",
+        "ReducibleFlow.Formal.election_CFG_SR_ENTIRE_actual_R_QUERY_returns_complete_source_recurrence_AND_preserves_ALL_seven_models",
+        "ReducibleFlow.Formal.election_CFG_SR_ENTIRE_native_S_and_R_VALUES_COUNT_original_PHYSICAL_fixed_SOURCE_and_ROOTED_graphs"
+      ],
+      "domain": "Original sorted positive cycle words, including empty; actual recursive subwords and pools derive positivity/order/strict decrease. All orders and actual shared cold-derived memo histories; no desired grammar/forged cache premise.",
+      "reviewed_source_clauses": [
+        "No own memo. Every g0 subset calls shared W before zero skip; nonzero W gives sorted rho=(1,)+g0, same A(remainder,rho), full sum and exact choice*w product. Every returned W/A cache feeds the next actual subset; whole original fixed rooted-CFG graphs are counted."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "_reducible_unlabeled",
+      "kind": "function",
+      "start_line": 278,
+      "end_line": 303,
+      "source_sha256": "f13c00f016d19e2734bd1dfb472a6e4b3b2e4a2620691166bb3c29064c9686c1",
+      "ast_sha256": "17b5222a10e886b1a698d6305ea68c36393284ec5e01102cfd441d8bb9407c52",
+      "decorators": [],
+      "defaults": [
+        "False"
+      ],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGRawPublicQuery",
+        "ReducibleFlow.Formal.electionCFGGlobalPublicQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_raw_ZERO_returns_ONE_BEFORE_kind_lookup_with_identical_ALL_global_caches",
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_raw_nonzero_UNKNOWN_kind_raises_KeyError_BEFORE_boundary_PARTS_or_fixed_calls",
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_valid_negative_size_retains_literal_source_small_guard_and_identical_ALL_caches",
+        "ReducibleFlow.Formal.election_CFG_GLOBAL_ENTIRE_actual_PUBLIC_COUNTS_all_original_GRAPH_ORBITS_AND_preserves_ALL_native_PARTS_and_election_ROOTED_models"
+      ],
+      "domain": "Every integer size, every literal/unknown kind or sequence string and Boolean flags, after all actual cold CFG/PARTS/private/election/shared histories. Public small/negative guards are exact source behavior; original graph counts are for all nonnegative orders.",
+      "reviewed_source_clauses": [
+        "n==0 returns1 BEFORE kind lookup. Otherwise exact five-kind dictionary lookup; unknown raises KeyError(kind) BEFORE small guard. fixed2 for R2/S2 else1. n<fixed returns2 only loops+R2, otherwise1; no PARTS/evaluator/factorial effects.",
+        "Actual complete shared PARTS(n-fixed) word; query corresponding fixed function FIRST, then exact invariant loop shift with extra S/S2=0,R/W=1,R2=2, actual permcount, sum, factorial/divmod, zero remainder assertion and quotient return. Original pins/degree-constrained endpoints and all eight named counts are retained."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "qualified_name": "count_nonisomorphic_reducible_strong",
+      "kind": "function",
+      "start_line": 38,
+      "end_line": 43,
+      "source_sha256": "e30c8c612d10181a772e738d60ca831dbb3d3f5fe4b50e59bc3a69c82ca28521",
+      "ast_sha256": "1afa179342fcae3d9875c897bfa673d85079f3aff44b698349dd4328fd0c5094",
+      "decorators": [],
+      "defaults": [
+        "False"
+      ],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGWrapperQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_ALL_three_actual_wrapper_modes_and_sink_loop_flags_SELECT_exact_global_PUBLIC_call_at_EVERY_natural_size",
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_actual_ALL_wrappers_COUNT_original_GRAPH_ORBITS_AND_preserve_ALL_global_PARTS_native_and_ROOTED_models",
+        "ReducibleFlow.Formal.election_CFG_WRAPPERS_ENTIRE_signed_requests_preserve_ALL_models_and_ROOTED_state"
+      ],
+      "domain": "Every integer size, every literal/unknown kind or sequence string and Boolean flags, after all actual cold CFG/PARTS/private/election/shared histories. Public small/negative guards are exact source behavior; original graph counts are for all nonnegative orders.",
+      "reviewed_source_clauses": [
+        "Own n==0 returns1 before the raw dispatcher; otherwise exact wrapper kind/default/sink/loops arguments. Preserve SAME raw public call, original pointed-entry/exit or plain single-source isomorphism convention, signed small guard and shared cache effects."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": "strong loops"
+    },
+    {
+      "qualified_name": "count_nonisomorphic_reducible_cfgs",
+      "kind": "function",
+      "start_line": 305,
+      "end_line": 310,
+      "source_sha256": "762b561852c233625c03100c7a582be51bd018c55e89988f3c65ca395316b373",
+      "ast_sha256": "b9304167df8ecf3ce326021b6b045952fcfdcf5e1b46cdf1caee6d8d8ad11292",
+      "decorators": [],
+      "defaults": [
+        "False",
+        "False"
+      ],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGWrapperQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_ALL_three_actual_wrapper_modes_and_sink_loop_flags_SELECT_exact_global_PUBLIC_call_at_EVERY_natural_size",
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_actual_ALL_wrappers_COUNT_original_GRAPH_ORBITS_AND_preserve_ALL_global_PARTS_native_and_ROOTED_models",
+        "ReducibleFlow.Formal.election_CFG_WRAPPERS_ENTIRE_signed_requests_preserve_ALL_models_and_ROOTED_state"
+      ],
+      "domain": "Every integer size, every literal/unknown kind or sequence string and Boolean flags, after all actual cold CFG/PARTS/private/election/shared histories. Public small/negative guards are exact source behavior; original graph counts are for all nonnegative orders.",
+      "reviewed_source_clauses": [
+        "Own n==0 returns1 before the raw dispatcher; otherwise exact wrapper kind/default/sink/loops arguments. Preserve SAME raw public call, original pointed-entry/exit or plain single-source isomorphism convention, signed small guard and shared cache effects."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": "cfg single_sink loops"
+    },
+    {
+      "qualified_name": "count_nonisomorphic_reducible_single_source",
+      "kind": "function",
+      "start_line": 312,
+      "end_line": 318,
+      "source_sha256": "629d438c3197500699659ad1bd6b7830c4d6dfb05e728ee3358d0edc2e649c72",
+      "ast_sha256": "f9bd5a53907cbe29fcd11ce29fbe887aaa2840fac368102532fd99d1f58b8b74",
+      "decorators": [],
+      "defaults": [
+        "False",
+        "False"
+      ],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGWrapperQuery"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_ALL_three_actual_wrapper_modes_and_sink_loop_flags_SELECT_exact_global_PUBLIC_call_at_EVERY_natural_size",
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_actual_ALL_wrappers_COUNT_original_GRAPH_ORBITS_AND_preserve_ALL_global_PARTS_native_and_ROOTED_models",
+        "ReducibleFlow.Formal.election_CFG_WRAPPERS_ENTIRE_signed_requests_preserve_ALL_models_and_ROOTED_state"
+      ],
+      "domain": "Every integer size, every literal/unknown kind or sequence string and Boolean flags, after all actual cold CFG/PARTS/private/election/shared histories. Public small/negative guards are exact source behavior; original graph counts are for all nonnegative orders.",
+      "reviewed_source_clauses": [
+        "Own n==0 returns1 before the raw dispatcher; otherwise exact wrapper kind/default/sink/loops arguments. Preserve SAME raw public call, original pointed-entry/exit or plain single-source isomorphism convention, signed small guard and shared cache effects."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop",
+      "specific_native_request_or_wrapper": "source single_sink loops"
+    },
+    {
+      "qualified_name": "unlabeled_reducible_sequence",
+      "kind": "function",
+      "start_line": 320,
+      "end_line": 354,
+      "source_sha256": "6d25de8fdaeba5474369542d73f8c3f745bd400b1ab0b2b0ad1bf42d709865e4",
+      "ast_sha256": "7bf2c2a54fe97db23894c2e2aa69232778615171a03516024478de437ba009c6",
+      "decorators": [],
+      "defaults": [],
+      "native_definitions": [
+        "ReducibleFlow.Formal.electionCFGSequenceQuery",
+        "ReducibleFlow.Formal.electionCFGSequenceLookup"
+      ],
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_EIGHT_literal_sequence_names_SELECT_exact_source_wrappers_and_flags",
+        "ReducibleFlow.Formal.election_CFG_SEQUENCE_ENTIRE_signed_EMPTY_prefix_guard_precedes_EVEN_unknown_name_lookup_and_preserves_ALL_global_caches",
+        "ReducibleFlow.Formal.election_CFG_SEQUENCE_ENTIRE_unknown_name_after_positive_guard_raises_exact_ValueError_without_ANY_helper_or_cache_effects",
+        "ReducibleFlow.Formal.election_CFG_SEQUENCE_ENTIRE_actual_AFTER_ANY_COLD_CFG_global_API_and_PARTS_clear_history_COUNTS_complete_original_GRAPH_prefix_and_ALL_stored_models"
+      ],
+      "domain": "Every integer size, every literal/unknown kind or sequence string and Boolean flags, after all actual cold CFG/PARTS/private/election/shared histories. Public small/negative guards are exact source behavior; original graph counts are for all nonnegative orders.",
+      "reviewed_source_clauses": [
+        "nmax<1 returns() BEFORE constructing/looking up ANY name, including unknown. Otherwise the EXACT eight lambdas select original wrapper/kind/sink/loop flags; unknown raises ValueError with original sequence-name payload and no helper effects.",
+        "Execute the actual ascending n=1..nmax wrapper calls on the SAME evolving cache, return their complete tuple. All eight original OEIS populations/positive offsets/graph isomorphism conventions, not a finite list, are joined."
+      ],
+      "status": "complete_actual_CFG_mathematical_source_binding_review_pending_independent_Stop"
+    }
+  ],
+  "global_dictionary": {
+    "target": "_red_eq_state",
+    "start_line": 45,
+    "end_line": 46,
+    "source_sha256": "99ea4db356510e93d6f51f51b8807a767ba36b962f3adcd5f94e23c1d0750095",
+    "ast_sha256": "c7fb1ad57bbf137cadf387640fe9192c9c2552642280d40b07a6dd7bc1db0239",
+    "initial_namespaces": [
+      "B",
+      "D",
+      "A",
+      "dm",
+      "Am",
+      "W",
+      "cont"
+    ],
+    "native_definitions": [
+      "ReducibleFlow.Formal.electionCFGKernelCold",
+      "ReducibleFlow.Formal.electionCFGG3JoinedCold",
+      "ReducibleFlow.Formal.electionCFGGlobalCold"
+    ],
+    "kernel_interfaces": [
+      "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_COLD_has_no_assumed_values",
+      "ReducibleFlow.Formal.election_CFG_GLOBAL_ENTIRE_ANY_COLD_actual_CFG_API_private_and_PARTS_clear_history_DERIVES_ALL_models"
+    ],
+    "reviewed_source_clause": "Exactly seven independent empty namespaces, in source literal order. G2 and G3 are ABSENT until each actual setdefault call materializes them; PARTS has its separate own lru memo. Every direct/public/imported mixed native call uses the SAME fields; no field reset/copy or preloaded counts.",
+    "status": "complete_global_cold_namespace_binding_review_pending_independent_Stop"
+  },
+  "standard_imports": [
+    {
+      "statement": "import math",
+      "start_line": 8,
+      "end_line": 8,
+      "source_sha256": "085ea91d7cfeb4f5695793f882c7463cbfdf7be9f98e6c5133847a245bbea366",
+      "ast_sha256": "f329650e2c61a07a1bab85b32296a6d93760e313e108904819fa27d09cf3954d"
+    },
+    {
+      "statement": "from collections import Counter",
+      "start_line": 9,
+      "end_line": 9,
+      "source_sha256": "6164efa8ac293fd717375182410539407182c82e17c93798b8bb1081d333abce",
+      "ast_sha256": "f0f8efc58da939cb5ff4e4496324f7833df197bbf0cff9bb8f65df2f530254f9"
+    },
+    {
+      "statement": "from fractions import Fraction",
+      "start_line": 10,
+      "end_line": 10,
+      "source_sha256": "a4b497c0ee7367de30db7278cbf104ffb5678611ba1e7cc76e46c29f3b5bb56c",
+      "ast_sha256": "a73cc70d993da343c5e2536a42e50650974b955367431075c0a367725f7a2ed3"
+    },
+    {
+      "statement": "from functools import lru_cache",
+      "start_line": 11,
+      "end_line": 11,
+      "source_sha256": "ebfc41f6c49cee091ff2358e967732eb8b8028b131d0c60e726aa5c85c7769c3",
+      "ast_sha256": "c519b84a63035f6aaf0ea8f230b5de368c6c6984aeb373f2a1ace94ab210c265"
+    },
+    {
+      "statement": "from math import comb",
+      "start_line": 12,
+      "end_line": 12,
+      "source_sha256": "db5bf52dc22856f3530b65a9f89cc0cb2fa1ef3ff6c840e5a918acec22e60d26",
+      "ast_sha256": "6bfbf2b19fe079dc29f00a806a3272e9095a91b01378097507e590f0f3bc830c"
+    },
+    {
+      "statement": "from itertools import product",
+      "start_line": 13,
+      "end_line": 13,
+      "source_sha256": "0f63d1b84fb40389ee94c78a1492ccd93c4aa6c762bdd4f6ad5720076bbe4150",
+      "ast_sha256": "1e3ac448cf1ae2b666f4fb69984807dd0fde9d2059571a6e9f3499fc2b8c7ee5"
+    }
+  ],
+  "public_entrypoints": [
+    "count_nonisomorphic_reducible_strong",
+    "count_nonisomorphic_reducible_cfgs",
+    "count_nonisomorphic_reducible_single_source",
+    "unlabeled_reducible_sequence"
+  ],
+  "requirement_review": [
+    {
+      "requirement": "entire_literal_source",
+      "scope_and_evidence": "Every25 top-level function plus the nested rec, sole seven-empty-namespace assignment, six standard imports, actual defaults/decorators and all eight selector lambdas are source/AST-bound to complete native body contracts. No external import group or local function is omitted.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "original_physical_populations",
+      "scope_and_evidence": "Original fixed source, rooted region, rooted CFG, source/global-sink and fixed-entry/distinct-fixed-exit graphs, exact pins/endpoint loop restrictions, whole independent inverse/count stocks, full permutation conjugacy factors and complete Burnside sums are reused at ALL orders. No grammar or prefix oracle.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_PUBLIC_ENTIRE_ALL_FIVE_native_fixed_VALUES_ARE_original_COMPLETE_profile_formulas",
+        "ReducibleFlow.Formal.election_CFG_PUBLIC_ENTIRE_SOURCE_graph_orbits_ARE_original_PLAIN_isomorphism_classes_with_BOTH_loop_flags",
+        "ReducibleFlow.Formal.election_CFG_PUBLIC_ENTIRE_actual_ALL_FIVE_after_ANY_COLD_CFG_ELECTION_mixed_history_COUNTS_original_GRAPH_ORBITS_and_ALL_shared_cache_effects"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "complete_source_native_cache",
+      "scope_and_evidence": "All B/D/A/dm/Am/W/content and lazy G2/G3 own keys/zero-valued entries, conditional calls/ordering, repeated per-item A invocations, unfuelled strict descent, complete dictionary arithmetic and native integer/shift/divmod assertions are retained.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_UNFUELLED_native_QUERY_returns_complete_literal_RECURRENCE_and_preserves_ALL_shared_caches",
+        "ReducibleFlow.Formal.election_CFG_kernel_ENTIRE_actual_success_STORES_SAME_value_at_exact_original_namespace_raw_key",
+        "ReducibleFlow.Formal.election_CFG_A_ENTIRE_UNFUELLED_QUERY_returns_literal_A_and_preserves_ALL_seven_cache_models",
+        "ReducibleFlow.Formal.election_CFG_G3_ENTIRE_UNFUELLED_QUERY_returns_complete_literal_table_AND_ALL_shared_models_and_G2_other_frame"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "entire_public_API",
+      "scope_and_evidence": "All three counters/raw dispatcher/eight exact named prefixes, both sink/loop flags, public n==0 before lookup, valid signed small guard, unknown nonzero raw kind KeyError, and nmax<1 BEFORE unknown sequence lookup are exact. Full tuple positive offsets and original OEIS graph populations are retained.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_API_ENTIRE_actual_ALL_wrappers_COUNT_original_GRAPH_ORBITS_AND_preserve_ALL_global_PARTS_native_and_ROOTED_models",
+        "ReducibleFlow.Formal.election_CFG_SEQUENCE_ENTIRE_EIGHT_original_graph_counts_ARE_protected_exact_OEIS_populations_at_EVERY_order",
+        "ReducibleFlow.Formal.election_CFG_SEQUENCE_ENTIRE_actual_AFTER_ANY_COLD_CFG_global_API_and_PARTS_clear_history_COUNTS_complete_original_GRAPH_prefix_and_ALL_stored_models"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "one_shared_runtime",
+      "scope_and_evidence": "Cold module initialization derives, rather than assumes, ALL ordinary/lazy/PARTS native cache models. Every actual direct/raw/wrapper/sequence/private/PARTS hit/miss/clear history and modeled election/imported helper interleaving retains the same original fields, whole count/error semantics and nested shared rooted state.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.election_CFG_GLOBAL_ENTIRE_ANY_COLD_actual_CFG_API_private_and_PARTS_clear_history_DERIVES_ALL_models",
+        "ReducibleFlow.Formal.election_PROGRAM_SIGNED_ROOTED_ENTIRE_EVERY_COLD_PUBLIC_frontend_and_ALL_LOWER_DIRECT_ROOT_mixed_HISTORY_DERIVES_COMPLETE_shared_models",
+        "ReducibleFlow.Formal.election_PARTS_PUBLIC_ENTIRE_actual_BOTH_entrypoints_AFTER_ANY_COLD_CFG_SOURCE_clear_BLOCK_ASSEMBLY_FIXED_PUBLIC_history_COUNT_ALL_original_UNLABELED_GRAPH_ORBITS_BOTH_loop_flags_AND_return_ENTIRE_shared_caches_ROOTED_and_DIVMOD"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "prerequisites_imports",
+      "scope_and_evidence": "Only the six supplied standard imports occur. Exact mathematical integer/rational/factorial/gcd/binomial/Counter/Cartesian/unbounded lru operations are the existing native source operations; the original finite graph/isomorphism/cycle/native prerequisites are independently kernel proved. The separately verified election PROGRAM imports THIS source helper namespace without cloning/resetting it.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.python_graph_ci_source_word_permcount",
+        "ReducibleFlow.Formal.standalone_unlabeled_ms_subs_whole_vectors",
+        "ReducibleFlow.Formal.election_CFG_PARTS_ENTIRE_actual_QUERY_returns_complete_source_tuple_STORES_raw_key_and_preserves_native_state_ALL_models_and_immediate_hit"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    },
+    {
+      "requirement": "representation",
+      "scope_and_evidence": "Native finite dictionaries retain unique raw keys, original insertion/collision updates and zero-valued entries, complete sorted words/multiplicities/gcd cells and ordinary/lazy namespace distinction. Positive/canonical/contained/unit-exit domains and integrality/termination invariants are derived from actual original producers, without new hypotheses or alphabet truncation.",
+      "kernel_interfaces": [
+        "ReducibleFlow.Formal.standalone_unlabeled_increment_loop_unique",
+        "ReducibleFlow.Formal.standalone_cfg_dictionary_read_whole_lookup",
+        "ReducibleFlow.Formal.election_CFG_G3_ENTIRE_actual_tail_HAS_exact_original_UNMARKED_inventory",
+        "ReducibleFlow.Formal.election_CFG_PUBLIC_ENTIRE_SOURCE_and_HEADER_complete_class_numerator_COUNTS_original_GRAPH_ORBITS_times_factorial"
+      ],
+      "status": "covered_by_existing_independently_verified_kernel_proofs_and_current_complete_source_binding_review_pending_independent_Stop"
+    }
+  ],
+  "original_scope": {
+    "rows": 74,
+    "closed": 74,
+    "open": 0,
+    "assigned_exact_interfaces_protected": 25,
+    "original_maps_unchanged": true,
+    "whole_goal": "active_unbudgeted"
+  },
+  "retained_gates": {
+    "independent_Stop": "PASSED_FR1241_21e657be7132bae7508a01e9f00101e22edb6ba0",
+    "all_five_PROGRAM_ports": "ALL_FIVE_independently_verified_mathematical_source_domain",
+    "manuscript_as_paper_exact_source_PDF_archives_release": "OPEN",
+    "optional_corollaries": "LAST",
+    "whole_goal_complete": false
+  },
+  "limitations": "Complete mathematical source-domain port: actual original producer-derived positive/sorted words and fixed-exit unit/canonical domains; all public signed/name/Boolean arguments. No hostile private input/forged cache/CPython bytecode/ABI/package loader/external publishing claim; no source edit, weakened statement, trusted control/ref advancement or completion-gate change.",
+  "source_certificate_checkpoint": {
+    "batch": "FR1241",
+    "verified_ref": "21e657be7132bae7508a01e9f00101e22edb6ba0",
+    "independent_report": "/home/morse/dyngraph-enum-proof-20261006/control/checks/20261029T181654237714Z/report.json",
+    "independent_report_sha256": "659fbb12533990fb9384cf528918925c687720729f06c922d8b2cf40b8b24be3",
+    "source_manifest_sha256": "c69343fb7872986c4de11bf7bb6706785aaaf3f6b24aca5bc4ac9bb872fa1997"
+  }
+}

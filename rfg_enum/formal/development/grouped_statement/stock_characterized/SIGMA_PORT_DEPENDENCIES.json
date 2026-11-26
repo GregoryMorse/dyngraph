@@ -1,0 +1,38 @@
+{"whole_paper_complete": false,
+ "roots":
+ ["ReducibleFlow.Statement.proof_port_listing_irrelevance",
+  "ReducibleFlow.Statement.proof_port_sigma_pair_eta"],
+ "root_axioms":
+ [{"name": "ReducibleFlow.Statement.proof_port_listing_irrelevance",
+   "axioms": []},
+  {"name": "ReducibleFlow.Statement.proof_port_sigma_pair_eta", "axioms": []}],
+ "permitted_axioms_only": true,
+ "declarations":
+ [{"source_module": "RegistryProofPortLaws",
+   "name": "ReducibleFlow.Statement.proof_port_listing_irrelevance",
+   "kind": "other",
+   "dependencies":
+   ["ReducibleFlow.Formal.FiniteListing",
+    "Membership.mem",
+    "ReducibleFlow.Formal.FiniteListing.mk",
+    "List.instMembership",
+    "List.Nodup",
+    "List",
+    "Eq"]},
+  {"source_module": "FiniteCounting",
+   "name": "ReducibleFlow.Formal.FiniteListing",
+   "kind": "inductive",
+   "dependencies": ["ReducibleFlow.Formal.FiniteListing.mk"]},
+  {"source_module": "FiniteCounting",
+   "name": "ReducibleFlow.Formal.FiniteListing.mk",
+   "kind": "constructor",
+   "dependencies":
+   ["ReducibleFlow.Formal.FiniteListing",
+    "Membership.mem",
+    "List.instMembership",
+    "List.Nodup",
+    "List"]},
+  {"source_module": "RegistrySigmaPortLaws",
+   "name": "ReducibleFlow.Statement.proof_port_sigma_pair_eta",
+   "kind": "theorem",
+   "dependencies": ["Sigma.mk", "Sigma", "Eq", "Sigma.fst", "Sigma.snd"]}]}

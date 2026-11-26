@@ -1,0 +1,11 @@
+module
+public meta import ProofErasedStatementAudit
+import all LevelRecurrenceCharacterization
+set_option maxHeartbeats 0
+
+#audit_proof_erased [
+  ReducibleFlow.Statement.complete_level_recurrence_native,
+  ReducibleFlow.Statement.complete_level_recurrence_unique,
+  ReducibleFlow.Statement.complete_level_recurrence_characterization,
+  ReducibleFlow.Statement.complete_level_recurrence_exists_unique
+] to "level_recurrence_characterization_dependencies.json"

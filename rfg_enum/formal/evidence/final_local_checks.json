@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "compiler_run": false,
+  "checks": [
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/ci_verify.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_accept_standard (__main__.AuditTests.test_accept_standard) ... ok\ntest_reject_bad_axiom (__main__.AuditTests.test_reject_bad_axiom) ... ok\ntest_reject_duplicate (__main__.AuditTests.test_reject_duplicate) ... ok\ntest_reject_incomplete (__main__.AuditTests.test_reject_incomplete) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "tools/ci_verify.py",
+        "--check-inputs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"proof_modules\": 2984, \"audit_declarations\": 93883, \"report_sha256\": \"87c73987353f85dca25a0537009227dcbda66a0c1f08b47d5d1091ac55561673\", \"compiler_run\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "inventory.py",
+        "--check",
+        "--require-closed"
+      ],
+      "exit_code": 0,
+      "stdout": "Manuscript inventory: 74 rows; {'closed': 74}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "rfg_enum.probes.verify_unlabeled_program_proofs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 4.712s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "rfg_enum.probes.verify_related_proofs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.573s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "-B",
+        "-m",
+        "rfg_enum.probes.verify_valid_header_drafts"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS A398815: all submitted mathematical fields, PROG, three Python LINKS and 30 b-file rows match.\nPASS A399554: all submitted mathematical fields, PROG, three Python LINKS and 30 b-file rows match.\nPASS A401522: all submitted mathematical fields, PROG, three Python LINKS and 48 b-file rows match.\nPASS 29 assigned exact interfaces; 26 published; all three new IDs remain proposed. No counting code changed.\n",
+      "stderr": ""
+    }
+  ],
+  "metadata_schema": "v0.4 Draft7",
+  "author_confirmed_referee_model": "Anthropic Claude Opus 5.5 (high)",
+  "workflows": {
+    "enum-lean.yml": {
+      "sha256": "1cf64977247a21759b858f84cf83fba0611070806f3b1aefd31b0430584d0935",
+      "jobs": [
+        "clean-proof-audit"
+      ]
+    },
+    "enum-palomar.yml": {
+      "sha256": "6061cf7a2f354b46583f4a2cf5546b03521273f5b0c809a062010a23a4bd0d91",
+      "jobs": [
+        "palomar-preflight"
+      ]
+    }
+  },
+  "all_74_original_obligations_preserved": true,
+  "fresh_CI_performed": false,
+  "official_Palomar_preflight_performed": false
+}

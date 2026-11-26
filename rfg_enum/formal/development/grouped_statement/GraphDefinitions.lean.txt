@@ -1,0 +1,165 @@
+namespace ReducibleFlow.Formal
+universe u w
+variable {V : Type u}
+/-- Reflexive directed reachability. -/
+inductive Reach (E : V → V → Prop) (a : V) : V → Prop where
+  | refl : Reach E a a
+  | tail {b c : V} : Reach E a b → E b c → Reach E a c
+/-- Strong connectivity, including the usual vacuous empty-carrier case. -/
+def Strong (E : V → V → Prop) : Prop := ∀ a b, Reach E a b
+/-- Delete a vertex and its incident edges. -/
+def deleteVertex (E : V → V → Prop) (x a b : V) : Prop := a ≠ x ∧ b ≠ x ∧ E a b
+def SameSCC (E : V → V → Prop) (a b : V) : Prop := Reach E a b ∧ Reach E b a
+/-- A vertex dominates the target if every root-to-target path contains it. -/
+def Dominates (E : V → V → Prop) (root x target : V) : Prop :=
+  x=root ∨ x=target ∨ ¬ Reach (deleteVertex E x) root target
+def Acyclic (E : V → V → Prop) : Prop := ∀ u v, E u v → ¬ Reach E v u
+/-- The Hecht--Ullman acyclic-retained-edge characterization. -/
+def HUreducible (E : V → V → Prop) (root : V) : Prop :=
+  ∃ F : V → V → Prop, (∀ u v, F u v → E u v) ∧ Acyclic F ∧
+    (∀ u v, E u v → ¬ F u v → Dominates E root v u)
+def Flow (E : V → V → Prop) (root : V) : Prop := ∀ v, Reach E root v
+def DeletedSCC (E : V → V → Prop) (root t v : V) : Prop :=
+  v≠root ∧ SameSCC (deleteVertex E root) t v
+/-- Every SCC after any deletion has one common entering target. -/
+def SingleEntryAfterDeletion (E : V → V → Prop) : Prop :=
+  ∀ root t, t≠root → ∀ u v p q, ¬ DeletedSCC E root t u → DeletedSCC E root t v →
+    ¬ DeletedSCC E root t p → DeletedSCC E root t q → E u v → E p q → v=q
+def dropLoop (E : V → V → Prop) (x a b : V) : Prop := E a b ∧ ¬ (a=x ∧ b=x)
+abbrev Survivors (v : V) := {x : V // x≠v}
+noncomputable def mergeMap (u v : V) (different : u≠v) : V → Survivors v := by
+  classical
+  exact fun x => if h : x=v then ⟨u,different⟩ else ⟨x,h⟩
+def contractRelation (E : V → V → Prop) (u v : V) (different : u≠v)
+    (a b : Survivors v) : Prop :=
+  ∃ x y, E x y ∧ mergeMap u v different x=a ∧ mergeMap u v different y=b
+/-- Literal T1 loop deletion and T2 unique-predecessor contraction.
+The root is never removed; the terminal graph is an edgeless singleton. -/
+inductive T1T2Collapse : {V : Type u} → (V → V → Prop) → V → Prop where
+  | terminal {V : Type u} {E : V → V → Prop} {root : V}
+      (single : ∀ v, v=root) (empty : ∀ a b, ¬ E a b) : T1T2Collapse E root
+  | loop {V : Type u} {E : V → V → Prop} {root x : V}
+      (edge : E x x) (rest : T1T2Collapse (dropLoop E x) root) : T1T2Collapse E root
+  | merge {V : Type u} {E : V → V → Prop} {root u v : V}
+      (edge : E u v) (different : u≠v) (notRoot : root≠v)
+      (unique : ∀ x, E x v → x=u)
+      (rest : T1T2Collapse (contractRelation E u v different) ⟨root,notRoot⟩) :
+      T1T2Collapse E root
+def Loopless (E : V → V → Prop) : Prop := ∀ v, ¬ E v v
+def Source (E : V → V → Prop) (root : V) : Prop := ∀ v, ¬ E v root
+def Sink (E : V → V → Prop) (sink : V) : Prop := ∀ v, ¬ E sink v
+abbrev SimpleCoreFamily (Q : (V → V → Prop) → Prop) := {E // Loopless E ∧ Q E}
+def RootedReducible (root : V) (E : V → V → Prop) : Prop := Flow E root ∧ T1T2Collapse E root
+def RootedSource (root : V) (E : V → V → Prop) : Prop := RootedReducible root E ∧ Source E root
+def RootedSourceSink (root sink : V) (E : V → V → Prop) : Prop :=
+  RootedReducible root E ∧ Source E root ∧ Sink E sink ∧ ∀ v, Reach E v sink
+def RootedExit (h exit : V) (E : V → V → Prop) : Prop :=
+  RootedReducible h E ∧ ∀ v, Reach E v exit
+def StrongRootedGraph (V : Type u) (h : V) :=
+  {E : V → V → Prop // Strong E ∧ Loopless E ∧ T1T2Collapse E h}
+def StrongSimpleGraph (V : Type u) := {E : V → V → Prop // Strong E ∧ Loopless E}
+def RootSubsetGraph (V : Type u) (selected : V → Prop) :=
+  {E : V → V → Prop // Strong E ∧ Loopless E ∧ ∀ h, selected h → T1T2Collapse E h}
+def SomewhereStrongGraph (V : Type u) := {graph : StrongSimpleGraph V // ∃ h, T1T2Collapse graph.val h}
+abbrev FreshSourceSinkGraph (V : Type u) (h : V) :=
+  {E : Option V → Option V → Prop // Loopless E ∧ RootedSourceSink (some h) none E}
+/-- Move each non-root entry edge to a loop at its tail, and conversely. -/
+def encodeEntryLoops (E : V → V → Prop) (root a b : V) : Prop :=
+  b≠root ∧ ((a=b ∧ E a root) ∨ (a≠b ∧ E a b))
+def decodeEntryLoops (F : V → V → Prop) (root a b : V) : Prop :=
+  a≠b ∧ ((b=root ∧ F a a) ∨ (b≠root ∧ F a b))
+structure GraphIso {V : Type u} {W : Type w} (E : V → V → Prop) (F : W → W → Prop) where
+  forward : V → W
+  backward : W → V
+  left_inverse : ∀ v, backward (forward v)=v
+  right_inverse : ∀ w, forward (backward w)=w
+  edge_iff : ∀ a b, E a b ↔ F (forward a) (forward b)
+def RootedIsomorphic (root : V) (E F : V → V → Prop) : Prop :=
+  ∃ iso : GraphIso E F, iso.forward root=root
+theorem rooted_iso_refl (root : V) (E : V → V → Prop) : RootedIsomorphic root E E := by sorry
+theorem rooted_iso_symm {root : V} {E F : V → V → Prop}
+    (isomorphic : RootedIsomorphic root E F) : RootedIsomorphic root F E := by sorry
+theorem rooted_iso_trans {root : V} {E F G : V → V → Prop}
+    (first : RootedIsomorphic root E F) (second : RootedIsomorphic root F G) :
+    RootedIsomorphic root E G := by sorry
+def rootedFamilySetoid (root : V) (P : (V → V → Prop) → Prop) : Setoid {E // P E} where
+  r := fun a b => RootedIsomorphic root a.val b.val
+  iseqv := ⟨fun a => rooted_iso_refl root a.val,rooted_iso_symm,rooted_iso_trans⟩
+def SimpleReducibleOrbits (root : V) := Quotient (rootedFamilySetoid root
+  (fun E => Loopless E ∧ Flow E root ∧ T1T2Collapse E root))
+def LoopySourceOrbits (root : V) := Quotient (rootedFamilySetoid root
+  (fun E => Source E root ∧ Flow E root ∧ T1T2Collapse E root))
+/-- A tree is given independently of reducibility by its acyclic parent map. -/
+structure RootedParentTree (V : Type u) (h : V) where
+  parent : V → V
+  root : parent h=h
+  acyclic : Acyclic (fun a b => b≠h ∧ a=parent b)
+  flow : Flow (fun a b => b≠h ∧ a=parent b) h
+def TreeArc {h : V} (tree : RootedParentTree V h) (a b : V) : Prop := b≠h ∧ a=tree.parent b
+def doubledTree {h : V} (tree : RootedParentTree V h) (a b : V) : Prop :=
+  TreeArc tree a b ∨ TreeArc tree b a
+def AtLeastTwoPredecessors (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p q, E p v ∧ E q v ∧ p≠q
+def ExactlyOnePredecessor (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p, E p v ∧ ∀ q, E q v → q=p
+def ExactlyTwoPredecessors (E : V → V → Prop) (v : V) : Prop :=
+  ∃ p q, E p v ∧ E q v ∧ p≠q ∧ ∀ r, E r v → r=p ∨ r=q
+/-- Both marked roots are reducible and every unmarked vertex has at least
+two predecessors. Fan shape and all-root validity are conclusions, not premises. -/
+structure TwoRootTerminal (E : V → V → Prop) (a b : V) : Prop where
+  distinct : a≠b
+  loopless : Loopless E
+  strong : Strong E
+  atFirst : T1T2Collapse E a
+  atSecond : T1T2Collapse E b
+  ordinary : ∀ v, v≠a → v≠b → AtLeastTwoPredecessors E v
+/-- Actual SCCs, not arbitrary supplied component partitions. -/
+def inducedRelation (E : V → V → Prop) (S : V → Prop) (a b : {v // S v}) : Prop := E a.val b.val
+theorem sameSCC_refl (E : V → V → Prop) (a : V) : SameSCC E a a := by sorry
+theorem sameSCC_symm {E : V → V → Prop} {a b : V} (h : SameSCC E a b) : SameSCC E b a := by sorry
+theorem sameSCC_trans {E : V → V → Prop} {a b c : V}
+    (hab : SameSCC E a b) (hbc : SameSCC E b c) : SameSCC E a c := by sorry
+def sccSetoid (E : V → V → Prop) : Setoid V where
+  r := SameSCC E
+  iseqv := ⟨sameSCC_refl E,sameSCC_symm,sameSCC_trans⟩
+def Component (E : V → V → Prop) := Quotient (sccSetoid E)
+def componentOf (E : V → V → Prop) (v : V) : Component E := Quotient.mk (sccSetoid E) v
+def Condensation (E : V → V → Prop) (C D : Component E) : Prop :=
+  C≠D ∧ ∃ a b, componentOf E a=C ∧ componentOf E b=D ∧ E a b
+abbrev SourceComponent (E : V → V → Prop) := {C : Component E // Source (Condensation E) C}
+abbrev HeaderElection (E : V → V → Prop) := ∀ C : SourceComponent E, {v // componentOf E v=C.val}
+def electionRelation (E : V → V → Prop) (election : HeaderElection E) : Option V → Option V → Prop
+  | none,none => False
+  | none,some v => ∃ C : SourceComponent E, (election C).val=v
+  | some _,none => False
+  | some a,some b => E a b
+def SomeElectionReducible (E : V → V → Prop) : Prop :=
+  ∃ election : HeaderElection E, T1T2Collapse (electionRelation E election) none
+def EveryElectionReducible (E : V → V → Prop) : Prop :=
+  ∀ election : HeaderElection E, T1T2Collapse (electionRelation E election) none
+inductive ElectionMode where | some | every
+def ElectionModeValid (mode : ElectionMode) (E : V → V → Prop) : Prop :=
+  match mode with | .some => SomeElectionReducible E | .every => EveryElectionReducible E
+/-- Flat all-root graphs and the physical return-leaf construction. -/
+def ValidFlatGraph (V : Type u) (h : V) :=
+  {E : V → V → Prop // Strong E ∧ Acyclic (deleteVertex E h) ∧ (∀ v, ¬ E v v) ∧ ∀ root, T1T2Collapse E root}
+def attachReturn (E : V → V → Prop) (u h : V) : Option V → Option V → Prop
+  | some a,some b => E a b
+  | some a,none => a=u
+  | none,some b => b=h
+  | none,none => False
+def returnLeafBase (F : Option V → Option V → Prop) (a b : V) : Prop := F (some a) (some b)
+structure ReturnLeafCertificate (h : V) (F : Option V → Option V → Prop) : Prop where
+  baseStrong : Strong (returnLeafBase F)
+  flat : Acyclic (deleteVertex F (some h))
+  loopless : ∀ v, ¬ F v v
+  everywhere : ∀ root, T1T2Collapse F root
+  outgoing : ∀ v, F none v ↔ v=some h
+  incoming : ∃ u, ∀ v, F v none ↔ v=some u
+def ReturnLeafGraph (V : Type u) (h : V) := {F // ReturnLeafCertificate h F}
+def SeseBlockStructure (V : Type u) :=
+  {t : (V → V → Prop) × (V × V) // (∀ v, ¬ t.1 v v) ∧ Strong t.1 ∧
+    ∀ root, T1T2Collapse (attachReturn t.1 t.2.2 t.2.1) root}
+/-- Formal power series: ordinary Cauchy product, shift, exponential and substitution. -/
+abbrev RationalSeries := Nat → Rat
+end ReducibleFlow.Formal

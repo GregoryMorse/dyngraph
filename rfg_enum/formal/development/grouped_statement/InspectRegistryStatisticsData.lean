@@ -1,0 +1,4 @@
+module
+public meta import IndependentChallengeAudit
+import all RegistryStatisticsChallenge
+#audit_independent RegistryStatisticsChallenge to "registry_statistics_data.json"

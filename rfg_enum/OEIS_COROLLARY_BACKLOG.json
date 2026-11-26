@@ -1,0 +1,89 @@
+{
+  "schema": "oeis_corollary_backlog_v1",
+  "reviewed_on": "2026-10-09",
+  "evidence_checkpoint": "cfb0975c8fe9e5dde96b81bf6115a834e47f88ca",
+  "priority": "completed_independently_verified_local_handoff",
+  "after_final_11_required": true,
+  "mandatory_family_order": ["everywhere_reducible", "valid_header_elections", "unlabeled_reducible_elections"],
+  "start_gate": "All 17 graph/native interfaces are now independently verified. Historical candidate routes below are retained for provenance, not as outstanding proof obligations. Local manuscript/PDF/archive preparation and later author-requested publication audits remain separate.",
+  "priority_update": {"date": "2026-10-29", "reason": "User requested the optional OEIS corollaries next; original74 and five mathematical PROGRAM gates are closed. No candidate is promoted without exact checked evidence."},
+  "scope": "Historical candidate survey, now completed by independently kernel-checked exact graph/native/cache/offset adapters. Acceptance is revalidated from pinned proof modules, metadata and declaration audit by rfg_enum/oeis_related_proofs.py. Only the named graph interpretations are claimed, not unrelated interpretations or other authors' programs.",
+  "already_verified_prerequisites": [
+    {"id": "A003030", "url": "https://oeis.org/A003030", "status": "independently_verified_prerequisite", "note": "Already proved all-order labeled strongly connected count/native evaluator; do not count as a new optional win."}
+  ],
+  "candidate_groups": [
+    {
+      "tier": "near_direct_adapter",
+      "topic": "Unrestricted graph counts",
+      "existing_modules": ["PythonGraphCiSource", "StrongOrdinaryBurnsideIntegral", "OeisDegreeSourceSinkExports"],
+      "remaining": "Bind literal family, offset, loop flag, quotient and an exact native entry evaluator. The degree-endpoint result already has a Boolean loop parameter; its loopless specialization still needs its own entry certificate.",
+      "entries": [
+        {"id": "A053763", "url": "https://oeis.org/A053763", "offset": 0, "interpretation": "Loopless labeled digraph count, 2^(n*(n-1))", "route": "Independent Boolean choices on off-diagonal arcs; no Burnside computation needed."},
+        {"id": "A000273", "url": "https://oeis.org/A000273", "offset": 0, "interpretation": "Unlabeled loopless digraph count", "route": "Existing fixed-arc-orbit inventory and unrestricted cycle-index/Burnside normalization."},
+        {"id": "A035512", "url": "https://oeis.org/A035512", "offset": 0, "interpretation": "Unlabeled strongly connected loopless digraph count", "route": "Existing strong_ordinary_positive_whole_orbit_count and lossless Strong ordinary trace; explicitly supply published a(0)=1 rather than the internal zero-order trace 0."},
+        {"id": "A350794", "url": "https://oeis.org/A350794", "offset": 1, "interpretation": "Unlabeled loopless digraphs with a degree-zero global source and sink", "route": "Specialize oeis_degree_source_sink_whole_core_native_export at loops=False, retaining plain unpointed isomorphism and n=1,2 corrections.", "source_evidence": ["https://oeis.org/A398257", "https://oeis.org/A350790", "https://oeis.org/A350794/list"], "evidence_caveat": "Main entry fetch unavailable during survey; loopless interpretation confirmed by the published A398257 analogy and A350790 unlabeled cross-reference, and offset by the OEIS list. Re-fetch full entry before certifying its complete metadata."}
+      ]
+    },
+    {
+      "tier": "small_quotient_adapter",
+      "topic": "Rooted strong count",
+      "existing_modules": ["PointedStrongCiProduct", "StrongOrdinaryBurnsideIntegral"],
+      "remaining": "Connect the existing pointed strong inventory to the literal root-preserving quotient and its exact native exporter. Rooted and unrooted orbit counts cannot be related by division by n.",
+      "entries": [
+        {"id": "A049387", "url": "https://oeis.org/A049387", "offset": 1, "interpretation": "Rooted unlabeled strongly connected loopless digraphs", "route": "Existing pointed Strong profile plus root-preserving Burnside. Preserve published a(6)=6222400, not historical 6222928."}
+      ]
+    },
+    {
+      "tier": "near_direct_marginal",
+      "topic": "Labeled DAG source refinements",
+      "existing_modules": ["RefinedDAGArithmetic", "StandaloneEverywhereDAGCountModels", "SingleSourceArithmetic"],
+      "remaining": "Prove literal source-count partitions and exact marginal/table-index selectors, with the published offsets. If an OEIS out-point convention is reversed, use an explicit edge-reversal bijection.",
+      "entries": [
+        {"id": "A003024", "url": "https://oeis.org/A003024", "offset": 0, "interpretation": "All labeled acyclic digraphs", "route": "Sum the exact DAGSourceSinkNumber table over both source and sink counts."},
+        {"id": "A058876", "url": "https://oeis.org/A058876", "offset": 1, "interpretation": "Triangle refining labeled DAGs by number of indegree-zero vertices", "route": "Source marginal of DAGSourceSinkNumber, read in the entry's n+1-k source convention; explicit triangular flattening required."},
+        {"id": "A003025", "url": "https://oeis.org/A003025", "offset": 1, "interpretation": "Labeled DAGs with one source/out-point", "route": "Source-count 1 marginal; source uniqueness and label normalization are explicit."},
+        {"id": "A003026", "url": "https://oeis.org/A003026", "offset": 2, "interpretation": "Labeled DAGs with two sources/out-points", "route": "Source-count 2 marginal."},
+        {"id": "A060335", "url": "https://oeis.org/A060335", "offset": 3, "interpretation": "Labeled DAGs with three sources/out-points", "route": "Source-count 3 marginal."},
+        {"id": "A058877", "url": "https://oeis.org/A058877", "offset": 1, "interpretation": "Labeled DAGs with n-1 indegree-zero vertices", "route": "Source-count n-1 marginal or direct free-edge count n*(2^(n-1)-1), including n=1."},
+        {"id": "A060337", "url": "https://oeis.org/A060337", "offset": 3, "interpretation": "Labeled DAGs with n-2 indegree-zero vertices", "route": "Source-count n-2 marginal with published starting index 3."}
+      ]
+    },
+    {
+      "tier": "small_marked_marginal",
+      "topic": "A marked DAG statistic",
+      "existing_modules": ["MarkedDAGArithmetic", "RefinedDAGArithmetic"],
+      "remaining": "Bind marked vertices to the literal total-statistic count; sum other refinements and prove the label factor rather than assume it. The published recurrence needs a separate native bridge if that recurrence is claimed.",
+      "entries": [
+        {"id": "A398871", "url": "https://oeis.org/A398871", "offset": 0, "interpretation": "Total indegree-one vertices across all labeled DAGs", "route": "Aggregate MarkedDAGSourceSinkNumber at marked indegree 1; exact zero/singleton boundaries. This is Kateryna Antoniuk's sequence, not an authored Morse submission."}
+      ]
+    },
+    {
+      "tier": "additional_equivariant_DAG_bridge_needed",
+      "topic": "Unlabeled DAG refinements",
+      "existing_modules": ["RefinedDAGArithmetic", "DAGOrbitTransfer"],
+      "remaining": "First audit whether unrestricted fixed-DAG inventories and complete native quotients are already available for these scopes. Generic Burnside alone does not prove a new acyclic fixed-family recurrence. Shared source-count refinements could then yield several entries together.",
+      "entries": [
+        {"id": "A003087", "url": "https://oeis.org/A003087", "offset": 0, "interpretation": "All unlabeled DAGs", "route": "Unrestricted equivariant acyclic inventory and full Burnside/export bridge."},
+        {"id": "A122078", "url": "https://oeis.org/A122078", "offset": 0, "interpretation": "Unlabeled DAG source-count triangle", "route": "Source-preserving equivariant refinement; bind the entry's n-k convention and flattening."},
+        {"id": "A350415", "url": "https://oeis.org/A350415", "offset": 1, "interpretation": "Unlabeled DAGs with one global source", "route": "One-source diagonal of A122078; in a DAG a unique indegree-zero source reaches all vertices, prove this equivalence."},
+        {"id": "A345258", "url": "https://oeis.org/A345258", "offset": 1, "interpretation": "Unlabeled DAGs with one source and one sink", "route": "Two-endpoint acyclic specialization with an explicit unique-source/unique-sink quotient bridge."}
+      ]
+    }
+  ],
+  "not_free_extensions": [
+    {"ids": ["A003027", "A003085"], "reason": "Weak connectivity is not strong connectivity; prove connected-component SET/Euler decomposition and literal quotient first."},
+    {"ids": ["A003028", "A051421", "A049524", "A049531"], "reason": "Existence of reach-all/co-reachable vertices is not a distinguished-root or degree-zero-source count. Need an unpointed SCC decomposition, not division of rooted counts by n."},
+    {"ids": ["A003029", "A003088"], "reason": "Unilateral reachability requires its own SCC-chain decomposition."},
+    {"ids": ["A057273", "A057276", "A350795", "A350797", "A081064", "A350447"], "reason": "Arc-count triangles require weighted/polynomial fixed-edge refinements; total-count certificates do not imply them."},
+    {"ids": ["A350489", "A054947"], "reason": "Oriented/tournament edge restrictions change the graph model. A054947 also has a specific tournament-pair interpretation; matching an auxiliary Robinson recurrence is insufficient."},
+    {"ids": ["A006689", "A006690"], "reason": "Finite automata impose transition/function/colour constraints absent from unrestricted Boolean digraphs."}
+  ],
+  "execution_plan": [
+    "Finish mandatory proofs and release/provenance gates first; preserve this optional backlog without expanding the original 74-row ledger.",
+    "After that gate, add small literal/native entry adapters for the unrestricted-count and labeled-DAG groups, one serial bounded job at a time.",
+    "Reuse the source-count aggregation proof across the seven DAG entries, then try rooted Strong and the marked indegree statistic.",
+    "Only attempt unlabeled DAG entries if a source audit shows their missing bridge is short; otherwise leave them explicitly open as optional follow-ups.",
+    "Independently kernel-check every public declaration under Lean 4.35.0-rc3, bind exact published offsets/loop/isomorphism conventions and source hashes, add negative controls and checkpoint locally before reporting new verified OEIS coverage.",
+    "Never claim every OEIS comment, unrelated interpretation, asymptotic conjecture or external program is proved by a digraph entry adapter; make no OEIS edits or submissions without a separate user request."
+  ]
+}

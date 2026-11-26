@@ -1,0 +1,87 @@
+CONSTRAINED SPECIFICATION / IMPLEMENTATION BOUNDARY -- 2026-11-06
+===============================================================
+
+The author requests at most three entries and a genuinely mathematical
+Challenge, not a size exception or omission of principal claims. The rooted
+entry remains byte-for-byte unchanged. No second/third full fitting entry is
+claimed by this work. Existing Python enumerators, OEIS data and all original
+74 proof obligations are unchanged.
+
+Real mathematical specification, not a test fixture
+---------------------------------------------------
+LevelRecurrenceCharacterization.lean defines CompleteLevelRecurrence for the
+actual RecursiveLevelLookup type. For EVERY dimension, marked-node count,
+child-node count, return flag and finite degree/return key, it asserts the
+explicit populationTowerLevelStep recurrence. No validity premise restricts
+the equation to selected states or a tested numerical prefix.
+
+The existing populationTowerLevelValue implementation satisfies this system.
+Strong induction on dimension, using the already proved strict-smaller-child
+law, proves that EVERY satisfying candidate is that implementation. Thus the
+system has exactly one solution. Four new proved roots state satisfaction,
+uniqueness, the full iff characterization and unique existence. None is
+admitted, and their complete native proof axiom closures pass under Lean
+4.35.0-rc3 with only propext, Classical.choice and Quot.sound.
+
+Typed named-value audit
+----------------------
+SpecifiedValueStatementAudit.lean checks the actual kernel types of the
+satisfaction and uniqueness declarations. The former must assert Spec(actual);
+the latter must quantify a candidate and Spec(candidate), concluding equality
+with the actual implementation. The actual implementation must be a defined
+non-proof value, and its complete native proof/definition axiom closure is
+audited as well. Implementation signature dependencies are recorded separately.
+
+The source-bound Python validator additionally rejects a specification whose
+transitive mathematical dependency closure mentions a registered implementation
+value, directly or through an alias. In this real binding the specification
+uses the explicit transition and its argument, not populationTowerLevelValue.
+It is therefore not the circular equation 'the counter equals this counter'
+or an unconstrained supplied counting function.
+
+This establishes a safe BASIS for a future definition_names port. No named
+independent Challenge has yet been built, compared or independently replayed.
+No runtime implementation or mathematical recurrence is removed by this patch.
+Do not claim that this proof alone solves the source-size problem.
+
+Proof-erasure inspection: useful but not the size solution
+---------------------------------------------------------
+The original dependency inspector traverses proof subterms inside data values.
+The new ProofErasedStatementAudit skips those subterms while retaining ALL
+declaration types and ALL non-proof computation. Predicate bodies are not
+proofs and remain traversed. The full original root axiom audit is unchanged.
+
+With EXACTLY the same principal roots and original proof-axiom sets:
+  Structural closure: 404 -> 374 declarations (30 removed).
+  Combined closure: 1677 -> 1441 declarations (236 removed).
+No computational definition is removed in either real comparison. This is
+not evidence of a hidden multi-thousand-line computational dependency saving.
+It must not be sold as the answer to the remaining Challenge-size gap.
+
+Admission-free controls retain an actual predicate, runtime branch and data
+value, while excluding the embedded constructor proof. The literal inspector,
+previous source reports and official receipts remain frozen and unchanged.
+
+Evidence and reproduction
+-------------------------
+The four *_COMPILATION.json receipts bind the new inspector, controls, real
+recurrence characterization and typed named-value inspector to exact source
+bytes, Lean version, successful exits and hard resource limits. Their jobs
+ran one compiler at a time on .78, memory capped below 8 GiB, task swap zero.
+Only current JSON reports were retrieved, not source checkpoints or caches.
+
+  python -B -m unittest test_specification_boundary
+  python -B validate_specification_boundary.py
+
+Seven negative/positive validator tests pass. They reject a circular spec,
+unchecked uniqueness, missing proof/root, duplicate binding/declaration,
+prohibited axiom and circular implementation type. Validation also verifies
+the exact frozen rooted Challenge hash. These tests do not substitute for
+kernel checking; the successful source-bound Lean receipts supply that part.
+
+Remaining work is the actual independent specification port, accurate
+principal/support classification, complete second/third entry fit, unchanged
+official Comparator and NanoDa, then honest release metadata/artifact updates.
+The 6413-line literal union remains over-cap. No paper, graph-counting result,
+algorithm claim, previous receipt, public release root or policy cap has been
+removed, weakened or promoted. No push, CI dispatch or submission was made.

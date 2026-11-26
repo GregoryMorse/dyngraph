@@ -1,0 +1,4 @@
+module
+public meta import CompareConstantDiagnostic
+import all StructuralDataPackages
+#constant_diagnostic ReducibleFlow.Formal.unrestrictedCycleProfileWord to "native_cycle_word_diagnostic.json"

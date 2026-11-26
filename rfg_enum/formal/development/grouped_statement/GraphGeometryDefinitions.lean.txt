@@ -1,0 +1,88 @@
+namespace ReducibleFlow.Formal
+universe u w v
+variable {V : Type u}
+/-- Restriction on the ambient carrier, retaining isolated outside vertices. -/
+def inside (E : V → V → Prop) (S : V → Prop) (a b : V) : Prop := S a ∧ S b ∧ E a b
+def insertEdge (E : V → V → Prop) (a b u v : V) : Prop := E u v ∨ (u=a ∧ v=b)
+/-- Simple directed paths record their internal vertices explicitly. -/
+inductive Path (E : V → V → Prop) : V → List V → V → Prop where
+  | nil {a} : Path E a [] a
+  | cons {a b c xs} : E a b → Path E b xs c → a ∉ xs++[c] → Path E a (a::xs) c
+def ChildRegion (E : V → V → Prop) (S : V → Prop) (root t v : V) : Prop :=
+  S v ∧ DeletedSCC (inside E S) root t v
+/-- Recursive SCC hierarchy with ambient unique-entry conditions. -/
+inductive EntryHierarchy (E : V → V → Prop) : (V → Prop) → V → Prop where
+  | node {S root} (rootIn : S root) (entry : ∀ u v, ¬S u → S v → E u v → v=root)
+      (header : V → V) (headerIn : ∀ t, S t → t≠root → ChildRegion E S root t (header t))
+      (children : ∀ t, S t → t≠root → EntryHierarchy E (ChildRegion E S root t) (header t)) :
+      EntryHierarchy E S root
+inductive HierarchyDescent (E : V → V → Prop) (S : V → Prop) (root : V) : (V → Prop) → V → Prop where
+  | self : HierarchyDescent E S root S root
+  | child {P : V → Prop} {p t e : V} (parent : HierarchyDescent E S root P p)
+      (member : P t) (different : t≠p) (headerIn : ChildRegion E P p t e)
+      (certificate : EntryHierarchy E (ChildRegion E P p t) e) :
+      HierarchyDescent E S root (ChildRegion E P p t) e
+section
+variable {I : Type w}
+def BlockCross (E : V → V → Prop) (label : V → I) (i j : I) : Prop :=
+  i≠j ∧ ∃ a b, label a=i ∧ label b=j ∧ E a b
+/-- An arbitrary acyclic header-targeting assembly; SCCs are a conclusion. -/
+structure RegionAssembly (E : V → V → Prop) (root : V) (label : V → I) (header : I → V) : Prop where
+  header_in : ∀ i, label (header i)=i
+  root_header : header (label root)=root
+  strong : ∀ a b, label a=label b → Reach (inside E (fun v => label v=label a)) a b
+  reducible : ∀ i, T1T2Collapse (inducedRelation E (fun v => label v=i)) ⟨header i,header_in i⟩
+  entry : ∀ a b, E a b → label a≠label b → b=header (label b)
+  acyclic : Acyclic (BlockCross E label)
+  reachable : Flow (BlockCross E label) (label root)
+end
+def quotientRelation {Q : Type v} (E : V → V → Prop) (f : V → Q) (a b : Q) : Prop :=
+  a≠b ∧ ∃ x y, f x=a ∧ f y=b ∧ E x y
+noncomputable def blockVertex (S : V → Prop) (a : V) : Option {w // ¬S w} := by
+  classical
+  exact if h : S a then none else some ⟨a,h⟩
+def blockRelation (E : V → V → Prop) (S : V → Prop) := quotientRelation E (blockVertex S)
+/-- Contract the outside of a single-entry block to its fresh return vertex. -/
+def returnRelation (E : V → V → Prop) (S : V → Prop) (b : {w // S w}) :
+    Option {w // S w} → Option {w // S w} → Prop
+  | some a,some d => E a.val d.val
+  | some a,none => ∃ w, ¬S w ∧ E a.val w
+  | none,some d => d=b
+  | none,none => False
+def rootSkeleton (E : V → V → Prop) (h : V) := quotientRelation E (componentOf (deleteVertex E h))
+def RootReturnCertificates (E : V → V → Prop) (h : V) : Prop :=
+  ∀ t, t≠h → ∃ b : {q // DeletedSCC E h t q},
+    (∀ a d, ¬DeletedSCC E h t a → DeletedSCC E h t d → E a d → d=b.val) ∧
+      ∀ root, T1T2Collapse (returnRelation E (DeletedSCC E h t) b) root
+def StrongFibers {Q : Type v} (E : V → V → Prop) (f : V → Q) : Prop :=
+  ∀ a b, f a=f b → Reach (inside E (fun w => f w=f a)) a b
+def ExitSource (E : V → V → Prop) (S : V → Prop) (a : V) : Prop := S a ∧ ∃ b, ¬S b ∧ E a b
+def DominatorCone (E : V → V → Prop) (h x v : V) : Prop := Dominates E h x v
+def UniqueConeEscapeTargets (E : V → V → Prop) (h : V) : Prop :=
+  ∀ x, x≠h → ∀ a d p q, DominatorCone E h x a → ¬DominatorCone E h x d →
+    DominatorCone E h x p → ¬DominatorCone E h x q → E a d → E p q → d=q
+def componentRelation (E : V → V → Prop) (C : Component E) := inducedRelation E (fun v => componentOf E v=C)
+def ComponentEntryAt (E : V → V → Prop) (C : Component E) (h : {v // componentOf E v=C}) : Prop :=
+  ∀ a b, E a b → componentOf E b=C → componentOf E a≠C → b=h.val
+def NonSourceElectionRegions (E : V → V → Prop) : Prop :=
+  ∀ C : Component E, ¬Source (Condensation E) C → ∃ h : {v // componentOf E v=C},
+    ComponentEntryAt E C h ∧ T1T2Collapse (componentRelation E C) h
+/-- Unpointed contractions act on partitions of the original vertex labels. -/
+def PartitionCross (E : V → V → Prop) (R : Setoid V) (a b : V) : Prop :=
+  ¬R.r a b ∧ ∃ x y, R.r x a ∧ R.r y b ∧ E x y
+def PartitionEligible (E : V → V → Prop) (R : Setoid V) (p v : V) : Prop :=
+  PartitionCross E R p v ∧ ∀ x, PartitionCross E R x v → R.r x p
+def MergeGroup (R : Setoid V) (p v x : V) : Prop := R.r x p ∨ R.r x v
+def MergeRelation (R : Setoid V) (p v x y : V) : Prop := R.r x y ∨ (MergeGroup R p v x ∧ MergeGroup R p v y)
+def mergePartition (R : Setoid V) (p v : V) : Setoid V where
+  r := MergeRelation R p v
+  iseqv := by sorry
+def PartitionStep (E : V → V → Prop) (R S : Setoid V) : Prop :=
+  ∃ p v, PartitionEligible E R p v ∧ S=mergePartition R p v
+def PartitionNormal (E : V → V → Prop) (R : Setoid V) : Prop := ∀ p v, ¬PartitionEligible E R p v
+def discretePartition (V : Type u) : Setoid V where
+  r := Eq
+  iseqv := by sorry
+def PartitionOneCell (R : Setoid V) : Prop := ∃ a, ∀ b, R.r b a
+def HasUnpointedHeader (E : V → V → Prop) : Prop := ∃ root, T1T2Collapse E root
+end ReducibleFlow.Formal

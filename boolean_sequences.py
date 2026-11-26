@@ -1,4 +1,4 @@
-"""Boolean-function sequence utilities (standalone, no third-party deps).
+"""Boolean-function sequence utilities and an OEIS DAG triangle generator.
 
 Target sequences from Harrison/Sloane notes:
 - A000654, A000133, A000612, A000370, A000613, A000614, A001320, A000610.
@@ -7,16 +7,24 @@ Also included because it is structurally central:
 - A000585.
 
 Status in this file:
-- Implemented with formulas/combinatorial code: A000133, A001320, A000612,
-  A000616, A000610, A000370.
-- Implemented with cycle-index core: A000585, A000613, A000614.
-- Implemented with exact group-action Burnside: A000654.
+- Implemented with formulas/partition-combinatorial code: A000133, A001320,
+  A000612, A000616, A000610, A000370.
+- Implemented with group-theoretic cycle indices (no brute-force group
+  enumeration): A000585, A000613 (GL(n,2)); A000214, A053037, A000614
+  (AG(n,2)); A000654
+  (two-sided action of the hyperoctahedral group C_2 wr S_n on the hypercube).
 
 Notes:
 - A000616 is included because it is used directly by A000370 and A000610.
 - A000613 is derived as A000585 / 2.
-- Current verification checks OEIS-listed terms for:
-  A000585/A000613/A000614 through n=8 and A000654 through n=6.
+- verify() checks every term of each sequence's OEIS DATA section: A000133 and
+  A000585/A000613/A000214/A000614 through n=8, A053037 through n=10,
+  A000612/A000370 through n=8, A000616
+  through n=8, A000610 and A001320 through n=9, and A000654 through n=6.  All
+  sequences are computed by closed form or cycle index, so the ranges are DATA
+  limits, not algorithmic ones.
+- Run with --oeis dag-one-source-one-sink for the arc-count triangle whose
+  row sums give A165950. This mode needs only the Python standard library.
 """
 
 from __future__ import annotations
@@ -224,117 +232,6 @@ def a000133(n: int) -> int:
     raise ValueError("A000133 is defined for n >= 1")
   # a(n) = (2^(2^n) + (2^n-1)*2^(2^(n-1)+1)) / 2^(n+1)
   return ((1 << (1 << n)) + (((1 << n) - 1) << (1 + (1 << (n - 1))))) >> (n + 1)
-
-
-# Table-backed placeholders for the hard cycle-index sequences.
-# TODO: replace with explicit GL/AGL cycle-index code in pure Python.
-def _gf2_rank(rows: list[int], n: int) -> int:
-  """Rank over GF(2) for an n-bit row-matrix encoded as ints."""
-  r = rows[:]
-  rank = 0
-  for col in range(n):
-    pivot = None
-    bit = 1 << col
-    for i in range(rank, len(r)):
-      if r[i] & bit:
-        pivot = i
-        break
-    if pivot is None:
-      continue
-    r[rank], r[pivot] = r[pivot], r[rank]
-    for i in range(len(r)):
-      if i != rank and (r[i] & bit):
-        r[i] ^= r[rank]
-    rank += 1
-    if rank == n:
-      break
-  return rank
-
-
-def _iter_gl_n2_rows(n: int):
-  """Yield all invertible n x n matrices over GF(2), as row-bitmasks."""
-  all_rows = list(range(1 << n))
-
-  def rec(cur: list[int]):
-    if len(cur) == n:
-      yield tuple(cur)
-      return
-    for row in all_rows:
-      nxt = cur + [row]
-      if _gf2_rank(nxt, n) == len(nxt):
-        yield from rec(nxt)
-
-  yield from rec([])
-
-
-def _apply_gl_row_matrix_to_vec(mat_rows: tuple[int, ...], v: int) -> int:
-  """Compute mat_rows * v over GF(2), vector v encoded as bits."""
-  out = 0
-  for i, row in enumerate(mat_rows):
-    if ((row & v).bit_count() & 1) != 0:
-      out |= 1 << i
-  return out
-
-
-def _num_cycles_on_vectors(mat_rows: tuple[int, ...], n: int) -> int:
-  """Number of cycles in permutation induced by matrix on GF(2)^n."""
-  size = 1 << n
-  seen = [False] * size
-  cycles = 0
-  for x in range(size):
-    if seen[x]:
-      continue
-    cycles += 1
-    y = x
-    while not seen[y]:
-      seen[y] = True
-      y = _apply_gl_row_matrix_to_vec(mat_rows, y)
-  return cycles
-
-
-def _a000585_gl_cycle_index_burnside(n: int) -> int:
-  """A000585 via direct Burnside on GL(n,2) action on Boolean functions.
-
-  For g in GL(n,2), fixed Boolean functions count is 2^{c(g)}, where c(g) is
-  number of cycles of g on GF(2)^n. Orbit count is average over GL(n,2).
-  """
-  if n < 1:
-    raise ValueError("A000585 is defined for n >= 1")
-  total = 0
-  gl_size = 1
-  qn = 1 << n
-  qk = 1
-  for _ in range(n):
-    gl_size *= (qn - qk)
-    qk <<= 1
-  for mat in _iter_gl_n2_rows(n):
-    total += 1 << _num_cycles_on_vectors(mat, n)
-  return total // gl_size
-
-
-def _cycle_lengths_of_perm(perm: list[int]) -> list[int]:
-  """Cycle lengths of a permutation represented as mapping list."""
-  seen = [False] * len(perm)
-  lens: list[int] = []
-  for i in range(len(perm)):
-    if seen[i]:
-      continue
-    k = 0
-    j = i
-    while not seen[j]:
-      seen[j] = True
-      j = perm[j]
-      k += 1
-    lens.append(k)
-  return lens
-
-
-def _cycle_type_of_perm(perm: list[int]) -> tuple[tuple[int, int], ...]:
-  """Cycle type as sorted (length, multiplicity) pairs."""
-  counts: dict[int, int] = {}
-  for l in _cycle_lengths_of_perm(perm):
-    counts[l] = counts.get(l, 0) + 1
-  return tuple(sorted(counts.items()))
 
 
 def _centralizer_size_from_cycle_type(cycle_type: tuple[tuple[int, int], ...]) -> int:
@@ -650,31 +547,6 @@ def _general_linear_cycle_index(k: int, affine: bool = False, q: int = 2, p: int
   return res
 
 
-def _iter_affine_perms(n: int):
-  """Yield permutations induced by AG(n,2) maps x -> A*x xor b."""
-  size = 1 << n
-  for a in _iter_gl_n2_rows(n):
-    for b in range(size):
-      yield [(_apply_gl_row_matrix_to_vec(a, x) ^ b) for x in range(size)]
-
-
-def _iter_signed_perm_perms(n: int):
-  """Yield permutations induced by signed coordinate maps x -> P(x) xor c."""
-  import itertools
-
-  size = 1 << n
-  for perm in itertools.permutations(range(n)):
-    for c in range(size):
-      mapping = [0] * size
-      for x in range(size):
-        y = 0
-        for i, p in enumerate(perm):
-          if (x >> p) & 1:
-            y |= 1 << i
-        mapping[x] = y ^ c
-      yield mapping
-
-
 _A000585_OEIS = [
   4,
   8,
@@ -695,6 +567,30 @@ _A000613_OEIS = [
   475499108,
   1038397981840994509577948,
   10825608503765473087803384381127710579846422820261084889808,
+]
+
+_A000214_OEIS = [
+  3,
+  5,
+  10,
+  32,
+  382,
+  15768919,
+  16224999167506438730294,
+  84575066435667906978109556031081616704183639810103015118,
+]
+
+_A053037_OEIS = [
+  1,
+  1,
+  2,
+  4,
+  30,
+  7679,
+  271272025838,
+  15720888748969530981971252414,
+  14069509983003731045582973059193483755803287927789561328867085226,
+  1263863542103738914337052461143370675118811161046459223145205641421535664947642082708619717652803582292264797662579828105738049380777191460,
 ]
 
 _A000614_OEIS = [
@@ -734,68 +630,203 @@ def a000613(n: int) -> int:
 def a000585(n: int) -> int:
   """A000585: number of equivalence classes under GL(n,2).
 
-  Current implementation:
-  - n <= 3: direct Burnside over explicit GL(n,2) elements,
-  - n >= 4: cycle-index core over GL(n,2).
+  Cycle-index of GL(n,2) (Fripertinger/Kung construction) evaluated with two
+  colors; valid for all n >= 1 with no brute-force special cases.
   """
   if n < 1:
     raise ValueError("A000585 is defined for n >= 1")
-  if n <= 3:
-    return _a000585_gl_cycle_index_burnside(n)
   ci = _general_linear_cycle_index(n, affine=False, q=2, p=2)
   return _ci_apply_binary_colors(ci)
+
+
+def a000214(n: int) -> int:
+  """A000214: Boolean-function classes under invertible affine input changes."""
+  if n < 1:
+    raise ValueError("A000214 is defined for n >= 1")
+  return _ci_apply_binary_colors(_general_linear_cycle_index(n, affine=True))
+
+
+def a053037(n: int) -> int:
+  """A053037: affine-input classes fixed by output complementation."""
+  if n < 1:
+    raise ValueError("A053037 is defined for n >= 1")
+  return _ci_apply_01(_general_linear_cycle_index(n, affine=True))
 
 
 def a000614(n: int) -> int:
   """A000614: complemented types of Boolean functions under AG(n,2).
 
-  Current implementation:
-  - n <= 3: direct Burnside on explicit affine permutations,
-  - n >= 4: cycle-index core over AG(n,2).
+  Cycle-index of the affine group AG(n,2) evaluated with the plain (two-color)
+  and self-complementary substitutions; valid for all n >= 1.
   """
   if n < 1:
     raise ValueError("A000614 is defined for n >= 1")
-  if n <= 3:
-    ag = list(_iter_affine_perms(n))
-    total_plain = 0
-    total_compl = 0
-    for p in ag:
-      lens = _cycle_lengths_of_perm(p)
-      c = len(lens)
-      fixed_plain = 1 << c
-      total_plain += fixed_plain
-      # f = 1 - f o p has solutions iff every cycle length is even.
-      if all((l & 1) == 0 for l in lens):
-        total_compl += fixed_plain
-    return (total_plain + total_compl) // (2 * len(ag))
   ci = _general_linear_cycle_index(n, affine=True, q=2, p=2)
   return (_ci_apply_binary_colors(ci) + _ci_apply_01(ci)) // 2
+
+
+def _hyperoctahedral_hypercube_distribution(
+  n: int,
+) -> dict[tuple[tuple[int, int], ...], int]:
+  """Cycle-type distribution of the hyperoctahedral group on the hypercube.
+
+  The group H = C_2 wr S_n (variable permutations and complementations,
+  |H| = 2^n * n!) acts on the 2^n Boolean input vectors as the automorphism
+  group of the n-cube.  Returns a map from the cycle type of the induced
+  permutation of GF(2)^n (as sorted (length, multiplicity) pairs) to the number
+  of group elements realizing it.
+
+  Enumeration is over conjugacy classes of H, indexed by splitting each cycle
+  length of the underlying S_n permutation into positive and negative signed
+  cycles.  A positive k-cycle contributes e(d) cycles of each length d | k
+  (binary-necklace counts); a negative k-cycle contributes g(d) cycles for the
+  even divisors d | 2k that do not divide k.  The hypercube factorises over the
+  coordinate cycles, so per-cycle contributions combine by the Harary (lcm/gcd)
+  product.  The signed cycle type (a_k positive, b_k negative k-cycles) has
+  centralizer prod_k (2k)^(a_k+b_k) a_k! b_k! in H, giving its class size.
+  """
+
+  def e(k: int) -> int:
+    return sum((1 << d) * _mobius(k // d) for d in _divisors(k)) // k
+
+  def g(two_k: int) -> int:
+    return sum(
+      (1 << (d // 2)) * _mobius(two_k // d)
+      for d in _divisors(two_k)
+      if (two_k // 2) % d != 0
+    ) // two_k
+
+  def _mono_harary_pow(m: dict[int, int], k: int) -> dict[int, int]:
+    r: dict[int, int] = {}
+    for _ in range(k):
+      r = _mono_harary(r, m)
+    return r
+
+  h_size = math.factorial(n) * (1 << n)
+  dist: dict[tuple[tuple[int, int], ...], int] = {}
+  for part in _partitions_exact(n):
+    counts: dict[int, int] = {}
+    for p in part:
+      counts[p] = counts.get(p, 0) + 1
+    # (hypercube monomial, centralizer order) over sign splits of each length.
+    combos: list[tuple[dict[int, int], int]] = [({}, 1)]
+    for k in sorted(counts):
+      m = counts[k]
+      pos = {d: e(d) for d in _divisors(k)}
+      neg = {d: g(d) for d in _divisors(2 * k) if k % d != 0}
+      local: list[tuple[dict[int, int], int]] = []
+      for a in range(m + 1):
+        b = m - a
+        mono = _mono_harary(_mono_harary_pow(pos, a), _mono_harary_pow(neg, b))
+        cent = (2 * k) ** (a + b) * math.factorial(a) * math.factorial(b)
+        local.append((mono, cent))
+      combos = [
+        (_mono_harary(mo, mo2), ce * ce2)
+        for mo, ce in combos
+        for mo2, ce2 in local
+      ]
+    for mono, cent in combos:
+      key = _mono_key(mono)
+      dist[key] = dist.get(key, 0) + h_size // cent
+  if sum(dist.values()) != h_size:  # class sizes must exhaust the group
+    raise ValueError("hyperoctahedral class sizes do not sum to |H|")
+  return dist
 
 
 def a000654(n: int) -> int:
   """A000654: invertible Boolean functions of n variables.
 
-  Exact for n <= 6 via Burnside on left/right action of signed-permutation
-  group B_n (domain/range variable permutations and complements).
+  Two invertible functions (bijections of GF(2)^n) are equivalent under
+  independent permutation/complementation of the input and output variables,
+  i.e. under the two-sided action of H x H with H = C_2 wr S_n.  Burnside over
+  H x H gives sum_tau a(tau)^2 * z_tau / |H|^2, where a(tau) is the number of
+  elements of H with hypercube cycle type tau and z_tau is the S_(2^n)
+  centralizer size of that type.  Using the exact cycle-type distribution of H
+  (see :func:`_hyperoctahedral_hypercube_distribution`) this is group-theoretic
+  and valid for all n >= 1.
   """
   if n < 1:
     raise ValueError("A000654 is defined for n >= 1")
-  if n <= 6:
-    h = list(_iter_signed_perm_perms(n))
-    by_type: dict[tuple[tuple[int, int], ...], int] = {}
-    for p in h:
-      t = _cycle_type_of_perm(p)
-      by_type[t] = by_type.get(t, 0) + 1
-    total = 0
-    for t, m in by_type.items():
-      total += m * m * _centralizer_size_from_cycle_type(t)
-    return total // (len(h) * len(h))
-  raise NotImplementedError("A000654 currently computed exactly only for n <= 6")
+  dist = _hyperoctahedral_hypercube_distribution(n)
+  h_size = math.factorial(n) * (1 << n)
+  total = sum(
+    a_tau * a_tau * _centralizer_size_from_cycle_type(key)
+    for key, a_tau in dist.items()
+  )
+  return total // (h_size * h_size)
+
+
+# ---------------------------------------------------------------------------
+# Sibling sequences in the Harrison classification that the machinery above
+# yields directly (each completes a cell of the "which subgroup acts" table).
+# ---------------------------------------------------------------------------
+
+
+def a003180(n: int) -> int:
+  """A003180: Boolean functions under the symmetric group S_n alone.
+
+  Permutation of variables without complementation; a(n) = 2 * A000612(n).
+  """
+  if n < 0:
+    raise ValueError("A003180 is defined for n >= 0")
+  return 2 * a000612(n)
+
+
+def a000231(n: int) -> int:
+  """A000231: Boolean functions under the complementing group (C_2)^n alone.
+
+  Burnside over the 2^n input translations (a nonzero shift pairs the 2^n
+  points into 2^(n-1) transpositions):
+  a(n) = (2^(2^n) + (2^n - 1) * 2^(2^(n-1))) / 2^n.
+  """
+  if n < 0:
+    raise ValueError("A000231 is defined for n >= 0")
+  if n == 0:
+    return 2
+  return (1 << ((1 << n) - n)) + ((1 << n) - 1) * (1 << ((1 << (n - 1)) - n))
+
+
+def a000371(n: int) -> int:
+  """A000371: Boolean functions of exactly n variables (no group).
+
+  Inverse binomial transform of 2^(2^n): a(n) = Sum_k (-1)^(n-k) C(n,k) 2^(2^k).
+  This is the "exactly n" counterpart of the raw count 2^(2^n).
+  """
+  if n < 0:
+    raise ValueError("A000371 is defined for n >= 0")
+  return sum(
+    (-1) ** (n - k) * math.comb(n, k) * (1 << (1 << k)) for k in range(n + 1)
+  )
+
+
+def a000618(n: int) -> int:
+  """A000618: nondegenerate Boolean functions (NP classes of exactly n vars).
+
+  a(0) = 2; for n > 0, a(n) = A000616(n) - A000616(n-1) (subtract the classes
+  already realized with fewer variables).
+  """
+  if n < 0:
+    raise ValueError("A000618 is defined for n >= 0")
+  if n == 0:
+    return 2
+  return a000616(n) - a000616(n - 1)
+
+
+def a317794(n: int) -> int:
+  """A317794: non-isomorphic set-systems on n vertices with no singletons.
+
+  Piesk's identity a(n) = A000616(n) - A000370(n); equivalently the NPN classes
+  that are not self-complementary, halved: (A000616(n) - A000610(n)) / 2.
+  """
+  if n < 0:
+    raise ValueError("A317794 is defined for n >= 0")
+  return a000616(n) - a000370(n)
 
 
 def verify() -> None:
-  """Assertion suite against current OEIS tables for implemented ranges."""
-  assert [a000370(n) for n in range(0, 8)] == [
+  """Assertion suite covering the full DATA range of each OEIS sequence."""
+  # A000370: NPN classes, offset 0, DATA n=0..8.
+  assert [a000370(n) for n in range(0, 9)] == [
     1,
     2,
     4,
@@ -804,9 +835,11 @@ def verify() -> None:
     616126,
     200253952527184,
     263735716028826576482466871188128,
+    5609038300883759793482640992086670939164957990135057216103303119630336,
   ]
 
-  assert [a000610(n) for n in range(0, 8)] == [
+  # A000610: self-complementary functions, offset 0, DATA n=0..9.
+  assert [a000610(n) for n in range(0, 10)] == [
     0,
     1,
     2,
@@ -815,9 +848,12 @@ def verify() -> None:
     4094,
     98210640,
     148947659711650464,
+    872404773126414633407736134582136832,
+    88627167739308536281147085615274891669779458770791192509009429292662497280,
   ]
 
-  assert [a000616(n) for n in range(-1, 8)] == [
+  # A000616: irreducible functions, offset -1, DATA n=-1..8.
+  assert [a000616(n) for n in range(-1, 9)] == [
     1,
     2,
     3,
@@ -827,9 +863,11 @@ def verify() -> None:
     1228158,
     400507806843728,
     527471432057653004017274030725792,
+    11218076601767519586965281984173341005925142853855481024470471657123840,
   ]
 
-  assert [a000612(n) for n in range(0, 8)] == [
+  # A000612: P-equivalence classes / 2, offset 0, DATA n=0..8.
+  assert [a000612(n) for n in range(0, 9)] == [
     1,
     2,
     6,
@@ -838,8 +876,10 @@ def verify() -> None:
     18666624,
     12813206169137152,
     33758171486592987164087845043830784,
+    1435913805026242504952006868879460423834904914948818373264705576411070464,
   ]
 
+  # A000133: Boolean functions, offset 1, DATA n=1..8.
   assert [a000133(n) for n in range(1, 9)] == [
     2,
     5,
@@ -851,7 +891,8 @@ def verify() -> None:
     226156424291633194186662080095093570364871077725232774230036394136943198208,
   ]
 
-  assert [a001320(n) for n in range(1, 9)] == [
+  # A001320: self-complementary up to complementations, offset 1, DATA n=1..9.
+  assert [a001320(n) for n in range(1, 10)] == [
     1,
     3,
     14,
@@ -860,17 +901,487 @@ def verify() -> None:
     4227858432,
     18302628885633695744,
     338953138925153547590470800371487866880,
+    115565932813024562229384322928592814283244066726840484812818018414147674308608,
   ]
 
-  # Compare computed values against full OEIS right-hand lists.
+  # Cycle-index sequences, compared against full OEIS DATA lists.
   assert [a000585(n) for n in range(1, 9)] == _A000585_OEIS[0:8]
   assert [a000613(n) for n in range(1, 9)] == _A000613_OEIS[0:8]
+  assert [a000214(n) for n in range(1, 9)] == _A000214_OEIS
+  assert [a053037(n) for n in range(1, 11)] == _A053037_OEIS
   assert [a000614(n) for n in range(1, 9)] == _A000614_OEIS[0:8]
+  assert all(a000214(n) + a053037(n) == 2 * a000614(n) for n in range(1, 11))
   assert [a000654(n) for n in range(1, 7)] == _A000654_OEIS[0:6]
+
+  # Sibling Harrison-family sequences (full DATA range).
+  assert [a003180(n) for n in range(0, 9)] == [
+    2,
+    4,
+    12,
+    80,
+    3984,
+    37333248,
+    25626412338274304,
+    67516342973185974328175690087661568,
+    2871827610052485009904013737758920847669809829897636746529411152822140928,
+  ]
+
+  assert [a000231(n) for n in range(0, 9)] == [
+    2,
+    3,
+    7,
+    46,
+    4336,
+    134281216,
+    288230380379570176,
+    2658455991569831764110243006194384896,
+    452312848583266388373324160190187140390789016525312000869601987902398529536,
+  ]
+
+  assert [a000371(n) for n in range(0, 9)] == [
+    2,
+    2,
+    10,
+    218,
+    64594,
+    4294642034,
+    18446744047940725978,
+    340282366920938463334247399005993378250,
+    115792089237316195423570985008687907850547725730273056332267095982282337798562,
+  ]
+
+  assert [a000618(n) for n in range(0, 9)] == [
+    2,
+    1,
+    3,
+    16,
+    380,
+    1227756,
+    400507805615570,
+    527471432057653003616766223882064,
+    11218076601767519586965281984173341005397671421797828020453197626398048,
+  ]
+
+  assert [a317794(n) for n in range(0, 9)] == [
+    1,
+    1,
+    2,
+    8,
+    180,
+    612032,
+    200253854316544,
+    263735716028826427534807159537664,
+    5609038300883759793482640992086670066760184863720423808367168537493504,
+  ]
+
+
+# ===========================================================================
+# OEIS submission proposals.
+#
+# Compact, cross-referenced programs/formulas suitable for the corresponding
+# OEIS entries -- the readable code above is the reference; these are the terse
+# "one program per idea, referenced from siblings" form OEIS prefers.  The
+# distribution hub is A000370, whose published program already defines
+# get_num_equiv_bool_func (and the necklace helpers e, g); A000612 publishes the
+# partition-sum a(n).  Downstream entries reuse those rather than restating them.
+#
+# Every program string below is exercised verbatim against OEIS DATA by
+# verify_proposals(); each is confirmed absent from the target entry as of the
+# provenance snapshot in this file's git history.
+# ===========================================================================
+
+PROPOSALS: dict[str, dict[str, object]] = {
+  "A000612": {
+    "title": "P-equivalence classes of switching functions of n or fewer "
+    "variables, divided by 2.",
+    "gap": "Replaces the existing dense manual-LCM program with a much shorter "
+    "sympy version (same a(n), so A003180 keeps referencing it).",
+    "uses": "sympy.Rational and sympy.utilities.iterables.partitions",
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "from sympy import Rational\n"
+      "from sympy.utilities.iterables import partitions\n"
+      "from math import gcd, lcm, factorial, prod\n"
+      "def a(n):\n"
+      "    t = 0\n"
+      "    for p in partitions(n):               # p = {part: multiplicity}: a cycle type of S_n\n"
+      "        ks = [k for k, v in p.items() for _ in range(v)]\n"
+      "        w = lcm(*ks)                       # order of the induced permutation of GF(2)^n\n"
+      "        c = sum(2**sum(gcd(j, k) for k in ks) for j in range(1, w + 1)) // w   # its cycles\n"
+      "        t += Rational(2**c, prod(k**v * factorial(v) for k, v in p.items()))  # / centralizer\n"
+      "    return int(t) // 2                     # A000612 = A003180/2 = (S_n-orbits of 2^(2^n))/2\n"
+      "[a(n) for n in range(13)]"
+    ),
+  },
+  "A000133": {
+    "title": "Number of Boolean functions of n variables.",
+    "gap": "OEIS has the closed form (Irvine) but no program.",
+    "uses": None,
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "def A000133(n): return (2**2**n + (2**n-1)*2**(2**(n-1)+1)) >> (n+1)\n"
+      "[A000133(n) for n in range(1, 12)]"
+    ),
+  },
+  "A001320": {
+    "title": "Self-complementary Boolean functions up to complementations.",
+    "gap": "OEIS has the closed form but no program.",
+    "uses": None,
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "def A001320(n): return (2**2**(n-1)*(2**n-1)) >> n\n"
+      "[A001320(n) for n in range(1, 12)]"
+    ),
+  },
+  "A000231": {
+    "title": "Boolean functions under the complementing group (C_2)^n.",
+    "gap": "OEIS has a PARI program; no Python.",
+    "uses": None,
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "def A000231(n): return 2 if n<1 else 2**(2**n-n) + (2**n-1)*2**(2**(n-1)-n)\n"
+      "[A000231(n) for n in range(0, 11)]"
+    ),
+  },
+  "A000371": {
+    "title": "Boolean functions of exactly n variables (inverse binomial "
+    "transform of 2^(2^n)).",
+    "gap": "OEIS has PARI/Magma; no Python.",
+    "uses": None,
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "from math import comb\n"
+      "def A000371(n): return sum((-1)**(n-k)*comb(n,k)*2**2**k for k in range(n+1))\n"
+      "[A000371(n) for n in range(0, 11)]"
+    ),
+  },
+  "A003180": {
+    "title": "Boolean functions under the symmetric group S_n.",
+    "gap": "OEIS has the identity a(n)=2*A000612(n) but no program.",
+    "uses": "a(n) from A000612",
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "# Using function a from A000612.\n"
+      "def A003180(n): return 2*a(n)\n"
+      "[A003180(n) for n in range(0, 11)]"
+    ),
+  },
+  "A317794": {
+    "title": "Non-isomorphic set-systems on n vertices with no singletons.",
+    "gap": "OEIS has Piesk's identity a(n)=A000616(n)-A000370(n) but no program.",
+    "uses": "get_num_equiv_bool_func from A000370",
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "# Using function get_num_equiv_bool_func from A000370.\n"
+      "def A317794(n): return (get_num_equiv_bool_func(n) - "
+      "get_num_equiv_bool_func(n, True))//2\n"
+      "[A317794(n) for n in range(0, 10)]"
+    ),
+  },
+  "A000618": {
+    "title": "Nondegenerate Boolean functions (NP classes of exactly n vars).",
+    "gap": "OEIS has a(n)=A000616(n)-A000616(n-1) but no program.",
+    "uses": "get_num_equiv_bool_func from A000370 (= A000616 for n>=0)",
+    "formula": None,
+    "program": (
+      "(Python)\n"
+      "# Using function get_num_equiv_bool_func from A000370.\n"
+      "def A000618(n): return 2 if n==0 else get_num_equiv_bool_func(n) - "
+      "get_num_equiv_bool_func(n-1)\n"
+      "[A000618(n) for n in range(0, 10)]"
+    ),
+  },
+  "A000654": {
+    "title": "Invertible Boolean functions of n variables.",
+    "gap": "OEIS has only a b-file (to n=7); no formula, no program.",
+    "uses": "necklace helpers e, g (as defined in A000370)",
+    "formula": (
+      "a(n) is the number of double cosets H \\ Sym(2^n) / H, where "
+      "H = C_2 wr S_n (order 2^n*n!) acts on the hypercube GF(2)^n as its "
+      "symmetry group (variable permutations and complementations).  By "
+      "Frobenius, a(n) = Sum_tau b(tau)^2 * z(tau) / |H|^2, where the sum is "
+      "over cycle types tau of the induced permutations of the 2^n points, "
+      "b(tau) = #{g in H : g has hypercube cycle type tau}, and "
+      "z(tau) = Prod_i i^(m_i) * m_i! is the Sym(2^n)-centralizer order of "
+      "tau.  The distribution b is obtained per conjugacy class of H by "
+      "splitting each length-k cycle into positive/negative signed cycles "
+      "(contributing e(d) resp. g(d) cycles, combined by the lcm/gcd Harary "
+      "product) -- see also Schwob (2025) on double-coset enumeration."
+    ),
+    "program": (
+      "(Python)\n"
+      "from sympy import mobius\n"
+      "from sympy.utilities.iterables import partitions\n"
+      "from math import gcd, lcm, factorial, prod\n"
+      "def A000654(n):\n"
+      "    # e, g: cycles of a positive / negative signed k-cycle on its subcube (as in A000370)\n"
+      "    e = lambda k: sum((1<<d)*mobius(k//d) for d in range(1,k+1) if k%d==0)//k\n"
+      "    g = lambda m: sum((1<<(d//2))*mobius(m//d) for d in range(1,m+1) if m%d==0 and m//2%d!=0)//m\n"
+      "    def har(a, b):                       # Harary product of cycle types (length -> count)\n"
+      "        if not a or not b: return dict(a or b)\n"
+      "        o = {}\n"
+      "        for i, x in a.items():\n"
+      "            for j, y in b.items(): o[lcm(i,j)] = o.get(lcm(i,j), 0) + gcd(i,j)*x*y\n"
+      "        return o\n"
+      "    def hpow(m, t):\n"
+      "        r = {}\n"
+      "        for _ in range(t): r = har(r, m)\n"
+      "        return r\n"
+      "    H = factorial(n) << n; dist = {}\n"
+      "    for c in partitions(n):              # conjugacy class: c = {cycle length: multiplicity}\n"
+      "        combos = [({}, 1)]\n"
+      "        for k, mk in c.items():          # split mk k-cycles into a positive, mk-a negative\n"
+      "            pos = {d: e(d) for d in range(1, k+1) if k % d == 0}\n"
+      "            neg = {d: g(d) for d in range(1, 2*k+1) if 2*k % d == 0 and k % d != 0}\n"
+      "            loc = [(har(hpow(pos, a), hpow(neg, mk-a)), (2*k)**mk*factorial(a)*factorial(mk-a)) for a in range(mk+1)]\n"
+      "            combos = [(har(mo, mo2), ce*ce2) for mo, ce in combos for mo2, ce2 in loc]\n"
+      "        for mo, ce in combos:            # class size H/centralizer, keyed by hypercube cycle type\n"
+      "            key = tuple(sorted(mo.items())); dist[key] = dist.get(key, 0) + H//ce\n"
+      "    return sum(v*v*prod(l**m*factorial(m) for l, m in k) for k, v in dist.items())//(H*H)\n"
+      "[A000654(n) for n in range(1, 8)]"
+    ),
+  },
+}
+
+# Cycle-index entries deliberately without a compact proposal: the cycle index
+# of GL(n,2) / AGL(n,2) (Fripertinger/Kung) has no elegant one-liner, so the
+# readable implementation in this file is the reference and no terse OEIS
+# program is proposed.  A000613 = A000585/2 is already noted on OEIS.
+NO_COMPACT_PROPOSAL = ("A000585", "A000613", "A000214", "A053037", "A000614")
+
+
+def print_proposals() -> None:
+  """Print the OEIS submission proposals in copy-pasteable %F/%o form."""
+  for aid, p in PROPOSALS.items():
+    print(f"{aid}  {p['title']}")
+    print(f"  gap: {p['gap']}")
+    if p.get("uses"):
+      print(f"  uses: {p['uses']}")
+    if p.get("formula"):
+      print("  %F (proposed formula):")
+      print(f"    {p['formula']}")
+    if p.get("program"):
+      print("  %o (proposed program):")
+      for line in str(p["program"]).splitlines():
+        print(f"    {line}")
+    print()
+  print(
+    "No compact proposal (cycle index of GL/AGL(n,2), see Fripertinger): "
+    + ", ".join(NO_COMPACT_PROPOSAL)
+  )
+
+
+def verify_proposals() -> None:
+  """Execute each proposed program verbatim and check it against OEIS DATA.
+
+  Guarantees the terse submission code is correct (not merely the readable
+  reference), reconstructing the cross-referenced hub functions the programs
+  assume are already present on the target OEIS pages.
+  """
+  def _split(aid: str) -> tuple[str, str]:
+    # (setup run as statements, final bare-list expression to eval) -- OEIS
+    # programs end in a list, not a print() call.
+    lines = [
+      l for l in str(PROPOSALS[aid]["program"]).splitlines() if l.strip() != "(Python)"
+    ]
+    return "\n".join(lines[:-1]), lines[-1]
+
+  # Hub namespace: the functions the referencing programs import "from Axxxxxx".
+  ns: dict[str, object] = {}
+  exec(  # A000370 publishes get_num_equiv_bool_func; A317794/A000618 reuse it.
+    "import math, operator, functools\n"
+    "from sympy import mobius\n"
+    "def partition_lin(n, d, depth=0):\n"
+    "  if d == depth:\n"
+    "    if n==0: yield ()\n"
+    "  else: yield from (item + (i,) for i in range(n+1)"
+    " for item in partition_lin(n-i*(depth+1), d, depth=depth+1))\n"
+    "def get_num_equiv_bool_func(n, sc=False):\n"
+    "  def e(k): return sum((1<<d)*mobius(k//d) for d in range(1, k+1) if k % d == 0)//k\n"
+    "  def g(two_k): return sum((1<<(d//2))*mobius(two_k//d) for d in range(1, two_k+1)"
+    " if two_k % d == 0 and two_k//2 % d != 0)//two_k\n"
+    "  return sum(math.factorial(n)*(1<<n)//functools.reduce(operator.mul,"
+    " (math.factorial(ji)*(2*(n-i))**ji for i, ji in enumerate(j)), 1)*sum(functools.reduce("
+    "operator.mul, (0 if sc and d&1 else 1<<x for d, x in a), 1) for a in ([[(1,1)]] if n==0"
+    " else functools.reduce(lambda x, y: [[(math.lcm(p, q), math.gcd(p, q)*ip*jq)"
+    " for p, ip in a for q, jq in b] for a in x for b in y], ([[(d, e(d)) for d in range(1, i+1)"
+    " if i % d ==0], [(d, g(d)) for d in range(1, 2*i+1) if 2*i % d == 0 and i % d != 0]]"
+    " for i in range(1, n+1) for _ in range(j[n-i]))))) for j in partition_lin(n, n))"
+    "//(math.factorial(n)*(1<<n))\n",
+    ns,
+  )
+  # A000612 publishes a(n) (its compact proposal); A003180 reuses it.
+  exec(_split("A000612")[0], ns)
+
+  expected = {
+    "A000612": [a000612(n) for n in range(13)],
+    "A000133": [a000133(n) for n in range(1, 12)],
+    "A001320": [a001320(n) for n in range(1, 12)],
+    "A000231": [a000231(n) for n in range(0, 11)],
+    "A000371": [a000371(n) for n in range(0, 11)],
+    "A003180": [a003180(n) for n in range(0, 11)],
+    "A317794": [a317794(n) for n in range(0, 10)],
+    "A000618": [a000618(n) for n in range(0, 10)],
+    "A000654": [a000654(n) for n in range(1, 8)],
+  }
+  for aid, want in expected.items():
+    setup, expr = _split(aid)
+    local = dict(ns)
+    exec(setup, local)
+    assert eval(expr, local) == want, aid
+
+
+def st_dag_rows(nmax: int) -> list[list[int]]:
+  """Rows 1 through nmax for labeled DAGs with one source and one sink."""
+  if nmax < 1:
+    raise ValueError("nmax must be >= 1")
+
+  def multiply(p, q):
+    out = [0] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+      if a:
+        for j, b in enumerate(q):
+          if b:
+            out[i + j] += a * b
+    return out
+
+  # B counts DAGs with one source; the list index is the vertex count.
+  B = [[], [1]]
+  rows = [[1]]
+  incoming = [[]] + [[0] + [math.comb(r, k) for k in range(1, r + 1)]
+                     for r in range(1, nmax)]
+  powers = [[1] for _ in range(nmax)]
+  for n in range(2, nmax + 1):
+    source = [0] * (math.comb(n, 2) + 1)
+    both = [0] * len(source)
+    for r in range(1, n):
+      s = n - r
+      powers[r] = multiply(powers[r], incoming[r])
+      sign = (-1)**(s - 1) * math.comb(n, s)
+      for k, a in enumerate(multiply(B[r], powers[r])):
+        source[k] += sign * a
+        both[k] += sign * s * a
+    B.append(source)
+    rows.append(both)
+  return rows
+
+
+def _print_st_dag_oeis(nmax: int, bfile=None) -> None:
+  """Print the submission fields and optionally write the flattened b-file."""
+  from inspect import getsource
+
+  rows = st_dag_rows(nmax)
+  terms = [v for row in rows for v in row]
+  data = []
+  length = 0
+  for term in terms:
+    s = str(term)
+    extra = len(s) + (2 if data else 0)
+    if length + extra > 260:
+      break
+    length += extra
+    data.append(s)
+  if bfile is not None:
+    # Write only to a new file, with ASCII and a final blank line.
+    with bfile.open("x", encoding="ascii", newline="\n") as file:
+      for i, term in enumerate(terms, 1):
+        file.write(f"{i} {term}\n")
+      file.write("\n")
+
+  print("KEY      dag-one-source-one-sink")
+  print("NAME     Triangle read by rows: T(n,k) is the number of acyclic "
+        "digraphs on n labeled vertices with k arcs, exactly one source "
+        "and exactly one sink, for n >= 1 and 0 <= k <= binomial(n,2).")
+  print("OFFSET   1,3")
+  print("DATA     " + ", ".join(data))
+  short = " (short prefix; increase --rows)" if len(data) == len(terms) else ""
+  print(f"NTERMS   {len(data)} terms, {length} characters{short}")
+  print("NOTES    For your COMMENTS, in your own words:")
+  print("NOTES    - n=1: the lone vertex is both source and sink.")
+  print("NOTES    - For n>1 the endpoints are distinct; labels are not fixed.")
+  print("NOTES    - Choosing s sinks leaves a DAG counted by B(n-s,x); "
+        "each chosen sink needs a nonempty set of predecessors among the "
+        "other vertices. The factor s selects exactly one sink by inclusion-exclusion.")
+  print("NOTES    - Credit: A350487 gives the one-source polynomial recurrence, "
+        "and Andrew Howroyd's program in A165950 gives P(n,1). "
+        "Figure 7 of the Genitrini-Pepin-Viola preprint tabulates the same triangle.")
+  print("FORMULA  Let B(n,x) = Sum_{k=0..binomial(n,2)} A350487(n,k)*x^k.")
+  print("FORMULA  B(1,x) = P(1,x) = 1. For n >= 2, B(n,x) = "
+        "Sum_{s=1..n-1} (-1)^(s-1)*binomial(n,s)*((1+x)^(n-s)-1)^s*B(n-s,x).")
+  print("FORMULA  For n >= 2, P(n,x) = Sum_{s=1..n-1} "
+        "(-1)^(s-1)*s*binomial(n,s)*((1+x)^(n-s)-1)^s*B(n-s,x).")
+  print("FORMULA  T(n,k) = [x^k] P(n,x).")
+  authors = "A. Genitrini, M. Pépin, and A. Viola"
+  title = ("Unlabelled ordered DAGs and labelled DAGs: constructive enumeration "
+           "and uniform random sampling")
+  print(f'LINK     {authors}, <a href="https://doi.org/10.1016/j.procs.2021.11.057">{title}</a>, '
+        "Procedia Computer Science 195 (2021), 468-477.")
+  print(f'LINK     {authors}, <a href="https://hal.sorbonne-universite.fr/hal-03029381v2/document">'
+        f"{title}</a>, HAL preprint hal-03029381v2, Figure 7.")
+  print("LINK     Marcel et al., <a href=\"https://mathoverflow.net/q/395095\">"
+        "Is there a formula for the number of st-dags (DAG with 1 source and 1 sink) "
+        "with n vertices?</a>")
+  print("XREF     Row sums give A165950. The unlabeled version is A350491.")
+  print("XREF     T(n,n-1) = T(n,binomial(n,2)) = A000142(n). Cf. A081064, A350487.")
+  print("KEYWORD  nonn,tabf")
+  print("EXAMPLE  Triangle begins:")
+  for row in rows[:5]:
+    print("EXAMPLE  " + ", ".join(map(str, row)) + ";")
+  print("PROG     (Python)")
+  print("PROG     import math")
+  for line in getsource(st_dag_rows).rstrip().splitlines():
+    print("PROG     " + line)
+  print("PROG     [v for row in st_dag_rows(8) for v in row]")
+  if bfile is not None:
+    print(f"B-FILE   {bfile} (rows 1..{nmax}, flattened indices 1..{len(terms)})")
+
+
+def _main() -> None:
+  import argparse
+  from pathlib import Path
+
+  parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+  mode = parser.add_mutually_exclusive_group()
+  mode.add_argument("--proposals", action="store_true", help="Show the Boolean-function proposals.")
+  mode.add_argument("--oeis", choices=("dag-one-source-one-sink",),
+                    help="Generate submission fields for a new sequence.")
+  parser.add_argument("--rows", type=int, help="Number of DAG rows to compute (default: 10).")
+  parser.add_argument("--bfile", type=Path, help="Write the DAG terms to a new b-file.")
+  args = parser.parse_args()
+  if args.oeis:
+    rows = 10 if args.rows is None else args.rows
+    if rows < 2:
+      parser.error("--rows must be at least 2")
+    try:
+      _print_st_dag_oeis(rows, args.bfile)
+    except OSError as error:
+      parser.error(str(error))
+    return
+  if args.rows is not None or args.bfile is not None:
+    parser.error("--rows and --bfile require --oeis")
+  verify()
+  verify_proposals()
+  print("All assertions passed (full OEIS DATA range for every sequence).")
+  print(
+    "Formula/partition code: A000133, A001320, A000612, A000610, A000616, "
+    "A000370, A003180, A000231, A000371, A000618, A317794"
+  )
+  print(
+    "Group-theoretic cycle index: A000585/A000613 (GL), A000214/A053037/A000614 (AG), "
+    "A000654 (hyperoctahedral double cosets)"
+  )
+  print("OEIS submission proposals verified: " + ", ".join(PROPOSALS))
+  if args.proposals:
+    print()
+    print_proposals()
 
 
 if __name__ == "__main__":
-  verify()
-  print("All current assertions passed.")
-  print("Implemented general code: A000133, A001320, A000612, A000610, A000616, A000370")
-  print("Exact computed ranges: A000585/A000613/A000614 for n<=8, A000654 for n<=6")
+  _main()

@@ -1,0 +1,3 @@
+module
+public import RebalancedCompanionPackages
+public import FlatStrongFamilyPackages

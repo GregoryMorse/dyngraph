@@ -1,0 +1,181 @@
+"""Build a literal independent statement from a kernel-reported closure.
+
+Only proposition proofs become holes. All computational bodies are retained.
+Original declaration contexts are preserved and adjacent identical contexts
+share a section. Historical fragment builders and receipts are not modified.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import re
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--formal', type=Path, required=True)
+parser.add_argument('--report', type=Path, required=True)
+parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--challenge', required=True)
+parser.add_argument('--solution', required=True)
+parser.add_argument('--proof-module', required=True)
+args = parser.parse_args()
+formal = args.formal.resolve()
+root = Path(__file__).resolve().parent
+out = args.output.resolve()
+out.mkdir(exist_ok=True)
+report_path = args.report.resolve()
+report = json.loads(report_path.read_text(encoding='utf-8'))
+for name in (args.challenge, args.solution, args.proof_module):
+    assert re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", name), name
+assert args.challenge != args.solution
+loader = importlib.machinery.SourceFileLoader('independent_port_syntax',
+    str(formal/'evidence/migration/prepare_port.py.txt'))
+spec = importlib.util.spec_from_loader(loader.name, loader)
+syntax = importlib.util.module_from_spec(spec)
+loader.exec_module(syntax)
+pattern = re.compile(r'(?m)^(?:@\[[^\n]*\]\s+)?'
+    r'(?:(?:public|private|protected|noncomputable|unsafe|partial)\s+)*'
+    r'(theorem|def|abbrev|structure|inductive|class|instance)\s+([^\s(:{]+)')
+
+
+def declarations(text):
+    masked = syntax.masked(text)
+    starts = list(pattern.finditer(masked))
+    context = '\n'.join(re.findall(r'(?m)^(?:universe|variable)\b[^\n]*',
+        text[:starts[0].start()] if starts else text))
+    result = {}
+    for index, hit in enumerate(starts):
+        end = starts[index+1].start() if index+1 < len(starts) else len(text)
+        boundary = re.search(r'(?m)^(?:end(?:\s+[\w.]+)?|section(?:\s+[\w.]+)?|'
+            r'variable\b.*|universe\b.*|namespace\b.*|open\b.*|#print\b.*|'
+            r'set_option\b.*|attribute\b.*)\s*$', masked[hit.end():end])
+        if boundary:
+            end = hit.end()+boundary.start()
+        value = text[hit.start():end].rstrip()+'\n'
+        value = re.sub(r'\n[ \t]*/-(?:(?!-/).)*-/[ \t\r\n]*$', '\n', value, flags=re.S)
+        if hit[1] in {'theorem', 'instance'}:
+            # A theorem's type may begin with let-bindings. Prefer its proof
+            # assignment, not a := occurring inside such a mathematical type.
+            assignment = re.search(r'\s*:=\s*by\b', syntax.masked(value))
+            if assignment is None:
+                assignment = re.search(r'\s*:=\s*', syntax.masked(value))
+            if assignment is not None:
+                value = value[:assignment.start()]+' := by sorry\n'
+            elif hit[1] == 'theorem':
+                raise ValueError('Theorem proof assignment not found: '+hit[2])
+            # An unrelated computational `instance ... where` in the same
+            # source file is not a proof hole. Keep its body if selected;
+            # the kernel audit separately rejects non-propositional holes.
+        result[hit[2]] = dict(kind=hit[1], text=value, context=context)
+    return result
+
+
+inputs = {report_path.relative_to(root).as_posix(): hashlib.sha256(report_path.read_bytes()).hexdigest(),
+    Path(__file__).name: hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+parsed, selected, keys = {}, {}, {}
+for row in report['declarations']:
+    prefix = next(p for p in ('ReducibleFlow.Formal.', 'ReducibleFlow.Statement.') if row['name'].startswith(p))
+    module = row['source_module']
+    if module not in parsed:
+        relative = Path(module.replace('.', '/')+'.lean')
+        path = root/relative
+        if not path.is_file():
+            path = formal/relative
+        inputs[path.relative_to(formal).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+        parsed[module] = declarations(path.read_text(encoding='utf-8'))
+    tail = row['name'].removeprefix(prefix)
+    while tail not in parsed[module] and '.' in tail:
+        tail = tail.rsplit('.', 1)[0]
+    assert tail in parsed[module], (row['name'], module)
+    selected[prefix+tail] = parsed[module][tail]
+    keys[row['name']] = prefix+tail
+
+dependencies = {name: set() for name in selected}
+for row in report['declarations']:
+    key = keys[row['name']]
+    dependencies[key].update(keys[d] for d in row['dependencies'] if d in keys and keys[d] != key)
+for name, declaration in selected.items():
+    tokens = set(re.findall(r'[\w.]+', syntax.masked(declaration['text'])))
+    tokens.update(token.split('.', 1)[0] for token in list(tokens))
+    namespace = name.rsplit('.', 1)[0]
+    dependencies[name].update(other for other, row in selected.items() if other != name
+        and other.startswith(namespace+'.')
+        and other.removeprefix(namespace+'.') in tokens)
+for name, requirements in {
+    'gammaPartitionCensus': ['gamma_choice_finite', 'finitePartitionBlock'],
+    'gammaInverseSum': ['finitePartitions'],
+    'gammaPhysicalCensus': ['finiteSomewhereGraphs', 'gammaOrbitFinite'],
+    'gammaDeterminant': ['gamma_label_iso_finite'],
+}.items():
+    key = 'ReducibleFlow.Statement.'+name
+    if key in dependencies:
+        dependencies[key].update('ReducibleFlow.Statement.'+requirement for requirement in requirements)
+plain_setoid = 'ReducibleFlow.Formal.graphFamilyPlainSetoid'
+if plain_setoid in dependencies:
+    dependencies[plain_setoid].update('ReducibleFlow.Formal.GraphIso.'+method
+        for method in ('refl', 'symm', 'trans'))
+
+chunks = ['module\npublic import Mathlib.SetTheory.Cardinal.Finite\n'
+    'public import Mathlib.Data.Nat.Choose.Sum\npublic import Init.GrindInstances.Ring.Fin\n\n'
+    '/-! Independent mathematical interface under development; not a whole-paper release. -/\n'
+    '@[expose] public section\nnoncomputable section\n']
+emitted = set()
+for namespace in ('Formal', 'Statement'):
+    if namespace == 'Formal':
+        chunks.append('section NativeArithmeticInstances\n'
+            'attribute [local instance 2000] Zero.ofOfNat0 One.ofOfNat1 instPowNat\n')
+    chunks.append(f'namespace ReducibleFlow.{namespace}\nopen Classical\n')
+    if namespace == 'Statement':
+        chunks.append('open ReducibleFlow.Formal\nopen scoped BigOperators\n')
+    context_open = None
+    pending = [name for name in selected if name.startswith(f'ReducibleFlow.{namespace}.')]
+    while any(name not in emitted for name in pending):
+        ready = [name for name in pending if name not in emitted and dependencies[name] <= emitted]
+        assert ready, {name: sorted(dependencies[name]-emitted) for name in pending if name not in emitted}
+        name = ready[0]
+        context = selected[name]['context']
+        fresh_context = '[Finite ' in context
+        if context_open != context or fresh_context:
+            if context_open is not None:
+                chunks.append('end\n\n')
+            chunks.append('section\n'+context+'\n')
+            context_open = context
+        value = selected[name]['text']
+        if name in {'ReducibleFlow.Statement.finitePartitionBlock',
+                    'ReducibleFlow.Statement.finiteSomewhereGraphs', 'ReducibleFlow.Statement.finitePartitions'}:
+            short = name.rsplit('.', 1)[1]
+            value = value.replace('instance '+short, 'instance '+short+' [Finite V]', 1)
+        chunks.append(value+'\n')
+        if fresh_context:
+            chunks.append('end\n\n')
+            context_open = None
+        if name.endswith(('.gamma_choice_finite', '.gamma_label_iso_finite', '.cycle_partition_finite')):
+            if context_open is not None:
+                chunks.append('end\n\n')
+                context_open = None
+            chunks.append(f"attribute [local instance] {name.rsplit('.', 1)[1]}\n\n")
+        emitted.add(name)
+    if context_open is not None:
+        chunks.append('end\n\n')
+    chunks.append(f'end ReducibleFlow.{namespace}\n\n')
+    if namespace == 'Formal':
+        chunks.append('end NativeArithmeticInstances\n\n')
+
+claim = ''.join(chunks).rstrip()+'\n'
+(out/(args.challenge+'.lean')).write_bytes(claim.encode())
+(out/(args.solution+'.lean')).write_bytes(('module\npublic import '+args.proof_module+'\n').encode())
+named = sorted(name for name, row in selected.items() if row['kind'] in {'theorem', 'instance'})
+aux = sorted(row['name'] for row in report['declarations'] if row['kind'] == 'auxiliary_proof')
+targets = sorted(set(named) | set(aux))
+config = dict(challenge_module=args.challenge, solution_module=args.solution, theorem_names=targets,
+    definition_names=[], permitted_axioms=['propext', 'Quot.sound', 'Classical.choice'])
+(out/'comparator.json').write_bytes((json.dumps(config, indent=2)+'\n').encode())
+summary = dict(whole_paper_complete=False, lines=len(claim.splitlines()), bytes=len(claim.encode()),
+    sha256=hashlib.sha256(claim.encode()).hexdigest(), theorem_targets=len(targets),
+    named_proposition_targets=named, proposition_only_compiler_auxiliaries=aux,
+    unconstrained_computational_definition_holes=0, inputs=inputs, declarations=sorted(selected),
+    invocation={k: str(v) for k, v in vars(args).items()})
+(out/'BUILD_REPORT.json').write_bytes((json.dumps(summary, indent=2)+'\n').encode())
+print(json.dumps({k: summary[k] for k in ('whole_paper_complete', 'lines', 'bytes', 'sha256',
+    'theorem_targets', 'unconstrained_computational_definition_holes')}, indent=2))

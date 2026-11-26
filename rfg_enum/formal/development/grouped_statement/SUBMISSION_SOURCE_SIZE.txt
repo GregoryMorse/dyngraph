@@ -1,0 +1,59 @@
+MONOREPO SOURCE-SIZE PREFLIGHT (2026-11-05)
+=========================================
+
+This is an additional release blocker, not a proof failure. Palomar's current
+contributing standard, section 2, requires the checked-out repository, excluding
+.git and symbolic links, to be at most 500 MiB. Selecting a nested Comparator
+configuration does not restrict that repository-wide limit to rfg_enum/formal.
+
+Primary policy:
+https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md
+
+SOURCE_SIZE_CHECK_20261105.json records a fixed, reproducible committed snapshot:
+7899e9835c617ed268e30751288e02aed0362600. Its regular-file Git blobs total
+7,135,024,304 bytes, versus a limit of 524,288,000 bytes. Of that total,
+5,559,782,577 bytes are archive files. The report identifies areas and the
+largest files; it is not an assessment that any identified file is dispensable.
+
+The script is read-only. It excludes Git symlinks and gitlinks from its byte
+sum and reports their counts. This is an early size-envelope check, not an
+actual filtered/EOL-converted checkout measurement or an official workflow
+result. The discrepancy is sufficiently large that checkout conversion cannot
+plausibly make this particular snapshot fit.
+
+Reproduction from the existing repository:
+  python rfg_enum/formal/check_submission_source_size.py --revision 7899e9835c617ed268e30751288e02aed0362600
+  python rfg_enum/formal/check_submission_source_size.py --enforce
+
+The second command checks the current HEAD and exits nonzero if its envelope
+exceeds the cap. The committed dated report must not be relabeled as a later
+HEAD measurement.
+
+No files were deleted, untracked, moved, or excluded by this diagnostic. No
+other project's archives were opened or modified. Do not clean unrelated BFS,
+LNF or CFG artifacts as part of this enum repair. A coordinated, separately
+authorized artifact-retention decision is needed before a full-monorepo
+submission can fit. Keep the user's single-repository choice; do not silently
+create a publication branch or a replacement repository to bypass the issue.
+
+After authorized cleanup, rerun this check and then measure an actual clean
+checkout before claiming repository-size compliance. This blocker is separate
+from the unresolved Challenge source caps and the pending final CI run.
+
+ACTUAL-CHECKOUT GUARD
+--------------------
+scripts/check_checkout_size.py now provides the distinct actual-filesystem
+measurement required after cleanup. It reads only metadata, excludes the root
+.git entry and links/junctions, counts archives and ignored files, and fails
+closed on an unreadable or unexpected entry. The cap is fixed at 500 MiB; it
+does not inherit an easier limit from a caller or measure just the enum subtree.
+Run it on a FRESH checkout, before dependency or build output is created:
+  python3 -B rfg_enum/formal/scripts/check_checkout_size.py --root . --enforce
+
+The manual enum-palomar workflow runs that guard before any Lean build and
+also runs the independent-interface coverage check, even when size fails.
+The official workflow requires their combined job to pass. No workflow has
+been dispatched, no current checkout is asserted compliant, and the original
+committed-blob report above is not relabeled an on-disk measurement. The normal
+enum-lean proof workflow remains separate: mathematical proof validity is not
+the same condition as Palomar repository-size eligibility.

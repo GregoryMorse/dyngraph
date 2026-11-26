@@ -1,0 +1,67 @@
+GROUPED INVERSE-MASS EVALUATION
+==============================
+
+The principal proposition grouped_mass_evaluation_package has five fields.
+Its kernel field itself has three coefficient laws. This is a mathematical
+algorithm interface, not an execution proof for the Python interpreter.
+
+KERNEL
+  Distinct mass classes are {w : Nat // w occurs in the input word}. A choice
+  has one count from 0 through count_input(w) for every such class. Its exact
+  multiplicity is the product of binomial(count_input(w), selected(w)).
+
+  groupedMassMoment computes sum_w selected(w) * f(w). The four required
+  statistics are selected population, retained mass, retained capacity,
+  and the root sum with the complete retained-mass exponent. The signed
+  tree factor retains the original input size, not the number of distinct
+  masses. The singleton branch is explicit. Empty selections have their
+  actual zero tree contribution; no positive-mass assumption is introduced.
+
+  groupedMassKernel sums every vector of the prescribed retained total.
+  The compared law identifies it with the actual Boolean position-subset
+  formula and its complete unsigned retained-root factor. The above-total
+  zero and singleton delta laws hold for all natural masses, including zero.
+
+ASSEMBLY
+  The selected and remaining WORDS are kept together with their shared
+  multiplicity. Counter subtraction removes occurrences, not just total mass.
+  Exactness is proved for arbitrary functions of both words. Anchored
+  assembly removes the distinguished first position, groups its other block
+  members by multiplicity, includes every mass from 0 through the block
+  total, and recursively assembles the full remainder. Output words are sorted.
+
+  The scalar evaluator is proved equal to every weighted observation of the
+  native coalesced assembly table at EVERY fuel, including insufficient fuel.
+  At input-length fuel it equals the original unordered partition assembly.
+  Coalescing and memo storage are not new mathematical counting oracles.
+
+FUEL / COUNT
+  The header recurrence has explicit empty and singleton bases, the complete
+  signed cycle term, and all anchored assembly contributions. Recursive header
+  queries occur only at strictly smaller quotient-word length. All subqueries
+  are the preceding iterate, starting from zero; no supplied header-count
+  function is an input. Every fuel at least the input length equals the actual
+  weighted loopless strong-graph population with at least one valid root.
+
+  A graph's weight is Product_v (2^mass(v)-1)^outdegree(v). Valid roots use the
+  original T1/T2 collapse predicate, not an unrelated surrogate. The count
+  theorem includes every input word, with no positivity or sortedness premise.
+
+NONNEGATIVE / UNIT
+  All adequate-fuel signed totals are nonnegative. For n unit masses the
+  result is the actual cardinality of loopless strongly connected digraphs
+  on Fin n with at least one valid root. The empty-carrier convention is 0.
+
+SOURCE CORRESPONDENCE
+  valid_header_elections.py: _t2_subs, _t2_sub, _t2m_block, _t2m_assemblies,
+  and _t2m_some. The Lean native bridges already prove the complete Counter
+  subset, binomial, remainder, assembly and closed header formulas. New proofs
+  normalize them to bounded multiplicity moments and scalar finite iteration.
+  They do not infer a new runtime, CPython semantics, or a memory/cache bound.
+  The public programs, numerical data and all earlier proofs are unchanged.
+
+This component exposes the previously missing grouped K_B and its CLOSED
+header-mass consumer, not just a one-block identity or a graph-defined leaf
+oracle. Full source memo interfaces, protected two-root/terminal consumers,
+unpointed/election producer consolidation, actual all-principal at-most-three-
+entry fit, clean CI and public release remain separate obligations.

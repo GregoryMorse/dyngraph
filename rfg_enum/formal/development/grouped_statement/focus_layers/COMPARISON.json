@@ -1,0 +1,242 @@
+{
+  "success": true,
+  "whole_paper_complete": false,
+  "clean_release_build": false,
+  "started": 1793818004.4913118,
+  "limits": {
+    "memory.max": "7864320000",
+    "memory.swap.max": "0",
+    "pids.max": "64"
+  },
+  "cli_source_sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+  "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "verifier_sha256": "9ff190bcae6219275484486017334d5baafd5338436651f338435949a080c9f1",
+  "protected_comparator": {
+    "challenge_module": "FocusLayersChallenge",
+    "solution_module": "FocusLayersSolution",
+    "theorem_names": [
+      "ReducibleFlow.Formal.cone_focus_unique",
+      "ReducibleFlow.Formal.dag_cone_coverage_iff",
+      "ReducibleFlow.Formal.dominator_cones_laminar",
+      "ReducibleFlow.Formal.flat_cone_no_shot_root",
+      "ReducibleFlow.Formal.flat_escape_target_scc",
+      "ReducibleFlow.Formal.flat_focus_header_iff",
+      "ReducibleFlow.Formal.flat_focus_orbit_iff",
+      "ReducibleFlow.Formal.nested_cone_focus_target",
+      "ReducibleFlow.Formal.return_shooting_child_unique",
+      "ReducibleFlow.Formal.return_shooting_cones_comparable",
+      "ReducibleFlow.Formal.return_shot_in_valid_cone",
+      "ReducibleFlow.Formal.return_vertex_not_focus",
+      "ReducibleFlow.Statement.focus_longest_path_layers",
+      "ReducibleFlow.Statement.focus_parents_exist"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "external_kernels": {
+      "nanoda": [
+        "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin"
+      ]
+    }
+  },
+  "plan": {
+    "prefix": "focus-layers",
+    "compile_modules": [
+      "InspectFocusLayers"
+    ],
+    "source_modules": [
+      "FocusLayerPackages",
+      "StatementDependencyAudit",
+      "InspectFocusLayers"
+    ],
+    "scope": "Full literal dominator/focus geometry, return-shooting uniqueness and comparability, focus-orbit header equivalence, DAG coverage reduction, and canonical longest-path layers with path attainment and uniqueness. These are mathematical statements, not the full layered counting/memo algorithm. Not whole-paper closure or a clean release build."
+  },
+  "sources": {
+    "FocusLayerPackages.lean": "f1ebb2dd05ccff0ba0b650a4465f219f8f97dd259904afae87c0c797b500c248",
+    "StatementDependencyAudit.lean": "948ecd57ac747dd819171d5268341d60827c145427b8c695ef4ae0b6588d1d7c",
+    "InspectFocusLayers.lean": "e4ed66e738df56859c8d60c1bba6d266f72b185af36d46164e2a8cd839d4d67a",
+    "FocusLayersChallenge.lean": "3ad2d47fff0a28b829f0b6c548fe4cf19f5ae930d8a0fe4b17f0a4f160ee14f4",
+    "FocusLayersSolution.lean": "6663c6720bfcd60770cee8d39a21205d44e8d433e847729e73816dd329b50b38",
+    "focus-layers-comparator.json": "d1c0cb9ad0a4646bcdb19a97c3cccb0be64d70be15b667dc0f4f66af5f27b271",
+    "focus-layers-build-report.json": "3dc123cbb9fd8498d9ce9238d69edca30519454d0f516f069b2821f42b42b69c",
+    "focus-layers-plan.json": "9f430145fd72a40fcffd860005de14a008d23a3f4c7bab653fe9609d3e589e76"
+  },
+  "commands": [
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/InspectFocusLayers.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/InspectFocusLayers.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 9.885032176971436,
+      "output_bytes": 58
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/FocusLayersChallenge.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/FocusLayersChallenge.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4187126159667969,
+      "output_bytes": 1578
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/FocusLayersSolution.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/FocusLayersSolution.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6192400455474854,
+      "output_bytes": 0
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "FocusLayersChallenge",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Formal.cone_focus_unique",
+        "ReducibleFlow.Formal.dag_cone_coverage_iff",
+        "ReducibleFlow.Formal.dominator_cones_laminar",
+        "ReducibleFlow.Formal.flat_cone_no_shot_root",
+        "ReducibleFlow.Formal.flat_escape_target_scc",
+        "ReducibleFlow.Formal.flat_focus_header_iff",
+        "ReducibleFlow.Formal.flat_focus_orbit_iff",
+        "ReducibleFlow.Formal.nested_cone_focus_target",
+        "ReducibleFlow.Formal.return_shooting_child_unique",
+        "ReducibleFlow.Formal.return_shooting_cones_comparable",
+        "ReducibleFlow.Formal.return_shot_in_valid_cone",
+        "ReducibleFlow.Formal.return_vertex_not_focus",
+        "ReducibleFlow.Statement.focus_longest_path_layers",
+        "ReducibleFlow.Statement.focus_parents_exist",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5189363956451416,
+      "output_bytes": 1272029
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "FocusLayersSolution",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Formal.cone_focus_unique",
+        "ReducibleFlow.Formal.dag_cone_coverage_iff",
+        "ReducibleFlow.Formal.dominator_cones_laminar",
+        "ReducibleFlow.Formal.flat_cone_no_shot_root",
+        "ReducibleFlow.Formal.flat_escape_target_scc",
+        "ReducibleFlow.Formal.flat_focus_header_iff",
+        "ReducibleFlow.Formal.flat_focus_orbit_iff",
+        "ReducibleFlow.Formal.nested_cone_focus_target",
+        "ReducibleFlow.Formal.return_shooting_child_unique",
+        "ReducibleFlow.Formal.return_shooting_cones_comparable",
+        "ReducibleFlow.Formal.return_shot_in_valid_cone",
+        "ReducibleFlow.Formal.return_vertex_not_focus",
+        "ReducibleFlow.Statement.focus_longest_path_layers",
+        "ReducibleFlow.Statement.focus_parents_exist",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 2.470771312713623,
+      "output_bytes": 9644094
+    },
+    {
+      "executable": "lake",
+      "arguments": [
+        "comparator",
+        "--config=/home/morse/dyngraph-enum-compact-20261103-01/protected-focus-layers-comparator.json",
+        "--challenge-from-export=/home/morse/dyngraph-enum-compact-20261103-01/FocusLayersChallenge.ndjson",
+        "--solution-from-export=/home/morse/dyngraph-enum-compact-20261103-01/FocusLayersSolution.ndjson"
+      ],
+      "exit_code": 0,
+      "seconds": 1.919529676437378,
+      "output_bytes": 173
+    }
+  ],
+  "finished": 1793818023.3245008,
+  "memory_peak": "565850112"
+}

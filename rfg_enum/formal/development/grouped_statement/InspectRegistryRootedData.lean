@@ -1,0 +1,4 @@
+module
+public meta import IndependentChallengeAudit
+import all RegistryRootedChallenge
+#audit_independent RegistryRootedChallenge to "registry_rooted_data.json"

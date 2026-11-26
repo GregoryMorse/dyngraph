@@ -1,0 +1,79 @@
+PRIVATE-MANUSCRIPT PUBLICATION BOUNDARY -- 2026-11-06
+===================================================
+
+This is an additional author-required release gate, not a mathematical proof
+failure and not a Palomar rule invented by the checker. The user requires the
+BFS, LNF and enumeration papers to remain private while their code, proofs and
+approved artifacts are published in the existing monorepo.
+
+Actual current-tree finding
+---------------------------
+MANUSCRIPT_PATH_CHECK_20261106.json records committed tree
+98a2d6fb1727a271134806ff25a9a04d92d93730 and the exact checker-source hash.
+There are 28 tracked manuscript-format paths in the fixed private scopes:
+  bfs/formal/: 17       bfs_paper/: 5
+  lnf/formal/: 3        lnf_paper/: 3
+They comprise 24 TeX, two bibliography and two generated-bibliography paths.
+They are NOT 28 distinct papers: some are table fragments and backups. Each
+path and Git blob identity is in the report; no manuscript contents are copied.
+No path in rfg_enum/ or enum_paper/ is flagged in this fixed committed tree.
+
+Examples needing coordination with the other projects include the LNF
+original-edition/corrected manuscript copies and BFS before-revision manuscript
+backups under formal/. Their placement in a proof-evidence directory does not
+make them public code. This report does not judge any evidence dispensable.
+
+The read-only guard is scripts/check_private_manuscripts.py. It checks regular
+Git blob paths in fixed BFS/LNF/enum research and paper scopes. Published SCC
+reference sources outside those scopes are not reclassified as private. It
+checks backup and original-edition directories too; there is no exemption that
+would hide their manuscript formats. It does not inspect ignored local papers.
+Unreadable/malformed Git input fails closed. No file is deleted or untracked.
+
+Reproduce the fixed snapshot from the repository root:
+  python -B rfg_enum/formal/scripts/check_private_manuscripts.py --revision 98a2d6fb17 --enforce
+The expected exit status is 1, not a successful privacy certification.
+Without --revision, the guard checks the current resolved HEAD. An optional
+--output saves only the path/blob report. The manual enum-palomar workflow runs
+the guard even if the checkout-size gate fails, and still requires the existing
+independent-interface coverage gate. No workflow was dispatched.
+
+Validation and limits
+---------------------
+The twelve manuscript-guard unit tests plus two size-inventory unit tests pass:
+  cd rfg_enum/formal
+  python -B -m unittest test_private_manuscripts test_submission_source_size
+They cover private backup paths, table/bibliography paths, public reference
+exclusion, both regular-file modes, links/gitlinks, fixed-commit binding,
+invalid encodings/tree modes, enforcement pass/failure, inspection errors and
+retention of all three checks in the manual preflight workflow.
+They are Python checker tests, not fresh Lean or official Comparator evidence.
+
+A separate metadata-only ZIP listing found no manuscript-format member names
+in the existing rfge_supplement_full.zip (3645 entries) or
+rfge_supplement_slim.zip (3643 entries). Their contents and manifest hashes were
+NOT revalidated; the archives were NOT rebuilt or claimed current. The new
+path guard does not inspect archive members, earlier Git history, image purpose
+or text embedded in other file formats. It explicitly reports that it is NOT
+a complete privacy audit.
+
+The ZIP metadata observations bind these whole-file SHA-256 values:
+  full: 86f0c45c3c95dd46c43d93aa049dbed9e96a943baf821ab0d58262690ceaea04
+  slim: 1e4251e97633e50ac7b25a4cd5e35b759de95183b1519ecec58de6da6cbf99f5
+These whole-file identities are not checks of their internal manifests.
+
+Required next authorized work
+-----------------------------
+Coordinate the flagged BFS/LNF paths with their owners. Preserve physical
+private originals and proof/provenance evidence, resolve any source-hash or
+witness references, then obtain approval for the exact tracking/retention
+changes. Do not change other projects under the enum goal alone. Untracking a
+file in a future commit would not remove its bytes from earlier Git history;
+strict pre-publication history privacy requires a separately authorized plan.
+The existing 7.28-GB committed checkout also needs a coordinated retention
+decision, independently of the 6413-line Challenge's unresolved source caps.
+
+This round changes only the enum preflight code/tests, its manual workflow and
+its evidence/planning documents. It changes no Python sequence implementation,
+Lean theorem, principal scope, OEIS data, physical manuscript or other project's
+files. No compiler, upload, push, submission or server cleanup is performed.

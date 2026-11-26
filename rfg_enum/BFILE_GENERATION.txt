@@ -1,0 +1,137 @@
+OEIS extended b-files
+====================
+
+The catalogue contains 37 authored, pending, and future families. Assigned
+upload filenames are oeis/bNNNNNN.txt; every family also has b_<key>.txt.
+The independent DATA and b-file depths are available as nterms and bterms in
+core.OEIS_PROPOSALS. They follow the tracked sequence_data.json catalogue at
+import time, without changing immutable proof-reference proposal records.
+No generator is run by importing core or printing cached proposals.
+
+Regenerate the installed exact files immediately:
+  python -c "from rfg_enum.core import write_oeis_bfiles; write_oeis_bfiles()"
+
+Assigned entries use OEIS numbers consistently as public selectors:
+  python rfg_enum/core.py limits A399674
+  python rfg_enum/core.py bfiles A399674
+  python rfg_enum/core.py proposals A399674
+  python -c "from rfg_enum.core import write_oeis_bfiles; write_oeis_bfiles(keys='A399674')"
+Omit selectors to display/generate every entry. A terms is the number of
+complete terms in the approximately 260-character DATA line; B terms is the
+number of rows in the full b-file. Both come from the same computed catalogue.
+Assigned upload files contain only index/value pairs, not comments or internal
+names. The b_<key>.txt copies are compatibility aliases with identical values;
+they are not separate sequences or separate limits. Unassigned future entries
+use their internal key until an OEIS number is allocated.
+
+Extend them on Linux in a bounded systemd cgroup:
+  python -m rfg_enum.bfile_campaign --run --output oeis \
+    --worker-mb 26000 --backend-seconds 1200 --term-seconds 600 \
+    --priority-seconds 3600 --total-seconds 14400 --capacity-step 4 --identity-fast
+
+That command describes the initial, shorter passes. The final completion
+policy adopted on 2026-10-11 is one wall-clock hour per sequence, pooled
+only within its shared recurrence backend. Thus the eight related unlabeled
+reducible sequences have eight hours together, not eight cold independent
+restarts. A399674 is computed first at every index; cheap siblings follow.
+There are 37 families in total. The policy allows at most 37 backend-hours
+across these measured passes, less all previously spent backend time from
+the saved receipts, including failed attempts and prefix recomputation.
+One final pass is scheduled, with no automatic retry/reset of that budget.
+
+Independent kernels receive independent lanes: the unlabeled cactus (UEE)
+and all-valid SP species do not share a heavy memo, and neither do the some-
+and every-election kernels. Their easy members must not wait behind a hard
+unrelated calculation. The flat-strong counter and labeled every-election
+assembly also have separate lanes from the shared four closed-series counts.
+Old reports that mixed such lanes have their measured time prorated by
+sequence count; all that time is charged once, never erased by the split.
+The first stopped priority attempt lacks a final timing receipt, so its
+entire reserved 20-minute budget is conservatively charged rather than
+treated as free time. Current runs must provide completed receipts.
+
+The bfile_remote_completion.py launcher waits for the previous counting
+services to finish and reads their final receipts. It writes
+pooled_prior_seconds.json and pooled_completion_plan.json, then runs:
+  python -m rfg_enum.bfile_campaign --run --output pooled-results \
+    --pooled-sequence-hours --spent-seconds pooled_prior_seconds.json \
+    --worker-mb 26000 --total-seconds <sum-of-remaining-backend-budgets> \
+    --capacity-step 4 --identity-fast
+The launch actually supplies all earlier output directories via --seed-output,
+so no longer prefix is discarded. Each backend runs sequentially with its
+own remaining budget; unused time is not transferred between unrelated
+backends. The per-term alarm is clipped to that remaining pooled time.
+Digit and file limits can end a sequence sooner. Values are saved after
+every completed new term; unfinished terms are never published.
+
+The completion service has a hard 28 GB cap, no swap, one CPU, a maximum
+37-hour-plus-one-minute lifetime, disabled core dumps, and bounded output
+file sizes. Its launcher rejects any overlapping b-file counting service
+and rechecks host memory. It is independent of the enum proof scope. The
+timer is set after both existing hard runtime deadlines, plus two minutes
+for shutdown, so there is no new counting process while those jobs run.
+The schedule and planned remaining times are kept as internal receipts,
+never as comments in submission files.
+
+The command refuses an unbounded cgroup, a memory maximum over 28 GB, or swap.
+Set MemoryMax=28000000000, MemorySwapMax=0, CPUQuota=100%, TasksMax=32, and
+RuntimeMaxSec=14460 on the service. Only one such large b-file service may run
+at a time: its 28 GB plus other b-file jobs must remain below the authorized
+32 GB aggregate. The Lean proof session is independent and must not be stopped.
+Check active jobs and current RAM before every launch. Never use .111 while
+the user-wide memory usage exceeds its separate 64 GB limit.
+
+A399674 gets a dedicated first run, using
+  --keys unlabeled_reducible_cfgs_single_sink_loops --total-seconds 1200
+Use a separate output directory when another campaign is active. Calculation
+limits are normally 20 minutes per backend. After measuring the A399674
+frontier (term 21 takes about 398 seconds), the continuation allows that
+related-family backend one hour and individual terms up to 30 minutes,
+within the same four-hour overall cap, not a fixed number of terms. Use
+--term-seconds 1800 for that continuation. Save/retrieve on every timeout.
+
+The 2026-10-11 A399674-only retry permits two hours overall/backend and one
+hour per term, because term 23 took 1461 seconds and the one-hour family run
+left insufficient time for term 24. It uses a separate hard 4 GB/no-swap
+cgroup, a 3.5 GB worker address-space cap, and one CPU. Its launcher sums all
+active b-file cgroup caps before launch: the existing 28 GB catalogue job
+plus this 4 GB retry cannot exceed the authorized 32 GB aggregate. This
+does not alter the default family budgets or the proof session. Every saved
+term is retrieved and prefix-checked before installation.
+
+Each generated prefix term must match existing files and sequence_data.json.
+Each extension must be consecutive, a nonnegative exact integer, and is saved
+atomically before the next calculation. Cached terms are retention/check data,
+never inputs used to fabricate a new term. The scheduling shortcuts use the
+same labeled recurrence at a smaller capacity, and the exact fact that the
+identity permutation fixes every labeled graph. Cold-cache controls are in
+verify_identity_shortcuts.py; complete retained prefixes are also checked.
+
+Stop before a term exceeds 990 decimal digits or a file exceeds 8 MB. These
+conservative upload guards leave room below OEIS's approximate 1000-digit and
+10 MB limits; they are not mathematical frontiers. There is no universal OEIS
+requirement to calculate for 10 or 20 minutes or to provide 20/100/1000 terms.
+The time and memory limits are explicit reproducible engineering choices.
+
+Merge recovered checkpoints without any enumeration:
+  python -m rfg_enum.install_bfile_results --checkpoint <recovered-directory> --install
+Campaign files are internal checkpoints, not submission-ready copies. Always
+rebuild upload files through the installer instead of copying raw server
+b-files into oeis/. The installer renders clean numeric tables and validates
+their exact retained prefixes; internal notes belong only in the local report.
+
+Run local installation and tests through lnf/formal/tools/memory_exec.py;
+do not exceed the user's local 2 GB limit. Existing files are backed up once
+and never shortened or silently changed. New term tables are not separate
+Lean certificates for CPython execution. No count function or standalone
+OEIS PROGRAM is modified to change b-file length.
+
+Submission:
+  Upload the appropriate bNNNNNN.txt and add the first LINKS line:
+  Gregory Morse, <a href="bNNNNNN.txt">Table of n, a(n) for n = START..END.</a>
+  Use the actual range in BFILE_SUMMARY.txt. Unassigned files need their future
+  A-number before upload. Hold b400124.txt until the accepted offset is 0;
+  do not shift its indices or discard the valid zero-atom term.
+
+Guidance: https://oeis.org/SubmitB.html
+DATA window: https://oeis.org/wiki/Style_Sheet

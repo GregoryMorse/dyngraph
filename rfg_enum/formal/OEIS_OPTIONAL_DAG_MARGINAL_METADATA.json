@@ -1,0 +1,94 @@
+{
+  "schema": "oeis_optional_seven_labeled_DAG_metadata_v1",
+  "scope": "Exact chosen labeled-DAG interpretations, physical labels, offsets, source/sink reversal and triangle indexing. No alternate page interpretations or external-program/closed-form/conjecture claim.",
+  "source_excerpt_hash_convention": "Normalized selected source description/offset records and explicit mathematical contracts are hashed; no hash of unfetched whole remote HTML is claimed.",
+  "whole_remote_byte_hash_claimed": false,
+  "entries": [
+    {
+      "id": "A003024",
+      "name": "Number of acyclic digraphs (or DAGs) with n labeled nodes.",
+      "offset": "0,3",
+      "offset_index": 0,
+      "chosen_graph_interpretation": "All labeled acyclic directed relations on Fin n, including the unique empty graph.",
+      "source_url": "https://oeis.org/A003024/internal",
+      "name_is_paraphrase": false,
+      "normalized_selected_records": "%N A003024 Number of acyclic digraphs (or DAGs) with n labeled nodes.\n%O A003024 0,3\n",
+      "selected_records_sha256": "9671677751c2e36b1db74c0e724316f2f7ec8efe9611687a9bb9e74375a2366d"
+    },
+    {
+      "id": "A058876",
+      "name": "Labeled DAG triangle by decreasing indegree-zero vertex count, read by rows.",
+      "offset": "1,3",
+      "offset_index": 1,
+      "chosen_graph_interpretation": "For n>=1 and1<=k<=n, labeled DAGs with exactly n+1-k sources; entire rows are concatenated in increasing n.",
+      "source_url": "https://oeis.org/A058876/internal",
+      "name_is_paraphrase": true,
+      "source_name_excerpt": "Triangle read by rows: T(n,k) = number of labeled acyclic digraphs with n nodes",
+      "source_name_excerpt_is_truncated": true,
+      "exact_source_count_expression": "n+1-k",
+      "exact_row_domain": "n>=1; 1<=k<=n",
+      "one_based_flat_index": "n*(n-1)/2+k",
+      "flat_sequence_bound_semantics": "Returns flat positions1..bound. NativeFlat separately returns complete rows1..bound.",
+      "row_and_flat_source_contract": "Every valid coordinate has the exact native graph count, all exported indices have valid coordinates, and valid coordinates have unique indices.",
+      "normalized_selected_records": "%N-prefix A058876 Triangle read by rows: T(n,k) = number of labeled acyclic digraphs with n nodes\n%O A058876 1,3\n",
+      "selected_records_sha256": "e13b3d0e38baacbba97140202d55c7eecf51f2a9c321c7963004b4dbdcd42ad1"
+    },
+    {
+      "id": "A003025",
+      "name": "Number of n-node labeled acyclic digraphs with 1 out-point.",
+      "offset": "1,2",
+      "offset_index": 1,
+      "chosen_graph_interpretation": "Labeled DAGs with exactly one sink; source-count1 is explicitly identified by edge reversal, covering the out-point orientation convention.",
+      "source_url": "https://oeis.org/A003025/internal",
+      "name_is_paraphrase": false,
+      "normalized_selected_records": "%N A003025 Number of n-node labeled acyclic digraphs with 1 out-point.\n%O A003025 1,2\n",
+      "selected_records_sha256": "a6f04375cc8f5385c475e90d796957f0bec19b21b58f48753c8cbfa159e04946"
+    },
+    {
+      "id": "A003026",
+      "name": "Number of n-node labeled acyclic digraphs with 2 out-points.",
+      "offset": "2,2",
+      "offset_index": 2,
+      "chosen_graph_interpretation": "Labeled DAGs with exactly two sinks; source-count2 is explicitly identified by edge reversal, with no ordered or distinguished pair of vertices.",
+      "source_url": "https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A003/A003026.seq",
+      "name_is_paraphrase": false,
+      "official_export": "https://github.com/oeis/oeisdata",
+      "main_web_fetch": "unavailable; complete official OEIS Git export fetched",
+      "normalized_selected_records": "%N A003026 Number of n-node labeled acyclic digraphs with 2 out-points.\n%O A003026 2,2\n",
+      "selected_records_sha256": "29a1fa55f803d367a505cd3637515f9923da10fdea5fa64a9c437dd0ac5e0a14"
+    },
+    {
+      "id": "A060335",
+      "name": "Number of n-node labeled acyclic digraphs with 3 out-points.",
+      "offset": "3,2",
+      "offset_index": 3,
+      "chosen_graph_interpretation": "Labeled DAGs with exactly three sinks; source-count3 is explicitly identified by edge reversal, with no ordered or distinguished source triple.",
+      "source_url": "https://oeis.org/A060335/internal",
+      "name_is_paraphrase": false,
+      "normalized_selected_records": "%N A060335 Number of n-node labeled acyclic digraphs with 3 out-points.\n%O A060335 3,2\n",
+      "selected_records_sha256": "24ddc382004f82eee06998f1b84980130fb1ecc4b6fdbc5b78fddac5938938f2"
+    },
+    {
+      "id": "A058877",
+      "name": "Number of labeled acyclic digraphs with n nodes containing exactly n-1 points of in-degree zero.",
+      "offset": "1,2",
+      "offset_index": 1,
+      "chosen_graph_interpretation": "Labeled DAGs with exactly n-1 indegree-zero vertices; the n=1 count0 is proved.",
+      "source_url": "https://oeis.org/A058877/internal",
+      "name_is_paraphrase": false,
+      "normalized_selected_records": "%N A058877 Number of labeled acyclic digraphs with n nodes containing exactly n-1 points of in-degree zero.\n%O A058877 1,2\n",
+      "selected_records_sha256": "1f0cddf93ca5c0c138eef7b5ecdd14675e2d05fb9db1aae26f8dad27699fdcf8"
+    },
+    {
+      "id": "A060337",
+      "name": "Number of labeled acyclic digraphs with n nodes containing exactly n-2 points of in-degree zero.",
+      "offset": "3,1",
+      "offset_index": 3,
+      "chosen_graph_interpretation": "Labeled DAGs with exactly n-2 indegree-zero vertices, in the published domain n>=3.",
+      "source_url": "https://oeis.org/A060337/internal",
+      "name_is_paraphrase": false,
+      "normalized_selected_records": "%N A060337 Number of labeled acyclic digraphs with n nodes containing exactly n-2 points of in-degree zero.\n%O A060337 3,1\n",
+      "selected_records_sha256": "24464ab2298f74ff46e4e3ad2546aedb0fa63ff589fd9344c89316c8a1a244b2"
+    }
+  ]
+}

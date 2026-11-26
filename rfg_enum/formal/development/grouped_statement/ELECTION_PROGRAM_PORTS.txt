@@ -1,0 +1,35 @@
+TOTAL RECURSIVE-PROGRAM BOUNDARY -- 2026-11-06
+============================================
+
+ElectionProgramPorts.lean proves two independent total specifications:
+
+* The pair of source/SCC-assembly programs is uniquely determined by its two
+  displayed equations, for every pair of functional inputs, every input word
+  and every integer-valued observation. Uniqueness is strong induction on the
+  word's mass. The second equation uses the already determined first program.
+* The Gamma producer is uniquely determined by its displayed arithmetic step
+  equation, for every word, including invalid/boundary states. Uniqueness is
+  strong induction on word length, using only explicitly smaller reads.
+
+Native satisfaction, full uniqueness, typed implementation bindings and the
+permitted-axiom audit pass. A separate negative control rejects a wrong
+constant-zero SCC implementation. These are all-input proofs, not examples
+or finite regression checks. The two specifications depend on none of the
+eight numerical/program implementation values, as checked by the validator.
+
+Reproduce evidence binding locally, without launching Lean:
+  python rfg_enum/formal/development/grouped_statement/validate_election_program_ports.py
+
+This is NOT a completed third Palomar entry. The prior 1231-line elections
+candidate is unchanged. A combined local-legend prototype made the equations
+and original twenty clauses explicit, but its full elaboration failed the
+server resource guard. An earlier variant parsed, which is not proof checking.
+LET_ELECTION_DIAGNOSTIC.json records the final failed source hash
+and guard result. The generator remains for reproducibility; generated failed
+review copies and trace sources are not retained as publication artifacts.
+
+Do not describe the 1000-line cap as closed, claim official Comparator/NanoDa
+acceptance for elections, promote the release's 43/74 coverage, or call step 2
+finished. The two already passing entries and all 74 established proofs are
+unchanged. Principal self-core/family coverage and final release assembly
+still remain. No fourth entry, larger cap, push or CI dispatch is authorized.

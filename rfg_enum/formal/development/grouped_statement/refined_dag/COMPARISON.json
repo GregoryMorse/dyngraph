@@ -1,0 +1,217 @@
+{
+  "success": true,
+  "whole_paper_complete": false,
+  "clean_release_build": false,
+  "started": 1793816755.8945804,
+  "limits": {
+    "memory.max": "7864320000",
+    "memory.swap.max": "0",
+    "pids.max": "64"
+  },
+  "cli_source_sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+  "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "verifier_sha256": "9ff190bcae6219275484486017334d5baafd5338436651f338435949a080c9f1",
+  "protected_comparator": {
+    "challenge_module": "RefinedDagChallenge",
+    "solution_module": "RefinedDagSolution",
+    "theorem_names": [
+      "ReducibleFlow.Statement.all_refined_dag_package",
+      "ReducibleFlow.Statement.dagTable._unary._proof_1",
+      "ReducibleFlow.Statement.markedDagTable._unary._proof_1"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "external_kernels": {
+      "nanoda": [
+        "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin"
+      ]
+    }
+  },
+  "plan": {
+    "prefix": "refined-dag",
+    "compile_modules": [
+      "InspectRefinedDag"
+    ],
+    "source_modules": [
+      "DagCoverageModels",
+      "DagCoveragePackages",
+      "RefinedDagModels",
+      "RefinedDagBridges",
+      "RefinedDagPackages",
+      "StatementDependencyAudit",
+      "InspectRefinedDag"
+    ],
+    "scope": "Literal finite coverage kernels, all four source/sink/marked refined DAG recurrences and their exact physical graph cardinalities, including all empty and singleton boundaries, plus the flat-strong formula. This is a principal-interface component, not whole-paper closure or a clean release build."
+  },
+  "sources": {
+    "DagCoverageModels.lean": "8c51b1e62afd13fd616e674a4e6fcb6b3f8c8d3e1a78a05cec0955266282a952",
+    "DagCoveragePackages.lean": "e0d60f964ee81269bede733ad3c5a3a0696a88d4da38efe4073e4dbe9c23e7f1",
+    "RefinedDagModels.lean": "d3011e037ab98e17c2c379e4f1e3b41b12ca692ca5d5a458f5674b3aa7ea8db6",
+    "RefinedDagBridges.lean": "d3fbc55f8011bd9a7c8a5c38c6a334c94a5824f47bab2b3cfd2c3a85e3dd4a9d",
+    "RefinedDagPackages.lean": "5c81e2235996b683b4c7f3205c1df92d7e0b836eabff551550a4c434d64501ae",
+    "StatementDependencyAudit.lean": "948ecd57ac747dd819171d5268341d60827c145427b8c695ef4ae0b6588d1d7c",
+    "InspectRefinedDag.lean": "488d2d5812e3f1879d31aa6786a43d309736afa034ca68f9e9d6dbdc017cc325",
+    "RefinedDagChallenge.lean": "10950cfc2dc6dc817a6e168142a434c96cfd78f92233fdc7e579b83d3a1ddfd5",
+    "RefinedDagSolution.lean": "bf89b2a158ad0dcd7ce3fb983dc3dc81cd56227865171c4ac2ab07c035e19b5c",
+    "refined-dag-comparator.json": "aa2b3ed9a77baaf9f7260f3330cf3ffef5518508b43f3c5bbe44f5d004e95000",
+    "refined-dag-build-report.json": "ef3f2c501fb035ee6600d79078f5903851e797f319beb74b69243afb558ab5eb",
+    "refined-dag-plan.json": "3bf3f11de10ee4aefd1343bdf411000227ee3c5eab07e550589a187acb8a2224"
+  },
+  "commands": [
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/InspectRefinedDag.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/InspectRefinedDag.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.332133531570435,
+      "output_bytes": 58
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/RefinedDagChallenge.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/RefinedDagChallenge.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7695231437683105,
+      "output_bytes": 112
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/RefinedDagSolution.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/RefinedDagSolution.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6189677715301514,
+      "output_bytes": 0
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "RefinedDagChallenge",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Statement.all_refined_dag_package",
+        "ReducibleFlow.Statement.dagTable._unary._proof_1",
+        "ReducibleFlow.Statement.markedDagTable._unary._proof_1",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 4.225024938583374,
+      "output_bytes": 24260198
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "RefinedDagSolution",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Statement.all_refined_dag_package",
+        "ReducibleFlow.Statement.dagTable._unary._proof_1",
+        "ReducibleFlow.Statement.markedDagTable._unary._proof_1",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 3.873504400253296,
+      "output_bytes": 35236894
+    },
+    {
+      "executable": "lake",
+      "arguments": [
+        "comparator",
+        "--config=/home/morse/dyngraph-enum-compact-20261103-01/protected-refined-dag-comparator.json",
+        "--challenge-from-export=/home/morse/dyngraph-enum-compact-20261103-01/RefinedDagChallenge.ndjson",
+        "--solution-from-export=/home/morse/dyngraph-enum-compact-20261103-01/RefinedDagSolution.ndjson"
+      ],
+      "exit_code": 0,
+      "seconds": 8.683413028717041,
+      "output_bytes": 173
+    }
+  ],
+  "finished": 1793816784.3982491,
+  "memory_peak": "1583915008"
+}

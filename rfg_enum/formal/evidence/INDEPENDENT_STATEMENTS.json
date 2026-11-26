@@ -1,0 +1,2543 @@
+{
+  "Challenge_sha256": "cf47b183e40652d0c57ce9ccf7e827bff0af263b1d6d80d2aa70370123070132",
+  "scope_context": "Namespace ReducibleFlow.Formal; universes u,w,v and implicit V : Type u as declared in Challenge. Local I : Type w and Q : Type v are explicitly scoped in their declarations/sections.",
+  "selected_theorems": 214,
+  "statements": [
+    {
+      "name": "ReducibleFlow.Formal.graph_family_finite",
+      "Challenge_line": 89,
+      "statement_source": "theorem graph_family_finite (vertices : FiniteListing V) (Q : (V → V → Prop) → Prop) : Nonempty (FiniteListing {E // Q E})",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.core_family_finite",
+      "Challenge_line": 90,
+      "statement_source": "theorem core_family_finite (vertices : FiniteListing V) (Q : (V → V → Prop) → Prop) : Nonempty (FiniteListing (SimpleCoreFamily Q))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.simple_orbits_finite",
+      "Challenge_line": 111,
+      "statement_source": "theorem simple_orbits_finite (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) : Nonempty (FiniteListing (SimpleReducibleOrbits root))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.source_orbits_finite",
+      "Challenge_line": 112,
+      "statement_source": "theorem source_orbits_finite (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) : Nonempty (FiniteListing (LoopySourceOrbits root))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.all_root_hu_iff_sem",
+      "Challenge_line": 120,
+      "statement_source": "theorem all_root_hu_iff_sem {E : V → V → Prop} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) : (∀ root, HUreducible E root) ↔ SingleEntryAfterDeletion E",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.sem_characterization",
+      "Challenge_line": 122,
+      "statement_source": "theorem sem_characterization {E : V → V → Prop} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) : (∀ root, T1T2Collapse E root) ↔ SingleEntryAfterDeletion E",
+      "original_statement_rows": [
+        "cert:sem"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.finite_collapse_iff_hu",
+      "Challenge_line": 124,
+      "statement_source": "theorem finite_collapse_iff_hu {E : V → V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) : T1T2Collapse E root ↔ HUreducible E root",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.everywhere_reversal",
+      "Challenge_line": 126,
+      "statement_source": "theorem everywhere_reversal {E : V → V → Prop} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (everywhere : ∀ root, T1T2Collapse E root) : ∀ root,\n    T1T2Collapse (fun a b => E b a) root",
+      "original_statement_rows": [
+        "cor:reversal"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.reducible_under_deletion",
+      "Challenge_line": 128,
+      "statement_source": "theorem reducible_under_deletion {E F : V → V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (subset : ∀ u v, F u v → E u v) (flow : Flow F root) (reducible\n    : T1T2Collapse E root) : T1T2Collapse F root",
+      "original_statement_rows": [
+        "cor:edgedel"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.reducible_backedge_insertion",
+      "Challenge_line": 130,
+      "statement_source": "theorem reducible_backedge_insertion {E : V → V → Prop} {root a b : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) (reducible : T1T2Collapse E root)\n    (dom : Dominates E root b a) : T1T2Collapse (insertEdge E a b) root",
+      "original_statement_rows": [
+        "cor:edgeadd"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_unrestricted_loop_factor",
+      "Challenge_line": 132,
+      "statement_source": "theorem labeled_unrestricted_loop_factor (n : Nat) (Q : (Fin n → Fin n → Prop) → Prop) (invariance : ∀ E, Q E ↔ Q (withoutLoops E)) : labeledCount (finListing n) Q =\n    simpleLabeledCount (finListing n) Q * 2 ^ n",
+      "original_statement_rows": [
+        "prop:loops"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_reducible_loop_factor",
+      "Challenge_line": 134,
+      "statement_source": "theorem labeled_reducible_loop_factor {n : Nat} (root : Fin n) : labeledCount (finListing n) (RootedReducible root) = simpleLabeledCount (finListing n) (RootedReducible root) * 2 ^\n    n",
+      "original_statement_rows": [
+        "prop:loops"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_source_loop_factor",
+      "Challenge_line": 136,
+      "statement_source": "theorem labeled_source_loop_factor {n : Nat} (root : Fin n) : labeledCount (finListing n) (RootedSource root) = simpleLabeledCount (finListing n) (RootedSource root) * 2 ^ (n - 1)",
+      "original_statement_rows": [
+        "prop:loops"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_source_sink_loop_factor",
+      "Challenge_line": 138,
+      "statement_source": "theorem labeled_source_sink_loop_factor {n : Nat} (root sink : Fin n) : labeledCount (finListing n) (RootedSourceSink root sink) = simpleLabeledCount (finListing n)\n    (RootedSourceSink root sink) * 2 ^ (n - 2)",
+      "original_statement_rows": [
+        "prop:loops"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_entry_edge_factor",
+      "Challenge_line": 140,
+      "statement_source": "theorem labeled_entry_edge_factor {n : Nat} (root : Fin n) : simpleLabeledCount (finListing n) (RootedReducible root) = 2 ^ (n - 1) * simpleLabeledCount (finListing n)\n    (RootedSource root)",
+      "original_statement_rows": [
+        "prop:entry"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.family_decode_encode",
+      "Challenge_line": 142,
+      "statement_source": "theorem family_decode_encode (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) (graph : SimpleReducible root) : decodeFamily vertices complete root (encodeFamily\n    vertices complete root graph) = graph",
+      "original_statement_rows": [
+        "prop:bij"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.family_encode_decode",
+      "Challenge_line": 144,
+      "statement_source": "theorem family_encode_decode (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) (graph : LoopySourceReducible root) : encodeFamily vertices complete root (decodeFamily\n    vertices complete root graph) = graph",
+      "original_statement_rows": [
+        "prop:bij"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.encoding_respects_iso",
+      "Challenge_line": 146,
+      "statement_source": "theorem encoding_respects_iso {root : V} {E F : V → V → Prop} (isomorphic : RootedIsomorphic root E F) : RootedIsomorphic root (encodeEntryLoops E root) (encodeEntryLoops F root)",
+      "original_statement_rows": [
+        "prop:bij"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.decoding_respects_iso",
+      "Challenge_line": 148,
+      "statement_source": "theorem decoding_respects_iso {root : V} {E F : V → V → Prop} (isomorphic : RootedIsomorphic root E F) : RootedIsomorphic root (decodeEntryLoops E root) (decodeEntryLoops F root)",
+      "original_statement_rows": [
+        "prop:bij"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.loop_encoding_unlabeled_counts",
+      "Challenge_line": 150,
+      "statement_source": "theorem loop_encoding_unlabeled_counts (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) : finiteCardinality (simple_orbits_finite vertices complete root) =\n    finiteCardinality (source_orbits_finite vertices complete root)",
+      "original_statement_rows": [
+        "prop:bij"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.cycle_header_characterization",
+      "Challenge_line": 152,
+      "statement_source": "theorem cycle_header_characterization {E : V → V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) : T1T2Collapse E root ↔ HasCycleHeaders\n    E root",
+      "original_statement_rows": [
+        "lem:cychead"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.reducible_strong_set_header",
+      "Challenge_line": 154,
+      "statement_source": "theorem reducible_strong_set_header {E : V → V → Prop} {root : V} {S : V → Prop} (vertices : List V) (complete : ∀ v, v ∈ vertices) (reducible : T1T2Collapse E root) (nonempty : ∃\n    v, S v) (strong : ∀ a b, S a → S b → Reach (inside E S) a b) : ∃ k, S k ∧ (S root → k = root) ∧ ∀ w, S w → Dominates E root k w",
+      "original_statement_rows": [
+        "lem:subhead"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.reducible_scc_header",
+      "Challenge_line": 156,
+      "statement_source": "theorem reducible_scc_header {E : V → V → Prop} {root t : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) (reducible : T1T2Collapse E root) (ht : t ≠\n    root) : ∃ k, DeletedSCC E root t k ∧ (∀ w, DeletedSCC E root t w → Dominates E root k w) ∧ (∀ u v, ¬ DeletedSCC E root t u → DeletedSCC E root t v → E u v → v = k) ∧ (∃ xs,\n    Path E root xs k ∧ ∀ w, w ∈ xs → ¬ DeletedSCC E root t w)",
+      "original_statement_rows": [
+        "lem:uentry"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.common_entry_path_split",
+      "Challenge_line": 159,
+      "statement_source": "theorem common_entry_path_split {E : V → V → Prop} {S : V → Prop} {root k target : V} {xs : List V} (entry : ∀ u v, ¬ S u → S v → E u v → v = k) (outsideRoot : ¬ S root) (targetIn\n    : S target) (path : Path E root xs target) : ∃ ps qs, Path E root ps k ∧ Path (inside E S) k qs target ∧ xs = ps ++ qs ∧ ∀ w, w ∈ ps → ¬ S w",
+      "original_statement_rows": [
+        "lem:uentry"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.listed_subtype_finite",
+      "Challenge_line": 174,
+      "statement_source": "theorem listed_subtype_finite (listing : FiniteListing V) (P : V → Prop) : Nonempty (FiniteListing {v // P v})",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.somewhere_population_finite",
+      "Challenge_line": 193,
+      "statement_source": "theorem somewhere_population_finite (m : Nat) : Nonempty (FiniteListing (SomewhereStrongGraph (Fin m)))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_subset_number_equal_size",
+      "Challenge_line": 195,
+      "statement_source": "theorem root_subset_number_equal_size (listing : FiniteListing V) (P Q : V → Prop) (same : selectionSize listing.elements P = selectionSize listing.elements Q) : RootSubsetNumber\n    listing P = RootSubsetNumber listing Q",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_moment_independent_subset",
+      "Challenge_line": 197,
+      "statement_source": "theorem root_moment_independent_subset (m s : Nat) (bounded : s ≤ m) (selected : Fin m → Prop) (size : selectionSize (finListing m).elements selected = s) : RootSubsetNumber\n    (finListing m) selected = RootMomentNumber m s",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_moment_binomial_identity",
+      "Challenge_line": 199,
+      "statement_source": "theorem root_moment_binomial_identity (m s : Nat) (bounded : s ≤ m) : Binomial m s * RootMomentNumber m s = NatPrefixSum (m + 1) (fun j => Binomial j s * HeaderDistribution m j)",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.header_distribution_binomial_inversion",
+      "Challenge_line": 201,
+      "statement_source": "theorem header_distribution_binomial_inversion (m j : Nat) (bounded : j ≤ m) : (HeaderDistribution m j : Int) = IntPrefixSum (m - j + 1) (fun t => AlternatingSign t * (Binomial (j\n    + t) j : Int) * (Binomial m (j + t) : Int) * (RootMomentNumber m (j + t) : Int))",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.valid_header_number_not_one",
+      "Challenge_line": 203,
+      "statement_source": "theorem valid_header_number_not_one {E : V → V → Prop} (listing : FiniteListing V) (size : 2 ≤ listing.elements.length) (strong : Strong E) : ValidHeaderNumber listing E ≠ 1",
+      "original_statement_rows": [
+        "cert:sinkhop"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.header_distribution_one_zero",
+      "Challenge_line": 205,
+      "statement_source": "theorem header_distribution_one_zero (m : Nat) (nontrivial : 2 ≤ m) : HeaderDistribution m 1 = 0",
+      "original_statement_rows": [
+        "cert:sinkhop"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.one_header_moment_identity",
+      "Challenge_line": 206,
+      "statement_source": "theorem one_header_moment_identity (m : Nat) (nontrivial : 2 ≤ m) : IntPrefixSum m (fun t => AlternatingSign t * ((t + 1 : Nat) : Int) * (Binomial m (t + 1) : Int) *\n    (RootMomentNumber m (t + 1) : Int)) = 0",
+      "original_statement_rows": [
+        "cert:sinkhop"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.somewhere_strong_inclusion_exclusion",
+      "Challenge_line": 208,
+      "statement_source": "theorem somewhere_strong_inclusion_exclusion (m : Nat) : (SomewhereStrongNumber m : Int) = IntPrefixSum m (fun t => AlternatingSign (t + 2) * (Binomial m (t + 1) : Int) *\n    (RootMomentNumber m (t + 1) : Int))",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_moment_one",
+      "Challenge_line": 210,
+      "statement_source": "theorem root_moment_one (m : Nat) (positive : 1 ≤ m) : RootMomentNumber m 1 = StrongRootNumber m",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_moment_all",
+      "Challenge_line": 211,
+      "statement_source": "theorem root_moment_all (m : Nat) : RootMomentNumber m m = EverywhereStrongNumber m",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.everywhere_strong_number_distribution",
+      "Challenge_line": 212,
+      "statement_source": "theorem everywhere_strong_number_distribution (m : Nat) : EverywhereStrongNumber m = HeaderDistribution m m",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.header_distribution_total_mass",
+      "Challenge_line": 213,
+      "statement_source": "theorem header_distribution_total_mass (m : Nat) : ((finListing (m + 1)).elements.map (fun j => HeaderDistribution m j.val)).sum = StrongSimpleNumber m",
+      "original_statement_rows": [
+        "prop:moments"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.sink_scc_header_reducible",
+      "Challenge_line": 214,
+      "statement_source": "theorem sink_scc_header_reducible {E : V → V → Prop} {h t b : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (valid : T1T2Collapse E h) (member :\n    DeletedSCC E h t b) (entry : ∀ u v, ¬ DeletedSCC E h t u → DeletedSCC E h t v → E u v → v = b) (sink : ∀ u v, DeletedSCC E h t u → ¬ DeletedSCC E h t v → E u v → v = h) :\n    T1T2Collapse E b",
+      "original_statement_rows": [
+        "cert:sinkhop"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.second_valid_header",
+      "Challenge_line": 217,
+      "statement_source": "theorem second_valid_header {E : V → V → Prop} {h : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (valid : T1T2Collapse E h) (nontrivial : ∃ v, v ≠ h) :\n    ∃ b, b ≠ h ∧ T1T2Collapse E b",
+      "original_statement_rows": [
+        "cert:sinkhop"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_recurrence_specification_exists",
+      "Challenge_line": 256,
+      "statement_source": "theorem labeled_recurrence_specification_exists : ∃ B D A G H, LabeledRecurrenceSpecification B D A G H",
+      "original_statement_rows": [
+        "thm:W",
+        "prop:Btable",
+        "prop:Dtable",
+        "prop:Atable",
+        "prop:Wtable",
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_source_expression_zero_spec",
+      "Challenge_line": 327,
+      "statement_source": "theorem labeled_source_expression_zero_spec : labeledSourceExpression 0 = .literal 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.labeledSourceExpression"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_source_expression_succ_spec",
+      "Challenge_line": 328,
+      "statement_source": "theorem labeled_source_expression_succ_spec (n : Nat) : labeledSourceExpression (n+1) = cachedPrefixSum (n+1) (fun k => .read (.reachable 1 n k))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.labeledSourceExpression"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_rooted_expression_zero_spec",
+      "Challenge_line": 330,
+      "statement_source": "theorem labeled_rooted_expression_zero_spec : labeledRootedExpression 0 = .literal 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.labeledRootedExpression"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_rooted_expression_succ_spec",
+      "Challenge_line": 331,
+      "statement_source": "theorem labeled_rooted_expression_succ_spec (n : Nat) : labeledRootedExpression (n+1) = .mul (.read (.dyadic n)) (.read (.source (n+1)))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.labeledRootedExpression"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_cached_strong_count",
+      "Challenge_line": 425,
+      "statement_source": "theorem labeled_table_cached_strong_count (bound n : Nat) (positive : 0 < bound) (nBound : n ≤ bound) : labeledTableCache bound (.strong n) = (StrongRootNumber n : Int)",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_cached_source_count",
+      "Challenge_line": 426,
+      "statement_source": "theorem labeled_table_cached_source_count (bound n : Nat) (nBound : n + 1 ≤ bound) : labeledTableCache bound (.source (n + 1)) = (simpleLabeledCount (finListing (n + 1))\n    (RootedSource ⟨0, Nat.zero_lt_succ n⟩) : Int)",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_cached_rooted_count",
+      "Challenge_line": 428,
+      "statement_source": "theorem labeled_table_cached_rooted_count (bound n : Nat) (nBound : n + 1 ≤ bound) : labeledTableCache bound (.rooted (n + 1)) = (simpleLabeledCount (finListing (n + 1))\n    (RootedReducible ⟨0, Nat.zero_lt_succ n⟩) : Int)",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_arithmetic_work_bound",
+      "Challenge_line": 430,
+      "statement_source": "theorem labeled_table_arithmetic_work_bound (bound : Nat) : labeledTableArithmeticWork bound ≤ 100 * (bound + 1) ^ 7",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_operands_all_quadratic",
+      "Challenge_line": 431,
+      "statement_source": "theorem labeled_table_operands_all_quadratic (bound : Nat) (positive : 0 < bound) : (∀ value, value ∈ labeledTableIntermediates bound → IntegerFitsSignedBits value\n    (labeledTableOperandBits bound)) ∧ labeledTableOperandBits bound ≤ 62 * (bound + 1) ^ 2",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeled_table_bit_complexity",
+      "Challenge_line": 433,
+      "statement_source": "theorem labeled_table_bit_complexity (multiplication : Nat → Nat) (growth : Nat) (regular : RegularMultiplicationCost multiplication growth) : EventuallyCostDominated (fun bound =>\n    labeledTableBitWork (fixedWordBitCostModel multiplication (labeledTableOperandBits bound)) bound) (fun bound => bound ^ 7 * multiplication (bound * bound))",
+      "original_statement_rows": [
+        "thm:labeledsys"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_edge_population_finite",
+      "Challenge_line": 438,
+      "statement_source": "theorem publication_edge_population_finite (vertices : FiniteListing V) (E : V → V → Prop) : Nonempty (FiniteListing (DirectedEdge E))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_everywhere_edge_bound",
+      "Challenge_line": 447,
+      "statement_source": "theorem publication_everywhere_edge_bound {E : V → V → Prop} (vertices : FiniteListing V) (strong : Strong E) (loopless : ∀ v, ¬ E v v) (everywhere : ∀ root, T1T2Collapse E root) :\n    publicationDirectedEdgeNumber vertices E ≤ 2 * (vertices.elements.length - 1)",
+      "original_statement_rows": [
+        "thm:edgebound"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_doubled_tree_edge_number",
+      "Challenge_line": 449,
+      "statement_source": "theorem publication_doubled_tree_edge_number {h : V} (tree : RootedParentTree V h) (vertices : FiniteListing V) : publicationDirectedEdgeNumber vertices (doubledTree tree) = 2 *\n    (vertices.elements.length - 1)",
+      "original_statement_rows": [
+        "thm:edgebound"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.doubled_tree_everywhere",
+      "Challenge_line": 451,
+      "statement_source": "theorem doubled_tree_everywhere {h : V} (tree : RootedParentTree V h) (vertices : List V) (complete : ∀ v, v ∈ vertices) : ∀ root, T1T2Collapse (doubledTree tree) root",
+      "original_statement_rows": [
+        "thm:edgebound"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.doubled_tree_strong",
+      "Challenge_line": 452,
+      "statement_source": "theorem doubled_tree_strong {h : V} (tree : RootedParentTree V h) : Strong (doubledTree tree)",
+      "original_statement_rows": [
+        "thm:edgebound"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.doubled_tree_loopless",
+      "Challenge_line": 453,
+      "statement_source": "theorem doubled_tree_loopless {h : V} (tree : RootedParentTree V h) : ∀ v, ¬ doubledTree tree v v",
+      "original_statement_rows": [
+        "thm:edgebound"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_fin_listing_elements",
+      "Challenge_line": 454,
+      "statement_source": "theorem publication_fin_listing_elements (n : Nat) : (finListing n).elements = List.finRange n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.finListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_rooted_setoid_relation",
+      "Challenge_line": 455,
+      "statement_source": "theorem publication_rooted_setoid_relation (root : V) (P : (V → V → Prop) → Prop) (a b : {E // P E}) : (rootedFamilySetoid root P).r a b ↔ RootedIsomorphic root a.val b.val",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rootedFamilySetoid"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_encode_family_value",
+      "Challenge_line": 457,
+      "statement_source": "theorem publication_encode_family_value (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) (graph : SimpleReducible root) : (encodeFamily vertices complete root\n    graph).val = encodeEntryLoops graph.val root",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.encodeFamily"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_decode_family_value",
+      "Challenge_line": 459,
+      "statement_source": "theorem publication_decode_family_value (vertices : List V) (complete : ∀ v, v ∈ vertices) (root : V) (graph : LoopySourceReducible root) : (decodeFamily vertices complete root\n    graph).val = decodeEntryLoops graph.val root",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.decodeFamily"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_valid_header_number_spec",
+      "Challenge_line": 461,
+      "statement_source": "theorem publication_valid_header_number_spec (listing : FiniteListing V) (E : V → V → Prop) : ValidHeaderNumber listing E = finiteCardinality (listed_subtype_finite listing\n    (T1T2Collapse E))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.ValidHeaderNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_root_subset_number_spec",
+      "Challenge_line": 463,
+      "statement_source": "theorem publication_root_subset_number_spec (listing : FiniteListing V) (selected : V → Prop) : RootSubsetNumber listing selected = finiteCardinality (graph_family_finite listing\n    (fun E => Strong E ∧ Loopless E ∧ ∀ h, selected h → T1T2Collapse E h))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.RootSubsetNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_header_distribution_spec",
+      "Challenge_line": 465,
+      "statement_source": "theorem publication_header_distribution_spec (m j : Nat) : HeaderDistribution m j = finiteCardinality (graph_family_finite (finListing m) (fun E => Strong E ∧ Loopless E ∧\n    ValidHeaderNumber (finListing m) E = j))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.HeaderDistribution"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_strong_simple_number_spec",
+      "Challenge_line": 467,
+      "statement_source": "theorem publication_strong_simple_number_spec (m : Nat) : StrongSimpleNumber m = finiteCardinality (graph_family_finite (finListing m) (fun E => Strong E ∧ Loopless E))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.StrongSimpleNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_somewhere_strong_number_spec",
+      "Challenge_line": 468,
+      "statement_source": "theorem publication_somewhere_strong_number_spec (m : Nat) : SomewhereStrongNumber m = finiteCardinality (somewhere_population_finite m)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SomewhereStrongNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_strong_root_number_zero_spec",
+      "Challenge_line": 469,
+      "statement_source": "theorem publication_strong_root_number_zero_spec : StrongRootNumber 0 = 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.StrongRootNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_strong_root_number_succ_spec",
+      "Challenge_line": 470,
+      "statement_source": "theorem publication_strong_root_number_succ_spec (n : Nat) : StrongRootNumber (n+1) = finiteCardinality (graph_family_finite (finListing (n+1)) (fun E => Strong E ∧ Loopless E ∧\n    T1T2Collapse E ⟨0,Nat.zero_lt_succ n⟩))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.StrongRootNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_address_decision_correct",
+      "Challenge_line": 472,
+      "statement_source": "theorem publication_address_decision_correct (a b : LabeledTableAddress) : decide (a = b) = true ↔ a = b",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.instDecidableEqLabeledTableAddress"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_fresh_source_sink_population_finite",
+      "Challenge_line": 476,
+      "statement_source": "theorem publication_fresh_source_sink_population_finite (n : Nat) : Nonempty (FiniteListing (FreshSourceSinkGraph (Fin (n+1)) ⟨0,Nat.zero_lt_succ n⟩))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_labeled_endpoint_recurrences",
+      "Challenge_line": 499,
+      "statement_source": "theorem publication_labeled_endpoint_recurrences : ∃ B D A G H T F, LabeledRecurrenceSpecification B D A G H ∧ SinkExitRecurrenceSpecification A T ∧\n    PointedExitRecurrenceSpecification A F",
+      "original_statement_rows": [
+        "prop:G2table",
+        "prop:G3table"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_source_sink_zero_spec",
+      "Challenge_line": 501,
+      "statement_source": "theorem publication_source_sink_zero_spec : SourceSinkNumber 0 = 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SourceSinkNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_source_sink_one_spec",
+      "Challenge_line": 502,
+      "statement_source": "theorem publication_source_sink_one_spec : SourceSinkNumber 1 = simpleLabeledCount (finListing 1) (RootedSourceSink ⟨0,Nat.zero_lt_succ 0⟩ ⟨0,Nat.zero_lt_succ 0⟩)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SourceSinkNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_source_sink_succ_spec",
+      "Challenge_line": 503,
+      "statement_source": "theorem publication_source_sink_succ_spec (n : Nat) : SourceSinkNumber (n+2) = finiteCardinality (publication_fresh_source_sink_population_finite n)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SourceSinkNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_rooted_exit_zero_spec",
+      "Challenge_line": 504,
+      "statement_source": "theorem publication_rooted_exit_zero_spec : RootedExitNumber 0 = 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.RootedExitNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_rooted_exit_one_spec",
+      "Challenge_line": 505,
+      "statement_source": "theorem publication_rooted_exit_one_spec : RootedExitNumber 1 = simpleLabeledCount (finListing 1) (RootedExit ⟨0,Nat.zero_lt_succ 0⟩ ⟨0,Nat.zero_lt_succ 0⟩)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.RootedExitNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_rooted_exit_succ_spec",
+      "Challenge_line": 506,
+      "statement_source": "theorem publication_rooted_exit_succ_spec (n : Nat) : RootedExitNumber (n+2) = simpleLabeledCount (finListing (n+2)) (RootedExit ⟨0,Nat.lt.step (Nat.zero_lt_succ n)⟩\n    ⟨1,Nat.succ_lt_succ (Nat.zero_lt_succ n)⟩)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.RootedExitNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_intermediates_literal",
+      "Challenge_line": 508,
+      "statement_source": "theorem publication_intermediates_literal {Address : Type u} (values : Address → Int) (value : Int) : CachedIntExpr.intermediates values (.literal value) = [value]",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.intermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_intermediates_read",
+      "Challenge_line": 509,
+      "statement_source": "theorem publication_intermediates_read {Address : Type u} (values : Address → Int) (address : Address) : CachedIntExpr.intermediates values (.read address) = [values address]",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.intermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_intermediates_add",
+      "Challenge_line": 511,
+      "statement_source": "theorem publication_intermediates_add {Address : Type u} (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.intermediates values (.add first second) =\n    (first.eval values + second.eval values) :: (first.intermediates values ++ second.intermediates values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.intermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_intermediates_sub",
+      "Challenge_line": 513,
+      "statement_source": "theorem publication_intermediates_sub {Address : Type u} (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.intermediates values (.sub first second) =\n    (first.eval values - second.eval values) :: (first.intermediates values ++ second.intermediates values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.intermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_intermediates_mul",
+      "Challenge_line": 515,
+      "statement_source": "theorem publication_intermediates_mul {Address : Type u} (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.intermediates values (.mul first second) =\n    (first.eval values * second.eval values) :: (first.intermediates values ++ second.intermediates values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.intermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_bit_work_literal",
+      "Challenge_line": 517,
+      "statement_source": "theorem publication_bit_work_literal {Address : Type u} (model : CachedBitCostModel Address) (values : Address → Int) (value : Int) : CachedIntExpr.bitWork model values (.literal\n    value) = model.literal value",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.bitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_bit_work_read",
+      "Challenge_line": 519,
+      "statement_source": "theorem publication_bit_work_read {Address : Type u} (model : CachedBitCostModel Address) (values : Address → Int) (address : Address) : CachedIntExpr.bitWork model values (.read\n    address) = model.read address (values address)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.bitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_bit_work_add",
+      "Challenge_line": 521,
+      "statement_source": "theorem publication_bit_work_add {Address : Type u} (model : CachedBitCostModel Address) (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.bitWork\n    model values (.add first second) = first.bitWork model values + second.bitWork model values + model.add (first.eval values) (second.eval values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.bitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_bit_work_sub",
+      "Challenge_line": 523,
+      "statement_source": "theorem publication_bit_work_sub {Address : Type u} (model : CachedBitCostModel Address) (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.bitWork\n    model values (.sub first second) = first.bitWork model values + second.bitWork model values + model.sub (first.eval values) (second.eval values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.bitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_bit_work_mul",
+      "Challenge_line": 525,
+      "statement_source": "theorem publication_bit_work_mul {Address : Type u} (model : CachedBitCostModel Address) (values : Address → Int) (first second : CachedIntExpr Address) : CachedIntExpr.bitWork\n    model values (.mul first second) = first.bitWork model values + second.bitWork model values + model.mul (first.eval values) (second.eval values)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.CachedIntExpr.bitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_execution_intermediates_nil",
+      "Challenge_line": 527,
+      "statement_source": "theorem publication_execution_intermediates_nil {Address : Type u} [DecidableEq Address] (expression : Address → CachedIntExpr Address) (values : Address → Int) :\n    cachedExecutionIntermediates expression [] values = []",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.cachedExecutionIntermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_execution_intermediates_cons",
+      "Challenge_line": 529,
+      "statement_source": "theorem publication_execution_intermediates_cons {Address : Type u} [DecidableEq Address] (expression : Address → CachedIntExpr Address) (values : Address → Int) (target : Address)\n    (rest : List Address) : cachedExecutionIntermediates expression (target :: rest) values = (expression target).intermediates values ++ cachedExecutionIntermediates expression\n    rest (cachedStore values target ((expression target).eval values))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.cachedExecutionIntermediates"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_program_bit_work_nil",
+      "Challenge_line": 532,
+      "statement_source": "theorem publication_program_bit_work_nil {Address : Type u} [DecidableEq Address] (model : CachedBitCostModel Address) (expression : Address → CachedIntExpr Address) (values :\n    Address → Int) : cachedProgramBitWork model expression [] values = 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.cachedProgramBitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_program_bit_work_cons",
+      "Challenge_line": 534,
+      "statement_source": "theorem publication_program_bit_work_cons {Address : Type u} [DecidableEq Address] (model : CachedBitCostModel Address) (expression : Address → CachedIntExpr Address) (values :\n    Address → Int) (target : Address) (rest : List Address) : cachedProgramBitWork model expression (target :: rest) values = (expression target).bitWork model values + model.store\n    target ((expression target).eval values) + cachedProgramBitWork model expression rest (cachedStore values target ((expression target).eval values))",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.cachedProgramBitWork"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.valid_flat_graphs_finite",
+      "Challenge_line": 555,
+      "statement_source": "theorem valid_flat_graphs_finite (vertices : FiniteListing V) (h : V) : Nonempty (FiniteListing (ValidFlatGraph V h))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_leaf_graphs_finite",
+      "Challenge_line": 556,
+      "statement_source": "theorem return_leaf_graphs_finite (vertices : FiniteListing V) (h : V) : Nonempty (FiniteListing (ReturnLeafGraph V h))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.sese_block_structures_finite",
+      "Challenge_line": 557,
+      "statement_source": "theorem sese_block_structures_finite (vertices : FiniteListing V) : Nonempty (FiniteListing (SeseBlockStructure V))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_everywhere_series_system",
+      "Challenge_line": 588,
+      "statement_source": "theorem publication_everywhere_series_system : ∃ tau marked blocks, PublicationEverywhereSeriesSystem tau marked blocks ∧ (∀ n, blocks n = mkRat (publicationBlockNumber n : Int)\n    (Factorial n)) ∧ (∀ n, mkRat (EverywhereStrongNumber (n+1) : Int) (Factorial n) = rationalSeriesCompose publicationFlatCoefficients blocks n) ∧ (∀ t p c,\n    PublicationEverywhereSeriesSystem t p c → t = tau ∧ p = marked ∧ c = blocks)",
+      "original_statement_rows": [
+        "prop:flatclosed",
+        "prop:phiclosed",
+        "thm:vall"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_factorial_zero",
+      "Challenge_line": 591,
+      "statement_source": "theorem publication_factorial_zero : Factorial 0 = 1",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.Factorial"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_factorial_succ",
+      "Challenge_line": 592,
+      "statement_source": "theorem publication_factorial_succ (n : Nat) : Factorial (n+1) = (n+1) * Factorial n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.Factorial"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_shift_zero",
+      "Challenge_line": 593,
+      "statement_source": "theorem publication_shift_zero (series : RationalSeries) : rationalSeriesShift series 0 = 0",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesShift"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_shift_succ",
+      "Challenge_line": 594,
+      "statement_source": "theorem publication_shift_succ (series : RationalSeries) (n : Nat) : rationalSeriesShift series (n+1) = series n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesShift"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.rational_exp_zero",
+      "Challenge_line": 595,
+      "statement_source": "theorem rational_exp_zero (content : RationalSeries) : rationalSeriesExp content 0 = 1",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesExp"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.rational_exp_recurrence",
+      "Challenge_line": 596,
+      "statement_source": "theorem rational_exp_recurrence (content : RationalSeries) (n : Nat) : rationalSeriesExp content (n+1) = mkRat 1 (n+1) * rationalSeriesProduct (rationalSeriesDerivative content)\n    (rationalSeriesExp content) n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesExp"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_power_zero",
+      "Challenge_line": 598,
+      "statement_source": "theorem publication_power_zero (content : RationalSeries) : rationalSeriesPower content 0 = rationalSeriesOne",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesPower"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_power_succ",
+      "Challenge_line": 599,
+      "statement_source": "theorem publication_power_succ (content : RationalSeries) (k : Nat) : rationalSeriesPower content (k+1) = rationalSeriesProduct (rationalSeriesPower content k) content",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.rationalSeriesPower"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_attach_old",
+      "Challenge_line": 600,
+      "statement_source": "theorem publication_attach_old (E : V → V → Prop) (u h a b : V) : attachReturn E u h (some a) (some b) ↔ E a b",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.attachReturn"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_attach_in",
+      "Challenge_line": 601,
+      "statement_source": "theorem publication_attach_in (E : V → V → Prop) (u h a : V) : attachReturn E u h (some a) none ↔ a = u",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.attachReturn"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_attach_out",
+      "Challenge_line": 602,
+      "statement_source": "theorem publication_attach_out (E : V → V → Prop) (u h b : V) : attachReturn E u h none (some b) ↔ b = h",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.attachReturn"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_attach_none",
+      "Challenge_line": 603,
+      "statement_source": "theorem publication_attach_none (E : V → V → Prop) (u h : V) : ¬ attachReturn E u h none none",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.attachReturn"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.election_structure_iff",
+      "Challenge_line": 633,
+      "statement_source": "theorem election_structure_iff (vertices : FiniteListing V) (E : V → V → Prop) (election : HeaderElection E) : T1T2Collapse (electionRelation E election) none ↔\n    NonSourceElectionRegions E ∧ ValidSourceElection E election",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.election_mode_component_iff",
+      "Challenge_line": 635,
+      "statement_source": "theorem election_mode_component_iff (vertices : FiniteListing V) (mode : ElectionMode) (E : V → V → Prop) : ElectionModeValid mode E ↔ NonSourceElectionRegions E ∧ ∀ C,\n    SourceElectionModeValid mode E C",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_recurrence",
+      "Challenge_line": 658,
+      "statement_source": "theorem publication_election_recurrence (mode : ElectionMode) : ∃ B D, PublicationElectionRecurrence mode B D",
+      "original_statement_rows": [
+        "thm:twocolor"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_scc_relation",
+      "Challenge_line": 659,
+      "statement_source": "theorem publication_scc_relation (E : V → V → Prop) (a b : V) : (sccSetoid E).r a b ↔ SameSCC E a b",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.sccSetoid"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_none",
+      "Challenge_line": 660,
+      "statement_source": "theorem publication_election_none (E : V → V → Prop) (election : HeaderElection E) : ¬ electionRelation E election none none",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.electionRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_source",
+      "Challenge_line": 661,
+      "statement_source": "theorem publication_election_source (E : V → V → Prop) (election : HeaderElection E) (v : V) : electionRelation E election none (some v) ↔ ∃ C : SourceComponent E, (election C).val\n    = v",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.electionRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_no_return",
+      "Challenge_line": 663,
+      "statement_source": "theorem publication_election_no_return (E : V → V → Prop) (election : HeaderElection E) (v : V) : ¬ electionRelation E election (some v) none",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.electionRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_old",
+      "Challenge_line": 664,
+      "statement_source": "theorem publication_election_old (E : V → V → Prop) (election : HeaderElection E) (a b : V) : electionRelation E election (some a) (some b) ↔ E a b",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.electionRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_some_kernel",
+      "Challenge_line": 665,
+      "statement_source": "theorem publication_election_some_kernel (n : Nat) : publicationElectionStrongNumber .some n = SomewhereStrongNumber n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.publicationElectionStrongNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_election_every_kernel",
+      "Challenge_line": 666,
+      "statement_source": "theorem publication_election_every_kernel (n : Nat) : publicationElectionStrongNumber .every n = EverywhereStrongNumber n",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.publicationElectionStrongNumber"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.assembly_scc_iff",
+      "Challenge_line": 689,
+      "statement_source": "theorem assembly_scc_iff {E : V → V → Prop} {root a b : V} {label : V → I} {header : I → V} (assembly : RegionAssembly E root label header) : SameSCC E a b ↔ label a = label b",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.assembly_reducible",
+      "Challenge_line": 691,
+      "statement_source": "theorem assembly_reducible {E : V → V → Prop} {root : V} {label : V → I} {header : I → V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (assembly : RegionAssembly E root label\n    header) : T1T2Collapse E root",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.canonical_assembly_exists",
+      "Challenge_line": 693,
+      "statement_source": "theorem canonical_assembly_exists {E : V → V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) (reducible : T1T2Collapse E root) : ∃\n    header, RegionAssembly E root (componentOf E) header",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.assembly_edge_split",
+      "Challenge_line": 695,
+      "statement_source": "theorem assembly_edge_split {E : V → V → Prop} {root a b : V} {label : V → I} {header : I → V} (assembly : RegionAssembly E root label header) : E a b ↔ (label a = label b ∧ E a b)\n    ∨ (label a ≠ label b ∧ b = header (label b) ∧ E a b)",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.assembly_partition_unique",
+      "Challenge_line": 697,
+      "statement_source": "theorem assembly_partition_unique {J : Type w} {E : V → V → Prop} {root a b : V} {label : V → I} {header : I → V} {otherLabel : V → J} {otherHeader : J → V} (first : RegionAssembly\n    E root label header) (second : RegionAssembly E root otherLabel otherHeader) : label a = label b ↔ otherLabel a = otherLabel b",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.assembly_headers_unique",
+      "Challenge_line": 699,
+      "statement_source": "theorem assembly_headers_unique {J : Type w} {E : V → V → Prop} {root t : V} {label : V → I} {header : I → V} {otherLabel : V → J} {otherHeader : J → V} (first : RegionAssembly E\n    root label header) (second : RegionAssembly E root otherLabel otherHeader) : header (label t) = otherHeader (otherLabel t)",
+      "original_statement_rows": [
+        "thm:decomp"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.hierarchy_characterization",
+      "Challenge_line": 717,
+      "statement_source": "theorem hierarchy_characterization {E : V → V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (flow : Flow E root) : T1T2Collapse E root ↔ EntryHierarchy E\n    (fun _ => True) root",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.top_block_escape",
+      "Challenge_line": 719,
+      "statement_source": "theorem top_block_escape {E : V → V → Prop} {h t b u v : V} {xs : List V} (entry : ∀ a d, ¬ DeletedSCC E h t a → DeletedSCC E h t d → E a d → d = b) (headerIn : DeletedSCC E h t b)\n    (member : DeletedSCC E h t u) (outside : ¬ DeletedSCC E h t v) (edge : E u v) (path : Path E v xs b) : (∀ w, w ∈ xs → ¬ DeletedSCC E h t w) ∧ h ∈ xs ++ [b]",
+      "original_statement_rows": [
+        "lem:gap"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_composition_iff",
+      "Challenge_line": 721,
+      "statement_source": "theorem return_composition_iff {E : V → V → Prop} {h : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (original : T1T2Collapse E h) : (∀ root,\n    T1T2Collapse E root) ↔ (∀ root, T1T2Collapse (rootSkeleton E h) root) ∧ RootReturnCertificates E h",
+      "original_statement_rows": [
+        "cert:ret"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.top_block_unique_exit",
+      "Challenge_line": 723,
+      "statement_source": "theorem top_block_unique_exit {E : V → V → Prop} {h t : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (everywhere : ∀ root, T1T2Collapse E root)\n    (different : t ≠ h) : ∃ a, ExitSource E (DeletedSCC E h t) a ∧ ∀ w, ExitSource E (DeletedSCC E h t) w → w = a",
+      "original_statement_rows": [
+        "cert:sese"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.descendant_unique_exit",
+      "Challenge_line": 725,
+      "statement_source": "theorem descendant_unique_exit {E : V → V → Prop} {S : V → Prop} {root e outside : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (everywhere : ∀ r,\n    T1T2Collapse E r) (initial : EntryHierarchy E (fun _ => True) root) (descent : HierarchyDescent E (fun _ => True) root S e) (proper : ¬ S outside) : ∃ a, ExitSource E S a ∧ ∀\n    w, ExitSource E S w → w = a",
+      "original_statement_rows": [
+        "cert:sese"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_condensation_edge_unique",
+      "Challenge_line": 728,
+      "statement_source": "theorem root_condensation_edge_unique {E : V → V → Prop} {h a b c d : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (everywhere : ∀ root, T1T2Collapse E\n    root) (sameSource : componentOf (deleteVertex E h) a = componentOf (deleteVertex E h) c) (sameTarget : componentOf (deleteVertex E h) b = componentOf (deleteVertex E h) d)\n    (crossing : componentOf (deleteVertex E h) a ≠ componentOf (deleteVertex E h) b) (first : E a b) (second : E c d) : a = c ∧ b = d",
+      "original_statement_rows": [
+        "cert:sese"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.root_condensation_edge_realization",
+      "Challenge_line": 731,
+      "statement_source": "theorem root_condensation_edge_realization {E : V → V → Prop} {h : V} {C D : Component (deleteVertex E h)} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E)\n    (everywhere : ∀ root, T1T2Collapse E root) (edge : quotientRelation E (componentOf (deleteVertex E h)) C D) : ∃ a b, componentOf (deleteVertex E h) a = C ∧ componentOf\n    (deleteVertex E h) b = D ∧ E a b ∧ ∀ c d, componentOf (deleteVertex E h) c = C → componentOf (deleteVertex E h) d = D → E c d → c = a ∧ d = b",
+      "original_statement_rows": [
+        "cert:sese"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.peel_reducible_iff",
+      "Challenge_line": 734,
+      "statement_source": "theorem peel_reducible_iff {E : V → V → Prop} {S : V → Prop} {b x : {q // S q}} {h : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (entry : ∀ a d, ¬ S a → S d → E a d → d =\n    b.val) (strong : Strong E) (blockStrong : ∀ a d, S a → S d → Reach (inside E S) a d) (outsideRoot : ¬ S h) (escape : ∀ u v, S u → ¬ S v → E u v → ∀ xs, Path E v xs b.val → h ∈\n    xs ++ [b.val]) : T1T2Collapse E x.val ↔ T1T2Collapse (blockRelation E S) none ∧ T1T2Collapse (returnRelation E S b) (some x)",
+      "original_statement_rows": [
+        "thm:peel"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.top_block_peel",
+      "Challenge_line": 737,
+      "statement_source": "theorem top_block_peel {E : V → V → Prop} {h t : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (original : T1T2Collapse E h) (different : t ≠ h) : ∃ b :\n    {q // DeletedSCC E h t q}, (∀ u v, ¬ DeletedSCC E h t u → DeletedSCC E h t v → E u v → v = b.val) ∧ ∀ x : {q // DeletedSCC E h t q}, T1T2Collapse E x.val ↔ T1T2Collapse\n    (blockRelation E (DeletedSCC E h t)) none ∧ T1T2Collapse (returnRelation E (DeletedSCC E h t) b) (some x)",
+      "original_statement_rows": [
+        "thm:peel"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_return_internal",
+      "Challenge_line": 740,
+      "statement_source": "theorem publication_return_internal (E : V → V → Prop) (S : V → Prop) (b a d : {w // S w}) : returnRelation E S b (some a) (some d) ↔ E a.val d.val",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.returnRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_return_exit",
+      "Challenge_line": 741,
+      "statement_source": "theorem publication_return_exit (E : V → V → Prop) (S : V → Prop) (b a : {w // S w}) : returnRelation E S b (some a) none ↔ ∃ w, ¬ S w ∧ E a.val w",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.returnRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_return_entry",
+      "Challenge_line": 742,
+      "statement_source": "theorem publication_return_entry (E : V → V → Prop) (S : V → Prop) (b d : {w // S w}) : returnRelation E S b none (some d) ↔ d = b",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.returnRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_return_none",
+      "Challenge_line": 743,
+      "statement_source": "theorem publication_return_none (E : V → V → Prop) (S : V → Prop) (b : {w // S w}) : ¬ returnRelation E S b none none",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.returnRelation"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.block_vertex_none",
+      "Challenge_line": 744,
+      "statement_source": "theorem block_vertex_none {S : V → Prop} {a : V} : blockVertex S a = none ↔ S a",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.blockVertex"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.block_vertex_some",
+      "Challenge_line": 745,
+      "statement_source": "theorem block_vertex_some (S : V → Prop) (a : {w // ¬ S w}) : blockVertex S a.val = some a",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.blockVertex"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_source_some",
+      "Challenge_line": 746,
+      "statement_source": "theorem publication_source_some (E : V → V → Prop) (C : SourceComponent E) : SourceElectionModeValid .some E C ↔ ∃ h : {v : V // componentOf E v = C.val}, T1T2Collapse\n    (componentRelation E C.val) h",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SourceElectionModeValid"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_source_every",
+      "Challenge_line": 748,
+      "statement_source": "theorem publication_source_every (E : V → V → Prop) (C : SourceComponent E) : SourceElectionModeValid .every E C ↔ ∀ h : {v : V // componentOf E v = C.val}, T1T2Collapse\n    (componentRelation E C.val) h",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.SourceElectionModeValid"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.exit_return_segment",
+      "Challenge_line": 756,
+      "statement_source": "theorem exit_return_segment {E : V → V → Prop} {S : V → Prop} {b v : V} (entry : ∀ a d, ¬ S a → S d → E a d → d = b) (outside : ¬ S v) (reachable : Reach E v b) : ∃ xs, Path E v xs\n    b ∧ (∀ w, w ∈ xs → ¬ S w)",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.exit_detour_path",
+      "Challenge_line": 758,
+      "statement_source": "theorem exit_detour_path {E : V → V → Prop} {S : V → Prop} {b u v : V} (entry : ∀ a d, ¬ S a → S d → E a d → d = b) (member : S u) (outside : ¬ S v) (edge : E u v) (reachable :\n    Reach E v b) (different : u ≠ b) : ∃ xs, Path E u (u :: xs) b ∧ (∀ w, w ∈ xs → ¬ S w)",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.exit_detour_cycle",
+      "Challenge_line": 760,
+      "statement_source": "theorem exit_detour_cycle {E : V → V → Prop} {S : V → Prop} {b v : V} (entry : ∀ a d, ¬ S a → S d → E a d → d = b) (headerIn : S b) (outside : ¬ S v) (edge : E b v) (reachable :\n    Reach E v b) : ∃ xs, SimpleCycle E b (b :: xs) ∧ (∀ w, w ∈ xs → ¬ S w)",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.quotient_reducible",
+      "Challenge_line": 762,
+      "statement_source": "theorem quotient_reducible {E : V → V → Prop} {f : V → Q} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (onto : ∀ q, ∃ v, f v = q) (fibers : StrongFibers E f) (flow\n    : Flow E root) (reducible : T1T2Collapse E root) : T1T2Collapse (quotientRelation E f) (f root)",
+      "original_statement_rows": [
+        "lem:quot"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.strong_block_quotient_reducible",
+      "Challenge_line": 764,
+      "statement_source": "theorem strong_block_quotient_reducible {E : V → V → Prop} {S : V → Prop} {root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (nonempty : ∃ v, S v) (strong : ∀ a b, S a →\n    S b → Reach (inside E S) a b) (flow : Flow E root) (reducible : T1T2Collapse E root) : T1T2Collapse (blockRelation E S) (blockVertex S root)",
+      "original_statement_rows": [
+        "lem:quot"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.common_entry_unquotient_reducible",
+      "Challenge_line": 766,
+      "statement_source": "theorem common_entry_unquotient_reducible {E : V → V → Prop} {S : V → Prop} {root b : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (entry : ∀ a d, ¬ S a → S d → E a d → d\n    = b) (outsideRoot : ¬ S root) (flow : Flow E root) (inner : HUreducible (inside E S) b) (outer : T1T2Collapse (blockRelation E S) (blockVertex S root)) : T1T2Collapse E root",
+      "original_statement_rows": [
+        "lem:unquot"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.hierarchy_block_quotient_iff",
+      "Challenge_line": 769,
+      "statement_source": "theorem hierarchy_block_quotient_iff {E : V → V → Prop} {S : V → Prop} {h b root : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (original :\n    T1T2Collapse E h) (descent : HierarchyDescent E (fun _ => True) h S b) (outsideRoot : ¬ S root) : T1T2Collapse E root ↔ T1T2Collapse (blockRelation E S) (blockVertex S root)",
+      "original_statement_rows": [
+        "lem:unquot"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.flat_sem_iff",
+      "Challenge_line": 772,
+      "statement_source": "theorem flat_sem_iff {E : V → V → Prop} {h : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (flat : Acyclic (deleteVertex E h)) : (∀ root, T1T2Collapse E\n    root) ↔ UniqueConeEscapeTargets E h",
+      "original_statement_rows": [
+        "lem:flatsem"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.flat_cone_escape_target",
+      "Challenge_line": 774,
+      "statement_source": "theorem flat_cone_escape_target {E : V → V → Prop} {h x : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (flat : Acyclic (deleteVertex E h)) (everywhere\n    : ∀ root, T1T2Collapse E root) (different : x ≠ h) : ∃ e, DeletedSCC E x h e ∧ (∃ a, DominatorCone E h x a ∧ E a e) ∧ ∀ a d, DominatorCone E h x a → ¬ DominatorCone E h x d → E\n    a d → d = e",
+      "original_statement_rows": [
+        "lem:flatsem"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.unique_return_irreducible",
+      "Challenge_line": 777,
+      "statement_source": "theorem unique_return_irreducible {E : V → V → Prop} {x u v : V} (vertices : List V) (complete : ∀ w, w ∈ vertices) (strong : Strong E) (deletedStrong : ∀ a b, a ≠ x → b ≠ x →\n    Reach (inside E (fun w => w ≠ x)) a b) (ux : u ≠ x) (vx : v ≠ x) (different : u ≠ v) (first : E u x) (second : E v x) : ¬ T1T2Collapse E u ∨ ¬ T1T2Collapse E v",
+      "original_statement_rows": [
+        "lem:uret"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.sink_deletion_reducible",
+      "Challenge_line": 779,
+      "statement_source": "theorem sink_deletion_reducible {E : V → V → Prop} {sink : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (_sink : ∀ v, ¬ E sink v) (root : {v // v ≠ sink}) (flow : Flow\n    (inducedRelation E (fun v => v ≠ sink)) root) (valid : T1T2Collapse E root.val) : T1T2Collapse (inducedRelation E (fun v => v ≠ sink)) root",
+      "original_statement_rows": [
+        "lem:sinkdel"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_deletion_everywhere",
+      "Challenge_line": 781,
+      "statement_source": "theorem return_deletion_everywhere {E : V → V → Prop} {r : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (everywhere : ∀ root, T1T2Collapse E root) (survivingStrong :\n    Strong (inducedRelation E (fun v => v ≠ r))) : ∀ root, T1T2Collapse (inducedRelation E (fun v => v ≠ r)) root",
+      "original_statement_rows": [
+        "lem:sinkdel"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.descent_header_in",
+      "Challenge_line": 790,
+      "statement_source": "theorem descent_header_in {E : V → V → Prop} {S T : V → Prop} {root e : V} (initial : EntryHierarchy E S root) (descent : HierarchyDescent E S root T e) : T e",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.descendant_header_dominates",
+      "Challenge_line": 791,
+      "statement_source": "theorem descendant_header_dominates {E : V → V → Prop} {S T : V → Prop} {root e : V} (initial : EntryHierarchy E S root) (descent : HierarchyDescent E S root T e) : ∀ v, T v →\n    Dominates E root e v",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.descendant_standalone",
+      "Challenge_line": 793,
+      "statement_source": "theorem descendant_standalone {E : V → V → Prop} {S T : V → Prop} {root e : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (initial : EntryHierarchy E S root) (flow : FlowOn\n    E S root) (descent : HierarchyDescent E S root T e) : T1T2Collapse (inducedRelation E T) ⟨e, descent_header_in initial descent⟩",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.descendant_dominates_iff",
+      "Challenge_line": 795,
+      "statement_source": "theorem descendant_dominates_iff {E : V → V → Prop} {T : V → Prop} {root e : V} (initial : EntryHierarchy E (fun _ => True) root) (flow : Flow E root) (descent : HierarchyDescent E\n    (fun _ => True) root T e) (u v : {w : V // T w}) : Dominates E root u.val v.val ↔ Dominates (inducedRelation E T) ⟨e, descent_header_in initial descent⟩ u v",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.child_region_global_scc",
+      "Challenge_line": 797,
+      "statement_source": "theorem child_region_global_scc {E : V → V → Prop} {S : V → Prop} {root t : V} (entry : ∀ u v, ¬ S u → S v → E u v → v = root) (ht : S t) : ChildRegion E S root t = DeletedSCC E\n    root t",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.hierarchy_least_cycle_block",
+      "Challenge_line": 799,
+      "statement_source": "theorem hierarchy_least_cycle_block {E : V → V → Prop} {S : V → Prop} {root : V} (hierarchy : EntryHierarchy E S root) (flow : FlowOn E S root) (a : V) (xs : List V) (cycle :\n    SimpleCycle (inside E S) a xs) : ∃ T e, HierarchyDescent E S root T e ∧ (∀ v, v ∈ xs → T v) ∧ e ∈ xs ∧ (∀ U f, HierarchyDescent E S root U f → (∀ v, v ∈ xs → U v) → ∀ v, T v →\n    U v)",
+      "original_statement_rows": [
+        "thm:hier"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_path_compression",
+      "Challenge_line": 802,
+      "statement_source": "theorem return_path_compression {E : V → V → Prop} {S : V → Prop} {b a w : {q // S q}} (entry : ∀ u v, ¬ S u → S v → E u v → v = b.val) {xs : List V} (path : Path E a.val xs w.val)\n    : ∃ ys, Path (returnRelation E S b) (some a) ys (some w) ∧ returnTrace (ys ++ [some w]) = blockTrace S (xs ++ [w.val])",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_path_expansion",
+      "Challenge_line": 804,
+      "statement_source": "theorem return_path_expansion {E : V → V → Prop} {S : V → Prop} {b a w : {q // S q}} (entry : ∀ u v, ¬ S u → S v → E u v → v = b.val) (strong : Strong E) {xs : List (Option {q // S\n    q})} (path : Path (returnRelation E S b) (some a) xs (some w)) : ∃ zs, Path E a.val zs w.val ∧ blockTrace S (zs ++ [w.val]) = returnTrace (xs ++ [some w])",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.return_path_contains_iff",
+      "Challenge_line": 806,
+      "statement_source": "theorem return_path_contains_iff {E : V → V → Prop} {S : V → Prop} {b : {w // S w}} (entry : ∀ a d, ¬ S a → S d → E a d → d = b.val) (strong : Strong E) (x d w : {q // S q}) : (∀\n    xs, Path E x.val xs w.val → d.val ∈ xs ++ [w.val]) ↔ (∀ xs, Path (returnRelation E S b) (some x) xs (some w) → some d ∈ xs ++ [some w])",
+      "original_statement_rows": [
+        "lem:detour"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.cone_common_entry",
+      "Challenge_line": 808,
+      "statement_source": "theorem cone_common_entry {E : V → V → Prop} {h x : V} : ∀ a d, ¬ DominatorCone E h x a → DominatorCone E h x d → E a d → d = x",
+      "original_statement_rows": [
+        "lem:flatsem"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.acyclic_every_election",
+      "Challenge_line": 809,
+      "statement_source": "theorem acyclic_every_election (vertices : FiniteListing V) (E : V → V → Prop) (acyclic : Acyclic E) : EveryElectionReducible E",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.acyclic_some_every_election_iff",
+      "Challenge_line": 810,
+      "statement_source": "theorem acyclic_some_every_election_iff (vertices : FiniteListing V) (E : V → V → Prop) (acyclic : Acyclic E) : SomeElectionReducible E ↔ EveryElectionReducible E",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.election_boundary_loopless",
+      "Challenge_line": 811,
+      "statement_source": "theorem election_boundary_loopless : ∀ v, ¬ electionBoundaryGraph v v",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.election_first_difference_at_three",
+      "Challenge_line": 812,
+      "statement_source": "theorem election_first_difference_at_three : SomeElectionReducible electionBoundaryGraph ∧ ¬ EveryElectionReducible electionBoundaryGraph",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.election_no_difference_below_three",
+      "Challenge_line": 813,
+      "statement_source": "theorem election_no_difference_below_three (n : Nat) (small : n < 3) (E : Fin n → Fin n → Prop) : SomeElectionReducible E ↔ EveryElectionReducible E",
+      "original_statement_rows": [
+        "prop:election"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_subtypes_finite",
+      "Challenge_line": 817,
+      "statement_source": "theorem publication_subtypes_finite {A : Type u} (listing : FiniteListing A) (P : A → Prop) : Nonempty (FiniteListing {a // P a})",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_quotients_finite",
+      "Challenge_line": 819,
+      "statement_source": "theorem publication_quotients_finite {A : Type u} (listing : FiniteListing A) (setoid : Setoid A) : Nonempty (FiniteListing (Quotient setoid))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_predicates_finite",
+      "Challenge_line": 822,
+      "statement_source": "theorem publication_predicates_finite {A : Type u} (vertices : List A) (complete : ∀ a, a ∈ vertices) : Nonempty (FiniteListing (A → Prop))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_partitions_finite",
+      "Challenge_line": 825,
+      "statement_source": "theorem publication_partitions_finite (vertices : FiniteListing V) : Nonempty (FiniteListing (Setoid V))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_mass_vectors_finite",
+      "Challenge_line": 832,
+      "statement_source": "theorem publication_mass_vectors_finite (vertices : FiniteListing V) (partition : Setoid V) (mass : V → Nat) : Nonempty (FiniteListing (PartitionMassVector vertices partition\n    mass))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_somewhere_finite",
+      "Challenge_line": 836,
+      "statement_source": "theorem publication_somewhere_finite (vertices : FiniteListing V) : Nonempty (FiniteListing (SomewhereStrongGraph V))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_edges_finite",
+      "Challenge_line": 838,
+      "statement_source": "theorem publication_edges_finite (vertices : FiniteListing V) (E : V → V → Prop) : Nonempty (FiniteListing (DirectedEdge E))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_listing_permutation",
+      "Challenge_line": 840,
+      "statement_source": "theorem publication_listing_permutation {A : Type u} (first second : FiniteListing A) : first.elements.Perm second.elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.subtypeListing",
+        "ReducibleFlow.Formal.quotientListing",
+        "ReducibleFlow.Formal.predicateListing",
+        "ReducibleFlow.Formal.unrootedPartitionListing",
+        "ReducibleFlow.Formal.partitionMassVectorListing",
+        "ReducibleFlow.Formal.somewhereStrongGraphListing",
+        "ReducibleFlow.Formal.edgeListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_listing_observations",
+      "Challenge_line": 841,
+      "statement_source": "theorem publication_listing_observations {A : Type u} (first second : FiniteListing A) : (∀ w : A → Nat, (first.elements.map w).sum = (second.elements.map w).sum ∧\n    (first.elements.map w).prod = (second.elements.map w).prod) ∧ (∀ w : A → Int, (first.elements.map w).sum = (second.elements.map w).sum) ∧ first.elements.length =\n    second.elements.length",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.subtypeListing",
+        "ReducibleFlow.Formal.quotientListing",
+        "ReducibleFlow.Formal.predicateListing",
+        "ReducibleFlow.Formal.unrootedPartitionListing",
+        "ReducibleFlow.Formal.partitionMassVectorListing",
+        "ReducibleFlow.Formal.somewhereStrongGraphListing",
+        "ReducibleFlow.Formal.edgeListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.canonical_inverse_mass_recurrence",
+      "Challenge_line": 865,
+      "statement_source": "theorem canonical_inverse_mass_recurrence (vertices : FiniteListing V) (base : V) (mass : V → Nat) (size : 2 ≤ vertices.elements.length) : (unpointedHeaderMass vertices (fun v => 2\n    ^ mass v - 1) : Int) = AlternatingSign (vertices.elements.length + 1) * ((Factorial (vertices.elements.length - 1) * (vertices.elements.map (fun v => 2 ^ mass v - 1)).prod :\n    Nat) : Int) + ((unrootedPartitionListing vertices).elements.map (fun partition => partitionSieveSign vertices partition * ((partitionMassVectorListing vertices partition\n    mass).elements.map (fun vector => ((quotientListing vertices partition).elements.map (fun block => blockMassKernel (partitionBlockListing vertices partition block) (fun v =>\n    mass v.val) (vector block).val)).prod * (partitionVectorHeaderMass vertices partition mass vector : Int))).sum)).sum",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.block_mass_kernel_zero",
+      "Challenge_line": 870,
+      "statement_source": "theorem block_mass_kernel_zero (vertices : FiniteListing V) (mass : V → Nat) (positive : ∀ v, 0 < mass v) : blockMassKernel vertices mass 0 = 0",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.block_mass_kernel_above_total",
+      "Challenge_line": 871,
+      "statement_source": "theorem block_mass_kernel_above_total (vertices : FiniteListing V) (mass : V → Nat) (t : Nat) (above : (vertices.elements.map mass).sum < t) : blockMassKernel vertices mass t = 0",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.singleton_header_mass",
+      "Challenge_line": 873,
+      "statement_source": "theorem singleton_header_mass (vertices : FiniteListing V) (size : vertices.elements.length = 1) (capacity : V → Nat) : unpointedHeaderMass vertices capacity = 1",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.unit_input_existential_count",
+      "Challenge_line": 874,
+      "statement_source": "theorem unit_input_existential_count (n : Nat) : unpointedHeaderMass (finListing n) (fun _ => 2 ^ (1 : Nat) - 1) = SomewhereStrongNumber n",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.partition_block_count_bound",
+      "Challenge_line": 875,
+      "statement_source": "theorem partition_block_count_bound (vertices : FiniteListing V) (partition : Setoid V) : (quotientListing vertices partition).elements.length ≤ vertices.elements.length",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_mass_decreases",
+      "Challenge_line": 877,
+      "statement_source": "theorem publication_mass_decreases (vertices : FiniteListing V) (partition : Setoid V) (nonzero : partitionSieveSign vertices partition ≠ 0) : (quotientListing vertices\n    partition).elements.length < vertices.elements.length",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_subtype_enumerator",
+      "Challenge_line": 881,
+      "statement_source": "theorem publication_subtype_enumerator {A : Type u} (listing : FiniteListing A) (P : A → Prop) : (subtypeListing listing P).elements.Nodup ∧ ∀ a, a ∈ (subtypeListing listing\n    P).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.subtypeListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_quotient_enumerator",
+      "Challenge_line": 883,
+      "statement_source": "theorem publication_quotient_enumerator {A : Type u} (listing : FiniteListing A) (setoid : Setoid A) : (quotientListing listing setoid).elements.Nodup ∧ ∀ q, q ∈ (quotientListing\n    listing setoid).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.quotientListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_predicate_enumerator",
+      "Challenge_line": 885,
+      "statement_source": "theorem publication_predicate_enumerator {A : Type u} (vertices : List A) (complete : ∀ a, a ∈ vertices) : (predicateListing vertices complete).elements.Nodup ∧ ∀ P, P ∈\n    (predicateListing vertices complete).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.predicateListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_partition_enumerator",
+      "Challenge_line": 887,
+      "statement_source": "theorem publication_partition_enumerator (vertices : FiniteListing V) : (unrootedPartitionListing vertices).elements.Nodup ∧ ∀ P, P ∈ (unrootedPartitionListing vertices).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.unrootedPartitionListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_vector_enumerator",
+      "Challenge_line": 889,
+      "statement_source": "theorem publication_vector_enumerator (vertices : FiniteListing V) (partition : Setoid V) (mass : V → Nat) : (partitionMassVectorListing vertices partition mass).elements.Nodup ∧ ∀\n    vector, vector ∈ (partitionMassVectorListing vertices partition mass).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.partitionMassVectorListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_somewhere_enumerator",
+      "Challenge_line": 891,
+      "statement_source": "theorem publication_somewhere_enumerator (vertices : FiniteListing V) : (somewhereStrongGraphListing vertices).elements.Nodup ∧ ∀ graph, graph ∈ (somewhereStrongGraphListing\n    vertices).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.somewhereStrongGraphListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_edge_enumerator",
+      "Challenge_line": 893,
+      "statement_source": "theorem publication_edge_enumerator (vertices : FiniteListing V) (E : V → V → Prop) : (edgeListing vertices E).elements.Nodup ∧ ∀ edge, edge ∈ (edgeListing vertices E).elements",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.edgeListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_partition_block_listing",
+      "Challenge_line": 896,
+      "statement_source": "theorem publication_partition_block_listing (vertices : FiniteListing V) (partition : Setoid V) (block : Quotient partition) : partitionBlockListing vertices partition block =\n    subtypeListing vertices (fun v => Quotient.mk partition v = block)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.partitionBlockListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_outdegree_equation",
+      "Challenge_line": 898,
+      "statement_source": "theorem publication_outdegree_equation (vertices : FiniteListing V) (E : V → V → Prop) (v : V) : graphOutDegree vertices E v = ((edgeListing vertices E).elements.filter (fun edge\n    => @decide (edge.val.1 = v) (Classical.propDecidable _))).length",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.graphOutDegree"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_graph_mass_equation",
+      "Challenge_line": 900,
+      "statement_source": "theorem publication_graph_mass_equation (vertices : FiniteListing V) (capacity : V → Nat) (E : V → V → Prop) : graphMassWeight vertices capacity E = (vertices.elements.map (fun v\n    => capacity v ^ graphOutDegree vertices E v)).prod",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.graphMassWeight"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_header_mass_equation",
+      "Challenge_line": 902,
+      "statement_source": "theorem publication_header_mass_equation (vertices : FiniteListing V) (capacity : V → Nat) : unpointedHeaderMass vertices capacity = ((somewhereStrongGraphListing\n    vertices).elements.map (fun graph => graphMassWeight vertices capacity graph.val.val)).sum",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.unpointedHeaderMass"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_retained_mass_equation",
+      "Challenge_line": 904,
+      "statement_source": "theorem publication_retained_mass_equation (vertices : FiniteListing V) (mass : V → Nat) (allowed : V → Prop) : retainedBlockTotalMass vertices mass allowed = ((subtypeListing\n    vertices allowed).elements.map (fun v => mass v.val)).sum",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.retainedBlockTotalMass"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_unsigned_factor_equation",
+      "Challenge_line": 906,
+      "statement_source": "theorem publication_unsigned_factor_equation (vertices : FiniteListing V) (mass : V → Nat) (allowed : V → Prop) : blockUnsignedMassFactor vertices mass allowed = if\n    vertices.elements.length = 1 then selectionSize vertices.elements allowed else (((subtypeListing vertices allowed).elements.map (fun v => 2 ^ mass v.val - 1)).sum ^\n    (vertices.elements.length - 2)) * (((subtypeListing vertices allowed).elements.map (fun r => (2 ^ mass r.val - 1) * 2 ^ (retainedBlockTotalMass vertices mass allowed - mass\n    r.val))).sum)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.blockUnsignedMassFactor"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_vector_header_mass_equation",
+      "Challenge_line": 910,
+      "statement_source": "theorem publication_vector_header_mass_equation (vertices : FiniteListing V) (partition : Setoid V) (mass : V → Nat) (vector : PartitionMassVector vertices partition mass) :\n    partitionVectorHeaderMass vertices partition mass vector = unpointedHeaderMass (quotientListing vertices partition) (fun block => 2 ^ (vector block).val - 1)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.partitionVectorHeaderMass"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.unpointed_contraction_theorem",
+      "Challenge_line": 927,
+      "statement_source": "theorem unpointed_contraction_theorem (vertices : FiniteListing V) (E : V → V → Prop) (loopless : Loopless E) (strong : Strong E) : ∃ N, Reach (PartitionStep E) (discretePartition\n    V) N ∧ PartitionNormal E N ∧ (∀ T, Reach (PartitionStep E) (discretePartition V) T → PartitionNormal E T → T = N) ∧ (PartitionOneCell N ↔ HasUnpointedHeader E)",
+      "original_statement_rows": [
+        "lem:unpointed-t2"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_merge_relation",
+      "Challenge_line": 929,
+      "statement_source": "theorem publication_merge_relation (R : Setoid V) (p v x y : V) : (mergePartition R p v).r x y ↔ MergeRelation R p v x y",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.mergePartition"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_discrete_relation",
+      "Challenge_line": 930,
+      "statement_source": "theorem publication_discrete_relation (x y : V) : (discretePartition V).r x y ↔ x = y",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.discretePartition"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.integer_mass_state_relabel",
+      "Challenge_line": 938,
+      "statement_source": "theorem integer_mass_state_relabel (source : FiniteListing V) (target : FiniteListing W) (iso : LabelIso V W) (first : V → Nat) (second : W → Nat) (masses : ∀ v, first v = second\n    (iso.forward v)) : unpointedHeaderMass source (fun v => 2 ^ first v - 1) = unpointedHeaderMass target (fun v => 2 ^ second v - 1)",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_mass_total_bound",
+      "Challenge_line": 940,
+      "statement_source": "theorem publication_mass_total_bound (vertices : FiniteListing V) (partition : Setoid V) (mass : V → Nat) (vector : PartitionMassVector vertices partition mass) : ((quotientListing\n    vertices partition).elements.map (fun block => (vector block).val)).sum ≤ (vertices.elements.map mass).sum",
+      "original_statement_rows": [
+        "thm:t2-mass"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_coverage_finite",
+      "Challenge_line": 945,
+      "statement_source": "theorem publication_coverage_finite (t a b : Nat) : Nonempty (FiniteListing (PublicationCoveragePopulation t a b))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_coverage_source_sieve",
+      "Challenge_line": 947,
+      "statement_source": "theorem publication_coverage_source_sieve (t a b : Nat) : (publicationCoverageNumber t a b : Int) = IntPrefixSum (t+1) (fun z => AlternatingSign (t-z) * (Binomial t z : Int) *\n    (2^(z*a) : Nat) * ((2^z-1)^b : Nat))",
+      "original_statement_rows": [
+        "lem:lift"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_coverage_target_sieve",
+      "Challenge_line": 949,
+      "statement_source": "theorem publication_coverage_target_sieve (p m r : Nat) : (publicationCoverageNumber p r m : Int) = IntPrefixSum (m+1) (fun z => AlternatingSign (m-z) * (Binomial m z : Int) *\n    ((2^(z+r)-1)^p : Nat))",
+      "original_statement_rows": [
+        "lem:lift"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_dag_source_sink_finite",
+      "Challenge_line": 955,
+      "statement_source": "theorem publication_dag_source_sink_finite (n k l : Nat) : Nonempty (FiniteListing (PublicationDAGSourceSinkPopulation n k l))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_flat_strong_finite",
+      "Challenge_line": 957,
+      "statement_source": "theorem publication_flat_strong_finite (n : Nat) : Nonempty (FiniteListing {E : Option (Fin n) → Option (Fin n) → Prop // Strong E ∧ Acyclic (deleteVertex E none) ∧ Loopless E})",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_flat_strong_count",
+      "Challenge_line": 960,
+      "statement_source": "theorem publication_flat_strong_count (n : Nat) : publicationFlatStrongNumber n = NatPrefixSum (n+1) (fun k => NatPrefixSum (n+1) (fun l => publicationDAGSourceSinkNumber n k l *\n    2^(n-k) * 2^(n-l)))",
+      "original_statement_rows": [
+        "prop:fsclosed"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_root_source_core_finite",
+      "Challenge_line": 966,
+      "statement_source": "theorem publication_root_source_core_finite (vertices : FiniteListing V) (h : V) : Nonempty (FiniteListing (RootSourceCore V h))",
+      "original_statement_rows": [],
+      "constrained_implementations": [],
+      "role": "explicit_structural_or_finiteness_helper",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_region_count",
+      "Challenge_line": 973,
+      "statement_source": "theorem publication_region_count (vertices : FiniteListing V) (h : V) (nontrivial : ∃ v, v ≠ h) : StrongRootNumber vertices.elements.length = ((publicationRootSourceCoreListing\n    vertices h).elements.map (publicationCoreReturnWeight vertices)).sum",
+      "original_statement_rows": [
+        "thm:W"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_return_attachment",
+      "Challenge_line": 977,
+      "statement_source": "theorem publication_return_attachment {E : V → V → Prop} {h : V} (vertices : List V) (complete : ∀ v, v ∈ vertices) (strong : Strong E) (flat : Acyclic (deleteVertex E h))\n    (loopless : Loopless E) (everywhere : ∀ root, T1T2Collapse E root) : (∀ root, T1T2Collapse (attachReturn E h h) root) ∧ ∀ u, (∀ root, T1T2Collapse (attachReturn E u h) root) ↔\n    ∀ x, x ≠ h → Dominates E h x u → ∀ p q, DominatorCone E h x p → ¬ DominatorCone E h x q → E p q → q = h",
+      "original_statement_rows": [
+        "lem:retattach"
+      ],
+      "constrained_implementations": [],
+      "role": "principal_or_supporting_paper_interface",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_sink_listing_spec",
+      "Challenge_line": 981,
+      "statement_source": "theorem publication_sink_listing_spec (vertices : FiniteListing V) (E : V → V → Prop) : publicationSinkListing vertices E = subtypeListing (quotientListing vertices (sccSetoid E))\n    (SinkComponent E)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.publicationSinkListing"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_component_size_spec",
+      "Challenge_line": 983,
+      "statement_source": "theorem publication_component_size_spec (vertices : FiniteListing V) {E : V → V → Prop} (c : Component E) : publicationComponentSize vertices c = (subtypeListing vertices (fun v =>\n    componentOf E v = c)).elements.length",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.publicationComponentSize"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    },
+    {
+      "name": "ReducibleFlow.Formal.publication_core_return_weight_spec",
+      "Challenge_line": 985,
+      "statement_source": "theorem publication_core_return_weight_spec (vertices : FiniteListing V) {h : V} (core : RootSourceCore V h) : publicationCoreReturnWeight vertices core = ((publicationSinkListing\n    vertices core.val).elements.map (fun c => 2 ^ publicationComponentSize vertices c.val - 1)).prod * 2 ^ (vertices.elements.length - 1 - ((publicationSinkListing vertices\n    core.val).elements.map (fun c => publicationComponentSize vertices c.val)).sum)",
+      "original_statement_rows": [],
+      "constrained_implementations": [
+        "ReducibleFlow.Formal.publicationCoreReturnWeight"
+      ],
+      "role": "complete_implementation_constraint",
+      "exact_Comparator_and_default_kernel_NanoDa_pass": true,
+      "independent_human_expert_endorsement_claimed": false
+    }
+  ],
+  "definition_semantics": "CONSTRAINED_IMPLEMENTATIONS.json and STRUCTURAL_INTERFACE_REVIEW.json",
+  "not_a_whole_paper_interface_or_human_review_certificate": true
+}

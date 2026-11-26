@@ -1,0 +1,545 @@
+{
+  "purpose": "Exact implementation-neutral interface for compiler-shared matchers",
+  "implementations": [
+    {
+      "name": "ReducibleFlow.Formal.labeledRootedExpression",
+      "domain": "Nat",
+      "codomain": "LabeledTableExpr",
+      "exhaustive_cases": [
+        "0",
+        "n+1"
+      ],
+      "selected_constraints": [
+        "ReducibleFlow.Formal.labeled_rooted_expression_zero_spec",
+        "ReducibleFlow.Formal.labeled_rooted_expression_succ_spec"
+      ],
+      "mathematical_uniqueness": "Every Nat is zero or a successor; the equations specify each value.",
+      "Challenge_has_a_concrete_value": false,
+      "Challenge_value_mode": "equationally_characterized",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation."
+    },
+    {
+      "name": "ReducibleFlow.Formal.labeledSourceExpression",
+      "domain": "Nat",
+      "codomain": "LabeledTableExpr",
+      "exhaustive_cases": [
+        "0",
+        "n+1"
+      ],
+      "selected_constraints": [
+        "ReducibleFlow.Formal.labeled_source_expression_zero_spec",
+        "ReducibleFlow.Formal.labeled_source_expression_succ_spec"
+      ],
+      "mathematical_uniqueness": "Every Nat is zero or a successor; the equations specify each value.",
+      "Challenge_has_a_concrete_value": false,
+      "Challenge_value_mode": "equationally_characterized",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation."
+    },
+    {
+      "name": "ReducibleFlow.Formal.finListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_fin_listing_elements"
+      ],
+      "complete_non_proof_projection": "elements",
+      "mathematical_uniqueness": "All remaining record/subtype fields are propositions; proof irrelevance applies.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.rootedFamilySetoid",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_rooted_setoid_relation"
+      ],
+      "complete_non_proof_projection": "r",
+      "mathematical_uniqueness": "All remaining record/subtype fields are propositions; proof irrelevance applies.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.encodeFamily",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_encode_family_value"
+      ],
+      "complete_non_proof_projection": "val",
+      "mathematical_uniqueness": "All remaining record/subtype fields are propositions; proof irrelevance applies.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.decodeFamily",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_decode_family_value"
+      ],
+      "complete_non_proof_projection": "val",
+      "mathematical_uniqueness": "All remaining record/subtype fields are propositions; proof irrelevance applies.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.ValidHeaderNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_valid_header_number_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.RootSubsetNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_root_subset_number_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.HeaderDistribution",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_header_distribution_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.StrongSimpleNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_strong_simple_number_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.SomewhereStrongNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_somewhere_strong_number_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.StrongRootNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_strong_root_number_zero_spec",
+        "ReducibleFlow.Formal.publication_strong_root_number_succ_spec"
+      ],
+      "mathematical_uniqueness": "Equality to the cardinality of the explicitly specified finite graph/root population, with exhaustive zero/successor cases where needed.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.instDecidableEqLabeledTableAddress",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_address_decision_correct"
+      ],
+      "mathematical_uniqueness": "DecidableEq decides the actual equality proposition; Decidable of a proposition is a subsingleton.",
+      "Challenge_has_a_concrete_value": true,
+      "reason_for_definition_selection": "Compiler-generated deriving helper differs; no algorithm is omitted from the charged arithmetic model."
+    },
+    {
+      "name": "ReducibleFlow.Formal.SourceSinkNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_source_sink_zero_spec",
+        "ReducibleFlow.Formal.publication_source_sink_one_spec",
+        "ReducibleFlow.Formal.publication_source_sink_succ_spec"
+      ],
+      "exhaustive_cases": [
+        "0",
+        "1",
+        "n+2"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Exact ordinary finite graph population cardinality for each disjoint order case.",
+      "Challenge_value_mode": "equationally_characterized",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation."
+    },
+    {
+      "name": "ReducibleFlow.Formal.RootedExitNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_rooted_exit_zero_spec",
+        "ReducibleFlow.Formal.publication_rooted_exit_one_spec",
+        "ReducibleFlow.Formal.publication_rooted_exit_succ_spec"
+      ],
+      "exhaustive_cases": [
+        "0",
+        "1",
+        "n+2"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Exact ordinary finite graph population cardinality for each disjoint order case.",
+      "Challenge_value_mode": "equationally_characterized",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation."
+    },
+    {
+      "name": "ReducibleFlow.Formal.CachedIntExpr.intermediates",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_intermediates_literal",
+        "ReducibleFlow.Formal.publication_intermediates_read",
+        "ReducibleFlow.Formal.publication_intermediates_add",
+        "ReducibleFlow.Formal.publication_intermediates_sub",
+        "ReducibleFlow.Formal.publication_intermediates_mul"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Every constructor is specified; recursive occurrences use strict expression/list subterms.",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation.",
+      "Challenge_value_mode": "equationally_characterized"
+    },
+    {
+      "name": "ReducibleFlow.Formal.CachedIntExpr.bitWork",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_bit_work_literal",
+        "ReducibleFlow.Formal.publication_bit_work_read",
+        "ReducibleFlow.Formal.publication_bit_work_add",
+        "ReducibleFlow.Formal.publication_bit_work_sub",
+        "ReducibleFlow.Formal.publication_bit_work_mul"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Every constructor is specified; recursive occurrences use strict expression/list subterms.",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation.",
+      "Challenge_value_mode": "equationally_characterized"
+    },
+    {
+      "name": "ReducibleFlow.Formal.cachedExecutionIntermediates",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_execution_intermediates_nil",
+        "ReducibleFlow.Formal.publication_execution_intermediates_cons"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Every constructor is specified; recursive occurrences use strict expression/list subterms.",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation.",
+      "Challenge_value_mode": "equationally_characterized"
+    },
+    {
+      "name": "ReducibleFlow.Formal.cachedProgramBitWork",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_program_bit_work_nil",
+        "ReducibleFlow.Formal.publication_program_bit_work_cons"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Every constructor is specified; recursive occurrences use strict expression/list subterms.",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation.",
+      "Challenge_value_mode": "equationally_characterized"
+    },
+    {
+      "name": "ReducibleFlow.Formal.Factorial",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_factorial_zero",
+        "ReducibleFlow.Formal.publication_factorial_succ"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Complete constructor equations; recursive coefficients use strictly smaller indices.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.rationalSeriesShift",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_shift_zero",
+        "ReducibleFlow.Formal.publication_shift_succ"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Complete constructor equations; recursive coefficients use strictly smaller indices.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.rationalSeriesExp",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.rational_exp_zero",
+        "ReducibleFlow.Formal.rational_exp_recurrence"
+      ],
+      "Challenge_has_a_concrete_value": false,
+      "mathematical_uniqueness": "Complete constructor equations; recursive coefficients use strictly smaller indices.",
+      "reason_for_definition_selection": "Solution supplies the concrete implementation. The selected exhaustive equations, projections or population cardinality uniquely specify its mathematical value; the Challenge does not duplicate the implementation.",
+      "Challenge_value_mode": "equationally_characterized"
+    },
+    {
+      "name": "ReducibleFlow.Formal.rationalSeriesPower",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_power_zero",
+        "ReducibleFlow.Formal.publication_power_succ"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Complete constructor equations; recursive coefficients use strictly smaller indices.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.attachReturn",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_attach_old",
+        "ReducibleFlow.Formal.publication_attach_in",
+        "ReducibleFlow.Formal.publication_attach_out",
+        "ReducibleFlow.Formal.publication_attach_none"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Complete constructor equations; recursive coefficients use strictly smaller indices.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.sccSetoid",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_scc_relation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Entire Setoid relation or exhaustive four constructors of Option-valued endpoints.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.electionRelation",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_election_none",
+        "ReducibleFlow.Formal.publication_election_source",
+        "ReducibleFlow.Formal.publication_election_no_return",
+        "ReducibleFlow.Formal.publication_election_old"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Entire Setoid relation or exhaustive four constructors of Option-valued endpoints.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.publicationElectionStrongNumber",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_election_some_kernel",
+        "ReducibleFlow.Formal.publication_election_every_kernel"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Exhaustive constructor or membership cases; all values fixed by the selected equations.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.blockVertex",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.block_vertex_none",
+        "ReducibleFlow.Formal.block_vertex_some"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Exhaustive constructor or membership cases; all values fixed by the selected equations.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.returnRelation",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_return_internal",
+        "ReducibleFlow.Formal.publication_return_exit",
+        "ReducibleFlow.Formal.publication_return_entry",
+        "ReducibleFlow.Formal.publication_return_none"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Exhaustive constructor or membership cases; all values fixed by the selected equations.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.SourceElectionModeValid",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_source_some",
+        "ReducibleFlow.Formal.publication_source_every"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "Both constructors of ElectionMode; entire graph predicate fixed.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.subtypeListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_subtype_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.quotientListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_quotient_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.predicateListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_predicate_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.unrootedPartitionListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_partition_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.partitionMassVectorListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_vector_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.somewhereStrongGraphListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_somewhere_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.edgeListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_edge_enumerator",
+        "ReducibleFlow.Formal.publication_listing_permutation",
+        "ReducibleFlow.Formal.publication_listing_observations"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The dependent FiniteListing type and explicit exhaustiveness/nodup theorem fix the full population up to permutation. All sum/product/cardinality observations are proven independent of this order.",
+      "order_deliberately_unspecified": true,
+      "not_a_counting_or_algorithm_oracle": true,
+      "reason_for_definition_selection": "Do not import production enumerator internals into a mathematical statement. The chosen complete enumeration is representation-only, not a claimed efficient algorithm."
+    },
+    {
+      "name": "ReducibleFlow.Formal.partitionBlockListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_partition_block_listing"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.graphOutDegree",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_outdegree_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.graphMassWeight",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_graph_mass_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.unpointedHeaderMass",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_header_mass_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.retainedBlockTotalMass",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_retained_mass_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.blockUnsignedMassFactor",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_unsigned_factor_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.partitionVectorHeaderMass",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_vector_header_mass_equation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equality fixes every value to the explicit population sum/product or arithmetic formula.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.mergePartition",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_merge_relation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The entire Setoid relation is fixed. Its equivalence-law proof fields are propositions.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.discretePartition",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_discrete_relation"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The entire Setoid relation is fixed. Its equivalence-law proof fields are propositions.",
+      "reason_for_definition_selection": "Concrete value retained; selected full characterization removes proof-witness or compiler-helper dependence."
+    },
+    {
+      "name": "ReducibleFlow.Formal.publicationSinkListing",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_sink_listing_spec"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equation fixes the entire value, using previously constrained finite populations. Only proof witnesses or reducibility-height metadata differ.",
+      "reason_for_definition_selection": "Dependent enumeration metadata differs between independent modules; the full value equation is separately selected."
+    },
+    {
+      "name": "ReducibleFlow.Formal.publicationComponentSize",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_component_size_spec"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equation fixes the entire value, using previously constrained finite populations. Only proof witnesses or reducibility-height metadata differ.",
+      "reason_for_definition_selection": "Dependent enumeration metadata differs between independent modules; the full value equation is separately selected."
+    },
+    {
+      "name": "ReducibleFlow.Formal.publicationCoreReturnWeight",
+      "selected_constraints": [
+        "ReducibleFlow.Formal.publication_core_return_weight_spec"
+      ],
+      "Challenge_has_a_concrete_value": true,
+      "mathematical_uniqueness": "The selected universally quantified equation fixes the entire value, using previously constrained finite populations. Only proof witnesses or reducibility-height metadata differ.",
+      "reason_for_definition_selection": "Dependent enumeration metadata differs between independent modules; the full value equation is separately selected."
+    }
+  ],
+  "semantic_review_does_not_replace_official_Comparator": true,
+  "unconstrained_counting_functions": [],
+  "implementation_abstraction_policy": "Only explicitly marked equationally_characterized selected definitions may contain Challenge data holes. All their universal defining constraints are selected. Concrete Solution and its full proof closure may contain none."
+}

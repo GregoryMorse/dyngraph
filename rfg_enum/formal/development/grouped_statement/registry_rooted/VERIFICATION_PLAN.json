@@ -1,0 +1,18 @@
+{
+  "prefix": "registry-rooted",
+  "verification_runner": "verify_independent_interface_large_export.py",
+  "compile_modules": ["RegistryProofPortLaws", "InspectRegistryProofPortLaws"],
+  "source_modules": [
+    "RootedPublicationModels", "RootedPublicationPackages", "RootedPublicationSolutionRoot",
+    "InspectRootedPublication", "RootedInventoryModels", "RootedInventoryPackages",
+    "RootedLabeledModels", "RootedLabeledPackages", "RootedEnumerationEntry",
+    "RootedEnumerationSolutionRoot", "InspectRootedEnumeration", "StatementDependencyAudit",
+    "ProofPortRepairLaws", "RegistryProofPortLaws", "InspectRegistryProofPortLaws"
+  ],
+  "source_compilation_receipts": [
+    "rooted_enumeration/COMPILATION.json", "rooted_enumeration/LABELED_COMPILATION.json",
+    "rooted_enumeration/AUDIT_COMPILATION.json", "registry_scope_evidence/COMPILATION.json"
+  ],
+  "reuses_verified_components": ["rooted_enumeration/COMPARISON.json"],
+  "scope": "The complete rooted-enumeration principal package and literal RationalSeries alias, after user-authorized separation of implementation-only helper roots. Every original root remains in the complete principal/support union, not omitted. Only typed proposition-proof fields are ported; relations, finite-list data and rotation values are unchanged. This is one subject, not whole-paper readiness or a clean public CI build."
+}

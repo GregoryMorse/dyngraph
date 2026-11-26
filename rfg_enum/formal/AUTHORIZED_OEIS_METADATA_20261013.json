@@ -1,0 +1,107 @@
+{
+  "scope": "User-approved unsubmitted OEIS metadata review; not a new proof or counting-code change.",
+  "all_six_queries_offsets_and_counting_function_ASTs_unchanged": true,
+  "five_independently_certified_literal_names_unchanged": true,
+  "selfcore_unsubmitted_name_clarified": true,
+  "selfcore_name_review_required_before_its_exact_entry_gate_closes": true,
+  "source_core_sha256": "aad3976ae5fe390cc9f3eb5b9c0d1875ef5b0874f353d8aeb75e74472d3f98c9",
+  "read_only_actual_core_source": "/home/morse/dyngraph-enum-proof-20261006/control/operator_inputs/core_20261013_metadata_only.py",
+  "standalone_valid_header_source_sha256": "e9a222178dc5be849b7df0e4d77ee4a5d2488d83a4446c659491d6366ffda7ce",
+  "external_OEIS_edits": false,
+  "submission_hold": "Both last families remain unsubmitted until their required proofs and whole-program gates close.",
+  "families": {
+    "labeled_reducible_digraphs_some": {
+      "name": "Number of digraphs on n labeled nodes that are reducible for some election of source-SCC headers: some choice of one node per source SCC makes the virtual-rooted flow graph reducible.",
+      "offset": 1,
+      "comments": [
+        "For the election framework see A397965; the choices of distinct source SCCs are independent, so a digraph qualifies iff every non-source SCC has a unique entry and is reducible from it and every source SCC is reducible from at least one node.",
+        "All DAGs qualify (any election works on an acyclic digraph).",
+        "Each qualifying digraph is counted once, not once for each successful election. All digraphs here have no self-loops.",
+        "In the formula, W(m)=A397470(m), V(m) counts strongly connected digraphs on m labeled nodes reducible from at least one node, and DAG(k) is the set of acyclic digraphs on nodes 1,...,k. src(H) denotes its sources."
+      ],
+      "formula": [
+        "a(n) = Sum_{k=1..n} (1/k!) * Sum_{m_1+...+m_k=n; m_i>=1} multinomial(n;m_1,...,m_k) * Sum_{H in DAG(k)} product_{i in src(H)} V(m_i) * product_{i not in src(H)} m_i*W(m_i) * product_{(i,j) in E(H)} (2^m_i-1)."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_reducible_digraphs_some\", 16) # See Python link in A______ after anchor assignment."
+      ]
+    },
+    "labeled_reducible_digraphs_every": {
+      "name": "Number of digraphs on n labeled nodes that are reducible for every election of source-SCC headers: each choice of one node per source SCC makes the virtual-rooted flow graph reducible.",
+      "offset": 1,
+      "comments": [
+        "Differs from the some-election count first at n = 3, precisely by the strong digraphs reducible from some but not every node (smallest: edges 12, 13, 23, 32, 21, reducible from nodes 2 and 3 but not node 1).",
+        "A digraph qualifies iff every non-source SCC is a single-entry region (weight m*W(m), W = A397470) and every source SCC is reducible from every node (weight V(m)=A400123(m)).",
+        "Each qualifying digraph is counted once, not once for each election. All digraphs here have no self-loops. In the formula, DAG(k) is the set of acyclic digraphs on nodes 1,...,k, src(H) denotes its sources, W(m)=A397470(m), and V(m)=A400123(m)."
+      ],
+      "formula": [
+        "a(n) = Sum_{k=1..n} (1/k!) * Sum_{m_1+...+m_k=n; m_i>=1} multinomial(n;m_1,...,m_k) * Sum_{H in DAG(k)} product_{i in src(H)} V(m_i) * product_{i not in src(H)} m_i*W(m_i) * product_{(i,j) in E(H)} (2^m_i-1)."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_reducible_digraphs_every\", 20) # See Python link in A______ after anchor assignment."
+      ]
+    },
+    "labeled_strong_some_valid_header": {
+      "name": "Number of strongly connected digraphs on n labeled nodes that are reducible as a flow graph rooted at some node.",
+      "offset": 1,
+      "comments": [
+        "A node h of a strong digraph D is a valid header when the flow graph (D, h) is reducible in the sense of Hecht and Ullman (iterated T1/T2 transformations collapse it to a point); a(n) counts labeled strong digraphs with at least one valid header.",
+        "All digraphs here have no self-loops.",
+        "For n >= 2, the number of valid headers is never exactly one: the header of every sink block of the region decomposition at a valid header is itself valid (the sink-hop theorem), so N_1(n) = 0 in the valid-header distribution N_j(n) = number of strong digraphs with exactly j valid headers.",
+        "R_s(n) = number of strong digraphs reducible from every node of a fixed s-subset (independent of the subset by symmetry) satisfies binomial(n,s)*R_s(n) = Sum_j binomial(j,s)*N_j(n); R_1 = W is the region recurrence A397470, R_n is the all-root count A400123, and Sum_j N_j(n) = A003030(n)."
+      ],
+      "formula": [
+        "a(n) = Sum_{s=1..n} (-1)^(s+1) * binomial(n,s) * R_s(n) (inclusion-exclusion over root subsets), with R_s as in the comments.",
+        "a(n) = A003030(n) - b(n), where b(n) counts strong digraphs reducible from no root.",
+        "N_j(n) = Sum_{s>=j} (-1)^(s-j) * binomial(s,j) * binomial(n,s) * R_s(n) (binomial inversion); a(n) = Sum_{j>=1} N_j(n)."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_strong_some_valid_header\", 16) # Program attachment pending OEIS submission."
+      ]
+    },
+    "labeled_strong_no_valid_header": {
+      "name": "Number of strongly connected digraphs on n labeled nodes that are reducible as a flow graph rooted at no node.",
+      "offset": 1,
+      "comments": [
+        "The everywhere-irreducible strong digraphs: the deficit a(n) = A003030(n) - V_some(n) between all strong digraphs and those reducible from at least one root (the at-least-one-valid-header count), i.e. N_0 in the valid-header distribution N_j of that entry.",
+        "The smallest example is the complete digraph on 3 nodes (the unique one at n = 3); irreducibility from every root needs every root to see some multiple-entry strongly connected subgraph.",
+        "All digraphs here have no self-loops."
+      ],
+      "formula": [
+        "a(n) = A003030(n) - Sum_{s=1..n} (-1)^(s+1) * binomial(n,s) * R_s(n), where R_s(n) counts strong digraphs reducible from every root in one fixed s-subset of the vertices."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_strong_no_valid_header\", 16) # See Python link in A______ after anchor assignment."
+      ]
+    },
+    "labeled_strong_two_valid_headers": {
+      "name": "Number of strongly connected digraphs on n labeled nodes that are reducible as a flow graph rooted at node 1 and also rooted at node 2.",
+      "offset": 2,
+      "comments": [
+        "By label symmetry the count is the same for any fixed pair of roots: a(n) = R_2(n) = (1/binomial(n,2)) * Sum_j binomial(j,2) N_j(n), the second binomial moment of the valid-header distribution of the at-least-one-valid-header sequence. R_1 is the closed region recurrence A397470 and R_n the all-root count A400123; R_2 is the first genuinely two-rooted moment.",
+        "The roots are the fixed nodes 1 and 2; other nodes may also be valid headers. This does not count graphs with exactly two valid headers or graphs with a freely elected pair of roots. All digraphs here have no self-loops."
+      ],
+      "formula": [
+        "a(n) = R_2(n) = (1/binomial(n,2)) * Sum_{j=2..n} binomial(j,2)*N_j(n), where N_j(n) is the number of strongly connected digraphs on n labeled nodes with exactly j valid headers."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_strong_two_valid_headers\", 16) # See Python link in A______ after anchor assignment."
+      ]
+    },
+    "labeled_reducible_selfcores": {
+      "name": "Number of strongly connected digraphs on n labeled nodes, reducible as a flow graph rooted at node 1 and also rooted at node 2, in which every proper region block of the decomposition rooted at node 1 avoiding node 2 is a single node.",
+      "offset": 2,
+      "comments": [
+        "These self-cores are the kernels obtained by collapsing each region block that avoids node 2 to its entry. The roots are the fixed nodes 1 and 2, not an elected pair.",
+        "The region decomposition rooted at node 1 is recursive: delete the entry, take the strongly connected components, and recurse within each non-singleton component from its unique entry. The whole graph is not a proper block. All digraphs here have no self-loops.",
+        "In the formula, E ranges over subsets of {(i,j): 1<=i,j<=n, i!=j}, D_E is the corresponding digraph, B_1(D_E) is its set of proper region blocks rooted at node 1, and [P] is 1 when P holds and 0 otherwise. The summation is restricted to strongly connected D_E reducible from both nodes 1 and 2."
+      ],
+      "formula": [
+        "a(n) = Sum_{E: D_E strong and reducible from 1 and 2} product_{B in B_1(D_E); 2 not in B} [|B|=1]."
+      ],
+      "prog": [
+        "(Python) valid_header_sequence(\"labeled_reducible_selfcores\", 15) # See Python link in A______ after anchor assignment."
+      ]
+    }
+  }
+}

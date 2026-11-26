@@ -1,0 +1,5 @@
+module
+public meta import IndependentChallengeAudit
+import all CharacterizedStructureChallenge
+set_option maxHeartbeats 0
+#audit_independent CharacterizedStructureChallenge to "characterized_structure_data.json"

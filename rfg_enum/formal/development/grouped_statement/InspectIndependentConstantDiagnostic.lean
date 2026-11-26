@@ -1,0 +1,4 @@
+module
+public meta import CompareConstantDiagnostic
+import all StructuralPortsChallenge
+#constant_diagnostic ReducibleFlow.Formal.unrestrictedCycleProfileWord to "independent_cycle_word_diagnostic.json"

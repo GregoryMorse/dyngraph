@@ -1,0 +1,193 @@
+{
+  "success": true,
+  "whole_paper_complete": false,
+  "clean_release_build": false,
+  "started": 1793864024.8219538,
+  "limits": {
+    "memory.max": "7864320000",
+    "memory.swap.max": "0",
+    "pids.max": "64"
+  },
+  "cli_source_sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+  "nanoda_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+  "verifier_sha256": "9ff190bcae6219275484486017334d5baafd5338436651f338435949a080c9f1",
+  "protected_comparator": {
+    "challenge_module": "ElevenBareChallenge",
+    "solution_module": "ElevenBareSolution",
+    "theorem_names": [
+      "ReducibleFlow.Statement.bare_algebra_package"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "external_kernels": {
+      "nanoda": [
+        "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin"
+      ]
+    }
+  },
+  "plan": {
+    "prefix": "eleven-bare",
+    "compile_modules": [],
+    "source_modules": [
+      "ElevenBareModels",
+      "ElevenBarePackages",
+      "ElevenBareSolutionRoot",
+      "InspectElevenBare",
+      "StatementDependencyAudit"
+    ],
+    "reuses_verified_components": [
+      "closed_tower/COMPARISON.json"
+    ],
+    "scope": "Closed eleven-class bare-series algebra: the literal twenty-cell, zero-seeded all-fuel program, N+3 fixed point, stabilization and uniqueness among finite cycle-table solutions. The separate original-series equality and full native physical/RMT correspondence remain preserved and source/axiom audited, not claimed independently exposed by this numerical contract. This is not a universal eleven-state network congruence or a complete structural subject."
+  },
+  "sources": {
+    "ElevenBareModels.lean": "80550dfe63c94d9f9a0342ce47dfce336b0c9a8672d884e02403276ea7a8a53a",
+    "ElevenBarePackages.lean": "cf43379e3e13f0e331152d709f6bd957d8c049901f3c17987e3d3f818ffe99bc",
+    "ElevenBareSolutionRoot.lean": "55b39d2963a9c683979049c3feb17b054ab6b53943e0dae6694505fded05a496",
+    "InspectElevenBare.lean": "27068fbf89e91d0cf05ddb87bad834d11b195c9c3433bd0baf8a27e057ea8d46",
+    "StatementDependencyAudit.lean": "948ecd57ac747dd819171d5268341d60827c145427b8c695ef4ae0b6588d1d7c",
+    "ElevenBareChallenge.lean": "351c92818e13db12ec30d4aec6ecbacefe53ca70209dc5a1330d8bbe951b9ead",
+    "ElevenBareSolution.lean": "25a5abde75dc535ab285c6647b9d7b669f29f269818bfd66358bbaecc48eb452",
+    "eleven-bare-comparator.json": "619d28e636ddbe7c3dcad30d81d9569c263a4eca9abca3dd96c0691ff33fca08",
+    "eleven-bare-build-report.json": "ad95d64bc3d939acfec5ecd5008dc99fefdea74a8d156236c435c72faef26cc9",
+    "eleven-bare-plan.json": "5e063738f480fbe102a4e533453aa2906f278510879a97c0c3325abd7652d619"
+  },
+  "commands": [
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/ElevenBareChallenge.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/ElevenBareChallenge.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3683946132659912,
+      "output_bytes": 112
+    },
+    {
+      "executable": "lean",
+      "arguments": [
+        "-M",
+        "5500",
+        "-j",
+        "1",
+        "-o",
+        "/home/morse/dyngraph-enum-compact-20261103-01/package-build/ElevenBareSolution.olean",
+        "/home/morse/dyngraph-enum-compact-20261103-01/ElevenBareSolution.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6691818237304688,
+      "output_bytes": 0
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "ElevenBareChallenge",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Statement.bare_algebra_package",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 3.3234314918518066,
+      "output_bytes": 7989207
+    },
+    {
+      "executable": "leanexport",
+      "arguments": [
+        "ElevenBareSolution",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "ReducibleFlow.Statement.bare_algebra_package",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "exit_code": 0,
+      "seconds": 15.997676134109497,
+      "output_bytes": 239893036
+    },
+    {
+      "executable": "lake",
+      "arguments": [
+        "comparator",
+        "--config=/home/morse/dyngraph-enum-compact-20261103-01/protected-eleven-bare-comparator.json",
+        "--challenge-from-export=/home/morse/dyngraph-enum-compact-20261103-01/ElevenBareChallenge.ndjson",
+        "--solution-from-export=/home/morse/dyngraph-enum-compact-20261103-01/ElevenBareSolution.ndjson"
+      ],
+      "exit_code": 0,
+      "seconds": 69.55525135993958,
+      "output_bytes": 173
+    }
+  ],
+  "finished": 1793864116.7367964,
+  "memory_peak": "1545285632"
+}

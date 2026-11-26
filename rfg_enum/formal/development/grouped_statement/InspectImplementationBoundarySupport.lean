@@ -1,0 +1,13 @@
+module
+public meta import StatementDependencyAudit
+import all ImplementationBoundaryPackages
+set_option maxHeartbeats 0
+#audit_statement [
+  ReducibleFlow.Statement.statistics_implementation_laws,
+  ReducibleFlow.Statement.implementation_boundary_layerSieve,
+  ReducibleFlow.Statement.implementation_boundary_plainTransfer,
+  ReducibleFlow.Statement.implementation_boundary_refinedTransfer,
+  ReducibleFlow.Statement.implementation_boundary_recursiveLevels,
+  ReducibleFlow.Statement.implementation_boundary_closedTowers,
+  ReducibleFlow.Statement.implementation_boundary_full
+] to "implementation_boundary_support_dependencies.json"
