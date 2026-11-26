@@ -1,0 +1,996 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Monorepo submission metadata; the standalone Apache-2.0 metadata is separate.
+version: v0.4
+project:
+  name: 'sccreach: fully dynamic strong connectivity and reachability'
+  description: A core-only Lean 4 formalization of the algorithms of Morse and Kozsik, Fully Dynamic Strong Connectivity
+    and Reachability in Digraphs (AMI 63, 2026). The incremental algorithm (union-find merging of SCCs with reachability
+    propagation) and the decremental algorithm (local recomputation of an SCC with Nuutila's algorithm, modelled as an oracle
+    with a specification) are relations between states; a state is valid when its root map, SCC sets and reach sets are
+    exactly those of the graph. The development proves that every run keeps the state valid and that runs exist, that queries
+    are correct and constant-time in the root-array model, that the whole dynamic algorithm is correct after every prefix
+    of an update sequence, the corrected cost bounds (insertion and deletion upper bounds in a frozen cost model) and lower-bound
+    families, the storage maxima, the batching lemmas of Appendix B, the random-graph lemmas of Appendix C, and refutes
+    the printed statements that are false (a stuck selection, a missing propagation, an exponential visited test, an unsatisfiable
+    definition of trivial SCC, a deletion bound that does not hold). Each correction is recorded as an erratum with Lean
+    evidence.
+  authors:
+  - Gregory Morse
+  license: MIT
+  responsible_maintainers:
+  - Gregory Morse
+classification:
+  arxiv:
+  - cs.DS
+  - cs.LO
+  msc2020:
+  - 68R10
+  - 68W27
+  - 05C20
+  - 05C85
+  - 68Q25
+sources:
+- title: Fully Dynamic Strong Connectivity and Reachability in Digraphs
+  authors:
+  - Gregory Morse
+  - Tamás Kozsik
+  id: doi:10.33039/ami.2026.06.002
+  type: paper
+  location: Annales Mathematicae et Informaticae 63 (2026) 88-106
+  relationship: formalizes
+  note: The formalization corrects the statements that are false as printed (see fidelity.divergences). The first author
+    of the paper is the author of this formalization; the second author was not consulted.
+  license: unknown
+  author_endorsement: participated
+status:
+  scope: 'Formalized: the specification (digraphs, SCCs, reachability, the state and its invariant), Algorithms 1 and 2
+    as relations in the printed and corrected forms, correctness and existence of runs, the dynamic theorem over update
+    sequences, the union-find refinement, the cost model and the corrected upper and lower bounds, the storage results,
+    the Appendix A example by kernel evaluation, and the lemmas of Appendices B and C. Released implementation: transcribed
+    Lean machines prove the released insertion, deletion, batch deletion and iterative Nuutila correct (X01-X09), refute
+    the released batch insertion (E28) and prove its minimal repair correct and costed (X19); the Python-to-Lean transcription
+    is by hand. Not formalized: the experiments and the literature review. Where the paper is wrong the corrected statement
+    is formalized and the printed one is refuted, as listed in fidelity.divergences. Nothing is assumed: the project is
+    core-only and has no axioms beyond propext, Classical.choice and Quot.sound.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Sonnet 5.5 (Anthropic)
+    framework: Claude Code
+    tool_setup: Claude Code agent sessions driving Lean 4.35.0-rc3 (core only, no Mathlib), lake, Comparator with the bundled
+      con-ron and nanoda kernels, and Python tooling for the claim and erratum ledgers (sccreach/tools). One round per session
+      step under a ledger gate; proofs built through a memory-guarded runner.
+    cost:
+      wall_time: about 50 rounds over several agent sessions (not timed)
+      spend_usd: not tracked
+      hardware: local Windows machine (2 GB RAM cap per job) and a Linux server for Comparator
+    prompting_notes: The user asked for all rounds of the plan to be done in sequence; the plan, claim ledger and erratum
+      ledger drive the work.
+  spend_usd: not tracked
+  notes: Planning, definitions, proofs, ledgers and documents were produced by the agent under the human author's plan and
+    review of the plan; the statements in Challenge.lean are the part for a human to audit.
+fidelity:
+  divergences: 'The formalization follows the published paper (AMI 63, 2026, 88-106), not the released Python code, and
+    it formalizes the CORRECTED statements where the printed ones are false or ill-defined. Every correction is an erratum
+    with a Lean theorem or an audit file (errata/errata.json, errata/sccreach_errata.pdf):
+
+    - E01 (confirmed-lean, major): Algorithm 2, line 13 chooses from the empty set P. Published: "11: Q <- { x | x in subscc
+    }; P <- {} ... 13: v <- any of { w | w in P, (reach[w] \ {w}) cap Q = {} }". Correction formalized: Choose v from Q:
+    v <- any of { w in Q | (subreach[w] \ {w}) cap Q = {} }, i.e. process the new sub-components sink-first; equivalently,
+    take them in the reverse topological order in which Nuutila''s algorithm emits them (needed for the claimed cost, see
+    E06). [Lean: RebuildRun.correct, RebuildRun.exists, RebuildRun.literal_empty, RefuteEx.literal_remove_stuck_instance,
+    removeEdgeFix_correct, removeEdgeFix_exists, removeEdgeLit_stuck_of_split]
+
+    - E02 (confirmed-lean, major): Algorithm 2 never propagates reachability after splitting an SCC. Published: "11: ...
+    P <- {} ... 20: V <- {} ... 21: while P != {} do". Correction formalized: Save S0 <- scc[x_c] before line 10 (line 17
+    empties S). After the loop of lines 12-17 set P <- { lp.find(z) | w in S0, z in pred[w], z notin S0 } and keep R = reach[x_c]
+    cup {x_c} from line 9; then run lines 20-25 unchanged (with the E04 fix). [Lean: RefuteEx.min_remove_invalid_instance,
+    RefuteEx.removeEdgeMin_example, removeEdgeFix_correct, removeEdgeMin_exists_split, removeEdgeMin_not_inv]
+
+    - E03 (confirmed-lean, major): Seeding the propagation with the new sub-components (as the Appendix A prose suggests)
+    is also wrong. Published: "Afterwards, predecessor-based propagation starts from the new SCCs, to allow precise subtractive
+    operations to recompute reachability sets". Correction formalized: Seed P with the external predecessor components of
+    the original SCC only (E02). The new sub-components already receive exact reachability at line 16. [Lean: RefuteEx.removeEdgeSeedNew_example,
+    RefuteEx.seedNew_remove_invalid_instance, SubRun.loses_own, removeEdgeFix_correct, removeEdgeSeedNew_not_inv]
+
+    - E04 (confirmed-lean, major): Visited test compares a vertex with a set of roots; roots are revisited exponentially
+    often. Published: "17: P <- P cup { lp.find(z) | exists w in scc[v] : z in pred[w] and z notin scc[v] and z notin V
+    }". Correction formalized: Test the component: lp.find(z) notin V (as the released sccreach.py does). Then every root
+    is processed at most once and the O(m+n^2) incremental bound can hold (subject to E07). [Lean: AddRun.fixed_visits_le,
+    Complexity.Ladder.addEdgeLit_visits_exponential]
+
+    - E05 (confirmed-lean, major): The deletion bound O(m+n^2) does not hold for Algorithm 2 as specified. Published: "This
+    still makes the worst case total update time O(m+n^2).". Correction formalized: State the deletion bound as O(n*m +
+    n^2) = O(n(n+m)) per update for the algorithm as specified, plus the cost of the SCC/closure subroutine on the split
+    component (also O(|S| * m_S) for set-union closure). The insertion bound O(m+n^2) stands after E04 and E07. [Lean: Complexity.Layered.deletion_not_linear,
+    Complexity.Layered.removeEdgeFix_cost_lower, Complexity.removeEdgeFix_cost_le, Closure.closure_reduction, Closure.cut_closure]
+
+    - E06 (confirmed-audit, moderate): The selection rules of Algorithm 2 do not match the analysed DFS order. Published:
+    "22: v <- any of { w | w in P, (reach[w] \ {w}) cap P = {} }". Correction formalized: Process the ancestors in reverse
+    topological order obtained by one DFS over predecessor components (successors first), and the new sub-components in
+    Nuutila''s emission order. Prove both orders satisfy the selection rule. [Lean: Inv.candidate_exists, Inv.dfs_meets_selection_rule;
+    audit: Lean proves the corrected rule (Inv.dfs_meets_selection_rule, candidate_exists); the O(|P| n) cost of the literal
+    scan is read off Algorithm 2 lines 13/22 and is not a Lean cost theorem]
+
+    - E07 (confirmed-lean, moderate): Union-find: the O(alpha(n)) justification is wrong; O(1) queries rest on a depth-2
+    invariant that the printed algorithm has and the released code lacks. Published: "The Union-Find disjoint set data structure
+    with the usual path compression but rank specified by order of arguments ... Any Union-Find data structure ". Correction
+    formalized: State the depth <= 2 invariant (it follows from lines 8, 11 and 15) as the reason for O(1) queries instead
+    of the inverse-Ackermann bound, or use union by rank; add the compressing finds of line 8 (or a root array) to the implementation.
+    With union by rank (the variant X05 refines) the bound is proved in Lean (X11): any sequence of k finds/unions visits
+    at most (3 alpha(n)+5) k nodes (UnionFind.RUF.Run.total_cost, potential method of Tarjan 1975 / CLRS 21.4), and the
+    dynamic algorithm''s total, union-find nodes included, is bounded in dynamic_uf_time (X12). [Lean: Complexity.dynamic_uf_time,
+    Complexity.query_cost_rootArray, UnionFind.RUF.Reachable.find_depth, UnionFind.RUF.Run.total_cost, UnionFind.RUF.abs_union,
+    UnionFind.RUF.find_amortized, UnionFind.RUF.union_good, UnionFind.chain_depth, UnionFind.compress_depth_le_one, UnionFind.unionFind_find_worst_linear;
+    audit: audit/CITATION_AUDIT.md (COR-8): path compression alone has Theta(n + f(1+log_{2+f/n} n)); the inverse-Ackermann
+    bound needs union by rank/size]
+
+    - E08 (confirmed-lean, moderate): The definition of a trivial SCC is unsatisfiable as written. Published: "a node x
+    where (x,x) notin E and there is no y in V (x ->* y and y ->* x)". Correction formalized: Require y != x (or use the
+    transitive closure ->+): x is trivial iff (x,x) notin E and there is no y != x with x ->* y and y ->* x; equivalently,
+    iff x does not reach itself by a path of length >= 1. [Lean: Digraph.nontrivial_iff, Digraph.not_literallyTrivial]
+
+    - E09 (confirmed-lean, moderate): The maintained reachability is the transitive (not reflexive-transitive) closure.
+    Published: "Reachability ... can be defined as the existence of any path s ->* t". Correction formalized: Define reach
+    by paths of length >= 1 and state the query semantics explicitly; ''x reaches x'' holds iff x is in a non-trivial SCC.
+    [Lean: Inv.query_self_iff, query_reflexive_reading_fails]
+
+    - E10 (confirmed-lean, moderate): The contract of nuutilaReachSCC is unspecified. Published: "nuutilaReachSCC implements
+    Nuutila''s algorithm, returns SCCs and reachability information". Correction formalized: State the contract (i)-(iii);
+    any SCC algorithm plus closure meeting it can be used. [Lean: simpleOracle_good]
+
+    - E11 (confirmed-audit, minor): Successor lists are used outside Nuutila''s algorithm. Published: "Only the predecessor
+    adjacency lists for the graph are necessary for our part of the algorithm as the successor information is only used
+    in Nuutila''s ". Correction formalized: Say that both adjacency lists are maintained; succ is used by the decremental
+    rebuild and subtraction steps. [audit: progress/TRANSCRIPTION.md: Algorithm 2 lines 16 and 23 use succ; the Lean RemoveRun
+    models use G.succ]
+
+    - E12 (confirmed-audit, moderate): The text analyses a reachFrom dictionary and a traversal that Algorithm 2 does not
+    contain. Published: "the expected worst case O(n^2) union operations when building the reachFrom dictionary". Correction
+    formalized: Analyse the printed (corrected) algorithm, or print the implemented one; align Appendix A prose with whichever
+    is printed. [audit: audit/IMPLEMENTATION_DIVERGENCE.md (divergences D1-D10, with differential results in evidence/R04/report.json:
+    the released code passed all 1.05M exhaustive and 125k random updates/batches); audit/FIGURES_AUDIT.md (Appendix A sentences
+    7-9 describe the code)]
+
+    - E13 (confirmed-audit, moderate): The released implementation differs from the printed algorithms. Published: "The
+    public Git repository contains the Python 3 implementation, including sccreach.py". Correction formalized: State the
+    differences, or print the implemented algorithm. Whether the implementation is correct is checked separately (differential
+    tests; optional Lean port). [audit: audit/IMPLEMENTATION_DIVERGENCE.md (divergences D1-D10, with differential results
+    in evidence/R04/report.json: the released code passed all 1.05M exhaustive and 125k random updates/batches)]
+
+    - E14 (confirmed-lean, minor): Figure 3 omits the edge 1 -> 3 (hand-edited relative to the generator output). Published:
+    "The digraph with edge (5, 3) added.". Correction formalized: Add 1 -> 3 to Figure 3. [Lean: Appendix.ExampleA.fig3_edge_list,
+    Appendix.ExampleA.fig3_labels; audit: audit/FIGURES_AUDIT.md; evidence/R06/figures_diff.json; rendered page evidence/R06/page-16.png]
+
+    - E15 (confirmed-lean, minor): Appendix A narrative does not match line 9 and the final reach sets. Published: "components
+    8, 9 and 10 are ignored since they do not reach component 4 ... all of them are included in the new reachability sets".
+    Correction formalized: Say ''do not reach the source component 7'', and ''each is included in the reach sets of the
+    new components that reach it''. [Lean: Appendix.ExampleA.component9, Appendix.ExampleA.ignored_components; audit: audit/FIGURES_AUDIT.md
+    (sentences 3 and 7): line 9 tests reaching x_c = component 7; component 9 is in reach[{3,4}] only]
+
+    - E16 (confirmed-lean, minor): The transitive tournament is not the storage maximizer. Published: "The worst case storage
+    and time complexity thereby occurs in a DAG where ... each node connects to every other node with a larger label.".
+    Correction formalized: Say the DAG attains Theta(n^2) storage, and give the exact maxima if wanted. [Lean: Complexity.Space.lless_storage,
+    Complexity.Space.order_storage, Complexity.Space.reachStorage_le_tri, Complexity.Space.tournament_not_maximizer, Complexity.Space.tournament_storage]
+
+    - E17 (confirmed-lean, minor): Denser graphs have fewer, larger SCCs, not more. Published: "the more dense a graph becomes,
+    then SCCs in the graph become more or larger". Correction formalized: Under edge insertions SCCs become fewer and larger,
+    and the set of vertices in non-trivial SCCs never shrinks. [Lean: Misc.nontrivialSet_monotone, Misc.sccCount_antitone]
+
+    - E18 (confirmed-audit, moderate): Transitive-closure complexities stated as quadratic. Published: "the addition of
+    transitive closure has the worst case same complexity of its space and time which is O(n^2) ... O(n^2 + nm) reducing
+    it to quadratic". Correction formalized: Quote the cited bounds exactly (e.g. O(n*m) worst case, or expected/average
+    bounds where that is what the sources prove). [audit: audit/CITATION_AUDIT.md (REL-3, REL-4, REL-12): the cited sources
+    do not support worst-case O(n^2); AlgoWiki lists O(V^2+VE) for Purdom; BMM reduces to closure. Primary texts not accessed.]
+
+    - E19 (confirmed-audit, minor): Some cited dynamic-graph bounds are imprecise. Published: "Bernstein et al. show a method
+    to solve only the decremental SCC algorithm in O(m) time using ES-trees". Correction formalized: Use the exact bounds
+    and qualifiers from each source. [audit: audit/CITATION_AUDIT.md (REL-9, REL-14, REL-20): O~(m) not O(m); O~(m sqrt
+    n); Roditty initialization O(mn); Sankowski randomized; King amortized]
+
+    - E20 (confirmed-lean, moderate): Per-edge filtering of a deletion batch is unsound. Published: "optionally traversal
+    reachability checks can filter out edges within a component where the source still reaches the target via a longer path".
+    Correction formalized: Check ''the source still reaches the target'' in the graph after the whole batch has been deleted.
+    [Lean: Appendix.BatchDelete.batchDelete_perEdge_filter_unsound]
+
+    - E21 (confirmed-lean, moderate): Netting intermixed batches needs a validity precondition. Published: "filtering out
+    additions and deletions of identical edges, followed by dividing it into separate sets of edge additions and edge deletions".
+    Correction formalized: Require valid operation sequences, or define the net effect of each edge by its last operation.
+    [Lean: Appendix.BatchDelete.batch_netting_invalid_counterexample]
+
+    - E22 (confirmed-lean, minor): Self-loop deletions cannot simply be filtered out of a batch. Published: "In the decremental
+    context, self-loops should be filtered out". Correction formalized: Say self-loops are applied separately in O(1) each
+    and excluded from the SCC rebuild. [Lean: Appendix.BatchDelete.selfloop_deletion_matters]
+
+    - E23 (confirmed-audit, minor): Amortized versus worst-case terminology. Published: "Although the worst-case amortized
+    time complexity of the algorithm can seem less than ideal". Correction formalized: Use ''worst-case per update'' consistently
+    and flag the union-find amortization. [Lean: UnionFind.unionFind_find_worst_linear; audit: reading: worst-case-per-update
+    bounds are proved (removeEdgeFix_cost_le, addEdgeFix_cost_le); only the union-find part is amortized (E07, unionFind_find_worst_linear)]
+
+    - E24 (confirmed-audit, minor): Figure 1 data contradicts ''the incremental was slower than a single offline computation''
+    in all cases. Published: "Unsurprisingly in all the cases ... the incremental was slower than a single offline computation.".
+    Correction formalized: Qualify: ''except for the smallest graphs (n <= 5)''. [audit: audit/EMPIRICAL_AUDIT.md EXP-4:
+    Inc > OL fails on rows n = 2..5 of the real-CFG table (table check by ref/empirical_audit.py, evidence/R08/empirical_audit.json)]
+
+    - E25 (confirmed-lean, minor): The n^2/2 random edges guarantee depends on the edges being distinct. Published: "This
+    number of edges guarantees at least one non-trivial SCC will be present.". Correction formalized: State that the n^2/2
+    edges are distinct and that a self-loop counts as a non-trivial SCC (and n >= 2). [Lean: Appendix.RandomGraphs.random_graph_nontrivial]
+
+    - E26 (confirmed-audit, minor): Function counts in Section 5 include calls.gdl. Published: "sendmail (1,599 functions),
+    smbd (799), and vsftpd (705) ... explorer.exe (11,703), kernel32.dll (2,533), and user32.dll (2,651)". Correction formalized:
+    State the counts as 1,598, 798, 704, 11,702, 2,532 and 2,650 functions (or ''files''). []
+
+    - E27 (confirmed-audit, minor): Released benchmark harness cannot run the real-CFG experiment. Published: "The public
+    Git repository contains the Python 3 implementation, including sccreach.py, the test.py benchmarking harness". Correction
+    formalized: Key the results by index or graph size; artifact note, not a mathematical erratum. []
+
+    - E28 (confirmed-lean, moderate): Released do_inc_batch_reach_scc is incorrect for batches of cycle-closing edges (repaired).
+    Published: "The second method uses Nuutila on the subgraph induced only by the filtered added edges and any components
+    reachable from source or target nodes of th". Correction formalized: Minimal repair, applied in the repository sccreach.py
+    (the tag copy source/implementation/sccreach.py is kept as released): remove the edgescomp pre-merge loop and send every
+    cross-component batch edge to edgesprop as (find x, find y); a single resulting pair calls do_inc_reach_scc; otherwise
+    Nuutila runs on the condensation (all roots with fullrebuild=True, the roots among the edge ends and their reach sets
+    otherwise), followed by the existing closing loops. The redundant ''reach[v] |= reach[z]'' of the merge loop is dropped
+    (it is cubic on a path and the node set is already closed under successors). The repaired algorithm is proved correct
+    for both fullrebuild variants and every iteration order (IncRunB.correct, exists_full, exists_part) and costs at most
+    b(3n+7)+8n^2+10n+7+(4n+10)m (IncRunBC.cost_le); the offline recomputation, the reference of the paper, is correct (offlineOf_inv)
+    and costs O(nm) (offline_cost_le). Differential test of 117440 instances: the repaired code has 0 failures, the released
+    code fails. [Lean: Appendix.IncBatchRefute.result_A_matches, Appendix.IncBatchRefute.not_inv_A_order1, Appendix.IncBatchRefute.not_inv_A_order2,
+    Appendix.IncBatchRefute.result_B_matches, Appendix.IncBatchRefute.not_inv_B_order1, Appendix.IncBatchRefute.not_inv_B_order2,
+    Appendix.IncBatchRefute.inv0_A, Appendix.IncBatchRefute.inv0_B, Appendix.IncBatchRefute.initCS_inv, IncRunB.correct,
+    IncRunB.exists_full, IncRunB.exists_part, IncLoops3.exists, Bridge.inv_of_run, IncRunC.cost_le, IncRunBC.cost_le, IncRunBC.exists_full,
+    IncRunBC.exists_part, offlineOf_inv, offline_cost_le]
+
+    - E29 (confirmed-lean, moderate): Released nuutila_reach_scc re-sorts and re-tests the popped set after every pop (quadratic
+    merge), exceeding the stated deletion bound. Published: "the deletion costs O(nm + n^2)". Correction formalized: Dedent
+    the sorted(...) loop one level so that it runs once after the while loop has popped the component (one-line minimal
+    fix, applied in the repository sccreach.py; the tag copy source/implementation/sccreach.py is kept as released). The
+    deletion and the deletion batch then cost O(nm + n^2) (+ b n for a batch of b edges) including the real work of the
+    oracle (removeEdgeFix_cost_machine, DecRunBC.cost_le). [Lean: Nuutila.mergeLoop_eq_mergeFix, Nuutila.mergeLoopC_quadratic,
+    Nuutila.mergeFixC_le, Nuutila.nuutila_work_le, Complexity.nuutilaOn_work_le, Complexity.removeEdgeFix_cost_machine,
+    DecRunBC.cost_le]
+
+    Released implementation: the transcribed Python (sccreach.py) is verified by Lean machines (rounds X01-X09): insertion
+    with pruning, single-edge and batch deletion (worklist and memoised-DFS machines, DecRunM, DecRunB), the iterative Nuutila
+    loop (X07), union by rank (X05) and the closure reduction (X06); the released batch insertion do_inc_batch_reach_scc
+    is incorrect (E28) and its minimal repair (repository sccreach.py, X19) is proved correct, total and costed (IncRunB,
+    IncRunBC). Trust gap: the Python text is transcribed into Lean by hand (no deep embedding of Python), so the match between
+    sccreach.py and the Lean machines rests on the transcription, differential tests and audit/IMPLEMENTATION_DIVERGENCE.md.
+    Not formalized: the experiments and their timings (audit/EMPIRICAL_AUDIT.md), the literature review (audit/CITATION_AUDIT.md).
+    Costs are proved in the explicit cost model (doc/COST_MODEL.md): the inverse-Ackermann bound, the union-find and reverse-index
+    costs and the all-sources closure (X11-X14), the work of the Nuutila oracle and the decremental batch cost (X18); the
+    released nuutila_reach_scc merge loop was quadratic (E29) and the repository sccreach.py carries the one-line fix. Informal
+    claims (40) are recorded with a rationale and not formalized.'
+review:
+  status: self-audited by the formalizing agent (audit/FIDELITY_AUDIT.md); no independent or human reviewer yet
+  reviewers:
+  - none
+  notes: Every claim of the paper (157) is classified; every erratum (29) is confirmed by a Lean theorem or an audit file.
+    The 22 headline statements of Challenge.lean were audited for fidelity and non-vacuity (audit/FIDELITY_AUDIT.md); the
+    audit found three vacuity gaps, now closed by witness theorems. The audit was done in the session that built the development,
+    so it is not independent. Comparator (con-ron, nanoda, Lean kernel) accepts the Solution (formal/PALOMAR_NOTES.md, evidence/R45).
+    Nobody outside the project, and not the second author of the paper, has reviewed the statements.
+alignment:
+  namespace: SccReach
+  statements:
+  - source: 'Headline statement (Section 3, the query `lp.find(y) in reach[lp.find(x)]` (page 92). In every valid state
+      the query answers exactly\n" "whether there is a path of length at least one from `x` to `y` (see E09: the reacha)'
+    lean: SccReach.Headline.query_correct
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Non-vacuity of the invariant: every digraph has a valid state (the canonical offline one),
+      so the statements that start from\n" "a valid state are not about an empty set of states.)'
+    lean: SccReach.Headline.inv_exists
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: Headline statement (Algorithm 1 (edge insertion, page 91), both the printed variant and the corrected one (E04).
+      Starting from a valid\n" "state of `G0`, every run of the algorithm on the insertion of `(x, y)` ends in a )
+    lean: SccReach.Headline.add_correct
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Algorithm 1 never gets stuck: from a valid state there is a run for every inserted edge,
+      in both variants.)'
+    lean: SccReach.Headline.add_exists
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Algorithm 2 (edge deletion, page 95) as corrected in this development (E01 to E03): any
+      good oracle for the SCCs of\n" "a subgraph (Nuutila''s algorithm, E10). From a valid state of `G0` containing the)'
+    lean: SccReach.Headline.remove_correct
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (The corrected Algorithm 2 never gets stuck: from a valid state there is a run for every
+      deleted edge.)'
+    lean: SccReach.Headline.remove_exists
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E10: the specification of the SCC subroutine of Algorithm 2 is fulfilled by a simple oracle,
+      so the theorems above hold\n" "unconditionally.)'
+    lean: SccReach.Headline.simpleOracle_good
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Section 4, insertion cost (page 96), in the cost model of `doc/COST_MODEL.md`: the corrected
+      insertion costs at most\n" "`8 (m + n^2 + n)` unit operations (`m` the edges after the insertion), with at )'
+    lean: SccReach.Headline.add_cost_le
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E04: the corrected insertion visits every component root at most once, so at most `n` visits.)'
+    lean: SccReach.Headline.add_visits_le
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E04: with the visited test as printed (comparing a vertex with a set of roots) the number
+      of visits is exponential: for\n" "every `k` there is a valid state and an insertion on `4k + 2` vertices with )'
+    lean: SccReach.Headline.literal_add_exponential
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Section 4, deletion cost (page 96): the corrected deletion costs at most `16 (n m + n^2
+      + n)` unit operations, with at\n" "most `2n` visits (the paper''s `O(m + n^2)` does not hold, see E05 below).)'
+    lean: SccReach.Headline.remove_cost_le
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E05: the deletion bound `O(m + n^2)` of the abstract and Section 4 fails for Algorithm
+      2. For every constant `C` there is\n" "a graph with an edge whose deletion has a run for every good oracle, but e)'
+    lean: SccReach.Headline.deletion_not_linear
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E01: Algorithm 2 as printed chooses an element of the empty set (line 13). When the deleted
+      edge splits its component,\n" "the printed algorithm has no run at all.)'
+    lean: SccReach.Headline.literal_remove_stuck
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E02: without the propagation step after the split (the `min` variant) the result is not
+      a valid state as soon as an\n" "ancestor component reached something that is no longer reachable.)'
+    lean: SccReach.Headline.remove_without_propagation_invalid
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E03: seeding the propagation with the new sub-components (as the prose of Appendix A suggests)
+      loses the reachability of\n" "the old component: the result is not a valid state.)'
+    lean: SccReach.Headline.remove_seed_new_invalid
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E01, the premises of the statement above are satisfiable: on a three-vertex graph with
+      a good oracle and a valid state, the\n" "deletion of an edge splits its component and the algorithm as printed ha)'
+    lean: SccReach.Headline.literal_remove_stuck_instance
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E02, the premises of the statement above are satisfiable: on a three-vertex graph with
+      a good oracle and a valid state, a run\n" "of the variant without propagation exists, and every run ends in a sta)'
+    lean: SccReach.Headline.min_remove_invalid_instance
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E03, the premises of the statement above are satisfiable: on a four-vertex graph with a
+      good oracle and a valid state, the\n" "deletion splits the component and every run of the variant seeded with th)'
+    lean: SccReach.Headline.seedNew_remove_invalid_instance
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E09: the maintained reachability is the transitive closure. On a single vertex without
+      edges the query `x -> x` is false,\n" "although `x ->* x` holds with paths of length zero.)'
+    lean: SccReach.Headline.query_reflexive_reading_fails
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (E08: the definition of a trivial SCC as printed (a component with one vertex and no path
+      from it to itself) is\n" "unsatisfiable: no vertex is literally trivial.)'
+    lean: SccReach.Headline.not_literallyTrivial
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Sections 3 and 4 together (the headline theorem of the development). Run any sequence of
+      insertions and deletions from the\n" "empty graph with either insertion variant and any good oracle: after ever)'
+    lean: SccReach.Headline.dynamic_prefix_inv
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Non-vacuity of the dynamic theorem: from the empty graph, for any good oracle and every
+      sequence of insertions and\n" "deletions there is a run of the algorithm (never stuck).)'
+    lean: SccReach.Headline.dynamic_run_exists
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (COR-8 (Section 3, the inverse-Ackermann claim, as corrected in E07): for union by rank
+      with path compression (`RUF`), any\n" "sequence of `k` finds and unions starting from the initial forest visits a)'
+    lean: SccReach.Headline.unionfind_amortized
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'Headline statement (Section 4 with the union-find cost made explicit: for the corrected algorithm run on `u`
+      updates from the empty graph, all\n" "unit operations, plus the union-find nodes visited by the finds and union)'
+    lean: SccReach.Headline.dynamic_uf_time
+    module: Solution
+    status: proved (corrected statement where an erratum is cited)
+    note: Stated in Challenge.lean with this name; proved in Solution.lean from the development.
+  - source: 'ABS-1, Abstract, p. 88: supports O(1) reachability queries while updates have worst-case complexity O(m+n^2)'
+    lean: SccReach.Complexity.Layered.deletion_not_linear
+    module: SccReach.Complexity.DeleteLower
+    status: proved-corrected
+    note: 'Claim ABS-1 (COST). Further declarations: Complexity.Layered.removeEdgeFix_cost_lower, Complexity.addEdgeFix_cost_le,
+      Complexity.addEdgeFix_cost_le_uf, Complexity.dynamic_uf_time, Complexity.query_cost_rootArray, Complexity.removeEdgeFix_cost_le,
+      Complexity.selfLoop_cost_const, UnionFind.RUF.Run.total_cost, UnionFind.unionFind_find_worst_linear. Errata: E05,
+      E07.'
+  - source: 'ABS-2, Abstract, p. 88: the method is simple, deterministic'
+    lean: SccReach.Dynamic.semantics_independent_of_choices
+    module: SccReach.Proof.Dynamic
+    status: proved
+    note: Claim ABS-2 (PROVE).
+  - source: 'INT-1, 1, p. 89: An unweighted directed graph (digraph) is an ordered pair G=(V,E) ... directed edges in E
+      in the form (x,y)'
+    lean: SccReach.Digraph.edgeCount_le_sq
+    module: SccReach.Basic.Digraph
+    status: proved
+    note: Claim INT-1 (DEF).
+  - source: 'INT-2, 1, p. 89: Reachability ... can be defined as the existence of any path s ->* t'
+    lean: SccReach.Inv.query_correct
+    module: SccReach.Spec.State
+    status: proved-corrected
+    note: 'Claim INT-2 (CORRECT). Further declarations: query_reflexive_reading_fails. Errata: E09.'
+  - source: 'INT-3, 1, p. 89: A strongly connected component (SCC) ... is defined as a maximal set of nodes S where all
+      nodes are reachable from all other nodes'
+    lean: SccReach.Digraph.condensation_acyclic
+    module: SccReach.Basic.SCC
+    status: proved
+    note: 'Claim INT-3 (DEF). Further declarations: Digraph.sccOf_maximal.'
+  - source: 'INT-4, 1, p. 89: A non-trivial SCC is one where ... |S|>1 or a single node x which has a self-loop ... (x,x)
+      notin E ... nexists y in V'
+    lean: SccReach.Digraph.nontrivial_iff
+    module: SccReach.Basic.SCC
+    status: proved-corrected
+    note: 'Claim INT-4 (CORRECT). Further declarations: Digraph.not_literallyTrivial. Errata: E08.'
+  - source: 'INT-5, 1, p. 89: If every SCC is collapsed into a single representative node with only its inter-SCC edges
+      remaining, then the resulting graph is a directed acyclic graph (DAG)'
+    lean: SccReach.Digraph.condensation_acyclic
+    module: SccReach.Basic.SCC
+    status: proved
+    note: 'Claim INT-5 (PROVE). Further declarations: Digraph.sccOf_maximal.'
+  - source: 'INT-6, 1, p. 89: Any element of an SCC can be selected to be a root node for the SCC'
+    lean: SccReach.Inv.query_root_independent
+    module: SccReach.Spec.State
+    status: proved
+    note: 'Claim INT-6 (PROVE). Further declarations: Inv.scc_root_independent.'
+  - source: 'INT-7, 1, p. 89: the relationship between the number of edges and vertices as m <= n^2'
+    lean: SccReach.Digraph.edgeCount_le_sq
+    module: SccReach.Basic.Digraph
+    status: proved
+    note: Claim INT-7 (PROVE).
+  - source: 'INT-10, 1, p. 89: it is trivially shown that the more dense a graph becomes, then SCCs in the graph become
+      more or larger'
+    lean: SccReach.Misc.insert_coarsens_scc
+    module: SccReach.Misc.Intro
+    status: proved
+    note: 'Claim INT-10 (CORRECT). Further declarations: Misc.nontrivialSet_monotone, Misc.sccCount_antitone. Errata: E17.'
+  - source: 'INT-11, 1 (Contributions), p. 89: yielding O(1) query time and worst-case O(m+n^2) update complexity'
+    lean: SccReach.Complexity.Layered.deletion_not_linear
+    module: SccReach.Complexity.DeleteLower
+    status: proved-corrected
+    note: 'Claim INT-11 (COST). Further declarations: Complexity.Layered.removeEdgeFix_cost_lower, Complexity.addEdgeFix_cost_le,
+      Complexity.addEdgeFix_cost_le_uf, Complexity.dynamic_uf_time, Complexity.query_cost_rootArray, Complexity.removeEdgeFix_cost_le,
+      Complexity.selfLoop_cost_const, UnionFind.RUF.Run.total_cost, UnionFind.unionFind_find_worst_linear. Errata: E05,
+      E07.'
+  - source: 'REL-8, 2, p. 90: A strong bridge is an edge whose deletion would increase the number of SCCs'
+    lean: SccReach.Misc.strongBridge_endpoints_same_scc
+    module: SccReach.Misc.Intro
+    status: proved
+    note: Claim REL-8 (DEF).
+  - source: 'REL-11, 2, p. 91: Floyd-Warshall ... O(n^3) time ... O(n^2) space ... This will be the worst-case space complexity
+      for the reachability structure used in this paper when every ve'
+    lean: SccReach.Complexity.Space.order_storage
+    module: SccReach.Complexity.Space
+    status: proved
+    note: 'Claim REL-11 (COST). Further declarations: Complexity.Space.reachStorage_le_sq.'
+  - source: 'REL-12, 2, p. 91: starting with every node in the graph which gives a time complexity of O(n^2+nm) reducing
+      it to quadratic'
+    lean: SccReach.Complexity.allSources_cost
+    module: SccReach.Complexity.AllSources
+    status: proved
+    note: 'Claim REL-12 (CORRECT). Further declarations: Complexity.allSources_exists, Complexity.allSources_total. Errata:
+      E18.'
+  - source: 'REL-16, 2, p. 92: it can also be assumed a virtual root node of the graph which connects implicitly to all
+      nodes is present, thereby reaching all nodes and being a trivial SCC wl'
+    lean: SccReach.Misc.virtualRoot_trivial
+    module: SccReach.Misc.Intro
+    status: proved
+    note: 'Claim REL-16 (PROVE). Further declarations: Misc.withRoot_reaches, Misc.withRoot_sameSCC.'
+  - source: 'ALG-1, 3, p. 92: Union-Find ... usual path compression but rank specified by order of arguments ... unmerge
+      ... merely resets the parent of all entries in the given set to thems'
+    lean: SccReach.UnionFind.CState.abs_findC
+    module: SccReach.Proof.UnionFind
+    status: proved
+    note: 'Claim ALG-1 (PROVE). Further declarations: UnionFind.CState.abs_unionComp, UnionFind.compress_spec, UnionFind.link_spec,
+      UnionFind.reset_spec. Errata: E07.'
+  - source: 'ALG-3, 3, p. 92: Self-loops are considered as though they do not affect SCCs, they do change reachability but
+      only in that very limited aspect'
+    lean: SccReach.Digraph.reaches_delete_loop
+    module: SccReach.Update.Delete
+    status: proved
+    note: 'Claim ALG-3 (PROVE). Further declarations: Digraph.reaches_insert_loop, Digraph.reaches_self_delete_loop_iff,
+      Digraph.sameSCC_delete_loop.'
+  - source: 'ALG-4, 3, p. 92: Other trivial cases are when an edge is added between two nodes in an SCC, or when an edge
+      is removed between two nodes in an SCC without affecting the SCC'
+    lean: SccReach.Digraph.reaches_delete_of_reaches
+    module: SccReach.Update.Delete
+    status: proved
+    note: 'Claim ALG-4 (PROVE). Further declarations: Digraph.reaches_insert_sameSCC.'
+  - source: 'ALG-5, 3, p. 92: detecting that an edge removal does not affect the SCC requires an offline reachability check'
+    lean: SccReach.Digraph.scc_intact_iff
+    module: SccReach.Update.Delete
+    status: proved
+    note: Claim ALG-5 (PROVE).
+  - source: 'ALG-6, 3, p. 92: Four update cases are considered: (i) insertion merging SCCs, (ii) insertion without merge,
+      (iii) deletion splitting an SCC, (iv) deletion without SCC change'
+    lean: SccReach.Digraph.delete_cases
+    module: SccReach.Update.Delete
+    status: proved
+    note: 'Claim ALG-6 (PROVE). Further declarations: Digraph.insert_cases.'
+  - source: 'ALG-8, 3, p. 92: When an edge addition induces a merging of SCCs, it merely requires a query that the destination
+      edge reaching the source edge'
+    lean: SccReach.Digraph.insert_changes_scc_iff
+    module: SccReach.Update.Delete
+    status: proved
+    note: Claim ALG-8 (PROVE).
+  - source: 'ALG-9, 3, p. 92: By traversing all reachable SCCs of the destination node''s SCC which can also reach the source,
+      the new component can be readily identified'
+    lean: SccReach.Digraph.sameSCC_insert_merge
+    module: SccReach.Update.Insert
+    status: proved
+    note: Claim ALG-9 (PROVE).
+  - source: 'ALG-10, 3, p. 92: This will not lead to root node of the SCC being the same one that might be identified in
+      an offline algorithm'
+    lean: SccReach.Inv.query_root_independent
+    module: SccReach.Spec.State
+    status: proved
+    note: 'Claim ALG-10 (PROVE). Further declarations: Inv.scc_root_independent.'
+  - source: 'ALG-12, 3, p. 93: Nuutila''s algorithm can be applied on the sub-graph of the SCC which had an edge removal'
+    lean: SccReach.Digraph.sameSCC_subGraph_iff
+    module: SccReach.Update.Delete
+    status: proved
+    note: Claim ALG-12 (PROVE).
+  - source: 'ALG-13, 3, p. 93: The reachability information in the incremental case is propagated backwards through the
+      DAG of SCCs by adding the newly reachable nodes'
+    lean: SccReach.Digraph.reaches_insertEdge_iff
+    module: SccReach.Basic.Paths
+    status: proved
+    note: Claim ALG-13 (PROVE).
+  - source: 'ALG-14, 3, p. 93: it can only be done by visiting all predecessor nodes in an order such that all successors
+      to a given predecessor have already been processed. The DFS reverse p'
+    lean: SccReach.Inv.candidate_exists
+    module: SccReach.Update.Order
+    status: proved
+    note: 'Claim ALG-14 (PROVE). Further declarations: Inv.dfs_meets_selection_rule, exists_minimal, succ_first. Errata:
+      E06.'
+  - source: 'ALG-16, 3, p. 93: lp ... scc: Dictionary from SCC root elements to all elements in the SCC. reach: Dictionary
+      from SCC root elements to all vertices reached from that SCC'
+    lean: SccReach.Inv
+    module: SccReach.Spec.State
+    status: proved
+    note: 'Claim ALG-16 (DEF). Further declarations: State. Errata: E09.'
+  - source: 'ALG-17, 3, p. 93: These data structures allow O(1) queries for locating the SCC ... enumeration of all nodes
+      ... ''x reaches y'' (lp.find(y) in reach[lp.find(x)]) or ''x reaches'' qu'
+    lean: SccReach.Complexity.enumerate_correct
+    module: SccReach.Complexity.Query
+    status: proved
+    note: 'Claim ALG-17 (PROVE). Further declarations: Complexity.query_cost_rootArray. Errata: E07, E09.'
+  - source: 'ALG-18, 3, p. 94: nuutilaReachSCC implements Nuutila''s algorithm, returns SCCs and reachability information,
+      and is used to recompute SCCs for sub-graphs'
+    lean: SccReach.Nuutila.IterRun.unique
+    module: SccReach.Proof.NuutilaMach
+    status: proved
+    note: 'Claim ALG-18 (CORRECT). Further declarations: Nuutila.callM_spec, Nuutila.iter_final, Nuutila.loopM_spec, Nuutila.loopW_spec,
+      Nuutila.nuutilaOracle_good, Nuutila.nuutila_final, Nuutila.released_call_good, Nuutila.released_call_good_none, Nuutila.runAll_spec,
+      Nuutila.visit_spec, simpleOracle_good. Errata: E10.'
+  - source: 'ALG-19, 3, p. 94: pred[v] = {x | (x,y) in E, y=v} ... succ[v] = {y | (x,y) in E, x=v} ... subGraph(S) = (S,
+      {(x, y) | (x, y) in E, x in S y in S})'
+    lean: SccReach.Digraph.edgeCount_le_sq
+    module: SccReach.Basic.Digraph
+    status: proved
+    note: Claim ALG-19 (DEF).
+  - source: 'ALG-20, 3, p. 94: The Nuutila implementation is expected to be run only if the reachability between the two
+      nodes in the component actually changed'
+    lean: SccReach.Digraph.scc_intact_iff
+    module: SccReach.Update.Delete
+    status: proved
+    note: Claim ALG-20 (PROVE).
+  - source: 'A1-1, Algorithm 1 lines 1-3, p. 94: if x = y ... if x in scc ... reach[x] <- reach[x] cup {y} ... return'
+    lean: SccReach.Inv.loop_nonroot
+    module: SccReach.Proof.AddMerge
+    status: proved
+    note: 'Claim A1-1 (PROVE). Further declarations: Inv.loop_root.'
+  - source: 'A1-2, Algorithm 1 lines 4-5, p. 94: xc <- lp.find(x); yc <- lp.find(y) ... if xc = yc return no SCC change'
+    lean: SccReach.Inv.same_scc
+    module: SccReach.Proof.AddMerge
+    status: proved
+    note: Claim A1-2 (PROVE).
+  - source: 'A1-3, Algorithm 1 lines 6-12, p. 94: if xc in reach[yc] new SCC discovered ... lp.union(xc, v) ... scc.delete(v)
+      ... reach.delete(v)'
+    lean: SccReach.Inv.mergePhase_mid
+    module: SccReach.Proof.AddMerge
+    status: proved
+    note: 'Claim A1-3 (PROVE). Further declarations: Inv.merge_mem_iff, Inv.noMerge_mid, fold_spec.'
+  - source: 'A1-4, Algorithm 1 lines 13-17, p. 94: P <- {xc}; V <- {}; R <- reach[yc] cup {yc} (back-propagate reachability)
+      ... remove some v from P'
+    lean: SccReach.AddRun.correct
+    module: SccReach.Proof.AddCorrect
+    status: proved
+    note: 'Claim A1-4 (PROVE). Further declarations: AddRun.exists, IncRun.correct, IncRun.exists, PI.wt_step_lt, PyProp.correct,
+      prop_correct, prop_exists. Errata: E04.'
+  - source: 'A1-5, Algorithm 1 line 17, p. 94: z notin scc[v] ... z notin V'
+    lean: SccReach.AddRun.fixed_visits_le
+    module: SccReach.Proof.AddFix
+    status: proved-corrected
+    note: 'Claim A1-5 (CORRECT). Further declarations: Complexity.Ladder.addEdgeLit_visits_exponential. Errata: E04.'
+  - source: 'A1-6, Algorithm 1 (termination), p. 94: while P != {} ... remove some v from P'
+    lean: SccReach.AddRun.exists
+    module: SccReach.Proof.AddCorrect
+    status: proved
+    note: 'Claim A1-6 (PROVE). Further declarations: PI.wt_step_lt, prop_exists.'
+  - source: 'A2-1, Algorithm 2 lines 1-3, p. 95: if x = y ... if x in scc ... {x} = scc[x] ... reach[x] <- reach[x] \ {y}
+      ... return'
+    lean: SccReach.loopOther_inv
+    module: SccReach.Proof.RemoveCorrect
+    status: proved
+    note: 'Claim A2-1 (PROVE). Further declarations: loopTrivial_inv, removeEdgeFix_correct.'
+  - source: 'A2-2, Algorithm 2 lines 5-8, p. 95: S <- scc[xc] ... (subscc, subreach) <- nuutilaReachSCC(subGraph(S)) ...
+      if |subscc| = 1 return'
+    lean: SccReach.VSet.eq_of_card_eq_one
+    module: SccReach.Proof.RemoveRebuild
+    status: proved
+    note: 'Claim A2-2 (PROVE). Further declarations: intact_inv.'
+  - source: 'A2-3, Algorithm 2 lines 9-17, p. 95: Q <- {x | x in subscc}; P <- {} ... v <- any of {w | w in P, (reach[w]
+      \ {w}) cap Q = {}}'
+    lean: SccReach.RI.reach_new
+    module: SccReach.Proof.RemoveRebuild
+    status: proved
+    note: 'Claim A2-3 (CORRECT). Further declarations: RI.step, RebuildRun.correct, RebuildRun.exists, RebuildRun.literal_empty.
+      Errata: E01, E10.'
+  - source: 'A2-4, Algorithm 2 lines 11, 19-21, p. 95: Q <- {x | x in subscc}; P <- {} ... else ... P <- {xc}; R <- reach[yc]
+      cup {yc}'
+    lean: SccReach.removeEdgeFix_correct
+    module: SccReach.Proof.RemoveCorrect
+    status: proved
+    note: 'Claim A2-4 (CORRECT). Further declarations: removeEdgeMin_not_inv, removeEdgeSeedNew_not_inv. Errata: E02, E03.'
+  - source: 'A2-5, Algorithm 2 lines 20-25, p. 95: reach[v] <- reach[v] \ (R \ ... c != v (reach[c] cup {c})'
+    lean: SccReach.DecRun.correct
+    module: SccReach.Proof.DecImpl
+    status: proved
+    note: 'Claim A2-5 (PROVE). Further declarations: DecRunB.correct, DecRunM.correct, MemoDFS.run_spec, SI.new_reach, SubRun.correct,
+      SubRun.exists, WL.checkReach_spec, WL.visited_spec, checkReach_iff, clo_iff_visIn, finalPass_inv, nosplit_inv, removeEdgeFix_correct,
+      rfSpecOn. Errata: E04.'
+  - source: 'A2-6, Algorithm 2 lines 13 and 22 (selection), p. 95: v <- any of {w | w in P, (reach[w] \ {w}) cap P = {}}'
+    lean: SccReach.Complexity.RebuildRun.cost_le
+    module: SccReach.Complexity.DeleteUpper
+    status: proved
+    note: 'Claim A2-6 (COST). Further declarations: Complexity.SubRun.cost_le, Complexity.removeEdgeFix_cost_le. Errata:
+      E06.'
+  - source: 'A2-7, Algorithm 2 (termination), p. 95: while Q != {} ... while P != {}'
+    lean: SccReach.DecRun.exists
+    module: SccReach.Proof.DecImpl
+    status: proved
+    note: 'Claim A2-7 (PROVE). Further declarations: DecRunB.exists, DecRunM.exists, MemoDFS.run_exists, RebuildRun.exists,
+      SubRun.exists, WL.checkReach_halts, WL.visited_halts, removeEdgeFix_exists, removeEdgeLit_stuck_of_split. Errata:
+      E01.'
+  - source: 'COR-1, 4, p. 95: Edge addition which induces a self-loop to a node in a non-trivial component requires no update.
+      For a trivial node, it merely is able to reach itself ... remov'
+    lean: SccReach.Inv.loop_nonroot
+    module: SccReach.Proof.AddMerge
+    status: proved
+    note: 'Claim COR-1 (PROVE). Further declarations: Inv.loop_root, loopOther_inv, loopTrivial_inv.'
+  - source: 'COR-2, 4, p. 95: Self-loop handling is obviously O(1) for both the incremental and decremental case'
+    lean: SccReach.Complexity.addRun_selfLoop_cost
+    module: SccReach.Complexity.Query
+    status: proved
+    note: 'Claim COR-2 (COST). Further declarations: Complexity.removeRun_selfLoop_cost, Complexity.selfLoop_cost_const.'
+  - source: 'COR-3, 4, p. 95: The reachability information always represents a DAG given that any cycle has been collapsed
+      to a single node via SCCs'
+    lean: SccReach.Inv.rootEdge_acyclic
+    module: SccReach.Spec.State
+    status: proved
+    note: Claim COR-3 (PROVE).
+  - source: 'COR-4, 4, p. 96: The propagation order being correct is proven by the fact that the DFS provides a topological
+      ordering for a DAG'
+    lean: SccReach.Dfs.dfs_reverse_postorder
+    module: SccReach.Update.Dfs
+    status: proved
+    note: 'Claim COR-4 (PROVE). Further declarations: Inv.dfs_meets_selection_rule. Errata: E06.'
+  - source: 'COR-5, 4, p. 96: The proofs are straight-forward based on these well-known properties and omitted for brevity'
+    lean: SccReach.AddRun.correct
+    module: SccReach.Proof.AddCorrect
+    status: proved
+    note: 'Claim COR-5 (CORRECT). Further declarations: removeEdgeFix_correct, removeEdgeLit_stuck_of_split. Errata: E01,
+      E02, E03.'
+  - source: 'COR-6, 4, p. 96: Graph nodes are visited only once when computing SCC adjustments and SCC root nodes are visited
+      a maximum of one time when propagating reachability information '
+    lean: SccReach.AddRun.fixed_visits_le
+    module: SccReach.Proof.AddFix
+    status: proved-corrected
+    note: 'Claim COR-6 (CORRECT). Further declarations: Complexity.Ladder.addEdgeLit_visits_exponential. Errata: E04.'
+  - source: 'COR-7, 4, p. 96: The decremental or batching algorithm can require two visits when determining the new reachability
+      information'
+    lean: SccReach.Complexity.RebuildRun.cost_le
+    module: SccReach.Complexity.DeleteUpper
+    status: proved
+    note: 'Claim COR-7 (COST). Further declarations: Complexity.SubRun.cost_le, Complexity.removeEdgeFix_cost_le.'
+  - source: 'COR-8, 4, p. 96: Any Union-Find data structure operation takes O(m alpha(n)) ... which makes any operation
+      essentially O(1)'
+    lean: SccReach.Complexity.dynamic_uf_time
+    module: SccReach.Complexity.UfTime
+    status: proved-corrected
+    note: 'Claim COR-8 (CORRECT). Further declarations: UnionFind.RUF.Reachable.find_depth, UnionFind.RUF.Run.total_cost,
+      UnionFind.RUF.abs_union, UnionFind.RUF.find_amortized, UnionFind.RUF.reset_pot, UnionFind.RUF.union_amortized, UnionFind.RUF.union_good,
+      UnionFind.RUF.union_pot, UnionFind.chain_depth, UnionFind.compress_depth_le_one, UnionFind.unionFind_find_worst_linear.
+      Errata: E07.'
+  - source: 'COR-9, 4, p. 96: In the incremental case, merging SCCs requires O(n) ... O(n^2) ... propagating reachability
+      ... O(m+n) ... O(n^2) ... the worst case total update time is O(m+n^'
+    lean: SccReach.Complexity.Ladder.addEdgeLit_visits_exponential
+    module: SccReach.Complexity.InsertLower
+    status: proved
+    note: 'Claim COR-9 (COST). Further declarations: Complexity.addEdgeFix_cost_le, Complexity.addEdgeFix_cost_le_uf, Complexity.prop_fixed_cost.
+      Errata: E04, E07.'
+  - source: 'COR-11, 4, p. 96: determining if an SCC needs to be decomposed requires the worst case of DFS, e.g., O(m+n)
+      operations'
+    lean: SccReach.Complexity.closureCost_single
+    module: SccReach.Complexity.DeleteUpper
+    status: proved
+    note: 'Claim COR-11 (COST). Further declarations: Complexity.removeEdgeFix_intact_cost_le.'
+  - source: 'COR-12, 4, p. 96: When decomposing ... the time complexity of Nuutila''s algorithm ... O(n^2) union operations
+      when building the reachFrom dictionary as well as O(n^2) for finally'
+    lean: SccReach.Closure.closure_reduction
+    module: SccReach.Proof.ClosureReduction
+    status: proved-corrected
+    note: 'Claim COR-12 (CORRECT). Further declarations: Closure.cut_closure, Complexity.Layered.deletion_not_linear, Complexity.Layered.removeEdgeFix_cost_lower,
+      Complexity.nuutilaOn_work_le, Complexity.removeEdgeFix_cost_le, Complexity.removeEdgeFix_cost_machine, Nuutila.mergeLoopC_quadratic,
+      Nuutila.nuutila_work_le. Errata: E05, E12, E29.'
+  - source: 'COR-14, 4, p. 96: running a O(m+n) topological search with early termination is considered an important optimization'
+    lean: SccReach.Complexity.RebuildRun.cost_le
+    module: SccReach.Complexity.DeleteUpper
+    status: proved
+    note: 'Claim COR-14 (PROVE). Further declarations: Complexity.SubRun.cost_le, Complexity.removeEdgeFix_cost_le.'
+  - source: 'COR-15, 4, p. 96: the reachability propagation in the decremental case is O(m+n) to traverse the predecessors
+      and compute their DFS postorder ... worst case O(m+n^2) ... This sti'
+    lean: SccReach.Closure.closure_reduction
+    module: SccReach.Proof.ClosureReduction
+    status: proved-corrected
+    note: 'Claim COR-15 (CORRECT). Further declarations: Closure.cut_closure, Complexity.Layered.deletion_not_linear, Complexity.Layered.removeEdgeFix_cost_lower,
+      Complexity.removeEdgeFix_cost_le. Errata: E05, E06.'
+  - source: 'COR-17, 4, p. 97: the complexity is mostly dependent on the cost of set union and intersection operations'
+    lean: SccReach.Complexity.dynamic_time_tau
+    module: SccReach.Complexity.UfTime
+    status: classified-informal
+    note: Claim COR-17 (INFORMAL).
+  - source: 'COR-19, 4, p. 97: adding an edge from a node which is reached by half of nodes to a node which reaches the
+      other half ... requiring n^2/4 set union operations. Deleting that same'
+    lean: SccReach.Complexity.Halves.deletion_flips
+    module: SccReach.Complexity.Halves
+    status: proved
+    note: 'Claim COR-19 (COST). Further declarations: Complexity.Halves.insertion_flips.'
+  - source: 'COR-20, 4, p. 97: The worst-case space complexity is O(n) for the Union-Find and SCC dictionary, while being
+      O(n^2) for the reachability information'
+    lean: SccReach.Complexity.Space.members_total_eq_n
+    module: SccReach.Complexity.Space
+    status: proved
+    note: 'Claim COR-20 (COST). Further declarations: Complexity.Space.reachStorage_le_sq, Complexity.Space.reachStorage_le_tri.'
+  - source: 'COR-22, 4, p. 97: The worst case storage and time complexity thereby occurs in a DAG where ... each node connects
+      to every other node with a larger label'
+    lean: SccReach.Complexity.Space.lless_storage
+    module: SccReach.Complexity.Space
+    status: proved-corrected
+    note: 'Claim COR-22 (CORRECT). Further declarations: Complexity.Space.order_storage, Complexity.Space.reachStorage_le_tri,
+      Complexity.Space.tournament_not_maximizer, Complexity.Space.tournament_storage. Errata: E16.'
+  - source: 'COR-24, 4, p. 97: sets or dictionaries might be implemented with hash tables or balanced trees yielding O(1)
+      vs. O(log n)'
+    lean: SccReach.Complexity.dynamic_time_tau
+    module: SccReach.Complexity.UfTime
+    status: classified-informal
+    note: Claim COR-24 (INFORMAL).
+  - source: 'COR-25, 4, p. 97: A-bigcup S in B (S) ... A-bigcup S in B (A cap S)'
+    lean: SccReach.Complexity.Space.diff_unionList_eq
+    module: SccReach.Complexity.Space
+    status: proved
+    note: Claim COR-25 (PROVE).
+  - source: 'COR-26, 4, p. 97: maintaining the reverse reachability information ... insignificant additional time complexity
+      ... worst case O(n)'
+    lean: SccReach.Complexity.AddRun.rops_le
+    module: SccReach.Complexity.Reverse
+    status: proved
+    note: 'Claim COR-26 (COST). Further declarations: Complexity.RemoveRun.rops_le, Complexity.addEdgeFix_rev_cost, Complexity.removeEdgeFix_rev_cost,
+      Complexity.revChanged_setReach_le, Complexity.rev_deleteRoot.'
+  - source: 'COR-28, 4, p. 98: a complete DAG whose vertices are totally ordered and whose n(n-1)/2 edges all go from earlier
+      to later vertices'
+    lean: SccReach.Digraph.dag_edgeCount_le
+    module: SccReach.Basic.DAG
+    status: proved
+    note: 'Claim COR-28 (PROVE). Further declarations: Digraph.tournament_edgeCount.'
+  - source: 'APA-1, Appendix A, Figure 2, p. 102: A digraph and its corresponding SCC DAG with its SCCs and reachability
+      shown'
+    lean: SccReach.Appendix.ExampleA.fig2State_inv
+    module: SccReach.Appendix.ExampleA
+    status: proved
+    note: 'Claim APA-1 (EXAMPLE). Further declarations: Appendix.ExampleA.fig2_labels.'
+  - source: 'APA-2, Appendix A, Figure 3, p. 102: When the edge (5,3) is added, it creates a new SCC ... The digraph with
+      edge (5, 3) added'
+    lean: SccReach.Appendix.ExampleA.add_example
+    module: SccReach.Appendix.ExampleA
+    status: proved-corrected
+    note: 'Claim APA-2 (EXAMPLE). Further declarations: Appendix.ExampleA.fig3State_inv, Appendix.ExampleA.fig3_edge_list,
+      Appendix.ExampleA.fig3_labels. Errata: E14.'
+  - source: 'APA-3, Appendix A, p. 102: components 8, 9 and 10 are ignored since they do not reach component 4'
+    lean: SccReach.Appendix.ExampleA.ignored_components
+    module: SccReach.Appendix.ExampleA
+    status: proved
+    note: 'Claim APA-3 (CORRECT). Further declarations: Appendix.ExampleA.merge_test. Errata: E15.'
+  - source: 'APA-4, Appendix A, p. 102: The two components are collapsed into a new component and their reachability merged
+      by a union operation. Finally the reachability for the predecessors ... is p'
+    lean: SccReach.Appendix.ExampleA.add_changes_rows
+    module: SccReach.Appendix.ExampleA
+    status: proved
+    note: 'Claim APA-4 (EXAMPLE). Further declarations: Appendix.ExampleA.add_example.'
+  - source: 'APA-5, Appendix A, Figure 4, p. 103: The sub-graph and its corresponding SCC DAG with its SCC and reachability
+      when edge (5, 3) is removed'
+    lean: SccReach.Appendix.ExampleA.delete_example
+    module: SccReach.Appendix.ExampleA
+    status: proved
+    note: 'Claim APA-5 (EXAMPLE). Further declarations: Appendix.ExampleA.fig4_oracle.'
+  - source: 'APA-6, Appendix A, p. 102: component 8, 9 and 10 are not in the sub-graph so as the SCCs are rebuilt all of
+      them are included in the new reachability sets'
+    lean: SccReach.Appendix.ExampleA.component9
+    module: SccReach.Appendix.ExampleA
+    status: proved-corrected
+    note: 'Claim APA-6 (CORRECT). Further declarations: Appendix.ExampleA.delete_example. Errata: E15.'
+  - source: 'APA-7, Appendix A, p. 102: Then the SCCs which reach the target as well as all SCCs the target reaches is computed
+      in a single topological ordered predecessor-based traversal ... propagat'
+    lean: SccReach.Appendix.ExampleA.delete_example
+    module: SccReach.Appendix.ExampleA
+    status: proved-corrected
+    note: 'Claim APA-7 (CORRECT). Further declarations: Appendix.ExampleA.literal_stuck. Errata: E02, E03, E12.'
+  - source: 'APB-1, Appendix B, p. 103: the time complexity for processing a batch of edges must have the same worst case
+      as the non-batching dynamic algorithms making the number of edges in the batch'
+    lean: SccReach.DecRunBC.cost_le
+    module: SccReach.Complexity.BatchCost
+    status: classified-informal
+    note: 'Claim APB-1 (INFORMAL). Further declarations: DecRunBC.exists, IncRunB.correct, IncRunB.exists_full, IncRunB.exists_part,
+      IncRunBC.cost_le, IncRunBC.exists_full, IncRunBC.exists_part, offline_cost_le, offlineOf_inv.'
+  - source: 'APB-2, Appendix B, p. 104: In the incremental context, self-loops and edge additions which are already within
+      the same component should be filtered out'
+    lean: SccReach.Appendix.BatchInsert.batchInsert_filter_sound
+    module: SccReach.Appendix.BatchInsert
+    status: proved
+    note: Claim APB-2 (PROVE).
+  - source: 'APB-3, Appendix B, p. 104: if this filtering yields only a single edge then it should be processed with the
+      non-batching algorithm'
+    lean: SccReach.IncRunB.correct
+    module: SccReach.Proof.IncBatch7
+    status: classified-informal
+    note: Claim APB-3 (INFORMAL).
+  - source: 'APB-4, Appendix B, p. 104: In the decremental context, self-loops should be filtered out and optionally traversal
+      reachability checks can filter out edges within a component where the sou'
+    lean: SccReach.Appendix.BatchDelete.batchDelete_filter_sound_post_batch
+    module: SccReach.Appendix.BatchDelete
+    status: proved
+    note: 'Claim APB-4 (CORRECT). Further declarations: Appendix.BatchDelete.batchDelete_perEdge_filter_unsound, Appendix.BatchDelete.selfloop_deletion_matters.
+      Errata: E20, E22.'
+  - source: 'APB-6, Appendix B, p. 104: The first method for the incremental context simply uses Nuutila to recompute the
+      SCCs and reachability for the graph assumed to have the new edges already pres'
+    lean: SccReach.Appendix.BatchInsert.condensation_insert_commutes
+    module: SccReach.Appendix.BatchInsert
+    status: proved
+    note: 'Claim APB-6 (PROVE). Further declarations: Appendix.BatchInsert.condensation_sameSCC, IncRunB.correct, IncRunB.exists_full,
+      IncRunB.exists_part, IncRunBC.cost_le, IncRunBC.exists_full, IncRunBC.exists_part, Appendix.IncBatchRefute.not_inv_A_order1,
+      Appendix.IncBatchRefute.not_inv_B_order1. Errata: E28.'
+  - source: 'APB-7, Appendix B, p. 104: The second method uses Nuutila on the subgraph induced only by the filtered added
+      edges and any components reachable from source or target nodes of these edges'
+    lean: SccReach.Appendix.BatchInsert.batchInsert_merge_local
+    module: SccReach.Appendix.BatchInsert
+    status: proved
+    note: 'Claim APB-7 (PROVE). Further declarations: IncRunB.correct, IncRunB.exists_full, IncRunB.exists_part, IncRunBC.cost_le,
+      IncRunBC.exists_full, IncRunBC.exists_part, Appendix.IncBatchRefute.not_inv_A_order1, Appendix.IncBatchRefute.not_inv_B_order1.
+      Errata: E28.'
+  - source: 'APB-8, Appendix B, p. 104: For the decremental case, the first method ... having SCCs collapsed except the
+      ones which are being decomposed'
+    lean: SccReach.Appendix.BatchDelete.batchDelete_untouched_scc_stays_strong
+    module: SccReach.Appendix.BatchDelete
+    status: proved
+    note: Claim APB-8 (PROVE).
+  - source: 'APB-9, Appendix B, p. 104: The second method only uses Nuutila for the components to be decomposed, and then
+      re-merges the resulting components followed by propagating reachability'
+    lean: SccReach.Appendix.BatchDelete.batchDelete_local
+    module: SccReach.Appendix.BatchDelete
+    status: proved
+    note: 'Claim APB-9 (PROVE). Further declarations: Appendix.BatchDelete.batchDelete_lost_local.'
+  - source: 'APB-10, Appendix B, p. 104: the detection of merging components via reachability is possible only if the reachability
+      information is continuously updated'
+    lean: SccReach.Appendix.BatchInsert.stale_reach_misses_merge
+    module: SccReach.Appendix.BatchInsert
+    status: proved
+    note: 'Claim APB-10 (PROVE). Further declarations: Appendix.BatchInsert.updated_reach_detects.'
+  - source: 'APB-13, Appendix B, p. 104: filtering out additions and deletions of identical edges, followed by dividing
+      it into separate sets of edge additions and edge deletions and using the respecti'
+    lean: SccReach.Appendix.BatchDelete.batch_netting_invalid_counterexample
+    module: SccReach.Appendix.BatchDelete
+    status: proved
+    note: 'Claim APB-13 (CORRECT). Further declarations: Appendix.BatchDelete.batch_netting_valid. Errata: E21.'
+  - source: 'APC-2, Appendix C, p. 105: This number of edges guarantees at least one non-trivial SCC will be present'
+    lean: SccReach.Appendix.RandomGraphs.many_edges_has_nontrivial
+    module: SccReach.Appendix.RandomGraphs
+    status: proved
+    note: 'Claim APC-2 (PROVE). Further declarations: Appendix.RandomGraphs.random_graph_nontrivial. Errata: E25.'
+  - source: 'APC-3, Appendix C, p. 105: Then we delete those same edges in the reverse order to maintain connectivity'
+    lean: SccReach.Appendix.RandomGraphs.reverse_deletion_prefix_rooted
+    module: SccReach.Appendix.RandomGraphs
+    status: proved
+    note: 'Claim APC-3 (PROVE). Further declarations: Appendix.RandomGraphs.reverse_deletion_step.'
+  - source: 'APC-5, Appendix C, p. 106: A graph is said to be connected if there exists one or more nodes which can reach
+      every other node'
+    lean: SccReach.Appendix.RandomGraphs.connected_iff
+    module: SccReach.Appendix.RandomGraphs
+    status: proved
+    note: Claim APC-5 (DEF).
+  - source: 'IMP-1, implicit (whole paper), p. None: fully dynamic algorithm that simultaneously maintains SCCs and reachability'
+    lean: SccReach.Dynamic.prefix_inv
+    module: SccReach.Proof.Dynamic
+    status: proved
+    note: 'Claim IMP-1 (PROVE). Further declarations: Dynamic.run_exists, Dynamic.run_inv.'
+  - source: 'IMP-2, implicit (Algorithms 1-2), p. 94: remove some v from P ... any of'
+    lean: SccReach.Dynamic.semantics_independent_of_choices
+    module: SccReach.Proof.Dynamic
+    status: proved
+    note: 'Claim IMP-2 (PROVE). Further declarations: Inv.query_root_independent.'
+  - source: 'INT-14, 1, p. 89: we say the current number of vertices and edges after any update are |V|=n and |E|=m respectively'
+    lean: SccReach.Cost.total
+    module: SccReach.Defs
+    status: proved
+    note: 'Claim INT-14 (DEF). Further declarations: Digraph.edgeCount.'
+  - source: 'INT-15, 1, p. 89: Our focus is on deterministic algorithms that provide exact reachability information and
+      constant-time O(1) queries'
+    lean: SccReach.Complexity.query_cost_rootArray
+    module: SccReach.Complexity.Query
+    status: proved
+    note: 'Claim INT-15 (COST). Errata: E07.'
+  - source: 'ALG-21, 3, p. 92: This operation, referred to as unmerge, will require as input a complete disjoint set, and
+      will effectively divide them back into individual set elements'
+    lean: SccReach.UnionFind.CState.abs_unmerge
+    module: SccReach.Proof.UnionFind
+    status: proved
+    note: 'Claim ALG-21 (PROVE). Further declarations: UnionFind.reset_incomplete, UnionFind.reset_spec, UnionFind.scc_complete.
+      Errata: E07.'
+  - source: 'ALG-23, 3, p. 93: Successor reachability information is maintained only as this is sufficient for any query
+      regarding any edge in a digraph'
+    lean: SccReach.Inv.query_correct
+    module: SccReach.Spec.State
+    status: proved
+    note: 'Claim ALG-23 (PROVE). Errata: E09.'
+  - source: 'ALG-24, 3, p. 93: before removal, reachability must be constructed for all nodes which reach the target node
+      to make sure there is not another pathway to the source node'
+    lean: SccReach.SI.new_reach
+    module: SccReach.Proof.RemovePropagate
+    status: proved
+    note: 'Claim ALG-24 (PROVE). Further declarations: nosplit_inv.'
+  - source: 'COR-30, 4, p. 96: Nuutila''s algorithm with a single SCC has the same complexity but it cannot terminate early'
+    lean: SccReach.Complexity.closureCost_single
+    module: SccReach.Complexity.DeleteUpper
+    status: proved
+    note: 'Claim COR-30 (COST). Further declarations: Complexity.removeEdgeFix_intact_cost_le.'
+  - source: 'A2-8, Algorithm 2 line 4, p. 95: xc <- lp.find(x); yc <- lp.find(y)'
+    lean: SccReach.intact_inv
+    module: SccReach.Proof.RemoveRebuild
+    status: proved
+    note: 'Claim A2-8 (PROVE). Further declarations: removeEdgeFix_correct.'
+acknowledgements: Lean 4 and its core library, the Comparator tool and its bundled kernels, the Palomar registry template,
+  and the authors of the published paper.

@@ -1,0 +1,140 @@
+version: v0.4
+project:
+  name: Inverse-Contraction Recurrences and Root Elections
+  description: >-
+    Formal proofs for exact labeled and unlabeled enumeration of reducible flow
+    graphs, their source and sink variants, and some/every source-component
+    header elections. The development includes region decomposition, the
+    every-root strong kernel, inverse-contraction recurrences, valid-header
+    moments, permutation-fixed counts and Burnside assembly, and mathematical
+    algorithm specifications corresponding to five supplied Python
+    programs. Three compact independent interfaces cover the principal subjects; author-approved
+    structural and older-DP support remains fully proved and audited. A fresh
+    public-snapshot build and official CI remain mandatory for submission.
+  authors: [Gregory Morse]
+  responsible_maintainers: [Gregory Morse]
+  license: MIT
+classification:
+  arxiv: [math.CO, cs.DM]
+  msc2020: [05C30, 05A15, 05C20, 68R10]
+sources:
+  - title: Exact Enumeration of Reducible Flow Graphs and Root Elections
+    authors: [Gregory Morse]
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Author's accompanying, not-yet-posted manuscript is private and is not
+      distributed in this repository or its artifacts. Its 74 original
+      theorem-like statements are mapped in
+      evidence/STATEMENT_INVENTORY.json and evidence/proof_map.json. No arXiv ID, external
+      endorsement, or historical open-problem age is claimed.
+  - title: Flow graph reducibility
+    authors: [M. S. Hecht, J. D. Ullman]
+    type: paper
+    id: https://doi.org/10.1137/0201014
+    relationship: background
+    note: Classical reducibility definitions; source details are in the manuscript bibliography.
+related_formalizations: []
+status:
+  scope: >-
+    Independent Linux Lean 4.35.0-rc3 verification covers the original
+    2984-module proof corpus, all 74 manuscript obligations, 37 catalog
+    interfaces, five mathematical Python PROGRAM ports and 17 related named
+    graph interpretations. Program certification concerns source-domain
+    mathematical semantics, not CPython, its ABI or hostile inputs.
+    Historical migrated-library and independent-development checks are retained
+    as source-bound evidence, not relabeled as checks of a later interface.
+    The referee-repaired interfaces fit at 1000/998/970 lines. Five rooted,
+    eight structural and 34 arithmetic headline assertions are named theorems;
+    boundary theorems and ordinary written helpers are classified separately.
+    The flat-strong Challenge contains the explicit DAG source/sink recurrence.
+    The extra self-core implementation certificate remains fully verified
+    supporting material rather than a count-only registry placeholder.
+    The original division is 44 principal and 30 supporting manuscript rows,
+    with all 74 original proof roots retained. The arithmetic data type retains
+    all 91 defining equations and requires full-value uniqueness. Neither
+    matcher-cache mutation, local numeral-priority overrides nor generated
+    private proof names appear in the new Challenges. All three complete
+    source-bound comparisons, NanoDa and Lean default-kernel checks passed,
+    followed by the canonical 3343-module source-layout build. Three generated
+    public bounds lemmas are author-approved supporting targets only; their
+    actual theorem kinds, exact types, universes and axioms are checked.
+    Five elementary series operations have complete recurrence contracts and
+    native full-function uniqueness proofs. ACTIVE_RELEASE.json selects these
+    profiles only after the fail-closed validator passes. This metadata
+    does not claim public CI success, submission readiness or Palomar acceptance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-5.6 Sol, OpenAI GPT-6 Sol, OpenAI GPT-6.1 Sol]
+      framework: Codex
+      tool_setup: >-
+        Author-confirmed extra-high reasoning in the Codex harness for Lean
+        development, repairing gaps and scaling the sequence evaluators.
+        Some GPT-6.1 sessions also used medium reasoning during the project. Lean kernel
+        compilation and a separate complete public-declaration axiom audit
+        were used to check the resulting sources.
+      cost:
+        wall_time: not tracked
+        spend_usd: subscription-based; exact allocation not tracked
+        hardware: Windows development host and isolated Linux verification server
+      prompting_notes: Close the original statement ledger without weakening the claims; checkpoint verified source progress.
+    - method: agent
+      models: [Anthropic Claude Fable 5]
+      framework: not recorded
+      tool_setup: Author-confirmed high reasoning for initial Python development and manuscript preparation.
+    - method: agent
+      models: [Anthropic Claude Opus 5.5]
+      framework: not recorded
+      tool_setup: Author-confirmed high reasoning for separate referee passes, independent recurrence reimplementations, small-order brute-force checks and static review; the referee did not rebuild the formalization.
+  notes: >-
+    Model/role attribution was confirmed by the author on 2026-10-30.
+    A separate Claude Opus 5.5 high-reasoning review independently reimplemented
+    the mass-partition and two-protected-root recurrences and everywhere-valid
+    species system, cross-checked small orders by brute force, and statically
+    reviewed the Lean sources and registry statements without rebuilding them.
+    AI systems are not authors or maintainers; the author retains responsibility.
+fidelity:
+  divergences: >-
+    The author-authorized FMM erratum and current source-domain limitations
+    are recorded in the proof ledger. Original statements and mappings are
+    retained. Agent semantic review and kernel checking are not independent
+    human peer review or certification of CPython. PORT_MANIFEST.json records
+    import/export visibility changes, private-helper promotion and identifier
+    disambiguation, balanced source splitting and explicit proof-syntax
+    repairs. Original proof sources are unchanged; the migrated build and
+    complete independent development comparison are verified separately.
+    Two proof-only repairs factor a predicate-generic subtype reassociation
+    and establish recovered graph equality pointwise. Every existing theorem
+    statement and the bijection data maps are unchanged; exact source hashes
+    and reproducible transformations are recorded in PORT_MANIFEST.json and
+    evidence/migration/prepare_port.py.txt. The development interface's 650 selected
+    implementations have complete defining equations, data projections,
+    two-sided inverse laws, or exact complete finite-population contracts.
+    Only finite-enumeration order is deliberately unspecified; selected
+    observer-invariance theorems establish count and weight independence.
+    No production algorithm or counting function is left unconstrained.
+    Detailed contracts are in development/whole-paper-interface/
+    CONSTRAINED_IMPLEMENTATIONS.json; the root control retains its separate
+    49-selection contract. The current statement was reviewed by an agent
+    and officially compared, not independently endorsed by a human expert.
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent native Lean rebuild and transitive axiom report are preserved
+    in the original repository's verified_checkpoint/. Only propext, Classical.choice and Quot.sound
+    occur as permitted logical foundations. Fresh public-commit GitHub CI and
+    the full Palomar pipeline have not yet run. Recorded local official
+    Comparator/default-kernel/NanoDa passes are separate from that release
+    gate. A separate agent referee report
+    and author review are not represented as independent human peer review.
+alignment:
+  namespace: ReducibleFlow.Formal
+  original_statements: evidence/STATEMENT_INVENTORY.json
+  proof_mapping: evidence/proof_map.json
+  source_domain_programs: evidence/FINAL_PROOF_HANDOFF.md
+  comparison_interface: Three independent referee-repaired interfaces fit at 1000/998/970 lines. Their source-bound audits are specified by development/referee_revision/AUDIT_PLAN.json, including the actual theorem-kind, full-type and axiom checks for all 143 distinct semantic paper links. Arithmetic retains all 91 data equations using readable Values abbreviations and literal singleton-subtype notation. palomar/ACTIVE_RELEASE.json selects REFEREE_RELEASE.json only after current local/server checks pass; REFEREE_INTERFACE_COVERAGE.json maps all 74 original rows to principal or supporting proofs. Earlier LINKED_RELEASE.json and grouped-statement reports remain frozen superseded controls. Public-commit official CI and registry review remain separate gates.

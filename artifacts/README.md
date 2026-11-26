@@ -1,5 +1,23 @@
 # Code and data artifacts
 
+The ZIPs are optional downloads, not inputs to the Lean proof build. They
+remain available at the exact public Git revision recorded in
+[`pinned-downloads.json`](pinned-downloads.json). To restore and verify them:
+
+    python -B tools/restore_code_artifacts.py
+
+Pass archive basenames to fetch only the packages you need. The script
+checks each archive's original size and SHA-256. Do not hydrate these
+downloads in a checkout being measured for Palomar.
+
+The optional benchmark corpus is similarly retained at that revision
+(Git tree `3216244393e31bcc6fa7a026d6349b9e5f0c0308`). In a full clone,
+restore it for benchmark runs only:
+
+    git restore --source=5007e8d378e1f98b7468afadaea5ed4fd275e000 --worktree -- cfgs
+
+Neither action stages files or publishes a new release.
+
 Manuscripts and bibliographies are distributed separately. Paper-only tables
 remain in the paper folders; selected generated benchmark tables are included
 as data, not as manuscript sources. The generators remain with their code.

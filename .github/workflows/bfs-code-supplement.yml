@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'artifacts/dynlexbfs_code_candidate.zip'
+      - 'artifacts/pinned-downloads.json'
+      - 'tools/restore_code_artifacts.py'
       - 'bfs/*.py'
       - 'bfs/*.json'
       - 'bfs/SPEC.md'
@@ -18,7 +19,8 @@ on:
       - '.github/workflows/bfs-code-supplement.yml'
   pull_request:
     paths:
-      - 'artifacts/dynlexbfs_code_candidate.zip'
+      - 'artifacts/pinned-downloads.json'
+      - 'tools/restore_code_artifacts.py'
       - 'bfs/*.py'
       - 'bfs/*.json'
       - 'bfs/SPEC.md'
@@ -50,7 +52,8 @@ jobs:
           sparse-checkout: |
             /LICENSE
             /graph.py
-            /artifacts/dynlexbfs_code_candidate.zip
+            /artifacts/pinned-downloads.json
+            /tools/restore_code_artifacts.py
             /bfs/adjacency.py
             /bfs/bfs_tree.py
             /bfs/lex_cert.py
@@ -85,4 +88,6 @@ jobs:
             /bfs/verification/fringe_214/*
             /bfs/verify_current_supplement_archive.py
       - name: Verify the code supplement, regressions, and all five tables
-        run: python3 -B bfs/verify_current_supplement_archive.py
+        run: |
+          python3 -B tools/restore_code_artifacts.py dynlexbfs_code_candidate.zip
+          python3 -B bfs/verify_current_supplement_archive.py

@@ -18,3 +18,20 @@ Fresh GitHub proof builds, a passing Palomar preflight, and actual registry
 acceptance are separate checks. In particular, Palomar's whole-checkout size
 limit is not a GitHub Actions limit; the manual registry preflight retains
 that gate.
+
+The [code and data archive instructions](artifacts/README.md) restore
+optional ZIPs from a public pinned commit, and identify the matching
+benchmark corpus. The mandatory proof builds do not download those files.
+Historical pre-module BFS sources under `bfs/formal/` and the frozen
+`lnf/formal/witnesses/baseline_20261018/LNF.lean` remain in commit
+`5007e8d378e1f98b7468afadaea5ed4fd275e000`. Neither active BFS source
+manifest references those BFS files, and the old LNF root is not used by
+the migrated proof replay. Keep them out of the Palomar checkout.
+
+The manual preflight selects three enumeration interfaces, SCC/reachability,
+ordinary BFS, and LexBFS. The two BFS Lake projects contain byte-identical
+source closures materialized with `bfs/formal/palomar/package.py`; the
+canonical source files and frozen receipts have not been rewritten. Their
+separate presence is needed for Palomar to consume the pinned Git snapshot
+directly. The native LNF proof ledger is not an independent Palomar
+interface for either paper.

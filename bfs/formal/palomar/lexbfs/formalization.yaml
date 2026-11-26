@@ -1,0 +1,97 @@
+# Local review draft. Complete the corrected public source and artifact pins before submission.
+version: v0.4
+project:
+  name: Dynamic Lexicographic Breadth-First Search via Pivot-Tree Certificates
+  description: >-
+    A Lean formalization of a release-aware dynamic rooted LexBFS algorithm
+    on directed graphs. The selected results connect ordered-cell replay
+    with the four-point condition, give a one-arc instability family and
+    direct-write lower bounds, and combine initialized update correctness,
+    retained-seed expected work and simultaneous space in one execution.
+  authors: [Gregory Morse]
+  responsible_maintainers: [Gregory Morse]
+  license: MIT
+classification:
+  arxiv: [cs.DS]
+  msc2020: ["05C85", "68R10", "68Q25"]
+sources:
+  - title: Dynamic Lexicographic Breadth-First Search via Pivot-Tree Certificates
+    authors: [Gregory Morse]
+    type: paper
+    relationship: formalizes
+    note: >-
+      The corrected manuscript supplied for local review is the source of
+      the compared claims. Add its versioned public reference after publication.
+status:
+  scope: >-
+    The result concerns a fixed root, registered vertices and exact represented
+    rows in the stated word domain. The input graph and edit sequence are fixed
+    when taking the expectation over one uniform retained seed. Space counts
+    live mathematical records and scratch during initialization and the
+    update sequence. The direct-write bound applies to a single materialized
+    order array. Benchmarks and CPython execution are separate empirical evidence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: other
+      models: [Anthropic Claude Fable 5 (High)]
+      tool_setup: >-
+        Assisted mathematical development, implementation, tests, benchmarks
+        and artifact preparation.
+    - method: other
+      models: [OpenAI GPT-5.6 (Extra High)]
+      framework: Chat interface
+      tool_setup: Adversarial internal review.
+    - method: agent
+      models: [OpenAI Astra (Extra High)]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Audited and revised the proofs and supplement, repaired the child
+        representation, regenerated experiments and developed the Lean
+        formalization. Verification used Lean 4.35.0-rc3 and guarded replay.
+  notes: >-
+    The author supplied the mathematical scope, corrected paper statements
+    and reviewed results. AI agents assisted with proofs, statement comparison
+    and verification.
+fidelity:
+  divergences: >-
+    The comparison exposes the word-domain, represented-row and fixed-input
+    conditions explicitly. The instability consequence concerns direct
+    position writes. A partition-refinement asymptotic improvement is a
+    conjecture outside these theorem statements.
+review:
+  status: agent-reviewed
+  notes: >-
+    The mathematical source replay checked 1,006 modules and 215 declarations.
+    The clean standalone build matched four theorem statements and three
+    realized definitions under the stated axiom policy. Lean accepted its
+    export. The pinned Lean 4.35.0-rc3 bundle's NanoDa hit a worker-thread
+    stack overflow. NanoDa 0.4.31 from the official Lean 4.37.0-rc1 release
+    accepted the unchanged export with a 512 MiB worker stack, checking 15,617
+    declarations without typechecker errors. Its axiom pretty-printer reported
+    an error after typechecking; the separate Lean axiom audit supplies that
+    evidence. Palomar's protected checker uses the submitted toolchain bundle,
+    so its independent-kernel verdict remains pending. A guarded replay of
+    that bundle with RUST_MIN_STACK set to 512 MiB still overflowed. The
+    independent human referee is recorded separately when available.
+alignment:
+  namespace: DynamicLexSearch
+  statements:
+    - source: LEX:thm:replay
+      lean: DynamicLexSearch.replay_iff_four_point
+      module: Solution
+      status: proved
+    - source: LEX:thm:instability
+      lean: DynamicLexSearch.directed_instability
+      module: Solution
+      status: proved
+    - source: LEX:cor:inplace
+      lean: DynamicLexSearch.materialized_writes
+      module: Solution
+      status: proved
+    - source: LEX:thm:correct, LEX:thm:complexity and LEX:complexity:certificate_space
+      lean: DynamicLexSearch.initialized_updates
+      module: Solution
+      status: proved

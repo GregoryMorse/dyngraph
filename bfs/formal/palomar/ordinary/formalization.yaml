@@ -1,0 +1,117 @@
+# Local review draft. Complete the corrected public source and artifact pins before submission.
+version: v0.4
+project:
+  name: Fully Dynamic Breadth First Search and Spanning Trees in Directed Graphs
+  description: >-
+    A Lean formalization of a fixed-root dynamic BFS certificate on directed
+    graphs. The metered initializer and single-arc update routines maintain
+    reachability, the BFS order and shortest-path tree. The selected results
+    give work bounds in a unit-dictionary word RAM, exact queries at every
+    history cut, occupied-record bounds at publication and selected update
+    phases, and sparse examples forcing large changes in explicit numberings.
+  authors: [Gregory Morse]
+  responsible_maintainers: [Gregory Morse]
+  license: MIT
+classification:
+  arxiv: [cs.DS]
+  msc2020: ["05C85", "68R10", "68Q25"]
+sources:
+  - title: Fully Dynamic Breadth First Search and Spanning Trees in Directed Graphs
+    authors: [Gregory Morse, Tamás Kozsik]
+    type: paper
+    relationship: formalizes
+    note: >-
+      The corrected manuscript revision supplied for local review is the
+      source of the compared claims. Add its versioned public reference
+      after publication.
+  - title: Fully Dynamic Breadth First Search and Spanning Trees in Directed Graphs
+    authors: [Gregory Morse, Tamás Kozsik]
+    type: paper
+    id: arXiv:2604.12370v1
+    location: https://arxiv.org/abs/2604.12370v1
+    relationship: background
+    note: The initial public version identifies the predecessor of the corrected manuscript.
+status:
+  scope: >-
+    The proof is about the indexed mathematical pseudocode over a fixed finite
+    vertex universe. The work counter charges visits with multiplicity and
+    uses a unit-cost dictionary interface. The compared space results report
+    occupied logical records. Benchmarks and CPython execution are separate
+    empirical evidence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Astra (Extra High)]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Assisted mathematical corrections, the manuscript revision and the
+        Lean formalization. Verification used Lean 4.35.0-rc3, guarded
+        replay and bundled Comparator.
+  notes: >-
+    The author supplied the mathematical scope, corrected paper statements
+    and reviewed results. AI agents assisted with proofs, statement comparison
+    and verification.
+fidelity:
+  divergences: >-
+    The corrected accounting charges multiplicity and indexed control. It
+    supersedes the v1 parent-and-level-only affected-set argument and the
+    unconditional linear per-update claim. The sparse one-arc witness
+    retains the distinction between a changed parent and changed numbering
+    positions.
+review:
+  status: agent-reviewed
+  notes: >-
+    The mathematical source replay checked 503 modules and 1,243 declarations.
+    Comparator rebuilt the clean ordinary BFS source snapshot and both Lean
+    and NanoDa accepted the selected interface. The independent human referee
+    is recorded separately when available.
+alignment:
+  namespace: DynamicBFS
+  statements:
+    - source: Corrected per-edit work bound
+      lean: DynamicBFS.step_charge
+      module: Solution
+      status: proved
+    - source: BFS:08, BFS:18 and BFS:34
+      lean: DynamicBFS.initialized_updates
+      module: Solution
+      status: proved
+    - source: BFS:14
+      lean: DynamicBFS.published_space
+      module: Solution
+      status: proved
+    - source: BFS:14 and BFS:26
+      lean: DynamicBFS.graph_write_space
+      module: Solution
+      status: proved
+    - source: BFS:17, explicit per-source numberings
+      lean: DynamicBFS.separate_source_numberings
+      module: Solution
+      status: proved
+    - source: BFS:17, augmented graph domain
+      lean: DynamicBFS.virtual_root_domain
+      module: Solution
+      status: proved
+    - source: BFS:16, one-arc numbering family
+      lean: DynamicBFS.one_arc_numbering
+      module: Solution
+      status: proved
+    - source: BFS:08, row-by-row initialization space
+      lean: DynamicBFS.initialization_fifo_space
+      module: Solution
+      status: proved
+    - source: BFS:14 and BFS:27
+      lean: DynamicBFS.deletion_candidate_space
+      module: Solution
+      status: proved
+    - source: BFS:14, insertion boundary overlap
+      lean: DynamicBFS.insertion_first_boundary_space
+      module: Solution
+      status: proved
+    - source: BFS:14 and BFS:28
+      lean: DynamicBFS.deletion_detachment_space
+      module: Solution
+      status: proved

@@ -3,9 +3,9 @@ name: Enum clean Lean proof audit
 on:
   workflow_dispatch:
   push:
-    paths: ['rfg_enum/**', 'artifacts/rfge_*', '.github/workflows/enum-lean.yml']
+    paths: ['rfg_enum/**', 'artifacts/**', 'tools/restore_code_artifacts.py', '.github/workflows/enum-lean.yml']
   pull_request:
-    paths: ['rfg_enum/**', 'artifacts/rfge_*', '.github/workflows/enum-lean.yml']
+    paths: ['rfg_enum/**', 'artifacts/**', 'tools/restore_code_artifacts.py', '.github/workflows/enum-lean.yml']
 
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
             rfg_enum
             results
             artifacts
+            tools
       - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
         with:
           lake-package-directory: rfg_enum/formal
@@ -39,6 +40,7 @@ jobs:
         run: |
           python3 -B rfg_enum/formal/scripts/check_constrained_interfaces.py rfg_enum/formal
           python3 -B -m rfg_enum.probes.verify_formal_relocation
+          python3 -B tools/restore_code_artifacts.py rfge_supplement_slim.zip rfge_supplement_full.zip dyndom_artifact.zip
           python3 -B -m rfg_enum.probes.verify_supplement_archives
       - name: Plan the complete native proof replay
         run: python3 -B rfg_enum/formal/scripts/check_package.py --root rfg_enum/formal --plan

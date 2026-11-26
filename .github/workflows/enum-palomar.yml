@@ -1,7 +1,8 @@
-name: Enum Palomar official preflight
+name: Monorepo Palomar mechanical preflight
 
 # Deliberately manual: not an intake request, registration, or automatic rerun.
-# Known source/interface defects must be repaired before a passing report is possible.
+# Independent LNF Challenge/Solution pairs must be completed before adding
+# the two LNF subjects. Native LNF replay is not a substitute.
 on:
   workflow_dispatch:
 
@@ -31,17 +32,35 @@ jobs:
       matrix:
         include:
           - subject: rooted
+            project: rfg_enum/formal
             comparator: rfg_enum/formal/development/referee_revision/rooted-comparator.json
-            metadata: rfg_enum/formal/palomar/rooted-formalization.yaml
+            metadata: rfg_enum/formal/palomar/metadata/rooted/formalization.yaml
             request_id: enumrootd001
           - subject: structure
+            project: rfg_enum/formal
             comparator: rfg_enum/formal/development/referee_revision/structure-comparator.json
-            metadata: rfg_enum/formal/palomar/structure-formalization.yaml
+            metadata: rfg_enum/formal/palomar/metadata/structure/formalization.yaml
             request_id: enumstruc001
           - subject: arithmetic
+            project: rfg_enum/formal
             comparator: rfg_enum/formal/development/referee_revision/arithmetic-comparator.json
-            metadata: rfg_enum/formal/palomar/arithmetic-formalization.yaml
+            metadata: rfg_enum/formal/palomar/metadata/arithmetic/formalization.yaml
             request_id: enumelect001
+          - subject: scc-reachability
+            project: sccreach/formal
+            comparator: sccreach/formal/comparator.json
+            metadata: sccreach/formal/monorepo/formalization.yaml
+            request_id: sccmain00001
+          - subject: ordinary-bfs
+            project: bfs/formal/palomar/ordinary
+            comparator: bfs/formal/palomar/ordinary/comparator.json
+            metadata: bfs/formal/palomar/ordinary/formalization.yaml
+            request_id: bfsroot00001
+          - subject: lexbfs
+            project: bfs/formal/palomar/lexbfs
+            comparator: bfs/formal/palomar/lexbfs/comparator.json
+            metadata: bfs/formal/palomar/lexbfs/formalization.yaml
+            request_id: bfslexi00001
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
     with:
       repository: ${{ github.repository }}
@@ -50,4 +69,4 @@ jobs:
       request_id: ${{ matrix.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"rfg_enum/formal","comparator_config_path":"${{ matrix.comparator }}","formalization_metadata_path":"${{ matrix.metadata }}","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"${{ matrix.project }}","comparator_config_path":"${{ matrix.comparator }}","formalization_metadata_path":"${{ matrix.metadata }}","authorization_relationship":"I am a responsible author or maintainer"}'
