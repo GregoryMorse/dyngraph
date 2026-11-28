@@ -50,8 +50,15 @@ system, with no statement, proof or name changes (`verify/reviews/migration/MIGR
 - Publication and Palomar readiness: a separate claim, which is not made here. Palomar's
   Challenge also has its own 1,000-line / 100-KiB cap.
 
-The server Goal remains manually paused, and retrieval is manual. The October merge record
-below is kept as history.
+**Server retired (2026-11-28).** At the user's request, the old `lnf` tmux session,
+exclusive Codex/controller scope, four LNF workspace trees and owned launcher on `.78`
+were removed. Final checks on `.78` and `.111` found no LNF workspaces, temporary paths,
+processes, units, cron entries or tmux session. The unrelated `osr` session was preserved.
+All 1,955 local proof-source hashes, migration evidence and the recovered final checkpoint
+were validated before deletion; these remain local. No Lean build, source/checkpoint pull,
+research resume or automatic retrieval was started. The STOP marker and disabled watcher
+remain. See `server_grind/checkins/20261128_cleanup.json`. The October merge record below
+is kept as history.
 
 ## History: merge check-in 2026-10-22
 

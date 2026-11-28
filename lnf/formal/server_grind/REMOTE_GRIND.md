@@ -1,4 +1,17 @@
-The authenticated Codex worker runs on morse@157.181.172.78 in tmux `lnf`.
+# Retired LNF server session (2026-11-28)
+
+The completed LNF server workspaces, `lnf` tmux session, exclusive process scope
+and owned launcher were removed at the user's request. Both authorized servers
+were checked for leftovers. Completed proofs, migration evidence and the final
+recovered checkpoint remain local; see `checkins/20261128_cleanup.json`.
+The local STOP marker and disabled watcher entry point remain in place.
+
+The instructions below are historical. Recreating a research worker requires
+a new explicit request.
+
+## Historical session instructions
+
+The authenticated Codex worker ran on morse@157.181.172.78 in tmux `lnf`.
 Attach with `ssh -t 157.181.172.78 "tmux attach -t lnf"`. Detach with Ctrl-b d.
 The session has one window, `agent`, containing Codex. The server captures checkpoints after agent turns; local retrieval occurs only on explicit user request. No local background pull runs.
 
