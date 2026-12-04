@@ -183,7 +183,10 @@ set_option maxHeartbeats 2000000
   ReducibleFlow.Statement.Values.unrestrictedCycleProfileWord,
   ReducibleFlow.Statement.arithmeticData,
   ReducibleFlow.Statement.arithmetic_carrier_package,
+  ReducibleFlow.Statement.arithmetic_census_orbit_index_lt,
+  ReducibleFlow.Statement.arithmetic_census_word_index_lt,
   ReducibleFlow.Statement.arithmetic_data_unique,
+  ReducibleFlow.Statement.arithmetic_source_tuple_index_lt,
   ReducibleFlow.Statement.cycle_partition_finite,
   ReducibleFlow.Statement.cyclic_permutation_program,
   ReducibleFlow.Statement.election,
@@ -260,6 +263,9 @@ set_option maxHeartbeats 2000000
   ReducibleFlow.Statement.finiteSomewhereGraphs,
   ReducibleFlow.Statement.finiteTwoRootGraphs,
   ReducibleFlow.Statement.finiteTerminalGraphs,
+  ReducibleFlow.Statement.arithmetic_source_tuple_index_lt,
+  ReducibleFlow.Statement.arithmetic_census_word_index_lt,
+  ReducibleFlow.Statement.arithmetic_census_orbit_index_lt,
   ReducibleFlow.Statement.cyclic_permutation_program,
   ReducibleFlow.Statement.election_mode_program,
   ReducibleFlow.Statement.factorial_program,
@@ -298,8 +304,5 @@ set_option maxHeartbeats 2000000
   ReducibleFlow.Statement.publication_two_root_recurrence,
   ReducibleFlow.Statement.publication_gamma_matrix_tree_determinant,
   ReducibleFlow.Statement.publication_gamma_unit_census,
-  ReducibleFlow.Statement.arithmetic_carrier_package,
-  ReducibleFlow.Statement.PublicationArithmeticData1._proof_1,
-  ReducibleFlow.Statement.PublicationArithmeticData4._proof_2,
-  ReducibleFlow.Statement.PublicationArithmeticData4._proof_4
+  ReducibleFlow.Statement.arithmetic_carrier_package
 ] to "referee_arithmetic_native_axioms.json"

@@ -216,6 +216,26 @@ class RefereeRepairControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             checked_helper_targets('Arithmetic',entry,dict(config,theorem_names=['headline',name,name+'.extra']),audit)
 
+    def test_named_bounds_require_source_ranges_without_losing_comparisons(self):
+        import sys
+        sys.path.insert(0,str(OUT))
+        from verify_referee_release import checked_helper_targets
+        plan = json.loads((OUT/'AUDIT_PLAN.json').read_text())
+        entry = plan['subjects']['Arithmetic']
+        config = json.loads((OUT/entry['config']).read_text())
+        names = entry['named_bound_theorem_targets']
+        self.assertEqual(len(names),3)
+        self.assertFalse(any('._proof_' in name for name in config['theorem_names']))
+        rows = [dict(name=name,source_kind='theorem',native_kind='theorem',exact_type_equal=True,
+                     universe_parameters_equal=True,native_axioms=[],source_declaration_range=True)
+                for name in names]
+        audit = dict(source_module='RefereeArithmeticChallenge',native_context='InspectRefereeHelperTargets',
+                     native_model_body_import='PublicationArithmeticModels',all_helpers_checked=True,helpers=rows)
+        self.assertEqual(checked_helper_targets('Arithmetic',entry,config,audit),sorted(names))
+        rows[-1]['source_declaration_range'] = False
+        with self.assertRaisesRegex(ValueError,'compiler-backed declaration range'):
+            checked_helper_targets('Arithmetic',entry,config,audit)
+
     def test_referee_routes_preserve_74_rows_and_named_targets(self):
         from rfg_enum.prepare_referee_release import mapping
         rows = mapping()

@@ -497,6 +497,27 @@ attribute [local instance] cycle_partition_finite finiteTerminalGraphs
 
 local notation "Determined(" A "," expected ")" => {value : A // value = expected}
 
+theorem arithmetic_source_tuple_index_lt (root : Nat × List Nat)
+    (retained excluded : List (Nat × List Nat)) (i : Fin (retained.length + excluded.length + 1)) :
+    i.val < (root :: (retained ++ excluded)).length := by
+  have bound := i.isLt
+  simp only [List.length_cons, List.length_append]
+  omega
+
+theorem arithmetic_census_word_index_lt (word : List GammaNode) (i : Fin word.length) :
+    i.val < word.length := i.isLt
+
+theorem arithmetic_census_orbit_index_lt (word : List GammaNode)
+    (positive : ∀ i : Fin word.length, 0 < (word[i.val]'(arithmetic_census_word_index_lt word i)).fst)
+    (orbit : PermutationOrbit (cyclicAtlasPermutation
+      (fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst) positive)) :
+    ((cyclicAtlasOrbitIndexLabels
+      (fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst) positive
+      ).forward orbit).val < word.length :=
+  ((cyclicAtlasOrbitIndexLabels
+    (fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst) positive
+    ).forward orbit).isLt
+
 structure PublicationArithmeticData1 where
   ComponentEntryAt {V : Type} (E : V → V → Prop) (C : Component E) (h : {v : V // componentOf E v = C}) : Determined(Prop, ∀ a b, E a b → componentOf E b = C → componentOf E a ≠ C → b = h.val)
   ExactlyOnePredecessor {V : Type} (E : V → V → Prop) (v : V) : Determined(Prop, ∃ p, E p v ∧ ∀ q, E q v → q = p)
@@ -508,10 +529,8 @@ structure PublicationArithmeticData1 where
   electionT2ActualRetainedNonrootWord {N : Type} (vertices : FiniteListing N) (root : N) (excluded : N→ Prop) : Determined(List N, by
     classical
     exact vertices.elements.filter (fun v => decide (v≠root ∧ ¬excluded v)))
-  electionT2EqSourceTreeTupleNodes (root : Nat×List Nat) (retained excluded : List (Nat×List Nat)) : Determined(Fin (retained.length+excluded.length+1)→ Nat×List Nat, fun i => (root::(retained++excluded))[i.val]'(by
-      have bound:=i.isLt
-      simp only [List.length_cons,List.length_append]
-      omega))
+  electionT2EqSourceTreeTupleNodes (root : Nat×List Nat) (retained excluded : List (Nat×List Nat)) : Determined(Fin (retained.length+excluded.length+1)→ Nat×List Nat,
+    fun i => (root::(retained++excluded))[i.val]'(arithmetic_source_tuple_index_lt root retained excluded i))
   electionT2PhysicalChoiceRetainedWord {N : Type} (vertices : FiniteListing N) (nodes : N→ Nat×List Nat) (data : ElectionT2PhysicalRootRetainedChoice N) : Determined(List (Nat×List Nat), ((subtypeListing (remainingCycleListing vertices data.fst) data.snd).elements.map (fun v => nodes v.val.val)))
   expandMassHistogram {C : Type} (labels : List C) (mass : C → Nat) (counts : C → Nat) : Determined(List Nat, labels.flatMap (fun c => List.replicate (counts c) (mass c)))
   numericCycleCentralizerFactor (profile : NumericCycleProfile) : Determined(Nat, ((List.finRange (profile.bound + 1)).map
@@ -647,11 +666,12 @@ structure PublicationArithmeticData4 where
             entry ⟨b,block.property.2⟩ p *
           (fun {V} [fieldInstance1 : Finite V] root fallback observe => (@arithmeticPrefix.arithmeticPrefix.fanEndpoint V fieldInstance1 root fallback observe).val) first (capacity entry.val*observe entry.val+capacity p.val*observe p.val)
             (fun v => (capacity entry.val+capacity p.val)*observe v.val))))
-  gammaNumericCensus (word : List GammaNode) : Determined(Int, if positive : ∀ i : Fin word.length, 0 < (word[i.val]).fst then
+  gammaNumericCensus (word : List GammaNode) : Determined(Int,
+    if positive : ∀ i : Fin word.length, 0 < (word[i.val]'(arithmetic_census_word_index_lt word i)).fst then
       (fun {V} [fieldInstance1 : Finite V] action gamma => (@arithmeticPrefix.gammaPhysicalCensus V fieldInstance1 action gamma).val)
-        (cyclicAtlasPermutation (fun i : Fin word.length => (word[i.val]).fst) positive)
+        (cyclicAtlasPermutation (fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst) positive)
         (fun orbit => (word[((cyclicAtlasOrbitIndexLabels
-          (fun i : Fin word.length => (word[i.val]).fst) positive).forward orbit).val]).snd)
+          (fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst) positive).forward orbit).val]'(arithmetic_census_orbit_index_lt word positive orbit)).snd)
     else 0)
   gammaTreeSum {V : Type} [fieldInstance1 : Finite V] (nodes : V → GammaNode) (root : V) (allowed : V → Prop) : Determined(Nat, populationSum (fun tree : GammaTree V root allowed => (fun {V} [fieldInstance1 : Finite V] nodes root parent => (@arithmeticPrefix.gammaTreeWeight V fieldInstance1 nodes root parent).val) nodes root tree.val))
   groupedHeaderMass : {program : ∀ (weights : List Nat), Nat //

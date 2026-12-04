@@ -40,7 +40,7 @@ elab "#inspect_referee_definition" : command => do
       "ReducibleFlow.Statement.sLog", "ReducibleFlow.Statement.unrootedUEEOperator",
       "ReducibleFlow.Statement.eulerTrace",
       "ReducibleFlow.Formal.electionAVBlockPhi"]
-      else if subject == "Arithmetic" then #["ReducibleFlow.Statement.PublicationArithmeticData4._proof_4"]
+      else if subject == "Arithmetic" then #["ReducibleFlow.Statement.arithmetic_census_orbit_index_lt"]
       else #["ReducibleFlow.Formal.unitPoolNumericProfile"]
     let mut pending := names.toList
     let mut seen : NameSet := {}

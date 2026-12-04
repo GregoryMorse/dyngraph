@@ -37,10 +37,10 @@ PROOF_INSTANCES = {'Rooted': [], 'Structure': [], 'Arithmetic': [S+name for name
      'finiteSomewhereGraphs','finiteTwoRootGraphs','finiteTerminalGraphs')]}
 # Author-approved supporting comparisons only; every entry is independently
 # checked as an actual theorem on both sides with literally equal full types.
-GENERATED_HELPERS = {'Rooted': [], 'Structure': [], 'Arithmetic': [
-    S+'PublicationArithmeticData1._proof_1',
-    S+'PublicationArithmeticData4._proof_2',
-    S+'PublicationArithmeticData4._proof_4']}
+BOUND_HELPERS = {'Rooted': [], 'Structure': [], 'Arithmetic': [
+    S+'arithmetic_source_tuple_index_lt',
+    S+'arithmetic_census_word_index_lt',
+    S+'arithmetic_census_orbit_index_lt']}
 
 
 def write(name, content):
@@ -75,11 +75,11 @@ def main():
         # non-target constant. Ordinary, explicitly stated helper lemmas are
         # therefore theorem targets too: their statements are compared, and
         # their native proofs still undergo both kernel checks. This does not
-        # make them principal paper claims. Approved generated bounds helpers
-        # have a separate strict kind/type/axiom audit below.
+        # make them principal paper claims. The three explicitly named bounds
+        # have an additional strict kind/type/universe/axiom audit below.
         targets = [name for name, kind in declarations.items()
                    if kind == 'theorem' or name in PROOF_INSTANCES[subject]]
-        targets += GENERATED_HELPERS[subject]
+        assert set(BOUND_HELPERS[subject]) <= set(targets)
         additional = ([S + 'ArithmeticCarrierSpecification.mk'] +
             [S + 'PublicationArithmeticData' + str(stage) + suffix
              for stage in range(1, 7) for suffix in ('', '.mk')]) if subject == 'Arithmetic' else []
@@ -115,7 +115,8 @@ def main():
             principal_targets=principal, supporting_theorem_targets=[name for name in targets if name not in selected],
             supporting_proof_definition_targets=[],
             elaborated_instance_theorems=PROOF_INSTANCES[subject],
-            generated_supporting_theorem_targets=GENERATED_HELPERS[subject],
+            generated_supporting_theorem_targets=[],
+            named_bound_theorem_targets=BOUND_HELPERS[subject],
             audit_modules=audit_modules, source_names=names, concrete_ports=CONCRETE[subject])
 
     # All 91 equations are in the six-stage data TYPE, not in this predicate.
@@ -197,29 +198,32 @@ set_option maxHeartbeats 2000000
 public meta section
 open Lean Elab Command
 
-elab "#check_referee_generated_helpers" : command => do
+elab "#check_referee_bound_helpers" : command => do
   let source ← liftIO <| Lean.importModules
     #[{module := `RefereeArithmeticChallenge, importAll := true}] (← getOptions)
   let native ← getEnv
   let names : Array Name := #[
 '''
-    helper_audit += ',\n'.join('    ``'+name for name in GENERATED_HELPERS['Arithmetic'])+']\n'
+    helper_audit += ',\n'.join('    ``'+name for name in BOUND_HELPERS['Arithmetic'])+']\n'
     helper_audit += '''  let mut rows : Array Json := #[]
   for name in names do
-    unless name.toString.contains "._proof_" && !name.toString.startsWith "_private." do
-      throwError "Only public generated supporting theorems are allowed: {name}"
+    if name.toString.contains "._proof_" || name.toString.startsWith "_private." then
+      throwError "Only explicitly named public bounds are allowed: {name}"
+    unless (← Lean.withEnv source <| Lean.findDeclarationRangesCore? name).isSome do
+      throwError "Challenge helper has no compiler-backed declaration range: {name}"
     let some (.thmInfo input) := source.find? name
       | throwError "Source helper is not an actual theorem: {name}"
     let some (.thmInfo output) := native.find? name
       | throwError "Native helper is not an actual theorem: {name}"
     unless input.levelParams == output.levelParams && input.type == output.type do
-      throwError "Generated helper full type/universe mismatch: {name}"
+      throwError "Bound helper full type/universe mismatch: {name}"
     let axioms ← Lean.collectAxioms name
     unless axioms.all (#[`propext, `Quot.sound, `Classical.choice].contains ·) do
       throwError "Unpermitted native helper axiom: {name}"
     rows := rows.push <| Json.mkObj [
       ("name",toJson name.toString), ("source_kind",toJson "theorem"),
       ("native_kind",toJson "theorem"), ("exact_type_equal",Json.bool true),
+      ("source_declaration_range",Json.bool true),
       ("universe_parameters_equal",Json.bool true),
       ("native_axioms",toJson (axioms.map Name.toString))]
   IO.FS.writeFile "referee_generated_helper_targets.json" (Json.mkObj [
@@ -228,7 +232,7 @@ elab "#check_referee_generated_helpers" : command => do
     ("native_model_body_import",toJson "PublicationArithmeticModels"),
     ("all_helpers_checked",Json.bool true), ("helpers",Json.arr rows)]).pretty
 
-#check_referee_generated_helpers
+#check_referee_bound_helpers
 '''
     write('InspectRefereeHelperTargets.lean',helper_audit)
     plans['Arithmetic']['generated_helper_audit_module']='InspectRefereeHelperTargets'

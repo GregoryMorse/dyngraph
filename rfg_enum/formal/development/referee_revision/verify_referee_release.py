@@ -85,29 +85,43 @@ def axiom_check(audit):
     require(all(set(row['axioms']) <= PERMITTED for row in audit['root_axioms']), 'Prohibited axiom')
 
 
+def bound_targets(entry):
+    return entry.get('named_bound_theorem_targets', entry['generated_supporting_theorem_targets'])
+
+
 def checked_helper_targets(subject, entry, config, audit=None):
     """Author-approved support only: actual theorems with exactly equal types."""
-    helpers = entry['generated_supporting_theorem_targets']
-    actual = {name for name in config['theorem_names'] if '._proof_' in name}
+    helpers = bound_targets(entry)
+    if 'named_bound_theorem_targets' in entry:
+        actual = {name for name in config['theorem_names'] if name.startswith((
+            S + 'arithmetic_source_tuple_index_', S + 'arithmetic_census_',
+        ))}
+        require(not any('._proof_' in name for name in config['theorem_names']),
+                'Rendered targets may not be generated proof names')
+    else:
+        actual = {name for name in config['theorem_names'] if '._proof_' in name}
     require(len(helpers)==len(set(helpers)) and actual==set(helpers),
-            'Unregistered or duplicate generated helper target')
-    require(not set(helpers)&set(entry['principal_targets']), 'Generated principal claim')
+            'Unregistered or duplicate bound helper target')
+    require(not set(helpers)&set(entry['principal_targets']), 'Bound helper listed as a principal claim')
     require(set(helpers)<=set(entry['supporting_theorem_targets']) and
             all(not name.startswith('_private.') for name in helpers), 'Invalid supporting helper role')
     if not helpers:
         return []
     require(subject=='Arithmetic' and audit is not None and audit['all_helpers_checked'] is True,
-            'Missing strict generated-helper audit')
+            'Missing strict bound-helper audit')
     require(audit['source_module']==config['challenge_module'] and
             audit['native_context']==entry['generated_helper_audit_module'] and
             audit['native_model_body_import']=='PublicationArithmeticModels', 'Wrong helper audit domains')
     rows=audit['helpers']
     require(len(rows)==len(helpers) and {row['name'] for row in rows}==set(helpers),
-            'Incomplete or duplicate generated-helper audit')
+            'Incomplete or duplicate bound-helper audit')
+    if 'named_bound_theorem_targets' in entry:
+        require(all(row.get('source_declaration_range') is True for row in rows),
+                'Named helper has no compiler-backed declaration range')
     require(all(row['source_kind']==row['native_kind']=='theorem' and
                 row['exact_type_equal'] is True and row['universe_parameters_equal'] is True and
                 set(row['native_axioms'])<=PERMITTED for row in rows),
-            'Generated helper kind/type/universe/axiom failure')
+            'Bound helper kind/type/universe/axiom failure')
     return sorted(helpers)
 
 
@@ -300,7 +314,7 @@ def main():
                 compile(module)
                 context=module
                 entry=plan['subjects'][subject]
-                if side=='solution' and entry['generated_supporting_theorem_targets']:
+                if side=='solution' and bound_targets(entry):
                     context=entry['generated_helper_audit_module']
                     compile(context)
                     helpers=read(ROOT/'referee_generated_helper_targets.json')

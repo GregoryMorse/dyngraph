@@ -16,14 +16,16 @@ Ordinary, explicitly written helper theorems are separately listed comparison
 targets: the official Comparator compares their statements rather than asking
 the Challenge to repeat their proofs. AUDIT_PLAN.json distinguishes these
 supporting comparisons from the named principal packages.
-The author additionally approved three public generated bounds lemmas as
-supporting comparison targets. InspectRefereeHelperTargets checks their real
+Three index bounds that were formerly compiler-generated are now explicitly
+named theorems in the independent Challenge and native arithmetic model.
+This keeps every comparison target renderable without comparing fewer claims.
+InspectRefereeHelperTargets checks their real
 theorem kinds, exact full types, universe parameters and native axioms before
 comparison; the full native proof bodies remain in both kernel checks.
 PublicationArithmeticModels is imported fully only in native audit/export
-contexts, never in an independent Challenge. No explicit generated declaration
-or meta workaround is added to a Challenge. These implementation helper names
-are source-pinned and are not promised as a stable mathematical API.
+contexts, never in an independent Challenge. No generated declaration name
+or meta workaround is used as a registered target. Older receipts remain
+evidence for the historical snapshot, not for the renamed interface.
 
 The flat-strong statement includes its DAG source/sink recurrence and final
 integer formula, and asserts that this program counts the specified graph
