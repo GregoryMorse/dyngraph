@@ -1,6 +1,5 @@
 """Recheck the frozen LNF proof scope without redistributing the manuscripts."""
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
@@ -26,11 +25,17 @@ def main():
             raise ValueError(f"Unchecked execution construct in {path}")
 
     lake = check.lake_executable()
-    subprocess.run([lake, "build"], cwd=here, check=True)
+    # The split audit parts import aliases outside the default LNF build.
+    subprocess.run([lake, "build", "LNF", "+LNF.AuditAliases:olean"], cwd=here, check=True)
     logs = []
     for part in audit_paths():
         result = subprocess.run([lake, "env", "lean", "-j1", part], cwd=here,
-                                stdout=subprocess.PIPE, encoding="utf-8", check=True)
+                                stdout=subprocess.PIPE, encoding="utf-8")
+        if result.returncode:
+            # Lean sends elaboration errors to stdout; do not hide them in CI.
+            errors = [line for line in result.stdout.splitlines() if "error:" in line]
+            print(("\n".join(errors[:20]) or result.stdout)[-8000:], file=sys.stderr)
+            result.check_returncode()
         logs.append(result.stdout)
     observed = parse_axiom_audit("".join(logs), audit_roots(), check.ALLOWED_AXIOMS)
     expected = {name: set(axioms) for name, axioms in receipt["audited_roots"].items()}
