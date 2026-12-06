@@ -34,7 +34,8 @@ jobs:
       - name: Rebuild and match every frozen LNF audit selector
         shell: bash
         run: |
-          elan toolchain install "$(cat lnf/formal/lean-toolchain)"
+          toolchain="$(tr -d '\r' < lnf/formal/lean-toolchain)"
+          elan toolchain install "$toolchain"
           sudo systemd-run --wait --pipe --collect --service-type=exec \
             --unit="lnf-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             --uid="$(id -u)" --gid="$(id -g)" --working-directory="$GITHUB_WORKSPACE" \
