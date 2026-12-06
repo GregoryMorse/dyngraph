@@ -338,11 +338,11 @@ structure PublicationArithmeticData5 where
   electionFixedFunctional (ordinary : Nat → List Nat → Int) (valid : List Nat → Int) (word : List Nat) : {value : Int //
     value = ((sccPrograms.val.2) ordinary valid word (fun _ => 1))}
   gammaCompilerStep (word : List GammaNode) (previous : GammaEarlier word) : {value : Int //
-    value = (if positive : ∀ i : Fin word.length, 0 < (word[i.val]).fst then
-      let sizes := fun i : Fin word.length => (word[i.val]).fst
+    value = (if positive : ∀ i : Fin word.length, 0 < (word[i.val]'(arithmetic_census_word_index_lt word i)).fst then
+      let sizes := fun i : Fin word.length => (word[i.val]'(arithmetic_census_word_index_lt word i)).fst
       let vertices := cyclicAtlasVertexListing (finListing word.length) sizes
       let action := cyclicAtlasPermutation sizes positive
-      let payload := fun orbit => (word[((cyclicAtlasOrbitIndexLabels sizes positive).forward orbit).val]).snd
+      let payload := fun orbit => (word[((cyclicAtlasOrbitIndexLabels sizes positive).forward orbit).val]'(arithmetic_census_orbit_index_lt word positive orbit)).snd
       match vertices.elements with
       | [] => 0
       | base :: rest => if rest = [] then 1 else

@@ -236,6 +236,21 @@ class RefereeRepairControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'compiler-backed declaration range'):
             checked_helper_targets('Arithmetic',entry,config,audit)
 
+    def test_gamma_bounds_are_explicit_in_both_record_fields(self):
+        project = OUT.parent.parent
+        models = project/'development/grouped_statement/arithmetic_theory/PublicationArithmeticModels.lean'
+        for path in (OUT/'RefereeArithmeticChallenge.lean', models):
+            source = path.read_text(encoding='utf-8')
+            for name in ('gammaNumericCensus', 'gammaCompilerStep'):
+                start = source.index('\n  '+name+' (word')
+                end = source.index('\n  ',start+1)
+                while source[end+3] == ' ':
+                    end = source.index('\n  ',end+1)
+                field = source[start:end]
+                self.assertIn('arithmetic_census_word_index_lt word i',field)
+                self.assertIn('arithmetic_census_orbit_index_lt word positive orbit',field)
+                self.assertNotIn('(word[i.val]).fst',field)
+
     def test_referee_routes_preserve_74_rows_and_named_targets(self):
         from rfg_enum.prepare_referee_release import mapping
         rows = mapping()
