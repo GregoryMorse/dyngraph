@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: bfc120b1dffe1f777550af75658a92e2e522abb5
+          ref: 76643aeb6d23569d7ae78646be0b880b2fa8ffa8
           persist-credentials: false
       - name: Check the entire fresh checkout before any Lean build
         run: python3 -B rfg_enum/formal/scripts/check_checkout_size.py --root . --enforce
@@ -28,20 +28,21 @@ jobs:
           python3 -B -m unittest \
             rfg_enum.test_referee_repairs.RefereeRepairControls.test_comparison_targets_distinguish_headlines_and_written_helpers \
             rfg_enum.test_referee_repairs.RefereeRepairControls.test_named_bounds_require_source_ranges_without_losing_comparisons \
+            rfg_enum.test_referee_repairs.RefereeRepairControls.test_gamma_bounds_are_explicit_in_both_record_fields \
             rfg_enum.test_referee_repairs.RefereeRepairControls.test_referee_routes_preserve_74_rows_and_named_targets
       - name: Bind the renderer request to the exact Challenge bytes
         id: request
         run: |
-          echo '1df3eb38b235dc5baf8a00e63f2b2d3890c0f41122850402c55e085ea0b155b5  rfg_enum/formal/development/referee_revision/RefereeArithmeticChallenge.lean' | sha256sum -c
+          echo 'f365cb6a1e292d5147a4c16a58c63db107ac43ebff98be5e3301152904b95955  rfg_enum/formal/development/referee_revision/RefereeArithmeticChallenge.lean' | sha256sum -c
           echo "id=$(printf '%s-%s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | sha256sum | cut -c1-32)" >> "$GITHUB_OUTPUT"
   palomar-preflight:
     needs: frozen-elections
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
-      commit: bfc120b1dffe1f777550af75658a92e2e522abb5
+      commit: 76643aeb6d23569d7ae78646be0b880b2fa8ffa8
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: enumelect002
+      request_id: enumelect003
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"rfg_enum/formal","comparator_config_path":"rfg_enum/formal/development/referee_revision/arithmetic-comparator.json","formalization_metadata_path":"rfg_enum/formal/palomar/metadata/arithmetic/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
@@ -50,10 +51,10 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
-      commit: bfc120b1dffe1f777550af75658a92e2e522abb5
+      commit: 76643aeb6d23569d7ae78646be0b880b2fa8ffa8
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
       request_id: ${{ needs.frozen-elections.outputs.render_request }}
-      challenge_sha256: 1df3eb38b235dc5baf8a00e63f2b2d3890c0f41122850402c55e085ea0b155b5
+      challenge_sha256: f365cb6a1e292d5147a4c16a58c63db107ac43ebff98be5e3301152904b95955
       execution_profile: palomar-standard-v1
       project_path: rfg_enum/formal
       challenge_path: rfg_enum/formal/development/referee_revision/RefereeArithmeticChallenge.lean
