@@ -1,8 +1,7 @@
-name: Monorepo Palomar mechanical preflight
+name: Elections candidate mechanical and rendering preflight
 
-# Deliberately manual: not an intake request, registration, or automatic rerun.
-# Independent LNF Challenge/Solution pairs must be completed before adding
-# the two LNF subjects. Native LNF replay is not a substitute.
+# Temporary verification branch. Both official reusable jobs check the same
+# immutable source commit, not this CI-controller commit. No registry intake.
 on:
   workflow_dispatch:
 
@@ -10,63 +9,55 @@ permissions:
   contents: read
 
 jobs:
-  full-interface-coverage:
+  frozen-elections:
     runs-on: ubuntu-24.04
+    outputs:
+      render_request: ${{ steps.request.outputs.id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: bfc120b1dffe1f777550af75658a92e2e522abb5
           persist-credentials: false
       - name: Check the entire fresh checkout before any Lean build
         run: python3 -B rfg_enum/formal/scripts/check_checkout_size.py --root . --enforce
       - name: Respect the author's private-manuscript publication boundary
         if: always()
         run: python3 -B rfg_enum/formal/scripts/check_private_manuscripts.py --root . --enforce
-      - name: Require complete principal and author-approved supporting scope
-        if: always()
-        run: python3 -B rfg_enum/formal/scripts/check_interface_coverage.py
+      - name: Check fresh interface scope without treating old build receipts as current
+        run: |
+          python3 -B -m unittest \
+            rfg_enum.test_referee_repairs.RefereeRepairControls.test_comparison_targets_distinguish_headlines_and_written_helpers \
+            rfg_enum.test_referee_repairs.RefereeRepairControls.test_named_bounds_require_source_ranges_without_losing_comparisons \
+            rfg_enum.test_referee_repairs.RefereeRepairControls.test_referee_routes_preserve_74_rows_and_named_targets
+      - name: Bind the renderer request to the exact Challenge bytes
+        id: request
+        run: |
+          echo '1df3eb38b235dc5baf8a00e63f2b2d3890c0f41122850402c55e085ea0b155b5  rfg_enum/formal/development/referee_revision/RefereeArithmeticChallenge.lean' | sha256sum -c
+          echo "id=$(printf '%s-%s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | sha256sum | cut -c1-32)" >> "$GITHUB_OUTPUT"
   palomar-preflight:
-    needs: full-interface-coverage
-    strategy:
-      max-parallel: 1
-      fail-fast: false
-      matrix:
-        include:
-          - subject: rooted
-            project: rfg_enum/formal
-            comparator: rfg_enum/formal/development/referee_revision/rooted-comparator.json
-            metadata: rfg_enum/formal/palomar/metadata/rooted/formalization.yaml
-            request_id: enumrootd001
-          - subject: structure
-            project: rfg_enum/formal
-            comparator: rfg_enum/formal/development/referee_revision/structure-comparator.json
-            metadata: rfg_enum/formal/palomar/metadata/structure/formalization.yaml
-            request_id: enumstruc001
-          - subject: arithmetic
-            project: rfg_enum/formal
-            comparator: rfg_enum/formal/development/referee_revision/arithmetic-comparator.json
-            metadata: rfg_enum/formal/palomar/metadata/arithmetic/formalization.yaml
-            request_id: enumelect001
-          - subject: scc-reachability
-            project: sccreach/formal
-            comparator: sccreach/formal/comparator.json
-            metadata: sccreach/formal/monorepo/formalization.yaml
-            request_id: sccmain00001
-          - subject: ordinary-bfs
-            project: bfs/formal/palomar/ordinary
-            comparator: bfs/formal/palomar/ordinary/comparator.json
-            metadata: bfs/formal/palomar/ordinary/formalization.yaml
-            request_id: bfsroot00001
-          - subject: lexbfs
-            project: bfs/formal/palomar/lexbfs
-            comparator: bfs/formal/palomar/lexbfs/comparator.json
-            metadata: bfs/formal/palomar/lexbfs/formalization.yaml
-            request_id: bfslexi00001
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    needs: frozen-elections
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
-      request_id: ${{ matrix.request_id }}
+      commit: bfc120b1dffe1f777550af75658a92e2e522abb5
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: enumelect002
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"${{ matrix.project }}","comparator_config_path":"${{ matrix.comparator }}","formalization_metadata_path":"${{ matrix.metadata }}","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"rfg_enum/formal","comparator_config_path":"rfg_enum/formal/development/referee_revision/arithmetic-comparator.json","formalization_metadata_path":"rfg_enum/formal/palomar/metadata/arithmetic/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  render-preflight:
+    needs: frozen-elections
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: bfc120b1dffe1f777550af75658a92e2e522abb5
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ needs.frozen-elections.outputs.render_request }}
+      challenge_sha256: 1df3eb38b235dc5baf8a00e63f2b2d3890c0f41122850402c55e085ea0b155b5
+      execution_profile: palomar-standard-v1
+      project_path: rfg_enum/formal
+      challenge_path: rfg_enum/formal/development/referee_revision/RefereeArithmeticChallenge.lean
+      solution_path: rfg_enum/formal/development/referee_revision/RefereeArithmeticSolution.lean
+      comparator_config_path: rfg_enum/formal/development/referee_revision/arithmetic-comparator.json
+      lakefile_path: rfg_enum/formal/lakefile.toml
+      lean_toolchain_path: rfg_enum/formal/lean-toolchain
