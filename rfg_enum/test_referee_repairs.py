@@ -307,7 +307,40 @@ class RefereeRepairControls(unittest.TestCase):
             port_dag('Arithmetic',data,[binding(mode,[]),binding(scc,[]),
                 binding(record,[mode,scc])],plan)
 
-    def test_saved_arithmetic_audit_rechecks_the_exact_current_dependency_dag(self):
+    def test_elections_release_binds_documentation_to_current_inputs(self):
+        project = OUT.parent.parent
+        path = project/'palomar/ELECTIONS_RELEASE.json'
+        if not path.is_file():
+            return  # The pre-render snapshot has only its original release record.
+        release = json.loads(path.read_text(encoding='utf-8'))
+        inputs = release['inputs_relative_to_project']
+        self.assertEqual(set(inputs), {'challenge','solution','comparator','metadata'})
+        for item in inputs.values():
+            self.assertEqual(item['sha256'],
+                hashlib.sha256((project/item['path']).read_bytes()).hexdigest())
+        challenge = (project/inputs['challenge']['path']).read_bytes()
+        self.assertEqual(inputs['challenge']['lines'], len(challenge.splitlines()))
+        self.assertEqual(inputs['challenge']['bytes'], len(challenge))
+        self.assertLessEqual(len(challenge.splitlines()),1000)
+        self.assertLessEqual(len(challenge),100*1024)
+        config = json.loads((project/inputs['comparator']['path']).read_text())
+        self.assertEqual(inputs['comparator']['compared_theorems'],len(config['theorem_names']))
+        self.assertEqual(inputs['comparator']['compared_definitions'],len(config['definition_names']))
+        plan = json.loads((OUT/'AUDIT_PLAN.json').read_text())
+        principal = plan['subjects']['Arithmetic']['principal_targets']
+        guide = (project/'README.md').read_text(encoding='utf-8').split(
+            '## What the Elections statements count',1)[1].split('## Historical large-source control',1)[0]
+        for name in principal:
+            local = name.rsplit('.',1)[-1]
+            if local.startswith('publication_'):
+                self.assertIn('`'+local+'`',guide)
+        coverage = release['coverage']
+        mapped = json.loads((project/coverage['semantic_scope_crosswalk']).read_text())
+        self.assertEqual(coverage['original_rows'],len(mapped['rows']))
+        self.assertEqual(coverage['principal_across_three_interfaces'],mapped['principal_rows'])
+        self.assertEqual(coverage['verified_support'],mapped['supporting_rows'])
+
+    def test_saved_arithmetic_audit_rechecks_its_recorded_dependency_dag(self):
         import sys
         sys.path.insert(0,str(OUT))
         from verify_referee_release import port_dag
@@ -315,9 +348,21 @@ class RefereeRepairControls(unittest.TestCase):
         final = evidence/'REFEREE_VERIFICATION_REPORT.json'
         receipt_path = final if final.is_file() else evidence/'PARTIAL_FULL_SUPPORT_REPORT_20261112.json'
         receipt = json.loads(receipt_path.read_text())
-        for module in ('RefereeArithmeticChallenge','RefereeArithmeticSolution'):
-            self.assertEqual(receipt['sources'][module+'.lean'],
-                hashlib.sha256((OUT/(module+'.lean')).read_bytes()).hexdigest())
+        project = OUT.parent.parent
+        if final.is_file() and (project/'palomar/ELECTIONS_RELEASE.json').is_file():
+            # This receipt is checked against its frozen pre-render input
+            # manifest, never the separately verified Elections release.
+            historical = json.loads((project/'palomar/REFEREE_RELEASE.json').read_text())
+            entry = historical['entries']['arithmetic']
+            self.assertEqual(historical['verification_report_sha256'],
+                hashlib.sha256(final.read_bytes()).hexdigest())
+            self.assertEqual(receipt['audit_plan_sha256'],historical['audit_plan_sha256'])
+            for kind in ('challenge','solution'):
+                self.assertEqual(receipt['sources'][Path(entry[kind]).name],entry[kind+'_sha256'])
+        else:
+            for module in ('RefereeArithmeticChallenge','RefereeArithmeticSolution'):
+                self.assertEqual(receipt['sources'][module+'.lean'],
+                    hashlib.sha256((OUT/(module+'.lean')).read_bytes()).hexdigest())
         files = [('referee_arithmetic_data.json','referee_arithmetic_data.json'),
                  ('referee_arithmetic_ports.json','referee_arithmetic_ports.json')] if final.is_file() else [
                      ('ARITHMETIC_DATA_AUDIT_20261112.json','referee_arithmetic_data.json'),

@@ -1,41 +1,41 @@
-THREE LINKED ENUMERATION ENTRIES -- CURRENT RELEASE
-=================================================
+THREE LINKED ENUMERATION ENTRIES
+================================
 
-Start at ACTIVE_RELEASE.json. It selects REFEREE_RELEASE.json and the
-source-bound independent referee-repaired interfaces. Do not use the older
-LINKED_RELEASE.json as the current release: it is a frozen, superseded
-7 November control, preserved byte-for-byte with its historical hashes.
+The current Elections profile is ELECTIONS_RELEASE.json. It pins the
+991-line Challenge, Solution, Comparator and selected metadata by SHA-256,
+and identifies the exact proof snapshot and its official verification.
+Read ../README.md, "What the Elections statements count", for the
+mathematical account keyed to the compared declarations.
 
-One paper and one monorepo; three interfaces:
-1. Rooted labeled/unlabeled enumeration and contraction normal forms.
-2. Every-root structure/species and the explicit flat-strong DAG formula.
-3. Inverse-contraction recurrences, header moments and root elections.
+The three interfaces cover one paper. Rooted enumeration is registered as
+PALOMAR-2026-12-03-000054 v1, and Every-Root Structure as
+PALOMAR-2026-12-03-000104 v1. Elections is the third, unregistered result;
+it keeps all 91 arithmetic data equations, six carrier stages and their
+full-value uniqueness check. Challenge proof placeholders are not evidence.
 
-The older self-core and refined DP algorithms remain fully verified support,
-not additional count-only registry claims. All 74 original theorem-level
-statements and all 37 exact-family certificates are retained: 44 statements
-are represented by principal packages and 30 are supporting library results.
-REFEREE_INTERFACE_COVERAGE.json records the checked routes. The supplement's
-PAPER_FORMAL_MAP.json gives reviewed mathematical proof links, including
-multi-theorem coverage where required, and distinguishes native Solution
-proofs from the untrusted Challenge problem statements.
+The mechanical and rendering preflight at GitHub Actions run 47641127155
+checked commit 76643aeb6d23569d7ae78646be0b880b2fa8ffa8. The controller
+workflow lives on a separate commit. Palomar's December 7 mechanical pass
+applies to the same checked commit. The revised documentation and metadata
+are for a new immutable submission. Neither the old mechanical pass nor
+the renderer preflight claims project-wide clean CI or registration.
 
-Current Challenge line counts (Rooted / Structure / Arithmetic): 1000 / 998 / 970.
-Each is below 100 KiB. Arithmetic's Values abbreviations and Determined
-notation improve readability without removing any of the 91 data equations.
-The six carrier stages, their uniqueness proofs and checked dependency DAG
-remain. Challenge-only sorry is specification syntax, never proof evidence.
-No native_decide or additional permitted logical axiom is introduced.
+Historical evidence, retained without relabeling
+-----------------------------------------------
 
-The selected release requires fresh source-bound type/axiom/value audits,
-strict checks for three generated bounds lemmas as support only, complete
-official Comparator/default-kernel/NanoDa checks and the canonical pinned
-Lake build. Reports are in development/referee_revision/evidence/; the
-fail-closed validator is python -m rfg_enum.validate_referee_release.
-No historical diagnostic is relabelled as evidence for changed sources.
-CANDIDATE_STATUS.json is a generation-time receipt, not the selected release
-status; use ACTIVE_RELEASE.json and the source-bound reports for clearance.
+ACTIVE_RELEASE.json and REFEREE_RELEASE.json form the original
+three-interface referee-release pointer/record. Their 1000/998/970 line
+counts, hashes, local/server kernel and repository build reports apply to
+that pre-render baseline. The original validator
+python -m rfg_enum.validate_referee_release checks that exact baseline;
+it is not the validator for the later Elections submission.
+LINKED_RELEASE.json and the grouped-statement comparisons are still
+earlier frozen controls.
 
-Still separate: monorepo checkout-size/privacy gates, immutable public commit,
-author-authorized push and public CI, and three Palomar registrations.
-No push, CI dispatch or submission is performed by preparing this release.
+../REFEREE_INTERFACE_COVERAGE.json describes 44 principal and 30 supporting
+rows across the three entries, preserving all 74 proof rows. It is the
+semantic scope crosswalk, not proof evidence for a newer Challenge hash.
+The 43/74 figure in the old single-Challenge control is historical.
+Neither it nor the size of the historical control gates this three-entry
+release. All 37 exact-family certificates and the older self-core and
+refined DP supporting proofs are retained.
